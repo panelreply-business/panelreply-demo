@@ -19,6 +19,7 @@ import safari_update_experiment as historical
 from safari_native_file_probe import ERROR_NAMES, LOST_SESSION_ERRORS, _error_fields, _native_identity
 from safari_update_inventory import safe_installation_identity
 from safari_file_transport_server import LoopbackSink, MODES
+from safari_driver_trace import TraceMetadata
 
 
 RESULT_NAME = "safari-native-file-transport.json"
@@ -274,11 +275,20 @@ def _run_mode(driver, sink, mode):
     return record, lost
 
 
-def observe_transports(expected, checkpoint, native_factory=runner.NativeSafari, sink_factory=LoopbackSink):
+def diagnostic_native():
+    # A service-only option avoids SE_DEBUG's Python command-body console logs.
+    return runner.NativeSafari(enable_diagnostic_logging=True)
+
+
+def observe_transports(expected, checkpoint, native_factory=diagnostic_native, sink_factory=LoopbackSink,
+                       trace_factory=TraceMetadata):
     result = {"status": "INCONCLUSIVE", "session": {"start": "NOT_RUN", "cleanup": "NOT_RUN"},
               "modes": [_mode_record(mode) for mode in MODES], "server": {"status": "NOT_RUN"},
               "nativeIdentity": None, "sessionSha256": None}
-    native, sink = None, None
+    if os.environ.get("SE_DEBUG"):
+        # Refuse before any Selenium import, service or browser operation.
+        return {**result, "reason": "CLIENT_DEBUG_ENV_PRESENT"}
+    native, sink, trace, trace_failure = None, None, None, None
     try:
         sink = sink_factory(FIXTURE_BYTES, FIXTURE_SHA)
         sink.start()
@@ -288,6 +298,11 @@ def observe_transports(expected, checkpoint, native_factory=runner.NativeSafari,
         native.expected_installation = expected
         result["session"]["start"] = "ATTEMPTED"
         checkpoint(result)
+        try:
+            trace = trace_factory()
+            trace.before_start()
+        except Exception:
+            trace_failure = "SETUP_UNAVAILABLE"
         native.start()
         result["session"]["start"] = "STARTED"
         require(safe_installation_identity(native.evidence["before"]) == expected, "IDENTITY_CHANGED")
@@ -333,6 +348,11 @@ def observe_transports(expected, checkpoint, native_factory=runner.NativeSafari,
                     result["sessionSha256"] = fingerprint
             except Exception:
                 result["identityObservation"] = "UNAVAILABLE"
+            if trace is not None:
+                try:
+                    trace.before_close(native, runner.IMAGE)
+                except Exception:
+                    trace_failure = "ASSOCIATION_UNAVAILABLE"
             try:
                 native.close()
                 result["session"]["cleanup"] = "CLOSED"
@@ -350,6 +370,17 @@ def observe_transports(expected, checkpoint, native_factory=runner.NativeSafari,
             and result["server"].get("status") == "OBSERVED" \
             and all(mode["outcome"] != "INCONCLUSIVE" for mode in result["modes"]):
         result["status"] = "OBSERVED"
+    # Preserve the transport outcome before attaching uncredited trace metadata.
+    # No trace exception or unknown framing can relabel an original observation.
+    if trace is not None:
+        try:
+            result["driverTrace"] = trace.finish(result["session"]["cleanup"] == "CLOSED")
+        except Exception:
+            trace_failure = "FINALIZATION_UNAVAILABLE"
+    if trace_failure is not None:
+        result["driverTrace"] = {"status": "UNAVAILABLE", "reason": trace_failure,
+            "ownSessionCorrelation": "UNESTABLISHED", "selectionCommandConclusion": None,
+            "productTestCredit": 0, "countedAsProductEvidence": False}
     return result
 
 

@@ -129,10 +129,13 @@ def installation_evidence():
 
 
 class NativeSafari:
-    def __init__(self, *, strict_file_interactability=None):
+    def __init__(self, *, strict_file_interactability=None, enable_diagnostic_logging=False):
         if strict_file_interactability is not None and type(strict_file_interactability) is not bool:
             raise ValueError("Strict file interactability must be an explicit boolean")
         self.strict_file_interactability = strict_file_interactability
+        if type(enable_diagnostic_logging) is not bool:
+            raise ValueError("Diagnostic logging must be an explicit boolean")
+        self.enable_diagnostic_logging = enable_diagnostic_logging
         self.driver = None
         self.service = None
         self.evidence = {"format": "apple-safaridriver-v1", "state": "UNAVAILABLE",
@@ -166,7 +169,7 @@ class NativeSafari:
         if not desktop_request_matches(self.evidence["requestedCapabilities"],
                                        self.evidence["before"]["browser"]["version"], self.strict_file_interactability):
             raise RuntimeError("The pinned client's native desktop capabilities changed")
-        self.service = Service(executable_path=str(DRIVER), enable_logging=False,
+        self.service = Service(executable_path=str(DRIVER), enable_logging=self.enable_diagnostic_logging,
                                log_output=subprocess.DEVNULL)
         if self.service.path != str(DRIVER):
             raise RuntimeError("A driver environment override cannot replace installed Safari")

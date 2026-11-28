@@ -304,6 +304,7 @@ jobs:
         id: component_build
         run: ./scripts/build-windows-storage.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'panelreply-windows-storage-build')
       - name: Record every component case, including unexecuted cases after build failure
+        id: component_native
         if: always()
         env:
           PANELREPLY_COMPONENT_BUILD_OUTCOME: ${{ steps.component_build.outcome }}
@@ -318,6 +319,7 @@ jobs:
           & node @ComponentArguments
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify component evidence accounting without product credit
+        id: component_controls
         if: always()
         run: |
           $EvidenceDirectory = Join-Path $env:RUNNER_TEMP 'panelreply-windows-component-evidence'
@@ -325,6 +327,7 @@ jobs:
           & node --test tests/windows-storage-evidence.harness.cjs 2>&1 | Tee-Object -FilePath (Join-Path $EvidenceDirectory 'component-evidence-harness.log')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify portable SQLite observer evidence controls without native or product credit
+        id: sqlite_output_controls
         if: always()
         run: |
           $EvidenceDirectory = Join-Path $env:RUNNER_TEMP 'panelreply-windows-component-evidence'
@@ -334,6 +337,7 @@ jobs:
           & node --test --test-skip-pattern='portable protocol |protocol failure |identity rejection ' tests/windows-sqlite-observation.harness.cjs 2>&1 | Tee-Object -FilePath (Join-Path $EvidenceDirectory 'sqlite-observer-output-harness.log')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Preserve component results and build provenance outside product totals
+        id: component_artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -351,6 +355,42 @@ jobs:
             ${{ runner.temp }}/panelreply-windows-storage-build/build/*.vcxproj
             ${{ runner.temp }}/panelreply-windows-storage-build/build/Release/*.node
             ${{ runner.temp }}/panelreply-windows-storage-build/build/Release/panelreply_windows_storage_fixture.exe
+          if-no-files-found: error
+          retention-days: 30
+      - name: Observe the eight inactive Windows SQLite scenarios
+        id: sqlite_observation
+        if: >-
+          ${{ success() && github.event_name == 'pull_request' &&
+              github.repository == 'panelreply-business/panelreply-demo' &&
+              github.event.pull_request.number == 8 &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              steps.component_build.outcome == 'success' &&
+              steps.component_native.outcome == 'success' &&
+              steps.component_controls.outcome == 'success' &&
+              steps.sqlite_output_controls.outcome == 'success' &&
+              steps.component_artifact.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          # The required component evidence is already preserved. This separate
+          # observation adds no product credit or storage-adapter acceptance.
+          $ObservationDirectory = Join-Path $env:RUNNER_TEMP 'panelreply-windows-sqlite-observation'
+          New-Item -ItemType Directory -Path $ObservationDirectory -ErrorAction Stop | Out-Null
+          'output_directory_created=true' >> $env:GITHUB_OUTPUT
+          $ObservationArguments = @('scripts/observe-windows-sqlite.cjs',
+            '--build-directory', (Join-Path $env:RUNNER_TEMP 'panelreply-windows-storage-build'),
+            '--output', (Join-Path $ObservationDirectory 'windows-sqlite-observation.json'))
+          & node @ObservationArguments
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve inactive SQLite observations outside product totals
+        if: ${{ always() && steps.sqlite_observation.outputs.output_directory_created == 'true' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-windows-sqlite-observation-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/panelreply-windows-sqlite-observation/windows-sqlite-observation.json
+            ${{ runner.temp }}/panelreply-windows-sqlite-observation/windows-sqlite-observation.observations.jsonl
           if-no-files-found: error
           retention-days: 30
 
@@ -778,7 +818,7 @@ jobs:
           steps.safari_pty_inventory_upload.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 2
-        run: python tests/safari_file_transport_test.py
+        run: python -m unittest discover -s tests -p 'safari_*transport_test.py' -v
       - name: Compare native File reads and loopback request bodies
         id: safari_file_transport
         # This owns a separate session only after finalized reports, prior
@@ -787,6 +827,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         env:
+          PANELREPLY_SAFARI_TRACE_METADATA: '1'
           TMPDIR: ${{ runner.temp }}
           PANELREPLY_PRIOR_UPDATE_STEP: ${{ steps.safari_update_experiment.outcome }}
           PANELREPLY_BASELINE_ARTIFACT_ID: ${{ steps.native_safari_baseline.outputs.artifact-id }}

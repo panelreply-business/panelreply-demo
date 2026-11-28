@@ -1,0 +1,149 @@
+{
+  "format": "panelreply-windows-sqlite-ci-static-verification-v1",
+  "recordedAt": "2026-11-28T22:14:26.055278+00:00",
+  "status": "VERIFIED_SOURCE_ONLY",
+  "baseCommit": "e69644a17adc3b98463b972980402f3c10146812",
+  "baseTree": "a709e50e5819af5bbe827df4e3277f1b018bda7d",
+  "candidateFiles": {
+    ".github/workflows/demo-tests.yml": {
+      "sha256": "ff16ed91ce3b779bc23e330048cc2e5b978e5ea5f63d058eb3649ec9e8bd653d",
+      "bytes": 48628
+    },
+    "docs/WINDOWS_SQLITE_CI_OBSERVATION_2026_11_28.md": {
+      "sha256": "8aeb3eced82cbf87fcaed6f13820304f14b6d54beb5ada166096f0611cbf1619",
+      "bytes": 5374
+    },
+    "docs/evidence/windows-sqlite-readonly-followup-2026-11-28.json": {
+      "sha256": "c559bd025ebe45aeecf616e21f37d8d930d728042891b6ca0f332fc063944b24",
+      "bytes": 10063
+    }
+  },
+  "protectedSource": {
+    "scripts/observe-windows-sqlite.cjs": {
+      "sha256": "eaa2e47d8ad219206bfeda0d6dc8e46cee0ca49ddcdf81f451b078bd30f40e20",
+      "equalToBase": true
+    },
+    "scripts/run-windows-storage.cjs": {
+      "sha256": "cb1b4c127518821868edbce3c93d4486dddb4708b3296e9db3ecc7733a83ddd4",
+      "equalToBase": true
+    },
+    "tests/windows-storage-cases.cjs": {
+      "sha256": "f70d254ae8fdf7cc19c17ab2a6e2e1e07ae01a762a92ac87871c76c21a7d07d4",
+      "equalToBase": true
+    },
+    "tests/windows-storage-support.cjs": {
+      "sha256": "63f7fa7226bcee63c995c7912b2671f90eafe997816eeb157db11d7da896545f",
+      "equalToBase": true
+    },
+    "tests/windows-storage.windows.cjs": {
+      "sha256": "264e3c3908d9462d66fa6a6b80b3faa716531f72b0f1aa8c782ad85d06e864fc",
+      "equalToBase": true
+    },
+    "tests/windows-sqlite-observer-child.cjs": {
+      "sha256": "580b3cff02b9ee0932e0326350e809f7f13d674577d6f67048492c20b56fb19c",
+      "equalToBase": true
+    },
+    "tests/windows-sqlite-observer-process.cjs": {
+      "sha256": "5e2d624f08a20fdacfccb15228ee7af1b6b6842b3e2c666cc817a32b5a5b9335",
+      "equalToBase": true
+    },
+    "tests/windows-sqlite-observation-support.cjs": {
+      "sha256": "89da2d3f5e080e8efd24022aaa9e8de1dd07b70b104a955764e6402f2b18cd04",
+      "equalToBase": true
+    },
+    "tests/windows-sqlite-output-support.cjs": {
+      "sha256": "0be1484d9eb560a142cb98cd7f197ad77fedc70fb68808e613913755c8e23450",
+      "equalToBase": true
+    },
+    "tests/windows-sqlite-observation.harness.cjs": {
+      "sha256": "338a58f5a1bc3ac7cba41e2985ad8602add5a0861ffb1e3497a980ecb6cd2772",
+      "equalToBase": true
+    },
+    "workspace/native/windows-storage/load.cjs": {
+      "sha256": "33a2f9d1ddede758c8a3a5d9e1f482c30c2b2a4d8d78ed4b799c8c47b8dd7ca3",
+      "equalToBase": true
+    },
+    "workspace/native/windows-storage/storage.cc": {
+      "sha256": "63fce31b69e259603aeb08f016254b3a56cd62e89133c4b35861ef2d7edd84f8",
+      "equalToBase": true
+    },
+    "workspace/native/windows-storage/fixture.cc": {
+      "sha256": "60c4f0da85201f8cff359cd24dd66badc38b0899b54716291d2cfb28aaa81424",
+      "equalToBase": true
+    },
+    "workspace/native/windows-storage/toolchain.json": {
+      "sha256": "1cef6da62d5d9146025af815991e3cb1bb8084a3fa1215df4492790030e0dcce",
+      "equalToBase": true
+    },
+    "scripts/aggregate-test-evidence.cjs": {
+      "sha256": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992",
+      "equalToBase": true
+    },
+    "scripts/test-evidence.cjs": {
+      "sha256": "760e48c53578bb028a3b0909b6b50931ac3b0a05590d3bf3dd044437ec3ff387",
+      "equalToBase": true
+    }
+  },
+  "workflow": {
+    "parser": "PyYAML 6.0.3 BaseLoader with duplicate-key rejection",
+    "originalStepCount": 7,
+    "addedStepCount": 2,
+    "addedExistingStepIds": [
+      "component_native",
+      "component_controls",
+      "sqlite_output_controls",
+      "component_artifact"
+    ],
+    "entireWorkflowRestoredByRemovingOnlyAdditions": true,
+    "restoredWorkflowBytesEqual": true,
+    "originalTriggersJobsCommandsConditionsAndOutcomesPreserved": true,
+    "requiredOutcomes": [
+      "component_build",
+      "component_native",
+      "component_controls",
+      "sqlite_output_controls",
+      "component_artifact"
+    ],
+    "prerequisiteOutcomeCombinationsInspected": 3125,
+    "onlyAllSuccessCombinationAdmitted": true,
+    "scope": "Own-repository pull-request event for PR8, with success() and all five prerequisite outcomes.",
+    "sameJobBuildPath": "panelreply-windows-storage-build",
+    "originalArtifactUploadPrecedesObserver": true,
+    "freshOutputDirectoryRequiredBeforeUploadEnabled": true,
+    "originalJobTimeoutMinutes": 15,
+    "newObservationStepTimeoutMinutes": 5,
+    "optionalNewStepsOnly": true,
+    "diagnosticArtifact": "diagnostic-windows-sqlite-observation-attempt-${{ github.run_attempt }}",
+    "releaseDownloadPattern": "release-*",
+    "aggregateJobByteUnchanged": true
+  },
+  "cliSourceReview": {
+    "invocationsPerAdmittedJob": 1,
+    "options": [
+      "--build-directory",
+      "--output"
+    ],
+    "knownComponentCases": 15,
+    "existingScenarios": 8,
+    "existingPlannedPhases": 72,
+    "freshFixtureViaExistingObservedNtfsSelector": true,
+    "nativeSourceAndObservationSourcesChanged": false
+  },
+  "diffCheck": {
+    "exitCode": 0,
+    "outputBytes": 0
+  },
+  "nativeExecutions": 0,
+  "localHarnessExecutions": 0,
+  "additionalProductTestCredit": 0,
+  "acceptance": "NOT_ESTABLISHED",
+  "limits": [
+    "No native build, observer, component or control execution occurred.",
+    "PowerShell and actionlint are unavailable locally. YAML and CLI checks are static source checks, not a GitHub runner validation.",
+    "The unchanged observer still requires actual Windows source/build, scenario, journal and cleanup verification.",
+    "OBSERVATIONS_COMPLETE can contain strict policy rejections and never establishes adapter acceptance.",
+    "The frozen source-follow-up limits remain open."
+  ],
+  "reviewStatus": "ACCEPTED_ROOT_SOURCE_REVIEW",
+  "rootReview": "Root accepted the workflow diff, CLI wiring, same-source lifecycle, limits and source-only validation on November 28, 2026 before commit."
+}

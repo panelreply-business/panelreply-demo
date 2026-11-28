@@ -1,5 +1,27 @@
 # Release acceptance
 
+## November 28, 2026 — reviewed Safari trace and Windows SQLite observation
+
+The next development checkpoint adds a bounded metadata observer around the existing isolated Safari transport session. It requires a live owned service, a new process-associated file, matching directory/file identity and confirmed close before reading content. Retained records contain structural classes and fixed comparisons. Record framing and own-session correlation remain UNESTABLISHED, and the selection-command conclusion remains null. [Design and source](safari-driver-trace-metadata.md).
+
+One local run passed all 34 isolated controls, comprising the existing 15 and 19 new trace controls. A separate local run passed all 119 existing required Safari controls. The runner's logging option defaults to false; only the diagnostic factory requests the service logging flag. The generic SE_DEBUG proposal was rejected before execution because it also enables command-data console logging. Original product methods, assertions, capabilities and timeouts remain unchanged. These Linux control results are not native Safari acceptance. [Verification](evidence/safari-driver-trace-metadata-verification-2026-11-28.json) and [independent review](evidence/safari-trace-metadata-independent-final-review.json).
+
+The Windows job can now run the existing eight-scenario SQLite observer after the exact-source component, both existing control steps and original artifact preservation succeed. Admission requires own-repository PR8. It uses a fresh synthetic NTFS fixture and a separate diagnostic artifact. The observer/native sources remain unchanged. Collection completeness, strict policy findings and adapter acceptance remain separate. Native results are pending, adapter acceptance is NOT_ESTABLISHED and product credit is zero. [Scope and remaining requirements](WINDOWS_SQLITE_CI_OBSERVATION_2026_11_28.md).
+
+Root verified all 26 protected files, the narrow runner AST change, both saved control logs and the combined workflow. Removing either candidate's workflow additions recovers the other reviewed candidate exactly. No extra tests or native actions ran during integration. [Combined root review](evidence/combined-native-observers-root-review-2026-11-28.json).
+
+The last completed result remains Run 117 below: 39 of 41 jobs successful, 32,439 product PASS and two original Safari upload ERROR. Both products remain NO-GO. Publish this reviewed source under the existing development approval, then inspect its actual CI evidence before drawing new conclusions. Main, draft PR8, the December 7 priority and the existing operating boundaries remain unchanged.
+
+## November 28, 2026 — Run 117 completed with two Safari upload errors
+
+[Run 117](https://github.com/panelreply-business/panelreply-demo/actions/runs/46193629818) finished at 5:02:14 PM America/Detroit. It tested development head `e69644a17adc3b98463b972980402f3c10146812`, actual merge `cd41f17731ebf261f12d63113d4a36714e70dded`, tree `a709e50e5819af5bbe827df4e3277f1b018bda7d` and the 228-file manifest `e98b2e74fb3122e99fc0b516f3dfbebc6fc18b455a2e7260c6e8ad1a9d643c1b`. The final result is 39 of 41 jobs successful. Installed Safari and the accounting job failed. All 12 selected browser jobs and Apple Silicon passed.
+
+Independent and root recounts agree on 32,439 product PASS and two ERROR, with 9,440 distinct cases. Exclude 529 aggregate harness passes and 7,153 duplicate observations. Callback has 14,164 PASS, spreadsheet 15,933 PASS / two ERROR, and shared scope 2,342 PASS counted once. Requirements remain 55 automated PASS, one Safari spreadsheet FAIL and seven manual NOT_TESTED. [Completed source, results and evidence](RUN117_CHECKPOINT_2026_11_28.md).
+
+The stock native Safari run passed all 119 required harness controls and 15 isolated transport controls. The six original product methods ran once: four PASS and two upload ERROR after NotReadableError before an application request. The new consume-message query retained no in-interval event, while its schema remains incomplete. It supplies no absence or permission conclusion. The separate arrayBuffer, raw File and FormData comparisons delivered no fixture bytes. The two original failures remain open.
+
+Windows retains 15 native component passes. Ubuntu 26 retains six native OCR passes and confirmed process cleanup. Ubuntu 24 remains BLOCKED with zero native cases and an unconfirmed startup cause. Both products remain NO-GO, the active target remains 10,000 and the full goal remains false. The next source change adds bounded trace metadata around the existing isolated Safari diagnostic, after review and focused controls. Main, draft PR8, December 7 remediation, the daily schedule and all deployment/service/provider/spending/live-data/contact boundaries remain unchanged.
+
 ## November 28, 2026 — reviewed Safari consumption-failure observation
 
 The native log query now includes one exact upstream WebContent message for failure to consume an open-panel sandbox extension. The classifier requires that exact full message and process. Existing interval, capture, parser, privacy, resource bounds and unknown handling remain unchanged. The source statement has no path, so any retained event has ownedFixtureMatch=false and cannot establish which fixture or handle failed. No native browser action, permission change or additional read is introduced. [Design and source](safari-consume-log-observation.md).

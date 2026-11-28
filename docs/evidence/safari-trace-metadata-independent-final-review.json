@@ -1,0 +1,123 @@
+{
+  "baseCommit": "e69644a17adc3b98463b972980402f3c10146812",
+  "countedAsProductEvidence": false,
+  "evidenceLimits": [
+    "This reviewer read source and saved logs. It did not execute either suite or independently observe the author process execution.",
+    "Log digests match the author-provided values and exact logged method sets match source ASTs. Current executable hashes match the frozen accepted source hashes.",
+    "Native log association and installed Safari format remain pending actual CI evidence. This review establishes no file-grant success, selection route, cause or repair."
+  ],
+  "files": {
+    ".github/workflows/demo-tests.yml": {
+      "bytes": 46369,
+      "sha256": "b7c2d894d3c0f8c141ccf833b35377f14ed4e35f846f9c2f5fa2a82280986f9f"
+    },
+    "docs/safari-driver-trace-metadata.md": {
+      "bytes": 8882,
+      "sha256": "55c9d3170fd957d64a9964746759115f3a39119a71097ee3c9574f13ced94915"
+    },
+    "tests/release_safari_runner.py": {
+      "bytes": 27912,
+      "sha256": "6741ca7f700dbf2e4e71ddb1e70094d6007f213d822ed57bedaa105b72cc0d09"
+    },
+    "tests/safari_driver_trace.py": {
+      "bytes": 23522,
+      "sha256": "f9d11011c21701364b9b4486d4266eeffc5f97e4e425f080716ebcd1641ef726"
+    },
+    "tests/safari_driver_trace_transport_test.py": {
+      "bytes": 26170,
+      "sha256": "5571777f84c564213f1663cf8d96d4af0201da3c57e3c197d644d972243d9e70"
+    },
+    "tests/safari_file_transport_probe.py": {
+      "bytes": 32329,
+      "sha256": "56c7611ca4ed04c5969fbc61d7e0b3ebcb6e91666daf312194cb5134e9180182"
+    }
+  },
+  "format": "panelreply-safari-trace-metadata-independent-final-review-v1",
+  "productTestCredit": 0,
+  "recordedAt": "2026-11-28T22:15:27.205190+00:00",
+  "reviewer": "/root/recovery_browser_check/native_selection_review",
+  "reviewerActions": {
+    "installerAttempts": 0,
+    "nativeExecutions": 0,
+    "newReviewReceiptOnly": true,
+    "publication": 0,
+    "sourceEdits": 0,
+    "testExecutions": 0
+  },
+  "savedLogVerification": [
+    {
+      "bytes": 7133,
+      "classCounts": {
+        "SafariDriverTraceTests": 19,
+        "SafariFileTransportTests": 15
+      },
+      "durationSeconds": 0.384,
+      "expectedSourceMethodSetMatches": true,
+      "observedUniqueOkMethods": 34,
+      "path": "/workspace/scratch/295f657b2ab3/safari-trace-metadata-controls34-2026-11-28.log",
+      "reviewerRerun": false,
+      "sha256": "4240e342dad92aae6b50df01cc2f77a01286da113528414944bf54bc35d58bd6",
+      "terminalVerdict": "OK"
+    },
+    {
+      "bytes": 25784,
+      "classCounts": {
+        "SafariFixtureObservationTests": 6,
+        "SafariNativeLogObservationTests": 9,
+        "SafariOriginalReadObservationTests": 4,
+        "SafariProvisioningOutputTests": 8,
+        "SafariProvisioningTests": 16,
+        "SafariPtyInventoryTests": 16,
+        "SafariRunnerHarnessTests": 19,
+        "SafariSeparateFileProbeTests": 6,
+        "SafariStrictFileProbeTests": 6,
+        "SafariUpdateExperimentTests": 12,
+        "SafariUpdateInventoryTests": 7,
+        "SafariUsernameObserverTests": 10
+      },
+      "durationSeconds": 4.81,
+      "expectedSourceMethodSetMatches": true,
+      "observedUniqueOkMethods": 119,
+      "path": "/workspace/scratch/295f657b2ab3/safari-trace-metadata-required119-2026-11-28.log",
+      "reviewerRerun": false,
+      "sha256": "46a0dfc4c4c44a59acd0bad7361d40e8899315f07f3979ca271e3ed23387565b",
+      "terminalVerdict": "OK"
+    }
+  ],
+  "sourceReview": {
+    "acceptedBoundaries": [
+      "Only the existing isolated transport session opts into native Service logging. The default NativeSafari flag remains false and nonboolean values are refused.",
+      "The diagnostic refuses nonempty SE_DEBUG before native or sink construction and does not change Python logger settings.",
+      "A known live owned service, matching session fingerprint, exact argv, new regular current-user single-link file and matching writable FD device/inode precede association.",
+      "After native close, the named directory still matches the held directory. No-follow file opens and identity checks precede content reads.",
+      "Read retention, one-byte overflow sentinel, line/schema sample limits and cooperative budget labels are explicit.",
+      "Only bounded fixed structural fields, literal-match booleans and a complete stable associated-file hash can be exported. Raw text is not retained.",
+      "Record framing and own-session correlation always remain UNESTABLISHED. Selection-command conclusion remains null.",
+      "Trace failures remain uncredited metadata and cannot relabel transport outcomes or original product results."
+    ],
+    "finalDocumentationCorrectionsVerified": [
+      "Run117 capture completeness is separate from unsupported schema.",
+      "Content reads require association and post-open identity checks can reject a replaced candidate."
+    ],
+    "fixedFindings": [
+      "Only failure to open the final directory with ENOENT admits an absent baseline. A disappearing enumerated entry prevents association and content reads.",
+      "The descriptor registry tracks every acquired FD, attempts close once, closes other acquired FDs after setup failure and preserves any uncertainty.",
+      "Every accepted lsof file set begins with f and keeps unique bounded allowlisted NUL fields."
+    ],
+    "newControlsReviewed": 19,
+    "normalizedRunnerAstEqualsBase": true,
+    "protectedFilesVerifiedByteEqual": [
+      "tests/safari_product_browser_test.py",
+      "tests/safari_runner_test.py",
+      "tests/safari_file_transport_test.py",
+      "tests/safari_file_transport_server.py",
+      "tests/safari_pty_inventory.py",
+      "tests/safari_provisioning.py",
+      "tests/safari_update_experiment.py"
+    ],
+    "remainingMaterialBlockers": [],
+    "runnerNormalizationScope": "Remove only the optional logging argument, its validation/attribute, and replace the Service enable_logging value with its prior false literal."
+  },
+  "status": "ACCEPTED_SOURCE_AND_SAVED_LOGS",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-trace-metadata"
+}

@@ -1,0 +1,204 @@
+{
+  "format": "panelreply-windows-sqlite-readonly-followup-v1",
+  "recordedAt": "2026-11-28T22:08:14.115734+00:00",
+  "sourceHead": "e69644a17adc3b98463b972980402f3c10146812",
+  "readOnly": true,
+  "sourceEdits": 0,
+  "testsRun": 0,
+  "nativeScenariosRunByThisReview": 0,
+  "productCredit": 0,
+  "sourceFiles": [
+    {
+      "path": "docs/WINDOWS_SQLITE_PUBLICATION_ASSESSMENT_2026_11_23.md",
+      "sha256": "b0573b3879e7b111b1b41dc2fbf139bc822cd67928b5b1841c7109861831aa53",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "docs/WINDOWS_SQLITE_OBSERVATION_2026_11_23.md",
+      "sha256": "55dea0a1affcaa36df4bb9dbeaa49e2419b469e10aec44d1626fd2cdfc3e3d74",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "docs/WINDOWS_SQLITE_OUTPUT_BOUNDARY_2026_11_23.md",
+      "sha256": "819aa5855da223b5dcfc1c3808bc71aa3825b4a00c49e6d5ab9ed2f40f9da7a6",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "scripts/observe-windows-sqlite.cjs",
+      "sha256": "eaa2e47d8ad219206bfeda0d6dc8e46cee0ca49ddcdf81f451b078bd30f40e20",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "tests/windows-sqlite-observer-child.cjs",
+      "sha256": "580b3cff02b9ee0932e0326350e809f7f13d674577d6f67048492c20b56fb19c",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "tests/windows-sqlite-observer-process.cjs",
+      "sha256": "5e2d624f08a20fdacfccb15228ee7af1b6b6842b3e2c666cc817a32b5a5b9335",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "tests/windows-sqlite-observation-support.cjs",
+      "sha256": "89da2d3f5e080e8efd24022aaa9e8de1dd07b70b104a955764e6402f2b18cd04",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "tests/windows-sqlite-output-support.cjs",
+      "sha256": "0be1484d9eb560a142cb98cd7f197ad77fedc70fb68808e613913755c8e23450",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "tests/windows-sqlite-observation.harness.cjs",
+      "sha256": "338a58f5a1bc3ac7cba41e2985ad8602add5a0861ffb1e3497a980ecb6cd2772",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "workspace/native/windows-storage/fixture.cc",
+      "sha256": "60c4f0da85201f8cff359cd24dd66badc38b0899b54716291d2cfb28aaa81424",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "workspace/native/windows-storage/load.cjs",
+      "sha256": "33a2f9d1ddede758c8a3a5d9e1f482c30c2b2a4d8d78ed4b799c8c47b8dd7ca3",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "workspace/native/windows-storage/storage.cc",
+      "sha256": "63fce31b69e259603aeb08f016254b3a56cd62e89133c4b35861ef2d7edd84f8",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "workspace/native/windows-storage/toolchain.json",
+      "sha256": "1cef6da62d5d9146025af815991e3cb1bb8084a3fa1215df4492790030e0dcce",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "sha256": "18670c2ff71851e868f7a1a5ae13d43e4a5fd3df514f1843718e7476e56f7466",
+      "matchesPublishedHead": true
+    },
+    {
+      "path": "workspace/backup.cjs",
+      "sha256": "4a691dc0467c8e7919e4e8bd53b2984b1f492454c822209fee370eb6cdd6b6b1",
+      "matchesPublishedHead": true
+    }
+  ],
+  "currentEvidence": {
+    "run": 117,
+    "runId": 46193629818,
+    "windowsArtifactId": 15282851402,
+    "windowsZipSha256": "07b84452dce654a92e1af39fcda490416d20969c73a8019d35a6b45aaee59686",
+    "nativeComponentCases": 15,
+    "nativeComponentPassing": 15,
+    "componentReceiptSha256": "762335d9133c27fa023e44ceb16b9ed72a7a4dceaa20e1d83a6946615e806396",
+    "windowsSqliteHarness": {
+      "member": "panelreply-windows-component-evidence/sqlite-observer-output-harness.log",
+      "sha256": "0742582695638b517eaa8e4a8a92a5bd6e323b837e33c9eea855d76fcba50874",
+      "bytes": 2153,
+      "executed": 19,
+      "passing": 19,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 599.7068,
+      "domain": "Windows evidence/output controls only. Six Linux-only process controls are excluded by the existing selector, not native Windows scenario executions."
+    },
+    "nativeSqliteScenarioObservationInInspectedRun": false,
+    "basis": "Current workflow invokes the SQLite harness only. The verified Windows ZIP has no native SQLite observation report or journal."
+  },
+  "smallestNextObservation": {
+    "proposalOnly": true,
+    "tool": "scripts/observe-windows-sqlite.cjs",
+    "selection": "Existing eight-scenario matrix, not a product startup or new adapter architecture.",
+    "matrix": {
+      "mainCreation": [
+        "sqlite-created",
+        "precreated with the unchanged normal component"
+      ],
+      "journalMode": [
+        "DELETE",
+        "WAL"
+      ],
+      "ending": [
+        "explicit commit/close",
+        "forced termination of the owned child"
+      ]
+    },
+    "plannedPhases": 72,
+    "fixture": "Fresh synthetic directory on independently observed local NTFS with persistent ACLs.",
+    "runtime": "Same future CI job freshly builds and validates the exact changed-source component with pinned Node 24.22.3. Do not reuse an earlier-source build identity.",
+    "observe": [
+      "Actual child token/image identity and SQLite version/source ID.",
+      "Live main/journal/WAL/SHM owner, security descriptor, inheritance and file identity at paused IPC boundaries.",
+      "Strict component acceptance or rejection after close or termination.",
+      "Committed rows survive normal close; interrupted uncommitted writes are absent after recovery; integrity check and row digest match.",
+      "Actual file lifecycle, source/build stability, report/journal identity and digest, owned-child/lease/fixture cleanup."
+    ],
+    "integration": "After the required Windows component and selected output controls and preservation of their existing evidence, use a separate diagnostic output directory/artifact outside release-* aggregation. Preserve existing job outcomes and all incomplete phases.",
+    "acceptance": "Always NOT_ESTABLISHED, releaseCredit false and productPassing zero. OBSERVATIONS_COMPLETE describes collection completeness, not private-storage acceptance."
+  },
+  "specificGaps": [
+    {
+      "id": "TOKEN_DEFAULT_DACL_NOT_CAPTURED",
+      "path": "workspace/native/windows-storage/fixture.cc",
+      "function": "processToken",
+      "finding": "Captures TokenUser, TokenOwner, token type, elevation, TokenId, ModifiedId and AuthenticationId, but never queries TokenDefaultDacl. The written assessment explicitly asks for the child token default DACL.",
+      "nextScope": "A bounded read-only token ACL observation, with null/empty/unknown distinction and existing creation/token-modification checks, would complete this stated measurement. No token or ACL mutation."
+    },
+    {
+      "id": "SQLITE_COMPILE_OPTIONS_NOT_CAPTURED",
+      "path": "tests/windows-sqlite-observer-child.cjs",
+      "function": "open",
+      "finding": "Captures sqlite_version(), sqlite_source_id() and selected PRAGMAs, but not compile_options.",
+      "nextScope": "Bound and record PRAGMA compile_options in the same owned SQLite connection. Do not substitute the host Node build or assume compile-time temp behavior."
+    },
+    {
+      "id": "WINDOWS_TEMP_BOUNDARY_UNPROVEN",
+      "path": "tests/windows-sqlite-observer-process.cjs",
+      "finding": "Only SQLITE_TMPDIR is set to the fixture. The inspected pinned upstream Windows VFS references that variable under __CYGWIN__, while ordinary Windows temporary-name creation selects sqlite3_temp_directory or GetTempPathW.",
+      "limit": "This is a pinned upstream source observation, not a byte-for-byte identification of Node bundled amalgamation or proof of a leaked file. Current child forces temp_store=MEMORY and performs no backup/VACUUM workload. No complete temporary-file confinement claim follows."
+    },
+    {
+      "id": "STRICT_REJECTION_IS_OBSERVATION",
+      "path": "scripts/observe-windows-sqlite.cjs",
+      "function": "snapshot/collectObservation",
+      "finding": "WRONG_OWNER and UNSAFE_DACL become recorded REJECTED inspections without turning completed collection into a scenario error. A zero exit or OBSERVATIONS_COMPLETE must never be interpreted as adapter acceptance."
+    },
+    {
+      "id": "FULL_ADAPTER_REQUIREMENTS_REMAIN",
+      "finding": "Existing eight scenarios do not add an explicit checkpoint phase, complete sidecar recreation, full temporary-file/backup/VACUUM observation, hostile path/reparse replacement proof, persistent restore publication, standard-user acceptance or power-loss evidence. Restore limit remains 64 MiB while the component is capped at 1 MiB.",
+      "scope": "These remain later separate requirements. Do not expand the first observation or weaken current production policy to conceal them."
+    }
+  ],
+  "primaryReferences": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-token_default_dacl",
+      "read": true,
+      "supports": "Default DACL is queryable through GetTokenInformation and is distinct from TokenOwner."
+    },
+    {
+      "url": "https://www.sqlite.org/pragma.html#pragma_compile_options",
+      "read": true,
+      "supports": "compile_options returns compile-time option names."
+    },
+    {
+      "url": "https://www.sqlite.org/tempfiles.html",
+      "read": true,
+      "supports": "Separate transaction and temporary-file lifecycles, including VACUUM transient storage."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sqlite/sqlite/57520227c95396ce39ba6ecaac8d475b78dd3964/src/os_win.c",
+      "read": true,
+      "function": "winGetTempname",
+      "locations": {
+        "cygwinEnvironmentBranch": [
+          4156,
+          4202
+        ],
+        "ordinaryGetTempPathWCall": 4212
+      },
+      "shippedNodeAmalgamationByteEquivalenceEstablished": false
+    }
+  ],
+  "decision": "Resume the existing native SQLite observation only after a reviewed activation and any chosen bounded metadata completion. Leave applications and storage policy unchanged. This review does not authorize an execution or implement a workflow."
+}
