@@ -1,0 +1,101 @@
+{
+  "format": "panelreply-native-log-schema-local-verification-v1",
+  "recordedAt": "2026-11-28T17:12:05.629944+00:00",
+  "commit": "577225f09b077cee39af3182b0f73341986c9a9e",
+  "parentCommit": "d5bd8fec88e29a63f261e4cd7bcbff98b4d30cde",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-original-read",
+  "workingTreeClean": true,
+  "changedFiles": [
+    "tests/safari_log_observer.py",
+    "tests/safari_runner_test.py"
+  ],
+  "fileSha256": {
+    "tests/safari_log_observer.py": "268adc8dd994d3dfb24b396e1d266485f15b432fd611a1d0369b3f6fe91f3225",
+    "tests/safari_runner_test.py": "8f99c4cbc1d5d09a727614a8d612448bc6bb3a4ff3924b60020ebb438f6a58dd",
+    "tests/release_safari_runner.py": "21719ea8311cee3eb31fd97a22b9222670d0b5d0ddcac7c2b2d8bc405307377f",
+    "tests/safari_native_file_probe.py": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc",
+    "tests/safari_product_browser_test.py": "0b99e73dcc0f3db2bdf2a42e440f589ff96e79d94d3a3f9fe39b35fe5d04333c"
+  },
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "node": "v24.22.3",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "checks": [
+    {
+      "command": "PYTHONPATH=tests python -m unittest safari_runner_test -v",
+      "exitCode": 0,
+      "tests": 42,
+      "seconds": 3.023,
+      "result": "OK",
+      "logPath": "/workspace/scratch/295f657b2ab3/safari-harness42-log-schema-correction-2026-11-28.log",
+      "logSha256": "442a7615752ae13480b07e2d6b1292a82b0a3340a03c80bc4bfa1a2b5546de5a",
+      "logBytes": 8974,
+      "logCapture": "actual combined stdout and stderr redirected by the test command",
+      "runsAfterFinalSourceChange": 1
+    },
+    {
+      "command": "python -m py_compile tests/safari_log_observer.py tests/safari_runner_test.py",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "independentReview": {
+    "reviewer": "/root/recovery_browser_check/native_selection_review",
+    "result": "No remaining material issue",
+    "readOnly": true,
+    "suiteRerun": false,
+    "verifiedLog": true
+  },
+  "correction": {
+    "commandSecondsBefore": 4,
+    "commandSecondsAfter": 8,
+    "scope": "read-only log observation after an already failed synthetic fixture upload",
+    "preservedLimits": {
+      "intervalSeconds": 60,
+      "stopSeconds": 1,
+      "combinedBytes": 262144,
+      "eventBytes": 16384,
+      "scannedEvents": 128,
+      "recordedEvents": 16
+    },
+    "schemaSamples": 4,
+    "schemaValues": "fixed field names, type codes, shape categories and bounded counts only",
+    "unknownOrMalformedRecordOutcome": "UNAVAILABLE",
+    "incompleteCaptureOutcome": "UNAVAILABLE",
+    "retainedPartialEvents": "only LF-terminated, fully parsed, in-interval, allowlisted matching events",
+    "rawMessagesOrPathsSaved": false,
+    "headerAcceptanceRelaxed": false,
+    "timestampOrProcessPathAcceptanceRelaxed": false
+  },
+  "motivation": {
+    "run": 107,
+    "runId": "46167231758",
+    "artifactId": "15271359635",
+    "artifactSha256": "a55908540f5eee0020119a63321bec688cef69ae94195bad8cea7c442ffddf93",
+    "observedLogResults": [
+      "UNAVAILABLE / COMMAND_TIME_LIMIT",
+      "UNAVAILABLE / UNSUPPORTED_EVENT_SCHEMA"
+    ],
+    "nativeReadCause": "Unknown. The existing three-mode native probe also rejected all three reads with NotReadableError code 0, including enabled input on about:blank."
+  },
+  "primarySources": [
+    {
+      "url": "https://github.com/apple-oss-distributions/IOHIDFamily/blob/777ccd9698845aadf711e32d843c8c9b777431d9/tools/hidlogparse",
+      "scope": "Line-oriented JSON and eventMessage presence. It does not identify the actual unsupported Run 107 record or establish harmless header shapes."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer",
+      "scope": "log show, bounded start/end and predicate message field."
+    }
+  ],
+  "limitations": [
+    "Local verification ran on Linux without native Safari.",
+    "Harness tests provide no native Safari product pass credit.",
+    "Product source, original six cases, outcomes, runner, native input path, separate three-mode reproduction, connection classes and workflows are unchanged.",
+    "The actual installed Safari file-read cause remains unknown until further native evidence."
+  ]
+}

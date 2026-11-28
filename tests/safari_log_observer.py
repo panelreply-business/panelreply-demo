@@ -26,13 +26,16 @@ import time
 
 
 MAX_INTERVAL_SECONDS = 60
-COMMAND_SECONDS = 4
+COMMAND_SECONDS = 8
 STOP_SECONDS = 1
 MAX_OUTPUT_BYTES = 256 * 1024
 READ_CHUNK = 16 * 1024
 MAX_EVENT_BYTES = 16 * 1024
 MAX_SCANNED_EVENTS = 128
 MAX_RECORDED_EVENTS = 16
+MAX_SCHEMA_SAMPLES = 4
+SCHEMA_FIELDS = ("eventMessage", "timestamp", "processImagePath", "eventType", "messageType", "processID", "subsystem")
+MISSING = object()
 WEBKIT_PROCESSES = frozenset(("Safari", "safaridriver", "com.apple.WebKit.WebContent",
                              "com.apple.WebKit.Networking", "com.apple.WebKit.GPU"))
 SANDBOX_PROCESSES = frozenset(("sandboxd", "kernel"))
@@ -46,6 +49,16 @@ UNAVAILABLE_REASONS = frozenset(("COMMAND_TIME_LIMIT", "COMMAND_BYTE_LIMIT", "CO
 
 class ObservationUnavailable(Exception):
     """Only fixed reason codes cross the diagnostic boundary."""
+
+    def __init__(self, reason, partial_stdout=b""):
+        super().__init__(reason)
+        # Private bounded input for parsing, never a returned report field.
+        self.partial_stdout = partial_stdout
+
+
+def _reason_code(error):
+    reason = error.args[0] if len(error.args) == 1 else None
+    return reason if isinstance(reason, str) and reason in UNAVAILABLE_REASONS else "OBSERVER_FAILED"
 
 
 def _bounded_stdout(command):
@@ -84,10 +97,13 @@ def _bounded_stdout(command):
         if return_code != 0:
             raise ObservationUnavailable("COMMAND_FAILED")
         return bytes(output)
+    except ObservationUnavailable as error:
+        error.partial_stdout = bytes(output)
+        raise
     except (FileNotFoundError, PermissionError):
-        raise ObservationUnavailable("COMMAND_NOT_ACCESSIBLE") from None
+        raise ObservationUnavailable("COMMAND_NOT_ACCESSIBLE", bytes(output)) from None
     except OSError:
-        raise ObservationUnavailable("COMMAND_IO_ERROR") from None
+        raise ObservationUnavailable("COMMAND_IO_ERROR", bytes(output)) from None
     finally:
         if process is not None:
             try:
@@ -129,30 +145,105 @@ def _classification(message, process, owned):
     return None
 
 
-def _parse_events(data, paths, started, ended):
+def _parse_state():
+    return {"events": [], "eventsTruncated": False, "schema": {
+        "format": "panelreply-native-log-schema-v1", "incomplete": False,
+        "recordsScanned": 0, "eventRecords": 0, "objectsWithoutEventMessage": 0,
+        "unknownRecords": 0, "outsideIntervalRecords": 0, "maximumSamples": MAX_SCHEMA_SAMPLES,
+        "samples": [], "samplesTruncated": False}}
+
+
+def _type_code(value):
+    if value is MISSING:
+        return "MISSING"
+    return {type(None): "NULL", bool: "BOOLEAN", int: "NUMBER", float: "NUMBER",
+            str: "STRING", list: "ARRAY", dict: "OBJECT"}.get(type(value), "OTHER")
+
+
+def _schema_problem(state, reason, index, item=MISSING):
+    schema = state["schema"]
+    schema["incomplete"] = True
+    schema["unknownRecords"] += 1
+    if isinstance(item, dict) and "eventMessage" not in item:
+        schema["objectsWithoutEventMessage"] += 1
+    if len(schema["samples"]) >= MAX_SCHEMA_SAMPLES:
+        schema["samplesTruncated"] = True
+        return
+    fields = {key: _type_code(item.get(key, MISSING)) if isinstance(item, dict) else "MISSING"
+              for key in SCHEMA_FIELDS}
+    stamp = item.get("timestamp") if isinstance(item, dict) else None
+    path = item.get("processImagePath") if isinstance(item, dict) else None
+    timestamp_shape = {"separator": "MISSING_OR_OTHER", "fractionDigits": None, "timezone": "MISSING_OR_OTHER"}
+    if isinstance(stamp, str):
+        timestamp_shape["separator"] = {" ": "SPACE", "T": "T"}.get(stamp[10:11], "MISSING_OR_OTHER")
+        fraction = re.search(r"\d{2}:\d{2}:\d{2}\.(\d+)", stamp)
+        timestamp_shape["fractionDigits"] = min(len(fraction[1]), 18) if fraction else 0
+        for pattern, code in [(r"Z$", "Z"), (r"[+-]\d{2}:\d{2}$", "COLON_OFFSET"), (r"[+-]\d{4}$", "BASIC_OFFSET")]:
+            if re.search(pattern, stamp):
+                timestamp_shape["timezone"] = code
+                break
+    path_shape = "MISSING_OR_OTHER" if not isinstance(path, str) else "EMPTY" if not path \
+        else "ABSOLUTE" if path.startswith("/") else "BARE_KERNEL" if path == "kernel" else "RELATIVE_OR_OTHER"
+    schema["samples"].append({"reason": reason, "lineIndex": index,
+        "jsonType": "UNPARSED_PARTIAL" if reason == "INCOMPLETE_FINAL_RECORD" else "INVALID_JSON" if item is MISSING else _type_code(item), "fields": fields,
+        "timestampShape": timestamp_shape, "processPathShape": path_shape})
+
+
+def _parse_events(data, paths, started, ended, state=None, capture_complete=True):
+    state = _parse_state() if state is None else state
+    records, schema = state["events"], state["schema"]
     if len(data) > MAX_OUTPUT_BYTES:
         raise ObservationUnavailable("COMMAND_BYTE_LIMIT")
-    records, scanned, truncated = [], 0, False
-    for line in data.splitlines():
+    # NDJSON uses LF record boundaries. A lone CR must not make a fragment
+    # from an incomplete capture look like a separate complete record.
+    lines = data.split(b"\n")
+    for line_number, line in enumerate(lines):
+        if line_number < len(lines) - 1:
+            line += b"\n"
         if not line.strip():
             continue
-        scanned += 1
-        if scanned > MAX_SCANNED_EVENTS:
+        schema["recordsScanned"] += 1
+        index = schema["recordsScanned"]
+        if index > MAX_SCANNED_EVENTS:
             raise ObservationUnavailable("EVENT_COUNT_LIMIT")
         if len(line) > MAX_EVENT_BYTES:
             raise ObservationUnavailable("EVENT_BYTE_LIMIT")
+        if not capture_complete and line_number == len(lines) - 1 and not line.endswith(b"\n"):
+            # A partial capture ending after a closing brace still does not
+            # prove that the original NDJSON line ended there.
+            _schema_problem(state, "INCOMPLETE_FINAL_RECORD", index)
+            continue
         try:
             item = json.loads(line)
-            if not isinstance(item, dict):
-                raise ValueError()
-            message, stamp, image_path = item.get("eventMessage"), item.get("timestamp"), item.get("processImagePath")
-            if not isinstance(message, str) or not isinstance(stamp, str) or not TIMESTAMP.fullmatch(stamp) \
-                    or not isinstance(image_path, str) or not image_path.startswith("/") or len(image_path) > 4096:
-                raise ValueError()
-            instant = datetime.fromisoformat(stamp).astimezone(timezone.utc)
         except (ValueError, TypeError, UnicodeError, RecursionError):
-            raise ObservationUnavailable("UNSUPPORTED_EVENT_SCHEMA") from None
+            _schema_problem(state, "JSON_DECODE_FAILED", index)
+            continue
+        if not isinstance(item, dict):
+            _schema_problem(state, "TOP_LEVEL_NOT_OBJECT", index, item)
+            continue
+        # Apple's hidlogparse skips these objects and malformed lines. Here
+        # their presence stays inconclusive while later valid events remain
+        # observable. No unsupported record is silently treated as no match.
+        if "eventMessage" not in item:
+            _schema_problem(state, "OBJECT_WITHOUT_EVENT_MESSAGE", index, item)
+            continue
+        message, stamp, image_path = item.get("eventMessage"), item.get("timestamp"), item.get("processImagePath")
+        reason = "EVENT_MESSAGE_TYPE" if not isinstance(message, str) \
+            else "TIMESTAMP_TYPE" if not isinstance(stamp, str) \
+            else "TIMESTAMP_FORMAT" if not TIMESTAMP.fullmatch(stamp) \
+            else "PROCESS_PATH_TYPE" if not isinstance(image_path, str) \
+            else "PROCESS_PATH_FORMAT" if not image_path.startswith("/") or len(image_path) > 4096 else None
+        if reason:
+            _schema_problem(state, reason, index, item)
+            continue
+        try:
+            instant = datetime.fromisoformat(stamp).astimezone(timezone.utc)
+        except (ValueError, OverflowError):
+            _schema_problem(state, "TIMESTAMP_VALUE", index, item)
+            continue
+        schema["eventRecords"] += 1
         if not started <= instant.timestamp() <= ended:
+            schema["outsideIntervalRecords"] += 1
             continue
         process = image_path.rsplit("/", 1)[-1]
         owned = _owned_path_matches(message, paths)
@@ -160,11 +251,13 @@ def _parse_events(data, paths, started, ended):
         if category is None:
             continue
         if len(records) >= MAX_RECORDED_EVENTS:
-            truncated = True
+            state["eventsTruncated"] = True
             continue
         records.append({"classification": category, "process": process,
                         "timestamp": instant.isoformat(timespec="microseconds"), "ownedFixtureMatch": owned})
-    return records, truncated
+    if schema["incomplete"]:
+        raise ObservationUnavailable("UNSUPPORTED_EVENT_SCHEMA")
+    return records, state["eventsTruncated"]
 
 
 def _quote_predicate(value):
@@ -175,11 +268,12 @@ def observe_upload_logs(filename, started, ended):
     """Called only after the fixed fixture's original upload fails, never on success."""
     result = {"format": "panelreply-native-upload-log-v1", "status": "UNAVAILABLE", "events": [],
               "scope": "original failed synthetic upload interval", "rawMessagesRecorded": False,
-              "pathsRecorded": False, "credentialsRecorded": False,
+              "pathsRecorded": False, "credentialsRecorded": False, "captureComplete": False,
               "limits": {"intervalSeconds": MAX_INTERVAL_SECONDS, "commandSeconds": COMMAND_SECONDS,
                          "stopSeconds": STOP_SECONDS, "combinedBytes": MAX_OUTPUT_BYTES,
                          "eventBytes": MAX_EVENT_BYTES, "scannedEvents": MAX_SCANNED_EVENTS,
-                         "recordedEvents": MAX_RECORDED_EVENTS}}
+                         "recordedEvents": MAX_RECORDED_EVENTS, "schemaSamples": MAX_SCHEMA_SAMPLES}}
+    state = None
     try:
         if type(started) not in (int, float) or type(ended) not in (int, float) \
                 or not math.isfinite(started) or not math.isfinite(ended) \
@@ -213,11 +307,31 @@ def observe_upload_logs(filename, started, ended):
                    "--start", datetime.fromtimestamp(math.floor(started), timezone.utc).strftime("%Y-%m-%d %H:%M:%S%z"),
                    "--end", datetime.fromtimestamp(math.ceil(ended), timezone.utc).strftime("%Y-%m-%d %H:%M:%S%z"),
                    "--predicate", predicate]
-        records, truncated = _parse_events(_bounded_stdout(command), paths, started, ended)
-        result.update({"status": "MATCHES" if records else "NO_MATCH", "events": records, "eventsTruncated": truncated})
+        capture_error = None
+        try:
+            data = _bounded_stdout(command)
+            result["captureComplete"] = True
+        except ObservationUnavailable as error:
+            capture_error = error
+            data = error.partial_stdout
+        state = _parse_state()
+        parse_error = None
+        try:
+            _parse_events(data, paths, started, ended, state, capture_complete=result["captureComplete"])
+        except ObservationUnavailable as error:
+            parse_error = error
+            state["schema"]["incomplete"] = True
+        result.update({"events": state["events"], "eventsTruncated": state["eventsTruncated"],
+                       "schemaObservation": state["schema"]})
+        if capture_error is not None:
+            if parse_error is not None:
+                result["schemaReason"] = _reason_code(parse_error)
+            raise capture_error
+        if parse_error is not None:
+            raise parse_error
+        result["status"] = "MATCHES" if result["events"] else "NO_MATCH"
     except ObservationUnavailable as error:
-        reason = error.args[0] if len(error.args) == 1 else None
-        result["reason"] = reason if reason in UNAVAILABLE_REASONS else "OBSERVER_FAILED"
+        result["reason"] = _reason_code(error)
     except Exception:
         # Never include the exception text: subprocess/schema errors can contain
         # a command, a path, a message or an entire private output record.

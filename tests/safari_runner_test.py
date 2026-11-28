@@ -921,12 +921,95 @@ class SafariNativeLogObservationTests(unittest.TestCase):
                                ([[]], "UNSUPPORTED_EVENT_SCHEMA")]:
             with self.subTest(reason=reason):
                 report, _ = self.observation(events)
-                self.assertEqual((report["status"], report["reason"], report["events"]), ("UNAVAILABLE", reason, []))
+                self.assertEqual((report["status"], report["reason"]), ("UNAVAILABLE", reason))
+                self.assertEqual(len(report["events"]), 16 if reason == "EVENT_COUNT_LIMIT" else 0)
         for data in [b"SECRET_NOT_JSON", b"\xff", b"[" * 2000]:
             with self.assertRaisesRegex(log_observer.ObservationUnavailable, "UNSUPPORTED_EVENT_SCHEMA"):
                 log_observer._parse_events(data, [self.owned_path], self.started, self.ended)
         report, _ = self.observation([])
         self.assertEqual((report["status"], report["events"]), ("NO_MATCH", []))
+        self.assertTrue(report["captureComplete"])
+        self.assertFalse(report["schemaObservation"]["incomplete"])
+        self.assertEqual(report["limits"]["commandSeconds"], 8)
+
+    def test_unknown_log_shapes_stay_inconclusive_and_cannot_hide_later_matching_events(self):
+        events = [{"SECRET_UNKNOWN_KEY": "SECRET_VALUE"},
+                  self.event("SECRET_MESSAGE", stamp="2026-11-28 15:00:05.123456789+0000"),
+                  {**self.event("SECRET_MESSAGE"), "processImagePath": "kernel"},
+                  {**self.event("SECRET_MESSAGE"), "processImagePath": None},
+                  {**self.event("SECRET_MESSAGE"), "eventMessage": 123},
+                  self.event("Could not create a sandbox extension for 'SECRET_TOKEN'", "Safari")]
+        report, _ = self.observation(events)
+        self.assertEqual((report["status"], report["reason"]), ("UNAVAILABLE", "UNSUPPORTED_EVENT_SCHEMA"))
+        self.assertTrue(report["captureComplete"])
+        self.assertEqual(len(report["events"]), 1)
+        self.assertEqual(report["events"][0]["classification"], "SANDBOX_EXTENSION_FAILURE")
+        schema = report["schemaObservation"]
+        self.assertTrue(schema["incomplete"])
+        self.assertEqual((schema["recordsScanned"], schema["eventRecords"], schema["unknownRecords"],
+                          schema["objectsWithoutEventMessage"]), (6, 1, 5, 1))
+        self.assertEqual(len(schema["samples"]), 4)
+        self.assertTrue(schema["samplesTruncated"])
+        self.assertEqual([item["reason"] for item in schema["samples"]],
+            ["OBJECT_WITHOUT_EVENT_MESSAGE", "TIMESTAMP_FORMAT", "PROCESS_PATH_FORMAT", "PROCESS_PATH_TYPE"])
+        self.assertEqual([item["lineIndex"] for item in schema["samples"]], [1, 2, 3, 4])
+        self.assertTrue(all(set(item["fields"]) == set(log_observer.SCHEMA_FIELDS) for item in schema["samples"]))
+        self.assertEqual(schema["samples"][0]["fields"]["eventMessage"], "MISSING")
+        self.assertEqual(schema["samples"][1]["timestampShape"], {"separator": "SPACE", "fractionDigits": 9, "timezone": "BASIC_OFFSET"})
+        self.assertEqual(schema["samples"][2]["processPathShape"], "BARE_KERNEL")
+        self.assertEqual(schema["samples"][3]["fields"]["processImagePath"], "NULL")
+        # A human-readable banner is not assumed harmless in an NDJSON stream.
+        data = b'Filtering the log data using "SECRET_PREDICATE"\n' + json.dumps(events[-1]).encode() + b'\n'
+        with patch.object(log_observer.sys, "platform", "darwin"), \
+                patch.object(log_observer, "_bounded_stdout", return_value=data):
+            report = log_observer.observe_upload_logs(self.owned_path, self.started, self.ended)
+        self.assertEqual(report["status"], "UNAVAILABLE")
+        self.assertEqual(len(report["events"]), 1)
+        self.assertEqual(report["schemaObservation"]["samples"][0]["reason"], "JSON_DECODE_FAILED")
+        self.assertEqual(report["schemaObservation"]["samples"][0]["jsonType"], "INVALID_JSON")
+        self.assertNotIn("SECRET_", json.dumps(report))
+
+    def test_log_timeout_keeps_only_bounded_parsed_evidence_and_never_becomes_no_match(self):
+        event = self.event("Could not create a sandbox extension for 'SECRET_TOKEN'", "Safari")
+        data = json.dumps(event).encode() + b'\n' + b'{"eventMessage":"SECRET_TRUNCATED'
+        script = "import os,time; os.write(1," + repr(data) + "); os.write(2,b'SECRET_STDERR'); time.sleep(10)"
+        with patch.object(log_observer, "COMMAND_SECONDS", 0.3):
+            with self.assertRaises(log_observer.ObservationUnavailable) as captured:
+                log_observer._bounded_stdout([sys.executable, "-c", script])
+        self.assertEqual(captured.exception.args, ("COMMAND_TIME_LIMIT",))
+        self.assertEqual(captured.exception.partial_stdout, data)
+        self.assertNotIn(b"SECRET_STDERR", captured.exception.partial_stdout)
+        for partial, expected_events in [(data, 1), (json.dumps(event).encode(), 0),
+                                        (json.dumps(event).encode() + b"\r" + b"tail", 0), (b"", 0)]:
+            with patch.object(log_observer.sys, "platform", "darwin"), \
+                    patch.object(log_observer, "_bounded_stdout", side_effect=log_observer.ObservationUnavailable("COMMAND_TIME_LIMIT", partial)):
+                report = log_observer.observe_upload_logs(self.owned_path, self.started, self.ended)
+            self.assertEqual((report["status"], report["reason"]), ("UNAVAILABLE", "COMMAND_TIME_LIMIT"))
+            self.assertFalse(report["captureComplete"])
+            self.assertEqual(len(report["events"]), expected_events)
+            self.assertNotIn("SECRET_", json.dumps(report))
+            if partial:
+                self.assertTrue(report["schemaObservation"]["incomplete"])
+                self.assertEqual(report["schemaReason"], "UNSUPPORTED_EVENT_SCHEMA")
+                self.assertEqual(report["schemaObservation"]["samples"][0]["reason"], "INCOMPLETE_FINAL_RECORD")
+                self.assertEqual(report["schemaObservation"]["samples"][0]["jsonType"], "UNPARSED_PARTIAL")
+        # A lone CR inside a terminated LF record cannot split two JSON objects
+        # into independently credited events. CRLF remains a valid boundary.
+        for separator, expected_events in [(b"\r", 0), (b"\r\n", 2)]:
+            partial = json.dumps(event).encode() + separator + json.dumps(event).encode() + b"\n"
+            with patch.object(log_observer.sys, "platform", "darwin"), \
+                    patch.object(log_observer, "_bounded_stdout", side_effect=log_observer.ObservationUnavailable("COMMAND_TIME_LIMIT", partial)):
+                report = log_observer.observe_upload_logs(self.owned_path, self.started, self.ended)
+            self.assertEqual((report["status"], report["reason"]), ("UNAVAILABLE", "COMMAND_TIME_LIMIT"))
+            self.assertEqual(len(report["events"]), expected_events)
+            self.assertNotIn("SECRET_", json.dumps(report))
+        with patch.object(log_observer.sys, "platform", "darwin"), \
+                patch.object(log_observer, "_bounded_stdout", side_effect=log_observer.ObservationUnavailable("COMMAND_TIME_LIMIT")), \
+                patch.object(log_observer, "_parse_events", side_effect=log_observer.ObservationUnavailable("SECRET_PARSE_DIAGNOSTIC")):
+            report = log_observer.observe_upload_logs(self.owned_path, self.started, self.ended)
+        self.assertEqual((report["status"], report["reason"], report["schemaReason"]),
+                         ("UNAVAILABLE", "COMMAND_TIME_LIMIT", "OBSERVER_FAILED"))
+        self.assertNotIn("SECRET_", json.dumps(report))
 
     def test_native_log_observer_reports_invalid_scope_host_access_and_failure_without_raw_text(self):
         with patch.object(log_observer, "_bounded_stdout") as command:

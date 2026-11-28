@@ -1,0 +1,1208 @@
+{
+  "runId": 46167231758,
+  "runNumber": 107,
+  "runUrl": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758",
+  "status": "COMPLETED_FAILURE",
+  "head": "8225d6c9b518d0a752baebcead79362a1988b188",
+  "source": {
+    "sourceCommit": "6d7b6fd61dd8f19ba65422eb382376d5ffcc49df",
+    "gitTreeHash": "adcb2178ffd54d94c9bc4c7deef9027e79d5e0d9",
+    "sourceTreeSha256": "91d7205d8824c26255c87ccbab4c8464f8a39babb6768fcf8b3fc3228a5128c1",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "jobs": {
+    "total": 41,
+    "success": 38,
+    "failure": 3,
+    "inventory": [
+      {
+        "id": 141047363995,
+        "name": "Windows private storage component",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047363995",
+        "completedAt": "2026-11-28T16:50:50Z"
+      },
+      {
+        "id": 141047364126,
+        "name": "Synthetic OCR measurements",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364126",
+        "completedAt": "2026-11-28T16:51:48Z"
+      },
+      {
+        "id": 141047364191,
+        "name": "Private workflows (webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364191",
+        "completedAt": "2026-11-28T16:54:24Z"
+      },
+      {
+        "id": 141047364206,
+        "name": "Static client (windows-2022, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364206",
+        "completedAt": "2026-11-28T16:51:59Z"
+      },
+      {
+        "id": 141047364215,
+        "name": "Restricted OCR worker verification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364215",
+        "completedAt": "2026-11-28T16:50:19Z"
+      },
+      {
+        "id": 141047364220,
+        "name": "Synthetic concurrent HTTP workload",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364220",
+        "completedAt": "2026-11-28T16:50:41Z"
+      },
+      {
+        "id": 141047364257,
+        "name": "Private workflows (firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364257",
+        "completedAt": "2026-11-28T16:54:58Z"
+      },
+      {
+        "id": 141047364259,
+        "name": "demo-tests",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364259",
+        "completedAt": "2026-11-28T16:54:37Z"
+      },
+      {
+        "id": 141047364264,
+        "name": "Required public suspension",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364264",
+        "completedAt": "2026-11-28T16:50:07Z"
+      },
+      {
+        "id": 141047364269,
+        "name": "Restricted OCR host compatibility (ubuntu-26.04)",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364269",
+        "completedAt": "2026-11-28T16:50:24Z"
+      },
+      {
+        "id": 141047364271,
+        "name": "Static client (ubuntu-24.04, chrome)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364271",
+        "completedAt": "2026-11-28T16:51:38Z"
+      },
+      {
+        "id": 141047364282,
+        "name": "Portable release contracts (ubuntu-24.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364282",
+        "completedAt": "2026-11-28T16:50:13Z"
+      },
+      {
+        "id": 141047364295,
+        "name": "Static client (ubuntu-24.04, msedge)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364295",
+        "completedAt": "2026-11-28T16:51:53Z"
+      },
+      {
+        "id": 141047364299,
+        "name": "Apple Silicon contracts and selected products",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364299",
+        "completedAt": "2026-11-28T17:01:58Z"
+      },
+      {
+        "id": 141047364316,
+        "name": "Portable release contracts (windows-2022)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364316",
+        "completedAt": "2026-11-28T16:50:19Z"
+      },
+      {
+        "id": 141047364318,
+        "name": "Emulated private workflows (chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364318",
+        "completedAt": "2026-11-28T16:52:02Z"
+      },
+      {
+        "id": 141047364345,
+        "name": "Installed Safari fixed product workflows",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364345",
+        "completedAt": "2026-11-28T16:54:28Z"
+      },
+      {
+        "id": 141047364350,
+        "name": "Static client (windows-2022, chrome)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364350",
+        "completedAt": "2026-11-28T16:51:18Z"
+      },
+      {
+        "id": 141047364375,
+        "name": "Emulated private workflows (webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364375",
+        "completedAt": "2026-11-28T16:53:15Z"
+      },
+      {
+        "id": 141047364383,
+        "name": "Portable release contracts (macos-15-intel)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364383",
+        "completedAt": "2026-11-28T16:52:24Z"
+      },
+      {
+        "id": 141047364399,
+        "name": "Static client (macos-15-intel, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364399",
+        "completedAt": "2026-11-28T16:56:19Z"
+      },
+      {
+        "id": 141047364401,
+        "name": "Selected spreadsheet-manual program (macos-15-intel, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364401",
+        "completedAt": "2026-11-28T16:51:52Z"
+      },
+      {
+        "id": 141047364408,
+        "name": "Selected callback program (ubuntu-24.04, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364408",
+        "completedAt": "2026-11-28T16:51:22Z"
+      },
+      {
+        "id": 141047364413,
+        "name": "Selected callback program (macos-15-intel, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364413",
+        "completedAt": "2026-11-28T16:52:49Z"
+      },
+      {
+        "id": 141047364415,
+        "name": "Static client (ubuntu-24.04, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364415",
+        "completedAt": "2026-11-28T16:52:01Z"
+      },
+      {
+        "id": 141047364419,
+        "name": "Static client (windows-2022, msedge)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364419",
+        "completedAt": "2026-11-28T16:54:49Z"
+      },
+      {
+        "id": 141047364420,
+        "name": "Static client (ubuntu-24.04, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364420",
+        "completedAt": "2026-11-28T16:51:40Z"
+      },
+      {
+        "id": 141047364421,
+        "name": "Selected spreadsheet program (ubuntu-24.04, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364421",
+        "completedAt": "2026-11-28T16:51:07Z"
+      },
+      {
+        "id": 141047364426,
+        "name": "Static client (windows-2022, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364426",
+        "completedAt": "2026-11-28T16:53:53Z"
+      },
+      {
+        "id": 141047364432,
+        "name": "Static client (macos-15-intel, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364432",
+        "completedAt": "2026-11-28T16:53:58Z"
+      },
+      {
+        "id": 141047364479,
+        "name": "Selected callback program (macos-15-intel, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364479",
+        "completedAt": "2026-11-28T16:51:58Z"
+      },
+      {
+        "id": 141047364495,
+        "name": "Selected spreadsheet-manual program (macos-15-intel, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364495",
+        "completedAt": "2026-11-28T16:54:53Z"
+      },
+      {
+        "id": 141047364501,
+        "name": "Selected callback program (ubuntu-24.04, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364501",
+        "completedAt": "2026-11-28T16:52:58Z"
+      },
+      {
+        "id": 141047364506,
+        "name": "Selected callback program (ubuntu-24.04, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364506",
+        "completedAt": "2026-11-28T16:52:52Z"
+      },
+      {
+        "id": 141047364507,
+        "name": "Static client (windows-2022, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364507",
+        "completedAt": "2026-11-28T16:54:10Z"
+      },
+      {
+        "id": 141047364509,
+        "name": "Selected spreadsheet program (ubuntu-24.04, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364509",
+        "completedAt": "2026-11-28T16:51:48Z"
+      },
+      {
+        "id": 141047364516,
+        "name": "Selected spreadsheet program (ubuntu-24.04, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364516",
+        "completedAt": "2026-11-28T16:52:16Z"
+      },
+      {
+        "id": 141047364517,
+        "name": "Selected callback program (macos-15-intel, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364517",
+        "completedAt": "2026-11-28T16:55:13Z"
+      },
+      {
+        "id": 141047364560,
+        "name": "Selected spreadsheet-manual program (macos-15-intel, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364560",
+        "completedAt": "2026-11-28T16:56:13Z"
+      },
+      {
+        "id": 141047364564,
+        "name": "Static client (macos-15-intel, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364564",
+        "completedAt": "2026-11-28T16:58:18Z"
+      },
+      {
+        "id": 141050673013,
+        "name": "Account for distinct product and platform tests",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141050673013",
+        "completedAt": "2026-11-28T17:02:13Z"
+      }
+    ]
+  },
+  "artifacts": {
+    "total": 50,
+    "inventory": [
+      {
+        "id": 15272705265,
+        "name": "preview-selected-macos-15-intel-spreadsheet-manual-firefox-attempt-1",
+        "size": 183459,
+        "digest": "sha256:3417813a394e1a502f3c87365c99568cf454a422588a5c1610d55daf9399a3d7"
+      },
+      {
+        "id": 15272645945,
+        "name": "release-platform-macos-15-intel-webkit-attempt-1",
+        "size": 15248,
+        "digest": "sha256:e25dd697d88563745482231017a2e3a5032dcb4e316320d98b034306b01d65cc"
+      },
+      {
+        "id": 15272630163,
+        "name": "release-platform-macos-15-intel-firefox-attempt-1",
+        "size": 15283,
+        "digest": "sha256:5780029807a7dc5c71f81d0a44a0f2d6fbc56c7bcd66467e055896273bb993ce"
+      },
+      {
+        "id": 15272615464,
+        "name": "preview-selected-macos-15-intel-callback-chromium-attempt-1",
+        "size": 145685,
+        "digest": "sha256:87c1089a00a6ae8b602c12fc4da112e87b7fd051659dbce81db544f98dc912d4"
+      },
+      {
+        "id": 15272586812,
+        "name": "preview-apple-silicon-macos-15-attempt-1",
+        "size": 1215071,
+        "digest": "sha256:6b5d592d49b61f44caf8f330fc1f0295d903630382fc29376794b361e61212ee"
+      },
+      {
+        "id": 15272555312,
+        "name": "release-platform-windows-2022-chrome-attempt-1",
+        "size": 14990,
+        "digest": "sha256:3afbdc139e480875ec09e1e6b9b84beeff635fb132026c85513ecc449f6fcbd6"
+      },
+      {
+        "id": 15272537118,
+        "name": "release-apple-silicon-macos-15-attempt-1",
+        "size": 464748,
+        "digest": "sha256:a5a105816cb344106e6d8de24fc18d4d47cacf5164e2b305bf9644ef24663831"
+      },
+      {
+        "id": 15272515360,
+        "name": "ocr-isolation-host-ubuntu-24.04-attempt-1",
+        "size": 22892,
+        "digest": "sha256:0d9cd131dc5526c1373101a9ce8050613ea34c92d74af4efe830af06e76a48de"
+      },
+      {
+        "id": 15272490753,
+        "name": "release-platform-ubuntu-24.04-chrome-attempt-1",
+        "size": 15236,
+        "digest": "sha256:cc7cedf837da01d4340edad78d38c9b9f8eb825d522d311f12d6e129328d661e"
+      },
+      {
+        "id": 15272490548,
+        "name": "ocr-isolation-host-ubuntu-26.04-attempt-1",
+        "size": 24919,
+        "digest": "sha256:8d0f3d1f2542fb8bd7e9539a36b95d1c7e2bbfb760bfa7d9d4f9754216d4c059"
+      },
+      {
+        "id": 15272476216,
+        "name": "release-platform-windows-2022-chromium-attempt-1",
+        "size": 15012,
+        "digest": "sha256:38abfddbf77dd4d05b2f93ea5d9d9b2464c226e7f94416a0283e8a45a9bd3b16"
+      },
+      {
+        "id": 15272416532,
+        "name": "release-node-macos-15-intel-attempt-1",
+        "size": 352110,
+        "digest": "sha256:1d548a528f287763627587632b7badc389db9b47eb6ca1b9b578470144817723"
+      },
+      {
+        "id": 15272416190,
+        "name": "release-node-windows-2022-attempt-1",
+        "size": 343487,
+        "digest": "sha256:a6f8fa89a14984eefd83e24f8851817ad139de4ec2112db6e9ddc486ea37f024"
+      },
+      {
+        "id": 15272401833,
+        "name": "preview-selected-ubuntu-24.04-spreadsheet-chromium-attempt-1",
+        "size": 88140,
+        "digest": "sha256:994d6880021c876ec1813d1a63b2895a61829acbebda41ef57715c48ab7c8e22"
+      },
+      {
+        "id": 15272392153,
+        "name": "release-private-linux-webkit-attempt-1",
+        "size": 15885,
+        "digest": "sha256:26b23227346458234f9062e1149d2f4e5bd17d1eb9217fefb35cdef4af664410"
+      },
+      {
+        "id": 15272378546,
+        "name": "verified-release-test-summary-attempt-1",
+        "size": 1365141,
+        "digest": "sha256:4f8379597379f9083f55306f2da617951aa13962cb49405f6f91f87203638ee6"
+      },
+      {
+        "id": 15272371738,
+        "name": "preview-selected-ubuntu-24.04-callback-chromium-attempt-1",
+        "size": 143499,
+        "digest": "sha256:b3d650ee9d5ff2fed315d49abfec488f2fbcf7702e3bfb84a8f8317a5abe69be"
+      },
+      {
+        "id": 15272347048,
+        "name": "release-selected-ubuntu-24.04-spreadsheet-chromium-attempt-1",
+        "size": 11599,
+        "digest": "sha256:036166ddfe6668c606795acd4626b0010d7a52744f35d0a681c4d5780d695554"
+      },
+      {
+        "id": 15272347023,
+        "name": "release-callback-mobile-linux-chromium-attempt-1",
+        "size": 13450,
+        "digest": "sha256:e4e9b35b0295d919806a45d6c34d539e3e1f30fd50f2ca9f14821629755d610c"
+      },
+      {
+        "id": 15272337051,
+        "name": "release-platform-ubuntu-24.04-webkit-attempt-1",
+        "size": 14276,
+        "digest": "sha256:8359f9ec176673b331ccbd4d76a127072d2b6cdbea630dc00ac5570b5d23abd1"
+      },
+      {
+        "id": 15272302539,
+        "name": "release-baseline-linux-attempt-1",
+        "size": 430624,
+        "digest": "sha256:7ef477daf355a485f32025391f113318a4be1c7a7b44c94a6561b9611f8af831"
+      },
+      {
+        "id": 15272272729,
+        "name": "release-selected-macos-15-intel-callback-chromium-attempt-1",
+        "size": 11851,
+        "digest": "sha256:6913754942d69240eb588bf86dfe1a983f29cc39af546c9164ad35ccfc4ae17a"
+      },
+      {
+        "id": 15272217383,
+        "name": "release-selected-ubuntu-24.04-spreadsheet-webkit-attempt-1",
+        "size": 11593,
+        "digest": "sha256:c9c068f94407331c203f1290b06eddbcadaad78e9873856f0ba1ddea3c9c54a4"
+      },
+      {
+        "id": 15272187877,
+        "name": "release-platform-windows-2022-firefox-attempt-1",
+        "size": 15039,
+        "digest": "sha256:40dfb52694e28479bfabd39102e2f224c423d4b470d002381bea0868aa92a066"
+      },
+      {
+        "id": 15272177687,
+        "name": "release-callback-mobile-linux-webkit-attempt-1",
+        "size": 13485,
+        "digest": "sha256:bd18ac0385050b12f7aa83076f106785a6c8d2946d75771221c057365e7f41b7"
+      },
+      {
+        "id": 15272147955,
+        "name": "release-platform-macos-15-intel-chromium-attempt-1",
+        "size": 15266,
+        "digest": "sha256:57ea1040ca59aee60f22b320cc09ed74a81bbca358d752fa97dc2da89fb91dcf"
+      },
+      {
+        "id": 15272102745,
+        "name": "release-selected-macos-15-intel-callback-webkit-attempt-1",
+        "size": 11840,
+        "digest": "sha256:8690faa7748ee778b5f3d8060d126fe6a02363eeaf73ecd18c45ebdab68785a4"
+      },
+      {
+        "id": 15272092941,
+        "name": "release-selected-ubuntu-24.04-callback-webkit-attempt-1",
+        "size": 11848,
+        "digest": "sha256:f45a13ff7bb7177ca84175d01708f41d0d90b6d0a928ae80a7f59d6545c3409d"
+      },
+      {
+        "id": 15272087789,
+        "name": "release-platform-ubuntu-24.04-firefox-attempt-1",
+        "size": 14305,
+        "digest": "sha256:8207a3b9772405682f9f51593f74bd467ca5eb35f044ab13a23082fafc669770"
+      },
+      {
+        "id": 15272077905,
+        "name": "preview-selected-macos-15-intel-callback-firefox-attempt-1",
+        "size": 144777,
+        "digest": "sha256:9e4908cbf8e9e70a81e9aa1573188c4cdab4b32f61e72e1fd017efef6e34c7af"
+      },
+      {
+        "id": 15272062895,
+        "name": "release-selected-ubuntu-24.04-callback-chromium-attempt-1",
+        "size": 11858,
+        "digest": "sha256:ace85e0dafc9142dc4dde43fae1789fb51aa94f608c88f3fad1a0ed64e1d4b54"
+      },
+      {
+        "id": 15272053008,
+        "name": "release-selected-macos-15-intel-spreadsheet-manual-chromium-attempt-1",
+        "size": 11724,
+        "digest": "sha256:1c3fa7c22fd284df48294ade9c7da7d69a3410d2cb8e4a9b222e48fe16552bd4"
+      },
+      {
+        "id": 15272048778,
+        "name": "release-selected-macos-15-intel-spreadsheet-manual-firefox-attempt-1",
+        "size": 11720,
+        "digest": "sha256:6d87e663a40f97d5f2da04335f30db804675e0ce878aaf0246b08210fcb08fb7"
+      },
+      {
+        "id": 15271983518,
+        "name": "preview-selected-ubuntu-24.04-callback-firefox-attempt-1",
+        "size": 156938,
+        "digest": "sha256:e4a14ee25535c2292d4facf7315239171ff25ddbfc5ab1438f7bd54a1bfdcad8"
+      },
+      {
+        "id": 15271973556,
+        "name": "release-selected-ubuntu-24.04-callback-firefox-attempt-1",
+        "size": 11859,
+        "digest": "sha256:ab7e9e81ea85aba110755a5dfa0f34e2a182888bf7bb379d508d6786b3e86f43"
+      },
+      {
+        "id": 15271938780,
+        "name": "release-mobile-linux-webkit-attempt-1",
+        "size": 12976,
+        "digest": "sha256:b3c24830581d9b2c33712a35e745b4ac223c92938f23afe0ba7a77a289fab8b0"
+      },
+      {
+        "id": 15271933554,
+        "name": "release-platform-ubuntu-24.04-msedge-attempt-1",
+        "size": 15260,
+        "digest": "sha256:dce40d21015a1fae3f5214d39748dd85ea18d2a0c095c16c7e1396a1ffed0044"
+      },
+      {
+        "id": 15271918783,
+        "name": "preview-selected-macos-15-intel-spreadsheet-manual-chromium-attempt-1",
+        "size": 189678,
+        "digest": "sha256:ec8422d26a8984eebd66182a8f31b5cbc5fa7cc3f542c9e6a9e3be975b010cc6"
+      },
+      {
+        "id": 15271874991,
+        "name": "release-platform-windows-2022-msedge-attempt-1",
+        "size": 14992,
+        "digest": "sha256:0df72f17a58a032a48572c43b1e92555f8f587dc454d4665a56712b47c220c8e"
+      },
+      {
+        "id": 15271874671,
+        "name": "release-selected-macos-15-intel-callback-firefox-attempt-1",
+        "size": 11844,
+        "digest": "sha256:bc6bce58275468950c67b401fe0efd1902b0fdd8d8d37cf0ca5654856455173f"
+      },
+      {
+        "id": 15271849407,
+        "name": "windows-storage-component-evidence-attempt-1",
+        "size": 197364,
+        "digest": "sha256:05ff655deea98fa2cb47b6e3995ac07177639411c14889a9db291679e42c8435"
+      },
+      {
+        "id": 15271813482,
+        "name": "release-private-linux-firefox-attempt-1",
+        "size": 15895,
+        "digest": "sha256:6588fdfeac0b25b01128c622c644d9a1446a1bb3390bd1465c4e5867548a3eef"
+      },
+      {
+        "id": 15271789917,
+        "name": "release-mobile-linux-chromium-attempt-1",
+        "size": 12864,
+        "digest": "sha256:5656d8084d7755d041f350f3d273b3591be8b942177b9a650fa0e223fae65a3d"
+      },
+      {
+        "id": 15271768195,
+        "name": "preview-selected-ubuntu-24.04-spreadsheet-firefox-attempt-1",
+        "size": 98481,
+        "digest": "sha256:6edc10c6fddeeaaabc21ec9a66210f221fd0d253432c0283519bd957b3b8e24c"
+      },
+      {
+        "id": 15271708280,
+        "name": "release-selected-ubuntu-24.04-spreadsheet-firefox-attempt-1",
+        "size": 11595,
+        "digest": "sha256:3a31feab7f5515cf50534c6ff43c428e6c9d72dcdf196c701146250fc411a0ef"
+      },
+      {
+        "id": 15271474254,
+        "name": "preview-native-safari-macos-15-intel-attempt-1",
+        "size": 753193,
+        "digest": "sha256:feabca30ed10b74f73a69eeaee7747752d4c494fccadd2fe0c7af3ad60795d65"
+      },
+      {
+        "id": 15271423935,
+        "name": "release-node-ubuntu-24.04-attempt-1",
+        "size": 351436,
+        "digest": "sha256:107ae33d6e1129ce32e4cdff1ac4a2b4795517af2fc3c4e6358f7a37448a3c56"
+      },
+      {
+        "id": 15271359635,
+        "name": "release-native-safari-macos-15-intel-attempt-1",
+        "size": 36104,
+        "digest": "sha256:a55908540f5eee0020119a63321bec688cef69ae94195bad8cea7c442ffddf93"
+      },
+      {
+        "id": 15271244780,
+        "name": "release-selected-macos-15-intel-spreadsheet-manual-webkit-attempt-1",
+        "size": 11719,
+        "digest": "sha256:5231f1ae49e5950933c36b306a610f0320ecc5257da692e3cdf018bbd896b495"
+      },
+      {
+        "id": 15271219653,
+        "name": "release-platform-windows-2022-webkit-attempt-1",
+        "size": 15020,
+        "digest": "sha256:e7b1251f062d13a4f0c8a84ffa39e7e3e3f4fa8f1fa52f4f2bb5b58e70794e09"
+      }
+    ]
+  },
+  "aggregate": {
+    "source": {
+      "sourceCommit": "6d7b6fd61dd8f19ba65422eb382376d5ffcc49df",
+      "gitTreeHash": "adcb2178ffd54d94c9bc4c7deef9027e79d5e0d9",
+      "sourceTreeSha256": "91d7205d8824c26255c87ccbab4c8464f8a39babb6768fcf8b3fc3228a5128c1",
+      "dirty": false,
+      "cleanCommittedEvidence": true
+    },
+    "memberSha256": "0fbf58e0701da0827527f4af8fd06c83b040ac7256b2b16217db2679eb1e7d11",
+    "memberBytes": 38178491,
+    "product": {
+      "total": 32433,
+      "PASS": 32431,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 0,
+      "ERROR": 2
+    },
+    "distinctCases": {
+      "total": 9432,
+      "generated": 7467,
+      "notMarkedGenerated": 1965,
+      "passingOnEveryObservedPlatform": 9430,
+      "withAnyPass": 9430,
+      "withUnresolvedOutcome": 2
+    },
+    "harnessExcluded": 527,
+    "duplicateObservationsExcluded": 7153,
+    "activeTarget": 10000,
+    "fullGoalAchieved": false,
+    "requirements": {
+      "PASS": 55,
+      "NOT_TESTED": 7,
+      "FAIL": 1
+    },
+    "diagnosticCasesIncluded": 0
+  },
+  "windows": {
+    "status": "PASS",
+    "jobId": 141047363995,
+    "artifactId": 15271849407,
+    "archiveSha256": "05ff655deea98fa2cb47b6e3995ac07177639411c14889a9db291679e42c8435",
+    "totals": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "notRun": 0,
+      "todo": 0
+    },
+    "fixtureCleaned": true,
+    "productCredit": 0
+  },
+  "safari": {
+    "jobId": 141047364345,
+    "artifactId": 15271359635,
+    "archiveSha256": "a55908540f5eee0020119a63321bec688cef69ae94195bad8cea7c442ffddf93",
+    "callback": {
+      "PASS": 3,
+      "FAIL": 0,
+      "ERROR": 0,
+      "NOT_RUN": 0,
+      "SKIP": 0,
+      "RUNNING": 0
+    },
+    "spreadsheet": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 2,
+      "NOT_RUN": 0,
+      "SKIP": 0,
+      "RUNNING": 0
+    },
+    "failedUploads": [
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+        "status": "ERROR",
+        "originalRead": {
+          "maximumCalls": 4,
+          "calls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "originalExceptionCaptured": true,
+          "fileContentRecorded": false,
+          "additionalReadsStarted": 0,
+          "errorMessagesRecorded": false,
+          "scope": "original product File.arrayBuffer call",
+          "exceptionFields": [
+            "name",
+            "code"
+          ],
+          "format": "panelreply-original-file-read-v1",
+          "overflow": false,
+          "cleanup": "RESTORED",
+          "status": "INSTALLED"
+        },
+        "nativeLog": {
+          "format": "panelreply-native-upload-log-v1",
+          "status": "UNAVAILABLE",
+          "events": [],
+          "scope": "original failed synthetic upload interval",
+          "rawMessagesRecorded": false,
+          "pathsRecorded": false,
+          "credentialsRecorded": false,
+          "limits": {
+            "intervalSeconds": 60,
+            "commandSeconds": 4,
+            "stopSeconds": 1,
+            "combinedBytes": 262144,
+            "eventBytes": 16384,
+            "scannedEvents": 128,
+            "recordedEvents": 16
+          },
+          "intervalStart": "2026-11-28T16:53:13.991626+00:00",
+          "intervalEnd": "2026-11-28T16:53:24.478295+00:00",
+          "queryRounding": "enclosing seconds; records filtered to exact interval",
+          "reason": "COMMAND_TIME_LIMIT"
+        }
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+        "status": "ERROR",
+        "originalRead": {
+          "maximumCalls": 4,
+          "calls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "originalExceptionCaptured": true,
+          "fileContentRecorded": false,
+          "additionalReadsStarted": 0,
+          "errorMessagesRecorded": false,
+          "scope": "original product File.arrayBuffer call",
+          "exceptionFields": [
+            "name",
+            "code"
+          ],
+          "format": "panelreply-original-file-read-v1",
+          "overflow": false,
+          "cleanup": "RESTORED",
+          "status": "INSTALLED"
+        },
+        "nativeLog": {
+          "format": "panelreply-native-upload-log-v1",
+          "status": "UNAVAILABLE",
+          "events": [],
+          "scope": "original failed synthetic upload interval",
+          "rawMessagesRecorded": false,
+          "pathsRecorded": false,
+          "credentialsRecorded": false,
+          "limits": {
+            "intervalSeconds": 60,
+            "commandSeconds": 4,
+            "stopSeconds": 1,
+            "combinedBytes": 262144,
+            "eventBytes": 16384,
+            "scannedEvents": 128,
+            "recordedEvents": 16
+          },
+          "intervalStart": "2026-11-28T16:53:35.804248+00:00",
+          "intervalEnd": "2026-11-28T16:53:46.058713+00:00",
+          "queryRounding": "enclosing seconds; records filtered to exact interval",
+          "reason": "UNSUPPORTED_EVENT_SCHEMA"
+        }
+      }
+    ],
+    "uncountedNativeFileProbe": {
+      "format": "panelreply-native-file-probe-v1",
+      "status": "OBSERVED",
+      "scope": "separate about:blank native selection diagnostic",
+      "productTestCredit": 0,
+      "fileContentRecorded": false,
+      "errorMessagesRecorded": false,
+      "pathsRecorded": false,
+      "limits": {
+        "modes": 3,
+        "readsPerMode": 1,
+        "readMilliseconds": 4000,
+        "scriptSeconds": 5,
+        "pageLoadSeconds": 5,
+        "eventRecordsPerMode": 8,
+        "fixtureBytes": 2097152
+      },
+      "fixture": {
+        "before": {
+          "status": "READ",
+          "bytesRead": 26973,
+          "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "stableIdentityAndMetadata": true
+        },
+        "after": {
+          "status": "READ",
+          "bytesRead": 26973,
+          "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "stableIdentityAndMetadata": true
+        },
+        "stable": true
+      },
+      "nativeIdentity": {
+        "state": "OBSERVED",
+        "before": {
+          "browser": {
+            "bundleIdentifier": "com.apple.Safari",
+            "version": "26.6",
+            "build": "20624.4.5.18.1",
+            "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+            "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+          },
+          "driver": {
+            "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+            "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+          },
+          "host": {
+            "osVersion": "15.7.9",
+            "osBuild": "24G830",
+            "architecture": "x86_64"
+          }
+        },
+        "after": {
+          "browser": {
+            "bundleIdentifier": "com.apple.Safari",
+            "version": "26.6",
+            "build": "20624.4.5.18.1",
+            "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+            "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+          },
+          "driver": {
+            "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+            "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+          },
+          "host": {
+            "osVersion": "15.7.9",
+            "osBuild": "24G830",
+            "architecture": "x86_64"
+          }
+        },
+        "stable": true,
+        "session": {
+          "browserName": "Safari",
+          "browserVersion": "26.6",
+          "platformName": "macOS",
+          "safari:platformVersion": "15.7.9",
+          "safari:platformBuildVersion": "24G830",
+          "safari:useSimulator": false
+        }
+      },
+      "session": {
+        "start": {
+          "status": "STARTED"
+        },
+        "configuration": {
+          "status": "CONFIGURED"
+        },
+        "identity": {
+          "status": "OBSERVED"
+        },
+        "cleanup": {
+          "status": "CLOSED"
+        }
+      },
+      "modes": [
+        {
+          "mode": "enabled",
+          "setup": {
+            "status": "PREPARED",
+            "disabledAtSelection": false
+          },
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": false,
+            "disabledImmediatelyAfterCall": false,
+            "disabledAfterModeAction": false,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          }
+        },
+        {
+          "mode": "disabled-before-read",
+          "setup": {
+            "status": "PREPARED",
+            "disabledAtSelection": false
+          },
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": true,
+            "disabledImmediatelyAfterCall": true,
+            "disabledAfterModeAction": true,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          }
+        },
+        {
+          "mode": "read-start-then-disable",
+          "setup": {
+            "status": "PREPARED",
+            "disabledAtSelection": false
+          },
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": false,
+            "disabledImmediatelyAfterCall": false,
+            "disabledAfterModeAction": true,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          }
+        }
+      ],
+      "limitations": [
+        "No product test or release credit.",
+        "A separate about:blank session differs from the product origin, layout, input position and session.",
+        "All modes resolving cannot isolate product input disabling or establish product success.",
+        "A failed read does not identify its OS or browser cause."
+      ],
+      "observedModes": 3,
+      "countedAsProductEvidence": false
+    },
+    "finding": "Original selected native File.arrayBuffer rejects NotReadableError/code0 once in both product failures. Three fresh trusted native selections on about:blank also reject, including the enabled input. This reproduces failure without product code or input disabling; it does not establish a native authorization cause.",
+    "nativeLogs": "UNAVAILABLE: first command exceeded4s, second had unsupported event schema. Neither result proves absence of a denial.",
+    "repair": "PENDING. Correct bounded diagnostic capture before inferring a native cause."
+  },
+  "ocrUbuntu26": {
+    "jobId": 141047364269,
+    "artifactId": 15272490548,
+    "archiveSha256": "8d0f3d1f2542fb8bd7e9539a36b95d1c7e2bbfb760bfa7d9d4f9754216d4c059",
+    "status": "FAIL",
+    "cases": 6,
+    "failures": 1,
+    "failedCase": [
+      {
+        "test": "timeout terminates the wrapper and its actual namespace child",
+        "status": "FAIL",
+        "code": "ERR_ASSERTION",
+        "detail": "Expected values to be strictly equal:\n\ntrue !== false\n",
+        "processDiagnostics": {
+          "format": "panelreply-ocr-process-diagnostics-v1",
+          "records": [
+            {
+              "role": "wrapper",
+              "pid": 2912,
+              "registeredAtMs": 225.242,
+              "initial": {
+                "state": "OBSERVED",
+                "pid": 2912,
+                "processState": "R",
+                "parentPid": 2791,
+                "processGroup": 1875,
+                "session": 1875,
+                "startTimeTicks": "4317",
+                "procIdentity": "25:22071",
+                "openAttempts": 1,
+                "readCalls": 2,
+                "observedBytes": 298,
+                "closeAttempts": 1,
+                "descriptorClosed": true
+              },
+              "probes": [
+                {
+                  "atMs": 2092.219,
+                  "signal": 0,
+                  "result": "ABSENT",
+                  "current": {
+                    "state": "UNAVAILABLE",
+                    "reason": "ENOENT",
+                    "openAttempts": 1,
+                    "readCalls": 0,
+                    "observedBytes": 0,
+                    "closeAttempts": 0,
+                    "descriptorClosed": false
+                  },
+                  "identityComparison": "UNAVAILABLE"
+                }
+              ]
+            },
+            {
+              "role": "native",
+              "pid": 2913,
+              "registeredAtMs": 227.545,
+              "initial": {
+                "state": "OBSERVED",
+                "pid": 2913,
+                "processState": "R",
+                "parentPid": 2912,
+                "processGroup": 1875,
+                "session": 1875,
+                "startTimeTicks": "4317",
+                "procIdentity": "25:24139",
+                "openAttempts": 1,
+                "readCalls": 2,
+                "observedBytes": 306,
+                "closeAttempts": 1,
+                "descriptorClosed": true
+              },
+              "probes": [
+                {
+                  "atMs": 2092.345,
+                  "signal": 0,
+                  "result": "PRESENT",
+                  "current": {
+                    "state": "OBSERVED",
+                    "pid": 2913,
+                    "processState": "Z",
+                    "parentPid": 1,
+                    "processGroup": 2913,
+                    "session": 2913,
+                    "startTimeTicks": "4317",
+                    "procIdentity": "25:24139",
+                    "openAttempts": 1,
+                    "readCalls": 2,
+                    "observedBytes": 159,
+                    "closeAttempts": 1,
+                    "descriptorClosed": true
+                  },
+                  "identityComparison": "SAME_OBSERVED_FIELDS"
+                }
+              ]
+            }
+          ],
+          "lifecycle": [
+            {
+              "event": "spawn",
+              "atMs": 225.565,
+              "exitCode": null,
+              "signal": null
+            },
+            {
+              "event": "exit",
+              "atMs": 2091.228,
+              "exitCode": null,
+              "signal": "SIGKILL"
+            },
+            {
+              "event": "close",
+              "atMs": 2092.126,
+              "exitCode": null,
+              "signal": "SIGKILL"
+            }
+          ],
+          "issues": [],
+          "limits": {
+            "statBytes": 8192,
+            "readCalls": 4,
+            "roles": 2,
+            "probesPerRole": 1,
+            "lifecycleEvents": 3
+          },
+          "probesAddedByObserver": 0,
+          "waitsAddedByObserver": 0,
+          "retriesAddedByObserver": 0,
+          "scope": "Bounded test-process metadata. Only the existing signal-0 probe decides the existing assertion. Missing proc data, zombie state or a changed observed identity never converts PRESENT or an error into ABSENT. Proc reads and timestamps can affect scheduling. Observed fields are not a pidfd or proof against every PID reuse race. No command name, arguments, environment or unrelated process data is retained."
+        }
+      }
+    ],
+    "productCredit": 0,
+    "cause": "Required-mode stop sends SIGKILL to the direct Bubblewrap monitor and waits for its close. The namespace child is terminated by parent death, but its killed monitor cannot reap it. The observed child became an unreaped PID1 zombie; strict signal0 absence correctly fails.",
+    "candidate": "Separate owned unprivileged supervisor under the same resource limits and unchanged sandbox. Keep the supervisor alive to kill and reap only its owned children, then close. Implementation and tests are in the isolated OCR worktree; no native pass claimed."
+  },
+  "releaseDecision": {
+    "callback": "NO-GO",
+    "spreadsheet": "NO-GO"
+  },
+  "next": "Verify bounded Safari log correction and owned OCR process supervision on final source. Preserve all assertions, required isolation, source accounting and notification behavior."
+}
