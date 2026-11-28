@@ -27,6 +27,7 @@ from urllib.request import Request, urlopen
 import uuid
 
 from safari_fixture_observer import observe_fixture
+from safari_log_observer import observe_upload_logs
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,9 +44,94 @@ LEAD = {
 
 UPLOAD_EVENT_DIAGNOSTIC_BEGIN = """
     const events = [], policyEvents = [], probe = {events, overflow: false, policyEvents, policyOverflow: false};
+    const originalRead = probe.originalRead = {format: 'panelreply-original-file-read-v1',
+        status: 'WAITING_FOR_SELECTION', maximumCalls: 4, calls: [], overflow: false,
+        scope: 'original product File.arrayBuffer call', originalExceptionCaptured: false,
+        exceptionFields: ['name', 'code'], fileContentRecorded: false,
+        errorMessagesRecorded: false, additionalReadsStarted: 0};
+    const errorFields = error => {
+        let name = 'UNKNOWN', code = null;
+        try {
+            const value = error?.name;
+            if (typeof value === 'string' && /^[A-Za-z][A-Za-z0-9]{0,63}$/.test(value)) name = value;
+        } catch (_) {}
+        try {
+            const value = error?.code;
+            if (Number.isSafeInteger(value) && value >= 0 && value <= 2147483647) code = value;
+        } catch (_) {}
+        return {name, code};
+    };
+    const observeOriginalRead = file => {
+        // Observe the product's own call on its selected native File. Do not
+        // create another File, read it again, replace its promise or retry it.
+        if (originalRead.status !== 'WAITING_FOR_SELECTION') return;
+        try {
+            const descriptor = Object.getOwnPropertyDescriptor(file, 'arrayBuffer');
+            if (descriptor && (!descriptor.configurable || !('value' in descriptor))) {
+                originalRead.status = 'UNAVAILABLE'; originalRead.reason = 'OWN_DESCRIPTOR_NOT_REPLACEABLE'; return;
+            }
+            const original = file.arrayBuffer;
+            if (typeof original !== 'function') {
+                originalRead.status = 'UNAVAILABLE'; originalRead.reason = 'METHOD_UNAVAILABLE'; return;
+            }
+            const wrapped = function(...args) {
+                let call = null;
+                try {
+                    if (originalRead.calls.length < originalRead.maximumCalls) {
+                        call = {status: 'PENDING', selectedFileReceiver: this === file, argumentCount: args.length};
+                        originalRead.calls.push(call);
+                    } else originalRead.overflow = true;
+                } catch (_) { call = null; }
+                let result;
+                try { result = Reflect.apply(original, this, args); }
+                catch (error) {
+                    try {
+                        if (call) { call.status = 'THREW'; call.error = errorFields(error); originalRead.originalExceptionCaptured = true; }
+                    } catch (_) {}
+                    throw error;
+                }
+                if (call) {
+                    try {
+                        Reflect.apply(Promise.prototype.then, result, [value => {
+                            try {
+                                call.status = 'FULFILLED';
+                                const bytes = value.byteLength;
+                                call.bytes = Number.isSafeInteger(bytes) && bytes >= 0 ? bytes : null;
+                                call.matchesSelectedFileSize = call.bytes === file.size;
+                            } catch (_) {}
+                        }, error => {
+                            try {
+                                call.status = 'REJECTED'; call.error = errorFields(error); originalRead.originalExceptionCaptured = true;
+                            } catch (_) {}
+                        }]);
+                    } catch (_) {
+                        try { call.settlementObservation = 'UNAVAILABLE'; } catch (_) {}
+                    }
+                }
+                return result;
+            };
+            Object.defineProperty(file, 'arrayBuffer', {value: wrapped, configurable: true,
+                enumerable: descriptor?.enumerable ?? false, writable: descriptor?.writable ?? true});
+            originalRead.status = 'INSTALLED';
+            probe.restoreOriginalRead = () => {
+                try {
+                    if (Object.getOwnPropertyDescriptor(file, 'arrayBuffer')?.value !== wrapped) {
+                        originalRead.cleanup = 'METHOD_CHANGED'; return;
+                    }
+                    if (descriptor) Object.defineProperty(file, 'arrayBuffer', descriptor);
+                    else if (!Reflect.deleteProperty(file, 'arrayBuffer')) {
+                        originalRead.cleanup = 'UNAVAILABLE'; return;
+                    }
+                    originalRead.cleanup = 'RESTORED';
+                } catch (_) { originalRead.cleanup = 'UNAVAILABLE'; }
+            };
+        } catch (_) { originalRead.status = 'UNAVAILABLE'; originalRead.reason = 'INSTALLATION_FAILED'; }
+    };
     probe.listener = event => {
-        if (event.type === 'change' && event.target === probe.file && probe.file.files?.length === 1)
+        if (event.type === 'change' && event.target === probe.file && probe.file.files?.length === 1) {
             probe.selectedFile = probe.file.files[0];
+            observeOriginalRead(probe.selectedFile);
+        }
         if (events.length >= 48) { probe.overflow = true; return; }
         events.push({type: event.type, targetId: event.target?.id || null,
             trusted: event.isTrusted,
@@ -84,9 +170,11 @@ UPLOAD_EVENT_DIAGNOSTIC_END = """
     probe.button.removeEventListener('click', probe.listener, true);
     for (const type of ['error', 'unhandledrejection']) window.removeEventListener(type, probe.listener, true);
     window.removeEventListener('securitypolicyviolation', probe.policyListener, true);
+    probe.restoreOriginalRead?.();
     if (arguments[0] && probe.selectedFile) globalThis.__panelreplyFailedFixture = probe.selectedFile;
     delete window.__panelreplyNativeUploadProbe;
     return {events: probe.events, overflow: probe.overflow, policyEvents: probe.policyEvents, policyOverflow: probe.policyOverflow,
+        originalRead: probe.originalRead,
         policyObservation: {scope: 'window events during original upload actions', maximumEvents: 16,
             fullUrisRecorded: false, policyTextRecorded: false, samplesRecorded: false,
             originalBrowserExceptionCaptured: false}};
@@ -751,6 +839,7 @@ class SafariProductHarness(unittest.TestCase):
         except Exception as error:
             observation["hostFixtureBeforeError"] = type(error).__name__[:100]
         self.driver.execute_script(UPLOAD_EVENT_DIAGNOSTIC_BEGIN, file_input)
+        upload_started = time.time()
         try:
             file_input.send_keys(str(IMAGE))
             self.text_contains("#source-selection-text", "complete.png")
@@ -762,6 +851,7 @@ class SafariProductHarness(unittest.TestCase):
             observation["status"] = "OBSERVED"
             return saved["sources"][0]
         finally:
+            upload_ended = time.time()
             try:
                 observation.update(self.driver.execute_script(UPLOAD_EVENT_DIAGNOSTIC_END, observation["status"] != "OBSERVED"))
                 observation["finalState"] = self.page_state()
@@ -772,6 +862,10 @@ class SafariProductHarness(unittest.TestCase):
             except Exception as error:
                 observation["hostFixtureAfterError"] = type(error).__name__[:100]
             if observation["status"] != "OBSERVED":
+                try:
+                    observation["nativeLogObservation"] = observe_upload_logs(IMAGE, upload_started, upload_ended)
+                except Exception:
+                    observation["nativeLogObservation"] = {"status": "UNAVAILABLE", "reason": "OBSERVER_FAILED"}
                 # A diagnostic read cannot establish the original exception or
                 # substitute for the selected file's successful UI upload.
                 try:

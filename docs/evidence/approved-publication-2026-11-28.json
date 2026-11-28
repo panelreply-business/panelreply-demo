@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-11-28T11:24:49.129433-05:00",
+  "authorization": "The owner explicitly approved pushing the prepared changes to the PanelReply development branch.",
+  "repository": "panelreply-business/panelreply-demo",
+  "branch": "feature/interactive-dual-product-site",
+  "pullRequest": 8,
+  "pullRequestDraft": true,
+  "parent": "ce469d35319484bad06de22c6af3c75eefc4f956",
+  "publishedCommit": "5de9c53ba401633e817bbfb4b67262dc0b9554e7",
+  "publishedTree": "e0932777874b86c0f1ff11cc504e63dd2739b9fc",
+  "preparedLocalCommit": "89fc969e9372bfd4365c3dc25f42b393f56a5f53",
+  "preparedLocalTree": "e0932777874b86c0f1ff11cc504e63dd2739b9fc",
+  "changedFiles": 20,
+  "treeIdentityVerified": true,
+  "transport": "Connected GitHub API with exact blob/tree hash checks and expected-head-checked non-force ref update; local HTTPS Git lacked credentials.",
+  "mainUnchanged": "c6152b38ae2e3a824e6a81199aa0d757d47a19ae",
+  "verification": {
+    "runId": 46164757475,
+    "runNumber": 106,
+    "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46164757475",
+    "state": "COMPLETED_FAILURE",
+    "completedCredit": {
+      "productPASS": 32431,
+      "productERROR": 2
+    },
+    "results": "run106-remediation-2026-11-28.json"
+  },
+  "automation": {
+    "id": "Automation_54cd897881e881918a23443ca2ccd8ce",
+    "publicationStatusUpdated": true,
+    "scheduleUnchanged": true,
+    "nextScheduledRun": "2026-11-29T10:00:00-05:00"
+  },
+  "next": "Inspect every completed job and verify original failures on exact source. Continue bounded native Safari original-read diagnosis without fallbacks, skips or security changes."
+}

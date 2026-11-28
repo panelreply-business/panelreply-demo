@@ -16,6 +16,7 @@ import os
 from pathlib import Path
 import stat
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import types
 import unittest
@@ -24,6 +25,8 @@ from unittest.mock import Mock, patch
 import release_safari_runner as runner
 import safari_product_browser_test as product_harness
 import safari_fixture_observer as fixture_observer
+import safari_log_observer as log_observer
+import safari_native_file_probe as native_file_probe
 from safari_product_browser_test import select_keyboard_plan, UPLOAD_READ_DIAGNOSTIC, \
     UPLOAD_EVENT_DIAGNOSTIC_BEGIN, UPLOAD_EVENT_DIAGNOSTIC_END
 
@@ -178,7 +181,8 @@ class SafariRunnerHarnessTests(unittest.TestCase):
             self.assertEqual(case.input_evidence[0]["status"], "ATTEMPTED")
             self.assertEqual(case.input_evidence[0]["focusPreparation"][field], value)
 
-    def test_upload_diagnostics_retain_failure_and_original_native_actions(self):
+    @patch.object(product_harness, "observe_upload_logs", return_value={"status": "UNAVAILABLE"})
+    def test_upload_diagnostics_retain_failure_and_original_native_actions(self, _logs):
         case = runner.SafariSpreadsheetBrowserTests("test_file_upload_source_links_and_unavailable_ocr")
         case.input_evidence = []
         element = Mock()
@@ -205,7 +209,8 @@ class SafariRunnerHarnessTests(unittest.TestCase):
         case.driver.execute_async_script.assert_called_once_with(UPLOAD_READ_DIAGNOSTIC, 2 * 1024 * 1024)
         self.assertFalse(observation["afterFailureRead"]["originalExceptionCaptured"])
 
-    def test_later_upload_read_error_preserves_original_failure_and_success_never_reads_again(self):
+    @patch.object(product_harness, "observe_upload_logs", return_value={"status": "UNAVAILABLE"})
+    def test_later_upload_read_error_preserves_original_failure_and_success_never_reads_again(self, _logs):
         for succeeds in (False, True):
             case = runner.SafariSpreadsheetBrowserTests("test_file_upload_source_links_and_unavailable_ocr")
             case.input_evidence = []
@@ -593,7 +598,8 @@ class SafariFixtureObservationTests(unittest.TestCase):
             self.assertTrue(result["descriptorClosed"])
             self.assertEqual(filename.read_bytes(), b"tiny")
 
-    def test_host_diagnostic_errors_cannot_replace_original_upload_failure_or_success(self):
+    @patch.object(product_harness, "observe_upload_logs", return_value={"status": "UNAVAILABLE"})
+    def test_host_diagnostic_errors_cannot_replace_original_upload_failure_or_success(self, _logs):
         for succeeds in (False, True):
             case = runner.SafariSpreadsheetBrowserTests("test_file_upload_source_links_and_unavailable_ocr")
             case.input_evidence = []
@@ -688,6 +694,591 @@ class SafariFixtureObservationTests(unittest.TestCase):
         self.assertNotIn("SECRET_DIRECTIVE_URI", result.stdout)
         self.assertNotIn("SECRET_DISPOSITION_TEXT", result.stdout)
         self.assertFalse(report["policyObservation"]["originalBrowserExceptionCaptured"])
+
+
+class SafariOriginalReadObservationTests(unittest.TestCase):
+    def original_read_probe(self, mode):
+        """Execute the observer with protocol doubles, never a browser/File substitute."""
+        script = r"""
+            const vm = require('node:vm');
+            const input = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+            (async () => {
+                const listeners = new Map(), unhandled = [];
+                process.on('unhandledRejection', error => unhandled.push(error.name));
+                const target = id => ({id,
+                    addEventListener(type, callback) { listeners.set(id + ':' + type, callback); },
+                    removeEventListener(type, callback) {
+                        if (listeners.get(id + ':' + type) !== callback) throw new Error('Observer cleanup mismatch');
+                        listeners.delete(id + ':' + type);
+                    }});
+                const element = target('panel-image'), button = target('upload-source'), window = target('window');
+                const argument = {}, buffer = Uint8Array.from([11, 22, 33, 44]).buffer;
+                const failure = {name: 'NotReadableError', code: 0};
+                for (const key of ['message', 'stack', 'cause']) Object.defineProperty(failure, key, {
+                    get() { throw new Error('SECRET_ERROR_FIELD_' + key); }});
+                if (input.mode === 'unreadable-error-fields') {
+                    for (const key of ['name', 'code']) Object.defineProperty(failure, key, {
+                        get() { throw new Error('SECRET_UNREADABLE_ERROR_FIELD'); }});
+                }
+                let nativeCalls = 0, lastPromise, receiverPreserved = true, argumentsPreserved = true;
+                function nativeRead(...args) {
+                    nativeCalls++;
+                    receiverPreserved &&= this === file;
+                    argumentsPreserved &&= args.length === 2 && args[0] === argument && args[1] === 'SECRET_ARGUMENT';
+                    if (input.mode === 'throw') throw failure;
+                    lastPromise = ['reject', 'unreadable-error-fields', 'observer-write-error-reject'].includes(input.mode)
+                        ? Promise.reject(failure) : Promise.resolve(buffer);
+                    return lastPromise;
+                }
+                const prototype = {arrayBuffer: nativeRead};
+                const file = Object.create(prototype);
+                file.size = 4;
+                element.files = [file];
+                if (input.mode === 'own-descriptor') Object.defineProperty(file, 'arrayBuffer', {
+                    value: nativeRead, writable: false, enumerable: true, configurable: true});
+                if (input.mode === 'nonconfigurable') Object.defineProperty(file, 'arrayBuffer', {
+                    value: nativeRead, writable: true, enumerable: false, configurable: false});
+                if (input.mode === 'nonextensible') Object.preventExtensions(file);
+                const before = Object.getOwnPropertyDescriptor(file, 'arrayBuffer');
+                const forbidden = () => { throw new Error('No additional file/read/conversion API permitted'); };
+                const context = {window, File: forbidden, Blob: forbidden, FileReader: forbidden, btoa: forbidden,
+                    document: {querySelector(selector) {
+                        if (selector !== '#upload-source') throw new Error('Unexpected DOM query'); return button;
+                    }}, arguments: [element]};
+                vm.runInNewContext('(function(){' + input.begin + '\n}).apply(null, arguments)', context, {timeout: 1000});
+                for (const type of ['input', 'change']) listeners.get('panel-image:' + type)({type, target: element, isTrusted: true});
+                const callsBeforeProductAction = nativeCalls;
+                let exactPromise = true, exactOutcome = true;
+                const wantedCalls = input.mode === 'overflow' ? 7 : input.mode === 'no-product-read' ? 0 : 1;
+                for (let index = 0; index < wantedCalls; index++) {
+                    let result;
+                    try { result = file.arrayBuffer(argument, 'SECRET_ARGUMENT'); }
+                    catch (error) { exactOutcome &&= input.mode === 'throw' && error === failure; continue; }
+                    exactPromise &&= result === lastPromise;
+                    if (input.mode.startsWith('observer-write-error')) {
+                        const record = window.__panelreplyNativeUploadProbe.originalRead.calls[0];
+                        Object.defineProperty(record, 'status', {get() { return 'PENDING'; },
+                            set() { throw new Error('Synthetic diagnostic write failure'); }});
+                    }
+                    try { exactOutcome &&= await result === buffer; }
+                    catch (error) { exactOutcome &&= ['reject', 'unreadable-error-fields', 'observer-write-error-reject'].includes(input.mode)
+                        && error === failure; }
+                }
+                const replacement = () => 'replacement untouched';
+                if (input.mode === 'replaced') file.arrayBuffer = replacement;
+                if (input.mode === 'locked-wrapper') Object.defineProperty(file, 'arrayBuffer', {configurable: false});
+                context.arguments = [true];
+                const report = vm.runInNewContext('(function(){' + input.end + '\n}).apply(null, arguments)', context, {timeout: 1000});
+                const after = Object.getOwnPropertyDescriptor(file, 'arrayBuffer');
+                const descriptorRestored = before === undefined ? after === undefined :
+                    ['value', 'get', 'set', 'writable', 'enumerable', 'configurable'].every(key => before[key] === after?.[key]);
+                await new Promise(resolve => setImmediate(resolve));
+                process.stdout.write(JSON.stringify({report, nativeCalls, callsBeforeProductAction, exactPromise, exactOutcome,
+                    receiverPreserved, argumentsPreserved, descriptorRestored, replacementPreserved: file.arrayBuffer === replacement,
+                    retainedSameFile: context.__panelreplyFailedFixture === file, originalPrototypeUntouched: prototype.arrayBuffer === nativeRead,
+                    listenersRemaining: listeners.size, probeRemoved: !Object.hasOwn(window, '__panelreplyNativeUploadProbe'), unhandled}));
+            })().catch(error => { process.stderr.write(error.stack); process.exitCode = 1; });
+        """
+        result = subprocess.run(["node", "-e", script], input=json.dumps({
+            "begin": UPLOAD_EVENT_DIAGNOSTIC_BEGIN, "end": UPLOAD_EVENT_DIAGNOSTIC_END, "mode": mode}),
+            text=True, capture_output=True, timeout=10, check=True)
+        self.assertNotIn("SECRET_", result.stdout)
+        value = json.loads(result.stdout)
+        self.assertEqual(value["callsBeforeProductAction"], 0)
+        self.assertTrue(value["exactPromise"])
+        self.assertTrue(value["exactOutcome"])
+        self.assertTrue(value["receiverPreserved"])
+        self.assertTrue(value["argumentsPreserved"])
+        self.assertTrue(value["retainedSameFile"])
+        self.assertTrue(value["originalPrototypeUntouched"])
+        self.assertEqual(value["listenersRemaining"], 0)
+        self.assertTrue(value["probeRemoved"])
+        self.assertEqual(value["unhandled"], [])
+        self.assertEqual([event["type"] for event in value["report"]["events"]], ["input", "change"])
+        self.assertTrue(all(event["trusted"] for event in value["report"]["events"]))
+        return value
+
+    def test_original_read_preserves_native_call_promise_value_and_exception_identity(self):
+        for mode, status in [("resolve", "FULFILLED"), ("reject", "REJECTED"), ("throw", "THREW"),
+                             ("unreadable-error-fields", "REJECTED")]:
+            with self.subTest(mode=mode):
+                value = self.original_read_probe(mode)
+                report = value["report"]["originalRead"]
+                self.assertEqual(value["nativeCalls"], 1)
+                self.assertTrue(value["descriptorRestored"])
+                self.assertEqual((report["status"], report["cleanup"]), ("INSTALLED", "RESTORED"))
+                self.assertEqual(len(report["calls"]), 1)
+                call = report["calls"][0]
+                self.assertEqual((call["status"], call["selectedFileReceiver"], call["argumentCount"]), (status, True, 2))
+                self.assertEqual(report["originalExceptionCaptured"], mode != "resolve")
+                self.assertEqual(report["exceptionFields"], ["name", "code"])
+                if mode == "resolve":
+                    self.assertEqual((call["bytes"], call["matchesSelectedFileSize"]), (4, True))
+                else:
+                    self.assertEqual(call["error"], {"name": "UNKNOWN", "code": None} if mode == "unreadable-error-fields"
+                                     else {"name": "NotReadableError", "code": 0})
+                    self.assertNotIn("bytes", call)
+
+    def test_original_read_observer_respects_existing_and_unreplaceable_descriptors(self):
+        for mode in ["own-descriptor", "nonconfigurable", "nonextensible", "replaced", "locked-wrapper"]:
+            with self.subTest(mode=mode):
+                value = self.original_read_probe(mode)
+                report = value["report"]["originalRead"]
+                self.assertEqual(value["nativeCalls"], 1)
+                if mode == "replaced":
+                    self.assertTrue(value["replacementPreserved"])
+                    self.assertEqual(report["cleanup"], "METHOD_CHANGED")
+                elif mode == "locked-wrapper":
+                    self.assertFalse(value["descriptorRestored"])
+                    self.assertEqual(report["cleanup"], "UNAVAILABLE")
+                else:
+                    self.assertTrue(value["descriptorRestored"])
+                if mode in ["nonconfigurable", "nonextensible"]:
+                    self.assertEqual(report["status"], "UNAVAILABLE")
+                    self.assertEqual(report["calls"], [])
+                elif mode == "own-descriptor":
+                    self.assertEqual(report["cleanup"], "RESTORED")
+
+    def test_original_read_observer_bounds_records_without_starting_or_suppressing_reads(self):
+        for mode, count in [("no-product-read", 0), ("overflow", 7)]:
+            with self.subTest(mode=mode):
+                value = self.original_read_probe(mode)
+                report = value["report"]["originalRead"]
+                self.assertEqual(value["nativeCalls"], count)
+                self.assertTrue(value["descriptorRestored"])
+                self.assertEqual(len(report["calls"]), min(count, 4))
+                self.assertEqual(report["overflow"], count > 4)
+                self.assertEqual(report["additionalReadsStarted"], 0)
+                self.assertFalse(report["fileContentRecorded"])
+                self.assertFalse(report["errorMessagesRecorded"])
+
+    def test_diagnostic_callback_write_failure_cannot_replace_native_outcome_or_reject_child_promise(self):
+        for mode in ["observer-write-error-resolve", "observer-write-error-reject"]:
+            with self.subTest(mode=mode):
+                value = self.original_read_probe(mode)
+                self.assertEqual(value["nativeCalls"], 1)
+                self.assertTrue(value["descriptorRestored"])
+                self.assertEqual(value["report"]["originalRead"]["calls"][0]["status"], "PENDING")
+
+
+class SafariNativeLogObservationTests(unittest.TestCase):
+    started, ended = 1795878000.25, 1795878010.5
+    owned_path = "/owned/SECRET_safari_FIXTURE/complete.png"
+
+    def event(self, message, process="com.apple.WebKit.Networking", stamp="2026-11-28 15:00:05.000000+0000"):
+        return {"timestamp": stamp, "processImagePath": "/System/SECRET_PROCESS_PATH/" + process,
+                "eventMessage": message, "privateField": "SECRET_CREDENTIALS"}
+
+    def observation(self, events):
+        data = b"\n".join(json.dumps(event).encode() for event in events)
+        with patch.object(log_observer.sys, "platform", "darwin"), \
+                patch.object(log_observer, "_bounded_stdout", return_value=data) as command:
+            report = log_observer.observe_upload_logs(self.owned_path, self.started, self.ended)
+        self.assertNotIn("SECRET_", json.dumps(report))
+        self.assertFalse(report["rawMessagesRecorded"])
+        self.assertFalse(report["pathsRecorded"])
+        self.assertFalse(report["credentialsRecorded"])
+        return report, command
+
+    def test_log_parser_classifies_only_supported_process_messages_and_exact_fixture_paths(self):
+        denial = "Sandbox: com.apple.WebKit.WebContent(123) deny(1) file-read-data "
+        events = [self.event(denial + self.owned_path, "sandboxd"),
+                  self.event("Sandbox: Safari(124) System Policy: deny(1) file-read-metadata " + self.owned_path, "kernel"),
+                  self.event("Could not create a sandbox extension for 'SECRET_TOKEN'", "Safari"),
+                  self.event("NetworkConnectionToWebProcess::registerInternalFileBlobURL replacementPath is not allowed"),
+                  self.event("registerInternalBlobURLOptionallyFileBacked: refusing to back a blob with a file path this process is not allowed, and srcURL is not registered"),
+                  self.event("Received an invalid message RegisterInternalFileBlobURL from WebContent process SECRET_PID"),
+                  self.event(denial + self.owned_path + ".backup", "sandboxd"),
+                  self.event("Sandbox: OtherApp(123) deny(1) file-read-data " + self.owned_path, "kernel"),
+                  self.event(denial + self.owned_path, "OtherApp"),
+                  self.event(denial + self.owned_path, "kernel", "2026-11-28 15:00:00.100000+0000"),
+                  self.event(denial + self.owned_path, "kernel", "2026-11-28 15:00:10.600000+0000")]
+        report, command = self.observation(events)
+        self.assertEqual(report["status"], "MATCHES")
+        self.assertEqual([item["classification"] for item in report["events"]], [
+            "SANDBOX_FILE_READ_DENIED", "SYSTEM_POLICY_FILE_READ_DENIED", "SANDBOX_EXTENSION_FAILURE", "WEBKIT_FILE_PATH_REJECTED",
+            "WEBKIT_FILE_BACKED_BLOB_REJECTED", "WEBKIT_FILE_BLOB_REGISTRATION_REJECTED"])
+        self.assertEqual([item["ownedFixtureMatch"] for item in report["events"]], [True, True, False, False, False, False])
+        self.assertTrue(all(set(item) == {"classification", "process", "timestamp", "ownedFixtureMatch"}
+                            for item in report["events"]))
+        args = command.call_args.args[0]
+        self.assertEqual(args[:6], ["/usr/bin/log", "show", "--style", "ndjson", "--info", "--debug"])
+        self.assertEqual(args[args.index("--start") + 1], "2026-11-28 15:00:00+0000")
+        self.assertEqual(args[args.index("--end") + 1], "2026-11-28 15:00:11+0000")
+        self.assertIn('CONTAINS[c] "registerInternalFileBlobURL"', args[-1])
+        self.assertNotIn("sudo", args)
+        self.assertFalse(report["eventsTruncated"])
+
+    def test_log_parser_bounds_event_records_and_rejects_malformed_or_oversize_data(self):
+        event = self.event("Could not create a sandbox extension for '<private>'", "Safari")
+        report, _ = self.observation([event] * 20)
+        self.assertEqual(len(report["events"]), 16)
+        self.assertTrue(report["eventsTruncated"])
+        for events, reason in [([event] * 129, "EVENT_COUNT_LIMIT"),
+                               ([self.event("SECRET_" + "x" * log_observer.MAX_EVENT_BYTES)], "EVENT_BYTE_LIMIT"),
+                               ([{"eventMessage": "SECRET_MISSING_SCHEMA"}], "UNSUPPORTED_EVENT_SCHEMA"),
+                               ([self.event("SECRET_MESSAGE", stamp="SECRET_TIMESTAMP")], "UNSUPPORTED_EVENT_SCHEMA"),
+                               ([[]], "UNSUPPORTED_EVENT_SCHEMA")]:
+            with self.subTest(reason=reason):
+                report, _ = self.observation(events)
+                self.assertEqual((report["status"], report["reason"], report["events"]), ("UNAVAILABLE", reason, []))
+        for data in [b"SECRET_NOT_JSON", b"\xff", b"[" * 2000]:
+            with self.assertRaisesRegex(log_observer.ObservationUnavailable, "UNSUPPORTED_EVENT_SCHEMA"):
+                log_observer._parse_events(data, [self.owned_path], self.started, self.ended)
+        report, _ = self.observation([])
+        self.assertEqual((report["status"], report["events"]), ("NO_MATCH", []))
+
+    def test_native_log_observer_reports_invalid_scope_host_access_and_failure_without_raw_text(self):
+        with patch.object(log_observer, "_bounded_stdout") as command:
+            for start, end in [(True, self.ended), (self.ended, self.started), (self.started, self.started + 61),
+                               (float("nan"), self.ended), (self.started, float("inf"))]:
+                self.assertEqual(log_observer.observe_upload_logs(self.owned_path, start, end)["reason"], "INVALID_INTERVAL")
+            with patch.object(log_observer.sys, "platform", "linux"):
+                self.assertEqual(log_observer.observe_upload_logs(self.owned_path, self.started, self.ended)["reason"], "UNSUPPORTED_HOST")
+            command.assert_not_called()
+        for failure, reason in [(log_observer.ObservationUnavailable("COMMAND_NOT_ACCESSIBLE"), "COMMAND_NOT_ACCESSIBLE"),
+                                (log_observer.ObservationUnavailable("SECRET_UNEXPECTED_REASON"), "OBSERVER_FAILED"),
+                                (RuntimeError("SECRET_LOG_OUTPUT_AND_PATH"), "OBSERVER_FAILED")]:
+            with patch.object(log_observer.sys, "platform", "darwin"), \
+                    patch.object(log_observer, "_bounded_stdout", side_effect=failure):
+                report = log_observer.observe_upload_logs(self.owned_path, self.started, self.ended)
+            self.assertEqual((report["status"], report["reason"], report["events"]), ("UNAVAILABLE", reason, []))
+            self.assertNotIn("SECRET_", json.dumps(report))
+
+    def test_log_subprocess_caps_both_pipes_and_time_and_reaps_its_child(self):
+        # These short Python children test the pipe/resource boundary. They do
+        # not invoke log, Safari, a server or any network operation.
+        real_popen = subprocess.Popen
+        children = []
+
+        def start(*args, **kwargs):
+            self.assertIs(kwargs["shell"], False)
+            self.assertEqual(kwargs["stdin"], subprocess.DEVNULL)
+            child = real_popen(*args, **kwargs)
+            children.append(child)
+            return child
+
+        scripts = [("import os; os.write(1, b'x' * 100000)", "COMMAND_BYTE_LIMIT"),
+                   ("import os; os.write(2, b'x' * 100000)", "COMMAND_BYTE_LIMIT"),
+                   ("import os; os.write(1, b'x' * 600); os.write(2, b'x' * 600)", "COMMAND_BYTE_LIMIT"),
+                   ("import time; time.sleep(10)", "COMMAND_TIME_LIMIT"),
+                   ("import sys; sys.stderr.write('SECRET_ACCESS_ERROR'); sys.exit(1)", "COMMAND_FAILED")]
+        with patch.object(log_observer.subprocess, "Popen", side_effect=start), \
+                patch.object(log_observer, "MAX_OUTPUT_BYTES", 1024), \
+                patch.object(log_observer, "COMMAND_SECONDS", 0.3):
+            for script, reason in scripts:
+                with self.subTest(reason=reason), self.assertRaisesRegex(log_observer.ObservationUnavailable, reason):
+                    log_observer._bounded_stdout([sys.executable, "-c", script])
+            self.assertEqual(log_observer._bounded_stdout([sys.executable, "-c",
+                "import sys; sys.stdout.write('{}'); sys.stderr.write('SECRET_STDERR')"]), b"{}")
+        self.assertTrue(all(child.poll() is not None and child.stdout.closed and child.stderr.closed for child in children))
+        with patch.object(log_observer.subprocess, "Popen", side_effect=PermissionError("SECRET_DENIED_PATH")):
+            with self.assertRaisesRegex(log_observer.ObservationUnavailable, "COMMAND_NOT_ACCESSIBLE"):
+                log_observer._bounded_stdout(["/usr/bin/log", "show"])
+
+    def test_failed_upload_log_observation_uses_original_interval_and_cannot_replace_outcome(self):
+        for succeeds, log_failure in [(False, False), (False, True), (True, False)]:
+            with self.subTest(succeeds=succeeds, log_failure=log_failure):
+                case = runner.SafariSpreadsheetBrowserTests("test_file_upload_source_links_and_unavailable_ocr")
+                case.input_evidence = []
+                element = Mock()
+                element.is_enabled.return_value = True
+                case.element = Mock(return_value=element)
+                case.click = Mock()
+                original = RuntimeError("Original native upload failure")
+                case.text_contains = Mock(side_effect=[None, None if succeeds else original])
+                case.api = Mock(return_value={"project": {"sources": [{"id": "owned-source"}]}})
+                case.page_state = Mock(return_value={"phase": "owned"})
+                order = []
+                case.driver = types.SimpleNamespace(execute_script=Mock(side_effect=[None, {"events": []}]),
+                    execute_async_script=Mock(side_effect=lambda *_args: order.append("later-read") or {}))
+
+                def observe(*_args):
+                    order.append("logs")
+                    if log_failure:
+                        raise RuntimeError("SECRET_DIAGNOSTIC_OUTPUT")
+                    return {"status": "NO_MATCH", "events": []}
+
+                with patch.object(product_harness, "observe_upload_logs", side_effect=observe) as logs, \
+                        patch.object(product_harness.time, "time", side_effect=[self.started, self.ended]):
+                    if succeeds:
+                        self.assertEqual(case.upload_source({"id": "owned-project"}), {"id": "owned-source"})
+                        logs.assert_not_called()
+                        self.assertEqual(order, [])
+                    else:
+                        with self.assertRaises(RuntimeError) as raised:
+                            case.upload_source({"id": "owned-project"})
+                        self.assertIs(raised.exception, original)
+                        logs.assert_called_once_with(product_harness.IMAGE, self.started, self.ended)
+                        self.assertEqual(order, ["logs", "later-read"])
+                        case.api.assert_not_called()
+                        result = case.input_evidence[0]["nativeLogObservation"]
+                        self.assertEqual(result["status"], "UNAVAILABLE" if log_failure else "NO_MATCH")
+                element.send_keys.assert_called_once_with(str(product_harness.IMAGE))
+                case.click.assert_called_once_with("#upload-source")
+                self.assertNotIn("SECRET_", json.dumps(case.input_evidence))
+
+
+class SafariSeparateFileProbeTests(unittest.TestCase):
+    def file_probe_scripts(self, mode, outcome="resolve"):
+        script = r"""
+            const vm = require('node:vm');
+            const spec = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+            (async () => {
+                const listeners = new Map(), output = [];
+                let calls = 0, receiverPreserved = true, timer, timerMs, cleared = 0, removed = false;
+                let nativeDisabled, settle;
+                const buffer = new ArrayBuffer(4);
+                const failure = {name:'NotReadableError',code:0};
+                for (const key of ['message','stack','cause']) Object.defineProperty(failure,key,{get(){throw Error('SECRET_ERROR_'+key)}});
+                const input = {disabled:false,files:[],
+                    addEventListener(type,callback){listeners.set(type,callback)},
+                    removeEventListener(type,callback){if(listeners.get(type)!==callback)throw Error('Wrong listener');listeners.delete(type)},
+                    remove(){removed=true}};
+                const file = {size:4,arrayBuffer(){
+                    calls++; receiverPreserved &&= this === file; nativeDisabled=input.disabled;
+                    if(spec.outcome==='throw')throw failure;
+                    if(spec.outcome==='reject')return Promise.reject(failure);
+                    if(spec.outcome==='timeout')return new Promise(resolve=>{settle=resolve});
+                    return Promise.resolve(buffer);
+                }};
+                const forbidden=()=>{throw Error('No injected File/Blob, conversion or fallback permitted')};
+                const window={}, context={window,location:{href:'about:blank'},ArrayBuffer,
+                    File:forbidden,Blob:forbidden,FileReader:forbidden,btoa:forbidden,
+                    document:{createElement(type){if(type!=='input')throw Error('Wrong element');return input},
+                        body:{appendChild(value){if(value!==input)throw Error('Input replaced')}}},
+                    setTimeout(callback,ms){timer=callback;timerMs=ms;return 1},clearTimeout(){cleared++},arguments:[]};
+                const run = script => vm.runInNewContext('(function(){'+script+'\n}).apply(null,arguments)',context,{timeout:1000});
+                const setup=run(spec.setup);
+                input.files=[file];
+                for(const type of ['input','change'])listeners.get(type)({type,isTrusted:true});
+                if(spec.outcome==='overflow')for(let i=0;i<12;i++)listeners.get('change')({type:'change',isTrusted:false});
+                context.arguments=[spec.mode,999999,value=>output.push(JSON.parse(JSON.stringify(value)))];
+                run(spec.read);
+                if(spec.outcome==='timeout'){timer();settle(buffer)}
+                await new Promise(resolve=>setImmediate(resolve));
+                context.arguments=[];
+                const cleanup=run(spec.cleanup);
+                process.stdout.write(JSON.stringify({setup,output,calls,receiverPreserved,nativeDisabled,timerMs,cleared,cleanup,
+                    removed,listenersRemaining:listeners.size,stateRemoved:!Object.hasOwn(window,'__panelreplyNativeFileProbe'),
+                    filePreserved:input.files[0]===file}));
+            })().catch(error=>{process.stderr.write(error.stack);process.exitCode=1});
+        """
+        result = subprocess.run(["node", "-e", script], input=json.dumps({"mode": mode, "outcome": outcome,
+            "setup": native_file_probe.PROBE_SETUP_SCRIPT, "read": native_file_probe.PROBE_READ_SCRIPT,
+            "cleanup": native_file_probe.PROBE_CLEANUP_SCRIPT}), text=True, capture_output=True, timeout=10, check=True)
+        self.assertNotIn("SECRET_", result.stdout)
+        value = json.loads(result.stdout)
+        self.assertEqual(value["setup"], {"status": "PREPARED", "disabled": False, "fileCount": 0})
+        self.assertEqual(value["calls"], 1)
+        self.assertTrue(value["receiverPreserved"])
+        self.assertTrue(value["filePreserved"])
+        self.assertEqual(value["timerMs"], 4000)
+        self.assertEqual(len(value["output"]), 1)
+        self.assertEqual(value["cleanup"], {"status": "REMOVED"})
+        self.assertTrue(value["removed"])
+        self.assertTrue(value["stateRemoved"])
+        self.assertEqual(value["listenersRemaining"], 0)
+        return value
+
+    def test_native_file_probe_scripts_keep_one_read_and_each_disabled_timing(self):
+        for mode, states in [("enabled", (False, False, False)), ("disabled-before-read", (True, True, True)),
+                             ("read-start-then-disable", (False, False, True))]:
+            with self.subTest(mode=mode):
+                value = self.file_probe_scripts(mode)
+                read = value["output"][0]["read"]
+                self.assertEqual(tuple(read[key] for key in ("disabledAtStart", "disabledImmediatelyAfterCall", "disabledAfterModeAction")), states)
+                self.assertEqual(value["nativeDisabled"], states[0])
+                self.assertEqual((read["status"], read["calls"], read["bytesRead"], read["matchesSelectedBytes"]), ("RESOLVED", 1, 4, True))
+                selection = value["output"][0]["selection"]
+                self.assertEqual((selection["trustedInputEvents"], selection["trustedChangeEvents"], selection["untrustedEvents"]), (1, 1, 0))
+
+    def test_native_file_probe_scripts_preserve_errors_bound_events_and_finish_once_after_timeout(self):
+        for outcome, status in [("reject", "REJECTED"), ("throw", "THREW"), ("timeout", "TIMED_OUT"), ("overflow", "RESOLVED")]:
+            with self.subTest(outcome=outcome):
+                value = self.file_probe_scripts("read-start-then-disable", outcome)
+                observation = value["output"][0]
+                self.assertEqual(observation["read"]["status"], status)
+                if outcome in ("reject", "throw"):
+                    self.assertEqual(observation["read"]["error"], {"name": "NotReadableError", "code": 0})
+                if outcome == "timeout":
+                    self.assertEqual(observation["read"]["timeout"], {"status": "READ_TIME_LIMIT", "milliseconds": 4000})
+                    self.assertIsNone(observation["read"]["bytesRead"])
+                if outcome == "overflow":
+                    selection = observation["selection"]
+                    self.assertEqual(selection["inputEvents"] + selection["changeEvents"], 8)
+                    self.assertEqual(selection["untrustedEvents"], 6)
+                    self.assertTrue(selection["eventOverflow"])
+
+    def test_separate_native_session_limits_selections_and_contains_setup_identity_cleanup_errors(self):
+        sample = self.file_probe_scripts("enabled")["output"][0]
+        TimeoutException = type("TimeoutException", (Exception,), {})
+        InvalidSessionIdException = type("InvalidSessionIdException", (Exception,), {})
+        fixture = {"status": "READ", "bytesRead": 4, "sha256": "a" * 64, "stableIdentityAndMetadata": True,
+                   "path": "/SECRET_FIXTURE_PATH", "pathBefore": {"inode": 1}, "pathAfter": {"inode": 1}}
+        for failure in [None, "start", "identity", "cleanup", "timeout", "session-lost"]:
+            with self.subTest(failure=failure):
+                elements = [Mock() for _ in native_file_probe.MODES]
+                driver = types.SimpleNamespace(get=Mock(), set_script_timeout=Mock(), set_page_load_timeout=Mock(),
+                    find_element=Mock(side_effect=elements),
+                    execute_script=Mock(side_effect=[{"status": "PREPARED", "disabled": False, "fileCount": 0}, {"status": "REMOVED"}] * 3),
+                    execute_async_script=Mock(return_value=sample))
+                if failure == "timeout":
+                    driver.execute_async_script.side_effect = TimeoutException("SECRET_TIMEOUT_MESSAGE")
+                if failure == "session-lost":
+                    driver.execute_async_script.side_effect = InvalidSessionIdException("SECRET_SESSION_MESSAGE")
+                native = types.SimpleNamespace(driver=driver,
+                    evidence={"state": "OBSERVED", "stable": True, "before": {"driver": {"path": "/SECRET_DRIVER_PATH"}},
+                              "after": {"driver": {"path": "/SECRET_DRIVER_PATH"}}, "session": {"browserName": "Safari", "cookie": "SECRET_COOKIE"}},
+                    start=Mock(side_effect=RuntimeError("SECRET_START_MESSAGE") if failure == "start" else None),
+                    finish_observation=Mock(side_effect=RuntimeError("SECRET_IDENTITY_MESSAGE") if failure == "identity" else None),
+                    close=Mock(side_effect=RuntimeError("SECRET_CLEANUP_MESSAGE") if failure == "cleanup" else None))
+                factory = Mock(return_value=native)
+                with patch.object(native_file_probe, "observe_fixture", return_value=fixture):
+                    report = native_file_probe.run_native_file_probe(factory, "/owned/SECRET_FIXTURE.png")
+                factory.assert_called_once_with()
+                native.start.assert_called_once_with()
+                native.finish_observation.assert_called_once_with()
+                native.close.assert_called_once_with()
+                self.assertEqual(report["productTestCredit"], 0)
+                self.assertEqual([mode["mode"] for mode in report["modes"]], list(native_file_probe.MODES))
+                self.assertNotIn("SECRET_", json.dumps(report))
+                expected_calls = 0 if failure == "start" else 1 if failure == "session-lost" else 3
+                self.assertEqual(driver.get.call_args_list, [unittest.mock.call("about:blank")] * expected_calls)
+                self.assertEqual(driver.execute_async_script.call_count, expected_calls)
+                for index, call in enumerate(driver.execute_async_script.call_args_list):
+                    self.assertEqual(call.args, (native_file_probe.PROBE_READ_SCRIPT, native_file_probe.MODES[index], 4000))
+                    elements[index].send_keys.assert_called_once_with("/owned/SECRET_FIXTURE.png")
+                if failure != "start":
+                    driver.set_script_timeout.assert_called_once_with(5)
+                    driver.set_page_load_timeout.assert_called_once_with(5)
+                if failure in ("start", "identity", "cleanup"):
+                    stage = "start" if failure == "start" else failure
+                    self.assertEqual(report["session"][stage]["status"], "UNAVAILABLE")
+                if failure == "session-lost":
+                    self.assertEqual([mode["setup"]["reason"] for mode in report["modes"][1:]], ["SESSION_UNAVAILABLE"] * 2)
+                if failure == "timeout":
+                    self.assertTrue(all(mode["read"]["timeout"]["status"] == "DRIVER_SCRIPT_LIMIT" for mode in report["modes"]))
+
+    def original_run_with_probe(self, probe_result=None, probe_error=None, failed_upload=True):
+        native = runner.NativeSafari()
+        native.evidence.update({"state": "OBSERVED", "stable": True, "session": {"browserVersion": "synthetic"},
+                                "sessionSha256": "d" * 64})
+        original_identity = copy.deepcopy(native.evidence)
+        original_results = []
+        for index, tests in enumerate(runner.collect().values()):
+            records = {}
+            for number, test in enumerate(tests):
+                failed = failed_upload and index == 1 and number < 2
+                records[test.id()] = {**runner.missing_record(test), "status": "ERROR" if failed else "PASS",
+                                     "inputEvidence": [{"kind": "source-upload", "status": "ATTEMPTED"}] if failed else []}
+            original_results.append(types.SimpleNamespace(records=records, infrastructure_errors=[]))
+        order, before = [], {}
+        source_calls = 0
+
+        def source():
+            nonlocal source_calls
+            source_calls += 1
+            order.append("source-before" if source_calls == 1 else "source-after")
+            return copy.deepcopy(SOURCE)
+
+        def run_suite(_suite):
+            index = len([item for item in order if item.startswith("suite-")])
+            order.append("suite-" + str(index))
+            return original_results[index]
+
+        with TemporaryDirectory() as directory:
+            output = Path(directory)
+
+            def probe(factory, filename):
+                self.assertEqual(order, ["source-before", "start", "suite-0", "suite-1", "identity", "close", "source-after"])
+                self.assertIs(factory, runner.NativeSafari)
+                self.assertEqual(filename, product_harness.IMAGE)
+                for name in runner.SUITES:
+                    before[name] = (output / (name + ".json")).read_bytes()
+                if probe_error:
+                    raise probe_error
+                return probe_result
+
+            with patch.object(runner, "NativeSafari", return_value=native), \
+                    patch.object(native, "start", side_effect=lambda: order.append("start")), \
+                    patch.object(native, "finish_observation", side_effect=lambda: order.append("identity")), \
+                    patch.object(native, "close", side_effect=lambda: order.append("close")), \
+                    patch.object(runner, "source_evidence", side_effect=source), \
+                    patch.object(runner, "command", return_value="v24.22.3"), \
+                    patch.object(runner.unittest.TextTestRunner, "run", side_effect=run_suite), \
+                    patch.object(runner, "run_native_file_probe", side_effect=probe) as diagnostic, \
+                    patch("sys.argv", ["runner", "--output-dir", directory]), contextlib.redirect_stdout(io.StringIO()):
+                exit_code = runner.main()
+            reports = {name: json.loads((output / (name + ".json")).read_text()) for name in runner.SUITES}
+            self.assertEqual(exit_code, 1 if failed_upload else 0)
+            self.assertEqual(diagnostic.call_count, int(failed_upload))
+            self.assertEqual(native.evidence, original_identity)
+            self.assertEqual(reports["callback-safari"]["status"], "PASS")
+            self.assertEqual(reports["callback-safari"]["totals"]["PASS"], 3)
+            self.assertEqual(reports["spreadsheet-manual-safari"]["totals"]["ERROR"], 2 if failed_upload else 0)
+            self.assertEqual(reports["callback-safari"]["infrastructureErrors"], [])
+            self.assertEqual(reports["spreadsheet-manual-safari"]["infrastructureErrors"], [])
+            if failed_upload:
+                self.assertEqual((output / "callback-safari.json").read_bytes(), before["callback-safari"])
+                original = json.loads(before["spreadsheet-manual-safari"])
+                augmented = dict(reports["spreadsheet-manual-safari"])
+                augmented.pop("uncountedDiagnostics")
+                self.assertEqual(augmented, original)
+            self.assertEqual(sorted(item.name for item in output.iterdir()), ["callback-safari.json", "spreadsheet-manual-safari.json"])
+            return reports["spreadsheet-manual-safari"]["uncountedDiagnostics"]["nativeFileReadProbe"]
+
+    def test_separate_probe_and_its_errors_cannot_change_finalized_cases_provenance_or_exit(self):
+        for result in [{"status": "OBSERVED", "productTestCredit": 3, "modes": [{"read": {"status": "RESOLVED"}}] * 3},
+                       {"status": "PARTIAL", "session": {"cleanup": {"status": "ERROR"}}}]:
+            with self.subTest(status=result["status"]):
+                record = self.original_run_with_probe(probe_result=result)
+                self.assertEqual(record["status"], result["status"])
+                self.assertEqual(record["productTestCredit"], 0)
+                self.assertFalse(record["countedAsProductEvidence"])
+        record = self.original_run_with_probe(probe_error=RuntimeError("SECRET_NATIVE_SESSION_ERROR"))
+        self.assertEqual((record["status"], record["reason"]), ("UNAVAILABLE", "DIAGNOSTIC_FAILED"))
+        self.assertNotIn("SECRET_", json.dumps(record))
+        record = self.original_run_with_probe(failed_upload=False)
+        self.assertEqual((record["status"], record["reason"]), ("NOT_ATTEMPTED", "NO_FAILED_UPLOAD"))
+
+    def test_uncounted_probe_atomic_append_failure_preserves_original_artifact(self):
+        report = {"tests": [{"status": "ERROR", "inputEvidence": [{"kind": "source-upload", "status": "ATTEMPTED"}]}],
+                  "status": "FAIL", "infrastructureErrors": []}
+        native = types.SimpleNamespace(evidence={"state": "OBSERVED", "stable": True})
+        with TemporaryDirectory() as directory:
+            output = Path(directory)
+            filename = output / "spreadsheet-manual-safari.json"
+            original = json.dumps(report).encode()
+            filename.write_bytes(original)
+            captured = io.StringIO()
+            with patch.object(runner, "run_native_file_probe", return_value={"status": "OBSERVED"}), \
+                    patch.object(runner.os, "replace", side_effect=PermissionError("SECRET_OUTPUT_PATH")), \
+                    contextlib.redirect_stdout(captured):
+                runner.attach_uncounted_file_probe(output, {"spreadsheet-manual-safari": report}, native, False, [])
+            self.assertEqual(filename.read_bytes(), original)
+            self.assertEqual([item.name for item in output.iterdir()], [filename.name])
+            self.assertIn("ARTIFACT_APPEND_FAILED", captured.getvalue())
+            self.assertNotIn("SECRET_", captured.getvalue())
+            self.assertNotIn("uncountedDiagnostics", report)
+
+    def test_evidence_loader_does_not_count_file_probe_metadata_as_product_cases(self):
+        script = r"""
+            const fs = require('node:fs'), assert = require('node:assert/strict');
+            const {validateReport} = require('./scripts/aggregate-test-evidence.cjs');
+            const report = JSON.parse(fs.readFileSync('docs/evidence/run93-spreadsheet-manual-safari.json', 'utf8'));
+            const before = validateReport(report, 'existing native report');
+            const augmented = {...report, uncountedDiagnostics: {nativeFileReadProbe: {
+                format: 'panelreply-native-file-probe-v1', status: 'OBSERVED', productTestCredit: 0,
+                modes: ['enabled', 'disabled-before-read', 'read-start-then-disable'].map(mode => ({mode, read: {status: 'RESOLVED'}}))}}};
+            const after = validateReport(augmented, 'existing native report with uncounted diagnostic');
+            assert.deepEqual(after.tests, before.tests);
+            assert.equal(after.complete, before.complete);
+            assert.equal(after.reportedSuccess, before.reportedSuccess);
+            process.stdout.write(JSON.stringify({before: before.tests.length, after: after.tests.length}));
+        """
+        result = subprocess.run(["node", "-e", script], cwd=runner.ROOT, text=True, capture_output=True, timeout=10, check=True)
+        self.assertEqual(json.loads(result.stdout), {"before": 3, "after": 3})
 
 
 if __name__ == "__main__":

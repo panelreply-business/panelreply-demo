@@ -1,0 +1,49 @@
+{
+  "scope": "Test-harness-only observations for unresolved installed Safari upload failures. No product repair or native pass claimed.",
+  "baselinePublishedCommit": "5de9c53ba401633e817bbfb4b67262dc0b9554e7",
+  "implementationCommits": [
+    "017a9fa2365e4af2b6d93ad50500f9048ed89f94",
+    "c53601af530204b1c32c95b646cc1b6be1297662",
+    "d5bd8fec88e29a63f261e4cd7bcbff98b4d30cde"
+  ],
+  "files": {
+    "tests/safari_product_browser_test.py": "0b99e73dcc0f3db2bdf2a42e440f589ff96e79d94d3a3f9fe39b35fe5d04333c",
+    "tests/safari_runner_test.py": "a964b4867cb54736589c06218e5e1285cacfc2091a8a5bc14858fa0a8278e735",
+    "tests/safari_log_observer.py": "3dcb0afc27a1c0d3e6e0d1c508733b8c31a52f1b9c2bbd6531fcc837d6e5d2a8",
+    "tests/release_safari_runner.py": "21719ea8311cee3eb31fd97a22b9222670d0b5d0ddcac7c2b2d8bc405307377f",
+    "tests/safari_native_file_probe.py": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc"
+  },
+  "verification": {
+    "affectedHarnessSuite": {
+      "command": "python -m unittest discover -s tests -p safari_runner_test.py -v",
+      "passed": 40,
+      "failed": 0,
+      "durationSeconds": 2.921,
+      "source": "Independent worktree final harness run, exact file bytes verified against this candidate"
+    },
+    "pythonCompilation": "PASS",
+    "gitDiffWhitespace": "PASS",
+    "rootSourceReview": "PASS",
+    "independentReview": "PASS",
+    "nativeSafariExecution": "PENDING_CI",
+    "productCredit": 0
+  },
+  "observations": [
+    "Observe the original native-selected File.arrayBuffer call while preserving its receiver, arguments, returned promise, value/error and existing product actions. Record at most four call outcomes with byte count or allowlisted error name/code.",
+    "After an original synthetic upload fails, read existing native logs only for its exact selection-to-failure interval. Bound subprocess/output/events; emit only allowlisted classifications, timestamp, process and owned-fixture match, never raw logs/messages/paths/credentials. No-match and unavailable remain inconclusive.",
+    "After both original product reports, native/source observations and cleanup finish, use a separate native Safari session with three fresh native selections of the same existing fixture. Read once in enabled, disabled-before-read and read-start-then-disable modes. Attach only uncounted metadata through atomic replacement."
+  ],
+  "preserved": [
+    "Original six product methods and assertions",
+    "Original callback report bytes and spreadsheet report fields except uncounted metadata",
+    "Original outcome counts, infrastructure errors, source/native provenance and runner exit status",
+    "Original file selection and upload path",
+    "No injected File/Blob, fallback read, API upload, permission change, notification change or test credit"
+  ],
+  "limitations": [
+    "Local harness checks validate observation isolation, not installed Safari behavior.",
+    "The about:blank session differs from the product origin, layout, input position and session. All modes passing cannot establish product success or isolate input disabling.",
+    "A log record without an owned-fixture match cannot establish cause. No matching native log is not proof that authorization succeeded.",
+    "Run 106 remains the last completed product ledger until changed-source CI completes."
+  ]
+}

@@ -4,18 +4,22 @@ No Playwright browser is started. One ordinary-user /usr/bin/safaridriver
 session runs both fixed products sequentially. This runner never enables
 automation, changes preferences, starts a simulator or retries an unavailable
 driver. A failed preflight writes every planned method as NOT_RUN.
+After failed fixture uploads, a separate uncredited session may follow the
+finalized product reports to observe native file reads on about:blank.
 """
 
 import argparse
 import hashlib
 import importlib.metadata
 import json
+import os
 from pathlib import Path
 import platform
 import plistlib
 import re
 import subprocess
 import sys
+from tempfile import NamedTemporaryFile
 import time
 import traceback
 import unittest
@@ -23,7 +27,8 @@ import unittest
 # Reuse only the source-manifest and unittest outcome accounting. Its
 # Playwright browser factory and suite loader are never invoked here.
 from release_platform_runner import EvidenceResult, source_evidence, command
-from safari_product_browser_test import SafariCallbackBrowserTests, SafariSpreadsheetBrowserTests
+from safari_product_browser_test import IMAGE, SafariCallbackBrowserTests, SafariSpreadsheetBrowserTests
+from safari_native_file_probe import run_native_file_probe
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -251,6 +256,50 @@ def missing_record(test):
             "diagnosticEvidence": []}
 
 
+def attach_uncounted_file_probe(output, reports, native, source_changed, infrastructure):
+    """Runs after the original session, observations and both artifacts finish.
+
+    The new session cannot enter a product result, alter the original native
+    identity, append an infrastructure error, or decide the runner exit code.
+    """
+    spreadsheet = reports["spreadsheet-manual-safari"]
+    failed_upload = any(item.get("status") in {"FAIL", "ERROR"}
+                        and any(observation.get("kind") == "source-upload" and observation.get("status") == "ATTEMPTED"
+                                for observation in item.get("inputEvidence", []))
+                        for item in spreadsheet["tests"])
+    reason = "ORIGINAL_INFRASTRUCTURE_ERROR" if infrastructure else "ORIGINAL_SOURCE_CHANGED" if source_changed \
+        else "ORIGINAL_NATIVE_IDENTITY_UNAVAILABLE" if native.evidence.get("state") != "OBSERVED" or native.evidence.get("stable") is not True \
+        else "NO_FAILED_UPLOAD" if not failed_upload else None
+    if reason:
+        diagnostic = {"format": "panelreply-native-file-probe-v1", "status": "NOT_ATTEMPTED", "reason": reason}
+    else:
+        try:
+            diagnostic = run_native_file_probe(NativeSafari, IMAGE)
+            if not isinstance(diagnostic, dict) or len(json.dumps(diagnostic, allow_nan=False).encode("utf-8")) > 64 * 1024:
+                raise ValueError()
+        except Exception:
+            diagnostic = {"format": "panelreply-native-file-probe-v1", "status": "UNAVAILABLE", "reason": "DIAGNOSTIC_FAILED"}
+    diagnostic = {**diagnostic, "productTestCredit": 0, "countedAsProductEvidence": False}
+    # Only this separate metadata field differs from the already-written
+    # spreadsheet report. A failed atomic append leaves that report intact.
+    augmented = {**spreadsheet, "uncountedDiagnostics": {"nativeFileReadProbe": diagnostic}}
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=output,
+                                prefix="native-file-probe-", suffix=".tmp", delete=False) as target:
+            temporary = Path(target.name)
+            target.write(json.dumps(augmented, indent=2, allow_nan=False) + "\n")
+        os.replace(temporary, output / "spreadsheet-manual-safari.json")
+    except Exception:
+        print("PANELREPLY_SAFARI_DIAGNOSTIC_RESULT=" + json.dumps({"status": "UNAVAILABLE", "reason": "ARTIFACT_APPEND_FAILED", "productTestCredit": 0}))
+    finally:
+        if temporary is not None:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True)
@@ -294,6 +343,7 @@ def main():
     except importlib.metadata.PackageNotFoundError:
         client_version = None
     all_pass = True
+    reports = {}
     for name, tests in suites.items():
         result = results.get(name)
         records = [result.records.get(test.id(), missing_record(test)) if result else missing_record(test) for test in tests]
@@ -325,9 +375,16 @@ def main():
         }
         filename = output / (name + ".json")
         filename.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        reports[name] = report
         print("PANELREPLY_SAFARI_RESULT=" + json.dumps({"output": str(filename), "status": report["status"],
                                                        "suite": name, "totals": totals}))
         all_pass = all_pass and passed
+    try:
+        attach_uncounted_file_probe(output, reports, native, source_changed, infrastructure)
+    except Exception:
+        # No diagnostic exception, including output failure, can change any
+        # finalized product artifact or the exit decision computed above.
+        print("PANELREPLY_SAFARI_DIAGNOSTIC_RESULT=" + json.dumps({"status": "UNAVAILABLE", "reason": "DIAGNOSTIC_FAILED", "productTestCredit": 0}))
     return 0 if all_pass else 1
 
 
