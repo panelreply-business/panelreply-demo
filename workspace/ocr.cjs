@@ -267,6 +267,7 @@ const BINARY = '/usr/bin/tesseract';
 const ISOLATION_BINARY = '/usr/bin/bwrap';
 const NORMALIZER_BINARY = '/usr/bin/python3';
 const NORMALIZER_SCRIPT = path.join(__dirname, 'ocr-preprocess.py');
+const SUPERVISOR_SCRIPT = path.join(__dirname, 'ocr-supervisor.py');
 const NORMALIZER_METHOD = 'median3-deskew-small-text-v3';
 const PROCESS_BINARY = '/usr/bin/prlimit';
 const PROCESS_PREFIX = Object.freeze([
@@ -320,7 +321,7 @@ function createOcrService({ spawnProcess = spawn, recognitionTimeoutMs = LIMITS.
   // Injection exists for isolated process-failure tests, not HTTP callers or application settings.
   if (typeof spawnProcess !== 'function' || typeof now !== 'function' || !Number.isInteger(recognitionTimeoutMs) || recognitionTimeoutMs < 1 || recognitionTimeoutMs > LIMITS.recognitionTimeoutMs || !Number.isInteger(statusTimeoutMs) || statusTimeoutMs < 1 || statusTimeoutMs > LIMITS.statusTimeoutMs || !['resource-limits', 'required'].includes(isolation)) throw new TypeError('Invalid local OCR service options.');
   let activeRecognition = false, processingImage = false, statusCache = null, statusPromise = null;
-  let closed = false, shutdownPromise = null, orientationAvailable = false;
+  let closed = false, shutdownPromise = null, orientationAvailable = false, supervisionFailed = false;
   const lifetime = new AbortController();
   const pendingProcesses = new Set();
 
@@ -342,7 +343,8 @@ function createOcrService({ spawnProcess = spawn, recognitionTimeoutMs = LIMITS.
     const settled = new Promise(resolve => { markSettled = resolve; });
     pendingProcesses.add(settled);
     return new Promise((resolve, reject) => {
-      let child, timer, filter, outputBytes = 0, terminalError = null, finished = false;
+      const supervised = isolation === 'required' && !isolationVersionProbe;
+      let child, timer, filter, outputBytes = 0, terminalError = null, finished = false, failedSupervision = false;
       const chunks = [];
       const finish = (error, output) => {
         if (finished) return;
@@ -357,12 +359,13 @@ function createOcrService({ spawnProcess = spawn, recognitionTimeoutMs = LIMITS.
         if (finished || terminalError) return;
         terminalError = new OcrError(code);
         clearTimeout(timer);
-        // Kill the direct, shell-free child and await close before releasing the single OCR slot.
-        child.kill('SIGKILL');
+        // The required-mode supervisor must survive long enough to reap its
+        // killed Bubblewrap tree. Direct engine/version probes need no reaper.
+        child.kill(supervised ? 'SIGTERM' : 'SIGKILL');
       };
       const cancel = () => stop('OCR_CANCELLED');
       try {
-        // prlimit execs the fixed engine in the same process. Missing limits or
+        // prlimit execs the fixed supervisor/engine. Missing limits or
         // an unsupported host fail closed, never fall back to unbounded OCR.
         const executable = normalizer ? NORMALIZER_BINARY : BINARY;
         const fixedArgs = normalizer ? ['-I', '-B', NORMALIZER_SCRIPT, ...args] : args;
@@ -371,7 +374,10 @@ function createOcrService({ spawnProcess = spawn, recognitionTimeoutMs = LIMITS.
         const command = isolationVersionProbe ? { binary: ISOLATION_BINARY, args: ['--version'] }
           : isolation === 'required' ? restrictedInvocation(executable, fixedArgs) : { binary: executable, args: fixedArgs };
         filter = command.seccomp;
-        child = spawnProcess(PROCESS_BINARY, [...PROCESS_PREFIX, command.binary, ...command.args], { shell: false, cwd: '/', env: { ...CHILD_ENV }, stdio: filter ? ['pipe', 'pipe', 'pipe', 'pipe'] : ['pipe', 'pipe', 'pipe'], windowsHide: true });
+        const invocation = supervised
+          ? [NORMALIZER_BINARY, '-I', '-S', '-B', SUPERVISOR_SCRIPT, String(process.pid), command.binary, ...command.args]
+          : [command.binary, ...command.args];
+        child = spawnProcess(PROCESS_BINARY, [...PROCESS_PREFIX, ...invocation], { shell: false, cwd: '/', env: { ...CHILD_ENV }, stdio: filter ? ['pipe', 'pipe', 'pipe', 'pipe'] : ['pipe', 'pipe', 'pipe'], windowsHide: true });
       } catch (error) {
         finish(new OcrError(error?.code === 'ENOENT' ? 'OCR_UNAVAILABLE' : 'OCR_FAILED'));
         return;
@@ -379,9 +385,26 @@ function createOcrService({ spawnProcess = spawn, recognitionTimeoutMs = LIMITS.
       child.on('error', error => {
         const safeError = new OcrError(error?.code === 'ENOENT' ? 'OCR_UNAVAILABLE' : 'OCR_FAILED');
         if (!child.pid) finish(safeError);
-        else { terminalError ||= safeError; child.kill('SIGKILL'); }
+        else { terminalError ||= safeError; child.kill(supervised ? 'SIGTERM' : 'SIGKILL'); }
       });
-      child.once('close', code => {
+      const supervisionExit = (code, exitSignal) => {
+        if (supervised && (code === 125 || exitSignal) && !failedSupervision) {
+          // An interrupted/failed reaper cannot establish process cleanup.
+          // Keep this service unavailable instead of accepting another image.
+          failedSupervision = true;
+          closed = true;
+          supervisionFailed = true;
+          terminalError = new OcrError('OCR_FAILED');
+          lifetime.abort();
+          // A remaining descendant could still hold a pipe. Closing only our
+          // stdio ends prevents its descriptor from holding shutdown forever.
+          // This remains a failure, never evidence that the descendant is gone.
+          for (const stream of child.stdio || []) stream?.destroy();
+        }
+      };
+      child.once('exit', supervisionExit);
+      child.once('close', (code, exitSignal) => {
+        supervisionExit(code, exitSignal);
         if (terminalError) return finish(terminalError);
         if (code !== 0) return finish(new OcrError('OCR_FAILED'));
         try {
@@ -444,7 +467,7 @@ function createOcrService({ spawnProcess = spawn, recognitionTimeoutMs = LIMITS.
           normalizer = JSON.parse(await runProcess(['--probe'], { normalizer: true, timeoutMs: statusTimeoutMs, maxOutputBytes: 1024 }));
           if (normalizer.method !== NORMALIZER_METHOD || !/^\d+\.\d+\.\d+$/.test(normalizer.pillowVersion)) throw new Error('normalizer unavailable');
         } catch (error) {
-          if (error[ISOLATION_PATH_REASON]) throw error;
+          if (error[ISOLATION_PATH_REASON] || supervisionFailed) throw error;
           return { available: false, engine: 'tesseract', version, language: 'eng', reason: 'normalizer_unavailable' };
         }
         const pathError = requiredPathError();
@@ -452,7 +475,7 @@ function createOcrService({ spawnProcess = spawn, recognitionTimeoutMs = LIMITS.
         return { available: true, engine: 'tesseract', version, language: 'eng', normalizer: { method: NORMALIZER_METHOD, pillowVersion: normalizer.pillowVersion }, orientationAvailable,
           ...(isolation === 'required' ? { isolation: 'bubblewrap-seccomp' } : {}) };
       } catch (error) {
-        return { available: false, engine: 'tesseract', version, language: 'eng', reason: error[ISOLATION_PATH_REASON] || (isolation === 'required' ? 'isolation_unavailable' : error.code === 'OCR_UNAVAILABLE' ? 'engine_unavailable' : 'engine_check_failed') };
+        return { available: false, engine: 'tesseract', version, language: 'eng', reason: error[ISOLATION_PATH_REASON] || (supervisionFailed ? 'isolation_supervisor_unavailable' : isolation === 'required' ? 'isolation_unavailable' : error.code === 'OCR_UNAVAILABLE' ? 'engine_unavailable' : 'engine_check_failed') };
       }
     })();
     try {

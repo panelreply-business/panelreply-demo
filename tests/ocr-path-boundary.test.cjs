@@ -27,7 +27,7 @@ function transport(beforeReply = () => {}) {
     child.stderr = new PassThrough();
     const stage = args.at(-2) === '/usr/bin/bwrap' && args.at(-1) === '--version' ? 'dependency'
       : args.at(-1) === '--version' ? 'engine' : args.at(-1) === '--list-langs' ? 'languages'
-      : args.at(-1) === '--probe' ? 'normalizer_probe' : args.includes('/usr/bin/python3') ? 'normalize' : 'recognize';
+      : args.at(-1) === '--probe' ? 'normalizer_probe' : args.lastIndexOf('/usr/bin/python3') > args.indexOf('/usr/bin/bwrap') ? 'normalize' : 'recognize';
     const call = { binary, args, options, stage, input: [], closed: false };
     child.stdin = new Writable({ write(bytes, encoding, callback) { call.input.push(Buffer.from(bytes)); callback(); } });
     child.stdio = [child.stdin, child.stdout, child.stderr];
@@ -151,6 +151,18 @@ test('required OCR rejects a redirected or nonregular normalizer bind before any
   fs.writeFileSync(external, 'synthetic code, never executed');
   for (const target of [external, root, path.join(root, 'missing.py')]) {
     const redirected = t.mock.method(fs.realpathSync, 'native', (input, ...args) => input === SCRIPT ? target : realpath(input, ...args));
+    const { instance, calls } = service(t, root);
+    await refused(instance, calls, 'isolation_path_context_unavailable');
+    redirected.mock.restore();
+  }
+});
+
+test('required OCR rejects a redirected or missing supervisor before any worker starts', async t => {
+  const root = directory(t), external = path.join(root, 'redirected.py'), realpath = fs.realpathSync.native;
+  fs.writeFileSync(external, 'raise RuntimeError()\n');
+  const supervisor = path.join(REPOSITORY, 'workspace/ocr-supervisor.py');
+  for (const target of [external, path.join(root, 'missing.py')]) {
+    const redirected = t.mock.method(fs.realpathSync, 'native', (input, ...args) => input === supervisor ? target : realpath(input, ...args));
     const { instance, calls } = service(t, root);
     await refused(instance, calls, 'isolation_path_context_unavailable');
     redirected.mock.restore();

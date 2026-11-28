@@ -16,14 +16,14 @@ function fixedStage(args) {
 }
 
 function classify(records, reason) {
-  if (['isolation_dependency_unsupported', 'isolation_dependency_unavailable', 'isolation_path_overlap', 'isolation_path_context_unavailable'].includes(reason)) return { kind: reason, confirmedExternalBlocker: false, status: 'FAIL' };
+  if (['isolation_dependency_unsupported', 'isolation_dependency_unavailable', 'isolation_path_overlap', 'isolation_path_context_unavailable', 'isolation_supervisor_unavailable'].includes(reason)) return { kind: reason, confirmedExternalBlocker: false, status: 'FAIL' };
   const failed = records.find(row => row.spawnErrorCode || row.signal || row.exitCode !== 0);
   if (!failed) return { kind: 'readiness_contract_unconfirmed', confirmedExternalBlocker: false, status: 'BLOCKED' };
   const stderr = failed.stderr;
   if (/bwrap: (?:Creating new namespace failed: Operation not permitted|No permissions? to create (?:a )?new namespace|loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted)/i.test(stderr)) {
     return { kind: 'host_namespace_denied', confirmedExternalBlocker: true, status: 'BLOCKED' };
   }
-  if (['ENOENT', 'EACCES', 'ENOEXEC'].includes(failed.spawnErrorCode)) return { kind: 'launch_prerequisite_error', confirmedExternalBlocker: false, status: 'FAIL' };
+  if (['ENOENT', 'EACCES', 'ENOEXEC'].includes(failed.spawnErrorCode) || /prlimit:.*(?:failed to execute|cannot execute)/i.test(stderr)) return { kind: 'launch_prerequisite_error', confirmedExternalBlocker: false, status: 'FAIL' };
   if (/bwrap:.*(?:Unknown option|Invalid option|Invalid argument|seccomp.*(?:invalid|failed)|execvp.*(?:No such file|Permission denied))|error while loading shared libraries/i.test(stderr)) {
     return { kind: 'worker_configuration_error', confirmedExternalBlocker: false, status: 'FAIL' };
   }

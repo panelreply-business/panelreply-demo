@@ -40,8 +40,8 @@ WEBKIT_PROCESSES = frozenset(("Safari", "safaridriver", "com.apple.WebKit.WebCon
                              "com.apple.WebKit.Networking", "com.apple.WebKit.GPU"))
 SANDBOX_PROCESSES = frozenset(("sandboxd", "kernel"))
 TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:[+-]\d{2}:?\d{2}|Z)\Z")
-SANDBOX_DENIAL = re.compile(r"\bSandbox:\s+(?:Safari|com\.apple\.WebKit\.(?:WebContent|Networking|GPU))"
-                            r"\(\d{1,10}\)\s+(?P<system_policy>System Policy:\s+)?deny\(\d{1,8}\)\s+file-read-(?:data|metadata)\b")
+SANDBOX_DENIAL = re.compile(r"\bSandbox:\s+(?P<denied_process>Safari|com\.apple\.WebKit\.(?:WebContent|Networking|GPU))"
+                            r"\(\d{1,10}\)\s+(?P<system_policy>System Policy:\s+)?deny\(\d{1,8}\)\s+(?P<operation>file-read-(?:data|metadata))\b")
 UNAVAILABLE_REASONS = frozenset(("COMMAND_TIME_LIMIT", "COMMAND_BYTE_LIMIT", "COMMAND_FAILED",
     "COMMAND_NOT_ACCESSIBLE", "COMMAND_IO_ERROR", "EVENT_COUNT_LIMIT", "EVENT_BYTE_LIMIT",
     "UNSUPPORTED_EVENT_SCHEMA", "INVALID_INTERVAL", "UNSUPPORTED_HOST", "INVALID_FIXTURE_PATH"))
@@ -253,8 +253,12 @@ def _parse_events(data, paths, started, ended, state=None, capture_complete=True
         if len(records) >= MAX_RECORDED_EVENTS:
             state["eventsTruncated"] = True
             continue
-        records.append({"classification": category, "process": process,
-                        "timestamp": instant.isoformat(timespec="microseconds"), "ownedFixtureMatch": owned})
+        record = {"classification": category, "process": process,
+                  "timestamp": instant.isoformat(timespec="microseconds"), "ownedFixtureMatch": owned}
+        if category in {"SANDBOX_FILE_READ_DENIED", "SYSTEM_POLICY_FILE_READ_DENIED"}:
+            denial = SANDBOX_DENIAL.search(message)
+            record.update({"deniedProcess": denial["denied_process"], "operation": denial["operation"]})
+        records.append(record)
     if schema["incomplete"]:
         raise ObservationUnavailable("UNSUPPORTED_EVENT_SCHEMA")
     return records, state["eventsTruncated"]

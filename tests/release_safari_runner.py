@@ -29,6 +29,7 @@ import unittest
 from release_platform_runner import EvidenceResult, source_evidence, command
 from safari_product_browser_test import IMAGE, SafariCallbackBrowserTests, SafariSpreadsheetBrowserTests
 from safari_native_file_probe import run_native_file_probe
+from safari_strict_file_probe import run_strict_file_probe
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -75,11 +76,18 @@ def session_identity_matches(session, installation, session_id):
             ("safari:platformVersion", "osVersion"), ("safari:platformBuildVersion", "osBuild")))
 
 
-def desktop_request_matches(requested, version):
+def desktop_request_matches(requested, version, strict_file_interactability=None):
     # macOS rejects safari:useSimulator even when false. platformName='mac'
     # selects the desktop host without sending any iOS-only capabilities.
-    return requested == {"browserName": "safari", "platformName": "mac",
-                         "pageLoadStrategy": "normal", "browserVersion": version}
+    expected = {"browserName": "safari", "platformName": "mac",
+                "pageLoadStrategy": "normal", "browserVersion": version}
+    if strict_file_interactability is not None:
+        if type(strict_file_interactability) is not bool:
+            return False
+        expected["strictFileInteractability"] = strict_file_interactability
+        if type(requested.get("strictFileInteractability")) is not bool:
+            return False
+    return requested == expected
 
 
 def sha256_file(filename):
@@ -120,7 +128,10 @@ def installation_evidence():
 
 
 class NativeSafari:
-    def __init__(self):
+    def __init__(self, *, strict_file_interactability=None):
+        if strict_file_interactability is not None and type(strict_file_interactability) is not bool:
+            raise ValueError("Strict file interactability must be an explicit boolean")
+        self.strict_file_interactability = strict_file_interactability
         self.driver = None
         self.service = None
         self.evidence = {"format": "apple-safaridriver-v1", "state": "UNAVAILABLE",
@@ -145,9 +156,11 @@ class NativeSafari:
         options = webdriver.SafariOptions()
         # Preserve the pinned Selenium native default browserName='safari'.
         options.set_capability("browserVersion", self.evidence["before"]["browser"]["version"])
+        if self.strict_file_interactability is not None:
+            options.set_capability("strictFileInteractability", self.strict_file_interactability)
         self.evidence["requestedCapabilities"] = dict(options.to_capabilities())
         if not desktop_request_matches(self.evidence["requestedCapabilities"],
-                                       self.evidence["before"]["browser"]["version"]):
+                                       self.evidence["before"]["browser"]["version"], self.strict_file_interactability):
             raise RuntimeError("The pinned client's native desktop capabilities changed")
         self.service = Service(executable_path=str(DRIVER), enable_logging=False,
                                log_output=subprocess.DEVNULL)
@@ -279,10 +292,33 @@ def attach_uncounted_file_probe(output, reports, native, source_changed, infrast
                 raise ValueError()
         except Exception:
             diagnostic = {"format": "panelreply-native-file-probe-v1", "status": "UNAVAILABLE", "reason": "DIAGNOSTIC_FAILED"}
+    return append_uncounted_diagnostic(output, spreadsheet, "nativeFileReadProbe", diagnostic)
+
+
+def attach_uncounted_strict_file_probe(output, spreadsheet):
+    """The first diagnostic artifact and its own session cleanup precede this pair."""
+    previous = spreadsheet.get("uncountedDiagnostics", {}).get("nativeFileReadProbe", {})
+    identity = previous.get("nativeIdentity")
+    reason = "PRECEDING_PROBE_NOT_ATTEMPTED" if previous.get("status") == "NOT_ATTEMPTED" \
+        else "PRECEDING_SESSION_CLEANUP_UNCONFIRMED" if previous.get("session", {}).get("cleanup", {}).get("status") != "CLOSED" \
+        else "PRECEDING_NATIVE_IDENTITY_UNAVAILABLE" if not isinstance(identity, dict) or identity.get("stable") is not True else None
+    if reason:
+        diagnostic = {"format": "panelreply-native-strict-file-probe-v1", "status": "NOT_ATTEMPTED", "reason": reason}
+    else:
+        try:
+            diagnostic = run_strict_file_probe(NativeSafari, IMAGE)
+            if not isinstance(diagnostic, dict) or len(json.dumps(diagnostic, allow_nan=False).encode("utf-8")) > 64 * 1024:
+                raise ValueError()
+        except Exception:
+            diagnostic = {"format": "panelreply-native-strict-file-probe-v1", "status": "INCONCLUSIVE", "reason": "DIAGNOSTIC_FAILED"}
+    return append_uncounted_diagnostic(output, spreadsheet, "nativeStrictFileComparison", diagnostic)
+
+
+def append_uncounted_diagnostic(output, spreadsheet, name, diagnostic):
     diagnostic = {**diagnostic, "productTestCredit": 0, "countedAsProductEvidence": False}
     # Only this separate metadata field differs from the already-written
     # spreadsheet report. A failed atomic append leaves that report intact.
-    augmented = {**spreadsheet, "uncountedDiagnostics": {"nativeFileReadProbe": diagnostic}}
+    augmented = {**spreadsheet, "uncountedDiagnostics": {**spreadsheet.get("uncountedDiagnostics", {}), name: diagnostic}}
     temporary = None
     try:
         with NamedTemporaryFile(mode="w", encoding="utf-8", dir=output,
@@ -290,6 +326,7 @@ def attach_uncounted_file_probe(output, reports, native, source_changed, infrast
             temporary = Path(target.name)
             target.write(json.dumps(augmented, indent=2, allow_nan=False) + "\n")
         os.replace(temporary, output / "spreadsheet-manual-safari.json")
+        return augmented
     except Exception:
         print("PANELREPLY_SAFARI_DIAGNOSTIC_RESULT=" + json.dumps({"status": "UNAVAILABLE", "reason": "ARTIFACT_APPEND_FAILED", "productTestCredit": 0}))
     finally:
@@ -380,7 +417,9 @@ def main():
                                                        "suite": name, "totals": totals}))
         all_pass = all_pass and passed
     try:
-        attach_uncounted_file_probe(output, reports, native, source_changed, infrastructure)
+        diagnostic_report = attach_uncounted_file_probe(output, reports, native, source_changed, infrastructure)
+        if diagnostic_report is not None:
+            attach_uncounted_strict_file_probe(output, diagnostic_report)
     except Exception:
         # No diagnostic exception, including output failure, can change any
         # finalized product artifact or the exit decision computed above.

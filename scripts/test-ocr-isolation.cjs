@@ -34,19 +34,22 @@ function injectedWorker(code, onWorkerPid) {
     const engine = args.lastIndexOf('/usr/bin/tesseract');
     assert.ok(engine > args.indexOf('/usr/bin/bwrap'));
     let command = [...args.slice(0, engine), '/usr/bin/python3', '-I', '-B', '-c', code];
+    const supervisor = command.findIndex(value => value.endsWith('/ocr-supervisor.py'));
+    assert.ok(supervisor > 0);
+    command.splice(supervisor + 1, 0, '--diagnostic-fd=5');
     const wrapper = command.indexOf('/usr/bin/bwrap');
     command.splice(wrapper + 1, 0, '--info-fd', '4');
-    const child = spawn(binary, command, { ...options, stdio: [...options.stdio, 'pipe'] });
-    const record = { child, nativePid: null, closed: false };
+    const child = spawn(binary, command, { ...options, stdio: [...options.stdio, 'pipe', 'pipe'] });
+    const record = { child, wrapperPid: null, nativePid: null, closed: false };
     const diagnostics = activeProcessDiagnostics;
-    diagnostics?.register('wrapper', child.pid);
+    diagnostics?.register('supervisor', child.pid);
     child.once('spawn', () => diagnostics?.event('spawn'));
     child.once('exit', (code, signal) => diagnostics?.event('exit', code, signal));
     records.push(record);
     let info = '';
     child.stdio[4].on('data', bytes => {
       info += bytes.toString('utf8');
-      if (info.length > 8192) { child.kill('SIGKILL'); return; }
+      if (info.length > 8192) { child.kill('SIGTERM'); return; }
       try {
         const data = JSON.parse(info);
         if (!record.nativePid && Number.isInteger(data['child-pid']) && data['child-pid'] > 0) {
@@ -56,7 +59,20 @@ function injectedWorker(code, onWorkerPid) {
         }
       } catch { /* a bounded partial JSON message */ }
     });
-    child.stdio[4].on('error', () => child.kill('SIGKILL'));
+    child.stdio[4].on('error', () => child.kill('SIGTERM'));
+    let supervisorInfo = '';
+    child.stdio[5].on('data', bytes => {
+      supervisorInfo += bytes.toString('utf8');
+      if (supervisorInfo.length > 256) { child.kill('SIGTERM'); return; }
+      try {
+        const data = JSON.parse(supervisorInfo);
+        if (!record.wrapperPid && Number.isInteger(data.wrapperPid) && data.wrapperPid > 0) {
+          record.wrapperPid = data.wrapperPid;
+          diagnostics?.register('wrapper', record.wrapperPid);
+        }
+      } catch { /* a bounded partial JSON message */ }
+    });
+    child.stdio[5].on('error', () => child.kill('SIGTERM'));
     child.once('close', (code, signal) => { record.closed = true; diagnostics?.event('close', code, signal); });
     return child;
   } };
@@ -74,8 +90,11 @@ async function workerAssertions(lines, privateDataDir) {
     assert.equal(result.candidates[0].partNumber, 'ISOLATION-OK');
     assert.equal(injection.records.length, 1);
     assert.ok(injection.records[0].nativePid);
+    assert.ok(injection.records[0].wrapperPid);
+    assert.equal(new Set([injection.records[0].child.pid, injection.records[0].wrapperPid, injection.records[0].nativePid]).size, 3);
     assert.equal(injection.records[0].closed, true);
     assert.equal(alive(injection.records[0].child.pid), false);
+    assert.equal(alive(injection.records[0].wrapperPid), false);
     assert.equal(alive(injection.records[0].nativePid), false);
     return { processAliveAfterReturn: false };
   } finally { await service.shutdown(); }
@@ -156,10 +175,13 @@ async function main() {
           assert.equal(injection.records.length, 1);
           const record = injection.records[0];
           assert.ok(record.nativePid);
+          assert.ok(record.wrapperPid);
+          assert.equal(new Set([record.child.pid, record.wrapperPid, record.nativePid]).size, 3);
           assert.equal(record.closed, true);
           assert.equal(alive(record.child.pid), false);
+          assert.equal(alive(record.wrapperPid), false);
           assert.equal(alive(record.nativePid), false);
-          return { wrapperAliveAfterReturn: false, namespaceChildAliveAfterReturn: false };
+          return { supervisorAliveAfterReturn: false, wrapperAliveAfterReturn: false, namespaceChildAliveAfterReturn: false };
         } finally { await service.shutdown(); }
       });
     }

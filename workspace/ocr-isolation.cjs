@@ -9,6 +9,7 @@ const BWRAP = '/usr/bin/bwrap';
 const RUNTIME_DIRECTORY = '/usr';
 const REPOSITORY_DIRECTORY = path.resolve(__dirname, '..');
 const NORMALIZER_SCRIPT = path.join(__dirname, 'ocr-preprocess.py');
+const SUPERVISOR_SCRIPT = path.join(__dirname, 'ocr-supervisor.py');
 const SANDBOX_SCRIPT = '/app/ocr-preprocess.py';
 const ARCH_X86_64 = 0xC000003E;
 const RET_KILL_PROCESS = 0x80000000;
@@ -53,10 +54,12 @@ function requiredPathReason(privateDataDir) {
     // HTTP input cannot replace the repository or either source of home data.
     const protectedDirectories = [privateDataDir, REPOSITORY_DIRECTORY, os.homedir(), os.userInfo().homedir].map(canonicalDirectory);
     if (protectedDirectories.some(directory => containsDirectory(runtime, directory) || containsDirectory(directory, runtime))) return 'isolation_path_overlap';
-    // This one intentional repository-file bind must not redirect to another
-    // file. It does not grant access to the rest of the repository or home.
-    const script = fs.realpathSync.native(NORMALIZER_SCRIPT);
-    if (script !== path.join(protectedDirectories[1], 'workspace', 'ocr-preprocess.py') || !fs.statSync(script).isFile()) return 'isolation_path_context_unavailable';
+    // Both fixed trusted scripts must remain regular repository files. Only
+    // the normalizer is mounted inside the sandbox.
+    for (const filename of [NORMALIZER_SCRIPT, SUPERVISOR_SCRIPT]) {
+      const script = fs.realpathSync.native(filename);
+      if (script !== path.join(protectedDirectories[1], 'workspace', path.basename(filename)) || !fs.statSync(script).isFile()) return 'isolation_path_context_unavailable';
+    }
     return null;
   } catch {
     // Do not expose paths, account details or native filesystem diagnostics.

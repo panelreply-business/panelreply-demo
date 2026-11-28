@@ -52,8 +52,8 @@ function fakeSpawner({ recognize, normalize, normalizerProbe, probe, isolationPr
   function spawnProcess(binary, args, options) {
     const processArgs = [...args];
     const isIsolationVersion = args.at(-2) === '/usr/bin/bwrap' && args.at(-1) === '--version';
-    const isNormalizer = args.includes('/usr/bin/python3');
-    args = isIsolationVersion ? ['--version'] : isNormalizer ? args.slice(args.indexOf('/usr/bin/python3') + 4) : args.slice(args.indexOf('/usr/bin/tesseract') + 1);
+    const isNormalizer = args.lastIndexOf('/usr/bin/python3') > args.indexOf('/usr/bin/bwrap');
+    args = isIsolationVersion ? ['--version'] : isNormalizer ? args.slice(args.lastIndexOf('/usr/bin/python3') + 4) : args.slice(args.indexOf('/usr/bin/tesseract') + 1);
     const child = new EventEmitter();
     child.pid = spawnError ? undefined : 12345;
     child.stdout = new PassThrough();
@@ -63,17 +63,17 @@ function fakeSpawner({ recognize, normalize, normalizerProbe, probe, isolationPr
     call.seccomp = [];
     child.stdio = [child.stdin, child.stdout, child.stderr];
     if (options.stdio.length === 4) child.stdio.push(new Writable({ write(data, encoding, callback) { call.seccomp.push(Buffer.from(data)); callback(); } }));
-    call.finish = (output = '', code = 0) => {
+    call.finish = (output = '', code = 0, signal = null) => {
       if (call.closed) return;
       call.closed = true;
       if (output) child.stdout.write(output);
       child.stdout.end();
       child.stderr.end();
-      child.emit('close', code);
+      child.emit('close', code, signal);
     };
     child.kill = signal => {
       call.kills.push(signal);
-      setTimeout(() => call.finish('', null), killDelay);
+      setTimeout(() => call.finish('', signal === 'SIGTERM' ? 137 : null), killDelay);
       return true;
     };
     child.stdin.on('finish', () => queueMicrotask(() => {
@@ -888,7 +888,7 @@ test('required isolation checks the fixed dependency version before wrapping eng
   assert.equal(versionProbe.closed, true);
   assert.equal(fake.calls.filter(call => call.isIsolationVersion).length, 1);
   for (const call of fake.calls.slice(1)) {
-    assert.equal(call.processArgs[6], '/usr/bin/bwrap');
+    assert.deepEqual(call.processArgs.slice(6, 13), ['/usr/bin/python3', '-I', '-S', '-B', path.join(__dirname, '../workspace/ocr-supervisor.py'), String(process.pid), '/usr/bin/bwrap']);
     assert.equal(call.processArgs.includes('--unshare-net'), true);
     assert.equal(call.processArgs.includes('--unshare-user'), true);
     assert.equal(call.processArgs.includes('--share-net'), false);
@@ -907,9 +907,114 @@ test('a rejected isolation launcher fails closed without a privileged or resourc
   await assert.rejects(service.recognizeImage(tinyPng()), isError('OCR_UNAVAILABLE', 503));
   assert.equal(fake.calls.length, 2);
   assert.equal(fake.calls[0].isIsolationVersion, true);
-  assert.equal(fake.calls[1].processArgs[6], '/usr/bin/bwrap');
+  assert.deepEqual(fake.calls[1].processArgs.slice(6, 13), ['/usr/bin/python3', '-I', '-S', '-B', path.join(__dirname, '../workspace/ocr-supervisor.py'), String(process.pid), '/usr/bin/bwrap']);
   assert.throws(() => createOcrService({ isolation: 'try-then-unconfined' }), /Invalid local OCR service options/);
   await service.shutdown();
+});
+
+test('required OCR cancellation waits for the supervisor close before releasing its recognition slot', async () => {
+  let started;
+  const ready = new Promise(resolve => { started = resolve; });
+  const fake = fakeSpawner({ recognize: () => started(), killDelay: 20 });
+  const service = createOcrService({ spawnProcess: fake.spawnProcess, isolation: 'required', privateDataDir: ISOLATION_PRIVATE_DIR });
+  const controller = new AbortController();
+  const pending = service.recognizeImage(tinyPng(), { signal: controller.signal });
+  const rejected = assert.rejects(pending, isError('OCR_CANCELLED', 499));
+  await ready;
+  controller.abort();
+  assert.deepEqual(fake.calls.at(-1).kills, ['SIGTERM']);
+  assert.equal(fake.calls.at(-1).closed, false);
+  await assert.rejects(service.recognizeImage(tinyPng()), isError('OCR_BUSY', 429));
+  await rejected;
+  assert.equal(fake.calls.at(-1).closed, true);
+  assert.equal((await service.getOcrStatus()).available, true);
+  await service.shutdown();
+});
+
+test('required OCR timeout preserves the deadline error and permits retry only after the reaper closes', async () => {
+  let attempts = 0;
+  const fake = fakeSpawner({ recognize: call => { if (++attempts > 1) call.finish(GOOD_TSV); }, killDelay: 10 });
+  const service = createOcrService({ spawnProcess: fake.spawnProcess, isolation: 'required', privateDataDir: ISOLATION_PRIVATE_DIR, recognitionTimeoutMs: 10, now: () => 0 });
+  await assert.rejects(service.recognizeImage(tinyPng()), isError('OCR_TIMEOUT', 504));
+  assert.deepEqual(fake.calls.at(-1).kills, ['SIGTERM']);
+  assert.equal(fake.calls.at(-1).closed, true);
+  assert.equal((await service.recognizeImage(tinyPng())).candidates.length, 1);
+  await service.shutdown();
+});
+
+test('required OCR output and stream failures cancel through the supervisor and retain their original errors', async () => {
+  for (const [kind, code] of [['stdout', 'OCR_OUTPUT_LIMIT'], ['stderr', 'OCR_OUTPUT_LIMIT'], ['stream', 'OCR_FAILED']]) {
+    const fake = fakeSpawner({ recognize: call => kind === 'stream'
+      ? call.child.stdin.emit('error', new Error('PRIVATE stream error'))
+      : call.child[kind].write(Buffer.alloc(LIMITS.processOutputBytes + 1, 65)) });
+    const service = createOcrService({ spawnProcess: fake.spawnProcess, isolation: 'required', privateDataDir: ISOLATION_PRIVATE_DIR });
+    await assert.rejects(service.recognizeImage(tinyPng()), isError(code, 422));
+    assert.deepEqual(fake.calls.at(-1).kills, ['SIGTERM']);
+    assert.equal(fake.calls.at(-1).closed, true);
+    await service.shutdown();
+  }
+});
+
+test('failed or interrupted required-mode supervision closes the service instead of accepting another image', async () => {
+  for (const [code, signal] of [[125, null], [null, 'SIGKILL']]) {
+    const fake = fakeSpawner({ recognize: call => call.finish('', code, signal) });
+    const service = createOcrService({ spawnProcess: fake.spawnProcess, isolation: 'required', privateDataDir: ISOLATION_PRIVATE_DIR });
+    await assert.rejects(service.recognizeImage(tinyPng()), isError('OCR_FAILED', 422));
+    const count = fake.calls.length;
+    await assert.rejects(service.recognizeImage(tinyPng()), isError('OCR_CANCELLED', 499));
+    assert.equal((await service.getOcrStatus()).available, false);
+    assert.equal(fake.calls.length, count);
+    await service.shutdown();
+  }
+});
+
+test('required-mode supervision prerequisites fail readiness before image work without an unconfined retry', async () => {
+  for (const options of [{ probe: call => call.finish('', 125) }, { normalizerProbe: call => call.finish('', 125) }]) {
+    const fake = fakeSpawner(options);
+    const service = createOcrService({ spawnProcess: fake.spawnProcess, isolation: 'required', privateDataDir: ISOLATION_PRIVATE_DIR });
+    const status = await service.getOcrStatus();
+    assert.equal(status.available, false);
+    assert.equal(status.reason, 'isolation_supervisor_unavailable');
+    const count = fake.calls.length;
+    await assert.rejects(service.recognizeImage(tinyPng()), isError('OCR_CANCELLED', 499));
+    assert.equal(fake.calls.length, count);
+    assert.equal(fake.calls.some(call => call.args[0] === 'stdin' || call.isNormalizer && call.args.length === 0), false);
+    await service.shutdown();
+  }
+});
+
+test('a failed supervisor exit closes its stdio so inherited pipe handles cannot hold shutdown indefinitely', async () => {
+  let started;
+  const ready = new Promise(resolve => { started = resolve; });
+  const fake = fakeSpawner({ recognize: call => started(call) });
+  const service = createOcrService({ spawnProcess: fake.spawnProcess, isolation: 'required', privateDataDir: ISOLATION_PRIVATE_DIR });
+  const rejected = assert.rejects(service.recognizeImage(tinyPng()), isError('OCR_FAILED', 422));
+  const call = await ready;
+  call.child.emit('exit', 125, null);
+  assert.equal(call.child.stdio.every(stream => stream.destroyed), true);
+  assert.equal(call.closed, false, 'exit alone does not satisfy the close wait');
+  assert.equal((await service.getOcrStatus()).available, false);
+  const shutdown = service.shutdown();
+  call.finish('', 125);
+  await rejected;
+  await shutdown;
+  assert.deepEqual(call.kills, []);
+});
+
+test('required-mode shutdown holds its promise until the supervisor has closed', async () => {
+  let started;
+  const ready = new Promise(resolve => { started = resolve; });
+  const fake = fakeSpawner({ normalize: () => started(), killDelay: 20 });
+  const service = createOcrService({ spawnProcess: fake.spawnProcess, isolation: 'required', privateDataDir: ISOLATION_PRIVATE_DIR });
+  const rejected = assert.rejects(service.recognizeImage(tinyPng()), isError('OCR_CANCELLED', 499));
+  await ready;
+  const shutdown = service.shutdown();
+  assert.equal(fake.calls.at(-1).closed, false);
+  assert.deepEqual(fake.calls.at(-1).kills, ['SIGTERM']);
+  await shutdown;
+  await rejected;
+  assert.equal(fake.calls.at(-1).closed, true);
+  assert.equal(fake.calls.some(call => call.args[0] === 'stdin'), false);
 });
 
 test('required isolation rejects vulnerable, prerelease and malformed versions before namespace setup', async () => {

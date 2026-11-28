@@ -4,9 +4,9 @@
 // inspect unrelated PIDs, or turn a missing proc observation into a dead PID.
 const fs = require('node:fs');
 const { performance } = require('node:perf_hooks');
-const LIMITS = Object.freeze({ statBytes: 8192, readCalls: 4, roles: 2, probesPerRole: 1, lifecycleEvents: 3 });
+const LIMITS = Object.freeze({ statBytes: 8192, readCalls: 4, roles: 3, probesPerRole: 1, lifecycleEvents: 3 });
 const MAX_PID = 0x7fffffff;
-const ROLES = Object.freeze(['wrapper', 'native']);
+const ROLES = Object.freeze(['supervisor', 'wrapper', 'native']);
 const EVENTS = Object.freeze(['spawn', 'exit', 'close']);
 const SAFE_ERRORS = new Set(['ENOENT', 'ESRCH', 'EACCES', 'EPERM', 'EIO', 'EINVAL', 'ELOOP', 'EMFILE', 'ENFILE']);
 const SAFE_SIGNALS = new Set(['SIGHUP', 'SIGINT', 'SIGQUIT', 'SIGILL', 'SIGABRT', 'SIGFPE', 'SIGKILL', 'SIGSEGV', 'SIGPIPE', 'SIGTERM', 'SIGBUS', 'SIGSYS', 'SIGXCPU', 'SIGXFSZ']);

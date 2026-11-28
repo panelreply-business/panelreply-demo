@@ -179,7 +179,7 @@ jobs:
       - name: Install fixed worker prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd util-linux python3-pil build-essential meson ninja-build pkg-config libcap-dev libselinux1-dev git ca-certificates
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd util-linux python3 python3-pil build-essential meson ninja-build pkg-config libcap-dev libselinux1-dev git ca-certificates
       - name: Build pinned non-setuid isolation dependency
         id: isolation_build
         shell: bash
@@ -204,6 +204,8 @@ jobs:
           test ! -g /usr/bin/bwrap
           /usr/bin/bwrap --version
           sha256sum /usr/bin/bwrap
+      - name: Verify supervisor ownership and cleanup controls without product credit
+        run: /usr/bin/python3 -I -S -B tests/ocr_supervisor_test.py
       - name: Verify isolation or report the startup restriction
         if: always()
         env:

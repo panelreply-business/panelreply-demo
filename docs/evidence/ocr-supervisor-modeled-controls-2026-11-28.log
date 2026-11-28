@@ -1,0 +1,22 @@
+Ownership enumeration: MODELED; native cases 0
+test_cleanup_deadline_or_ownership_error_cannot_report_success (__main__.SupervisorOwnershipTests.test_cleanup_deadline_or_ownership_error_cannot_report_success) ... ok
+test_cleanup_never_signals_a_primary_pid_after_waitpid_reaps_it (__main__.SupervisorOwnershipTests.test_cleanup_never_signals_a_primary_pid_after_waitpid_reaps_it) ... ok
+test_owned_child_list_is_fixed_bounded_and_closes_the_descriptor (__main__.SupervisorOwnershipTests.test_owned_child_list_is_fixed_bounded_and_closes_the_descriptor) ... ok
+test_transient_empty_child_list_does_not_establish_process_absence (__main__.SupervisorOwnershipTests.test_transient_empty_child_list_does_not_establish_process_absence) ... ok
+test_cancel_reaps_owned_children_that_ignore_term_and_change_session (__main__.SupervisorProcessTests.test_cancel_reaps_owned_children_that_ignore_term_and_change_session) ... ok
+test_command_line_rejects_an_unconfined_command (__main__.SupervisorProcessTests.test_command_line_rejects_an_unconfined_command) ... ok
+test_direct_monitor_kill_exposes_zombie_until_the_owner_waits (__main__.SupervisorProcessTests.test_direct_monitor_kill_exposes_zombie_until_the_owner_waits) ... ok
+test_early_cancel_reaps_live_startup_child_without_parent_death_signal (__main__.SupervisorProcessTests.test_early_cancel_reaps_live_startup_child_without_parent_death_signal) ... ok
+test_isolated_interpreter_ignores_ambient_site_customization (__main__.SupervisorProcessTests.test_isolated_interpreter_ignores_ambient_site_customization) ... ok
+test_native_signal_dispositions_do_not_inherit_python_ignored_signals (__main__.SupervisorProcessTests.test_native_signal_dispositions_do_not_inherit_python_ignored_signals) ... ok
+test_natural_wrapper_exit_reaps_an_adopted_live_child (__main__.SupervisorProcessTests.test_natural_wrapper_exit_reaps_an_adopted_live_child) ... ok
+test_normal_exit_preserves_binary_input_output_and_exit_code (__main__.SupervisorProcessTests.test_normal_exit_preserves_binary_input_output_and_exit_code) ... ok
+test_parent_death_requests_cleanup_without_killing_the_reaper (__main__.SupervisorProcessTests.test_parent_death_requests_cleanup_without_killing_the_reaper) ... ok
+test_parent_identity_mismatch_starts_no_worker (__main__.SupervisorProcessTests.test_parent_identity_mismatch_starts_no_worker) ... ok
+test_seccomp_descriptor_is_forwarded_without_supervisor_descriptors (__main__.SupervisorProcessTests.test_seccomp_descriptor_is_forwarded_without_supervisor_descriptors) ... ok
+test_unavailable_owned_child_interface_starts_no_worker (__main__.SupervisorProcessTests.test_unavailable_owned_child_interface_starts_no_worker) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.356s
+
+OK

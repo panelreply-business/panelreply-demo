@@ -104,6 +104,13 @@ test('a rejected dependency version is a prerequisite failure even when the vers
   }
 });
 
+test('supervision prerequisites and cleanup failures are failures with no native acceptance credit', () => {
+  assert.deepEqual(classify([record('', { exitCode: 125 })], 'isolation_supervisor_unavailable'),
+    { kind: 'isolation_supervisor_unavailable', confirmedExternalBlocker: false, status: 'FAIL' });
+  assert.deepEqual(classify([record('prlimit: failed to execute /usr/bin/python3: No such file or directory', { exitCode: 127 })]),
+    { kind: 'launch_prerequisite_error', confirmedExternalBlocker: false, status: 'FAIL' });
+});
+
 test('trusted path rejection is a configuration failure with no native denial or host blocker claimed', () => {
   for (const reason of ['isolation_path_overlap', 'isolation_path_context_unavailable']) {
     for (const records of [[], [record('', { stage: 'isolation_version', exitCode: 0 })]]) {
@@ -810,6 +817,19 @@ test('process diagnostics cannot inspect an unregistered PID or exceed role prob
   assert.equal(report.lifecycle.length, 1); assert.equal(report.lifecycle[0].exitCode, null); assert.equal(report.lifecycle[0].signal, 'OTHER');
   assert.ok(report.issues.includes('PROBE_LIMIT')); assert.ok(report.issues.includes('ROLE_PID_CHANGED'));
   assert.equal(JSON.stringify(report).includes('PRIVATE'), false);
+});
+
+test('process diagnostics retain distinct supervisor wrapper and namespace identities with strict absence probes', () => {
+  const fixture = syntheticProcIo({ data: filename => syntheticProcStat({ pid: Number(filename.split('/')[2]), state: 'Z' }) });
+  const observer = processObserver.createProcessDiagnostics({ fsImpl: fixture.io, platform: 'linux' });
+  for (const [role, pid] of [['supervisor', 320], ['wrapper', 321], ['native', 322]]) {
+    observer.register(role, pid);
+    assert.equal(processObserver.probeAlive(pid, observer, { killProcess: () => {} }), true);
+  }
+  const report = observer.snapshot();
+  assert.deepEqual(report.records.map(row => [row.role, row.pid]), [['supervisor', 320], ['wrapper', 321], ['native', 322]]);
+  assert.equal(report.records.every(row => row.probes[0].result === 'PRESENT'), true);
+  assert.equal(report.probesAddedByObserver, 0);
 });
 
 test('process diagnostics keep the original signal-zero result and permission error without retries', () => {

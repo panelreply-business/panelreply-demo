@@ -27,6 +27,7 @@ import safari_product_browser_test as product_harness
 import safari_fixture_observer as fixture_observer
 import safari_log_observer as log_observer
 import safari_native_file_probe as native_file_probe
+import safari_strict_file_probe as strict_file_probe
 from safari_product_browser_test import select_keyboard_plan, UPLOAD_READ_DIAGNOSTIC, \
     UPLOAD_EVENT_DIAGNOSTIC_BEGIN, UPLOAD_EVENT_DIAGNOSTIC_END
 
@@ -899,8 +900,11 @@ class SafariNativeLogObservationTests(unittest.TestCase):
             "SANDBOX_FILE_READ_DENIED", "SYSTEM_POLICY_FILE_READ_DENIED", "SANDBOX_EXTENSION_FAILURE", "WEBKIT_FILE_PATH_REJECTED",
             "WEBKIT_FILE_BACKED_BLOB_REJECTED", "WEBKIT_FILE_BLOB_REGISTRATION_REJECTED"])
         self.assertEqual([item["ownedFixtureMatch"] for item in report["events"]], [True, True, False, False, False, False])
-        self.assertTrue(all(set(item) == {"classification", "process", "timestamp", "ownedFixtureMatch"}
-                            for item in report["events"]))
+        fields = {"classification", "process", "timestamp", "ownedFixtureMatch"}
+        self.assertTrue(all(set(item) == fields | {"deniedProcess", "operation"} for item in report["events"][:2]))
+        self.assertTrue(all(set(item) == fields for item in report["events"][2:]))
+        self.assertEqual([(item["deniedProcess"], item["operation"]) for item in report["events"][:2]],
+                         [("com.apple.WebKit.WebContent", "file-read-data"), ("Safari", "file-read-metadata")])
         args = command.call_args.args[0]
         self.assertEqual(args[:6], ["/usr/bin/log", "show", "--style", "ndjson", "--info", "--debug"])
         self.assertEqual(args[args.index("--start") + 1], "2026-11-28 15:00:00+0000")
@@ -1243,7 +1247,8 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
                 if failure == "timeout":
                     self.assertTrue(all(mode["read"]["timeout"]["status"] == "DRIVER_SCRIPT_LIMIT" for mode in report["modes"]))
 
-    def original_run_with_probe(self, probe_result=None, probe_error=None, failed_upload=True):
+    def original_run_with_probe(self, probe_result=None, probe_error=None, failed_upload=True,
+                                strict_result=None, strict_error=None, strict_append_error=False, return_reports=False):
         native = runner.NativeSafari()
         native.evidence.update({"state": "OBSERVED", "stable": True, "session": {"browserVersion": "synthetic"},
                                 "sessionSha256": "d" * 64})
@@ -1283,6 +1288,31 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
                     raise probe_error
                 return probe_result
 
+            def strict_probe(factory, filename):
+                self.assertEqual(order, ["source-before", "start", "suite-0", "suite-1", "identity", "close", "source-after"])
+                self.assertIs(factory, runner.NativeSafari)
+                self.assertEqual(filename, product_harness.IMAGE)
+                # The prior three-mode artifact already exists before either
+                # new native session can start.
+                saved = json.loads((output / "spreadsheet-manual-safari.json").read_text())
+                prior = saved.pop("uncountedDiagnostics")
+                self.assertEqual(saved, json.loads(before["spreadsheet-manual-safari"]))
+                self.assertEqual(prior["nativeFileReadProbe"], {**probe_result, "productTestCredit": 0,
+                                                             "countedAsProductEvidence": False})
+                if strict_error:
+                    raise strict_error
+                return strict_result
+
+            original_replace = runner.os.replace
+            replacements = 0
+
+            def replace(source, target):
+                nonlocal replacements
+                replacements += 1
+                if strict_append_error and replacements == 2:
+                    raise PermissionError("SECRET_STRICT_APPEND_PATH")
+                return original_replace(source, target)
+
             with patch.object(runner, "NativeSafari", return_value=native), \
                     patch.object(native, "start", side_effect=lambda: order.append("start")), \
                     patch.object(native, "finish_observation", side_effect=lambda: order.append("identity")), \
@@ -1291,6 +1321,8 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
                     patch.object(runner, "command", return_value="v24.22.3"), \
                     patch.object(runner.unittest.TextTestRunner, "run", side_effect=run_suite), \
                     patch.object(runner, "run_native_file_probe", side_effect=probe) as diagnostic, \
+                    patch.object(runner, "run_strict_file_probe", side_effect=strict_probe), \
+                    patch.object(runner.os, "replace", side_effect=replace), \
                     patch("sys.argv", ["runner", "--output-dir", directory]), contextlib.redirect_stdout(io.StringIO()):
                 exit_code = runner.main()
             reports = {name: json.loads((output / (name + ".json")).read_text()) for name in runner.SUITES}
@@ -1309,7 +1341,7 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
                 augmented.pop("uncountedDiagnostics")
                 self.assertEqual(augmented, original)
             self.assertEqual(sorted(item.name for item in output.iterdir()), ["callback-safari.json", "spreadsheet-manual-safari.json"])
-            return reports["spreadsheet-manual-safari"]["uncountedDiagnostics"]["nativeFileReadProbe"]
+            return reports if return_reports else reports["spreadsheet-manual-safari"]["uncountedDiagnostics"]["nativeFileReadProbe"]
 
     def test_separate_probe_and_its_errors_cannot_change_finalized_cases_provenance_or_exit(self):
         for result in [{"status": "OBSERVED", "productTestCredit": 3, "modes": [{"read": {"status": "RESOLVED"}}] * 3},
@@ -1353,7 +1385,9 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
             const before = validateReport(report, 'existing native report');
             const augmented = {...report, uncountedDiagnostics: {nativeFileReadProbe: {
                 format: 'panelreply-native-file-probe-v1', status: 'OBSERVED', productTestCredit: 0,
-                modes: ['enabled', 'disabled-before-read', 'read-start-then-disable'].map(mode => ({mode, read: {status: 'RESOLVED'}}))}}};
+                modes: ['enabled', 'disabled-before-read', 'read-start-then-disable'].map(mode => ({mode, read: {status: 'RESOLVED'}}))},
+                nativeStrictFileComparison: {status:'OBSERVED',productTestCredit:0,
+                    sessions:[false,true].map(requested=>({requested,read:{status:'RESOLVED'}}))}}};
             const after = validateReport(augmented, 'existing native report with uncounted diagnostic');
             assert.deepEqual(after.tests, before.tests);
             assert.equal(after.complete, before.complete);
@@ -1362,6 +1396,191 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
         """
         result = subprocess.run(["node", "-e", script], cwd=runner.ROOT, text=True, capture_output=True, timeout=10, check=True)
         self.assertEqual(json.loads(result.stdout), {"before": 3, "after": 3})
+
+
+class SafariStrictFileProbeTests(unittest.TestCase):
+    def probe_double(self, *, returned_values=(False, True), change=None):
+        fixture = {"status": "READ", "bytesRead": 4, "sha256": "a" * 64, "stableIdentityAndMetadata": True,
+                   "path": "/SECRET_FIXTURE_PATH", "pathBefore": {"inode": 1}, "pathAfter": {"inode": 1}}
+        identity = {"browser": {"bundleIdentifier": "com.apple.Safari", "version": "26.6", "build": "20624.4.5.18.1",
+                                 "infoPlistSha256": "a" * 64, "executableSha256": "b" * 64},
+                    "driver": {"version": "Included with Safari 26.6 (20624.4.5.18.1)", "sha256": "c" * 64},
+                    "host": {"osVersion": "15.7.9", "osBuild": "24G830", "architecture": "x86_64"}}
+        before = {"status": "OBSERVED", "disabled": False, "focused": False, "belowFold": True, "inViewport": False,
+                  "inputTop": 1136, "inputBottom": 1168, "inputHeight": 32, "viewportHeight": 1000, "scrollY": 0}
+        focused = {**before, "focused": True, "belowFold": False, "inViewport": True,
+                   "inputTop": 968, "inputBottom": 1000, "scrollY": 168}
+        sample = {"selection": {"status": "OBSERVED", "fileCount": 1, "bytes": 4, "inputEvents": 1, "changeEvents": 1,
+                                "trustedInputEvents": 1, "trustedChangeEvents": 1, "untrustedEvents": 0, "eventOverflow": False},
+                  "read": {"status": "REJECTED", "calls": 1, "disabledAtStart": False, "disabledImmediatelyAfterCall": False,
+                           "disabledAfterModeAction": False, "bytesRead": None, "matchesSelectedBytes": None,
+                           "error": {"name": "NotReadableError", "code": 0}, "timeout": {"status": "NOT_OCCURRED"}}}
+        natives, elements, order = [], [], []
+        for index, requested in enumerate((False, True)):
+            element = Mock()
+            elements.append(element)
+            returned = returned_values[index]
+            driver = types.SimpleNamespace(capabilities={} if returned == "OMITTED" else {"strictFileInteractability": returned},
+                get=Mock(), set_script_timeout=Mock(), set_page_load_timeout=Mock(), find_element=Mock(return_value=element),
+                execute_script=Mock(side_effect=[{"status": "PREPARED", "disabled": False, "fileCount": 0},
+                    {"status": "PREPARED"}, copy.deepcopy(before), copy.deepcopy(focused if requested else before), {"status": "REMOVED"}]),
+                execute_async_script=Mock(return_value=copy.deepcopy(sample)))
+            native = types.SimpleNamespace(driver=driver,
+                evidence={"state": "OBSERVED", "stable": True, "before": copy.deepcopy(identity), "after": copy.deepcopy(identity),
+                          "sessionSha256": str(index + 1) * 64, "session": {"browserName": "Safari", "privateField": "SECRET_SESSION"},
+                          "requestedCapabilities": {"strictFileInteractability": requested}},
+                start=Mock(side_effect=lambda index=index: order.append((index, "start"))),
+                finish_observation=Mock(side_effect=lambda index=index: order.append((index, "identity"))),
+                close=Mock(side_effect=lambda index=index: order.append((index, "close"))))
+            natives.append(native)
+        after = copy.deepcopy(fixture)
+        if change:
+            change(natives, elements, fixture, after)
+        factory = Mock(side_effect=natives)
+        with patch.object(strict_file_probe, "observe_fixture", side_effect=[fixture, after]):
+            report = strict_file_probe.run_strict_file_probe(factory, "/owned/SECRET_FIXTURE.png")
+        self.assertNotIn("SECRET_", json.dumps(report))
+        self.assertEqual(report["productTestCredit"], 0)
+        self.assertEqual(report["limits"]["sessions"], 2)
+        self.assertEqual(report["limits"]["readsPerSession"], 1)
+        return report, natives, elements, factory, order
+
+    def test_strict_request_is_opt_in_and_does_not_change_default_desktop_capabilities(self):
+        base = {"browserName": "safari", "platformName": "mac", "pageLoadStrategy": "normal", "browserVersion": "26.6"}
+        self.assertIsNone(runner.NativeSafari().strict_file_interactability)
+        self.assertTrue(runner.desktop_request_matches(base, "26.6"))
+        for requested in (False, True):
+            self.assertIs(runner.NativeSafari(strict_file_interactability=requested).strict_file_interactability, requested)
+            self.assertTrue(runner.desktop_request_matches({**base, "strictFileInteractability": requested}, "26.6", requested))
+            self.assertFalse(runner.desktop_request_matches({**base, "strictFileInteractability": requested}, "26.6"))
+            self.assertFalse(runner.desktop_request_matches({**base, "strictFileInteractability": int(requested)}, "26.6", requested))
+        for invalid in (0, 1, "true"):
+            with self.assertRaises(ValueError):
+                runner.NativeSafari(strict_file_interactability=invalid)
+
+    def test_strict_layout_observes_native_focus_and_scroll_without_manufacturing_them(self):
+        script = r"""
+            const vm=require('node:vm'), spec=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+            let inserted=0,removed=0,top=1136;
+            const forbidden=()=>{throw Error('Harness must not focus, scroll, select, or replace the file')};
+            const input={disabled:false,files:[],style:{},getBoundingClientRect(){return {top,bottom:top+32,height:32}},
+                focus:forbidden,scrollIntoView:forbidden,removeEventListener(){},remove(){removed++}};
+            const state={input,record(){}};
+            const document={activeElement:null,createElement(type){if(type!=='div')forbidden();return {style:{},remove(){removed++}}},
+                body:{insertBefore(spacer,actual){if(actual!==input)forbidden();inserted++}}};
+            const window={__panelreplyNativeFileProbe:state,innerHeight:1000,scrollY:0,scrollTo:forbidden};
+            const context={window,document,location:{href:'about:blank'},File:forbidden,Blob:forbidden,FileReader:forbidden};
+            const run=script=>vm.runInNewContext('(function(){'+script+'\n})()',context,{timeout:1000});
+            const setup=run(spec.layout),before=run(spec.geometry);
+            // Only this model of the native command changes focus/scroll.
+            document.activeElement=input;window.scrollY=168;top=968;
+            const after=run(spec.geometry),cleanup=run(spec.cleanup);
+            process.stdout.write(JSON.stringify({setup,before,after,cleanup,inserted,removed,
+                stateRemoved:!Object.hasOwn(window,'__panelreplyNativeFileProbe')}));
+        """
+        result = subprocess.run(["node", "-e", script], input=json.dumps({"layout": strict_file_probe.STRICT_LAYOUT_SCRIPT,
+            "geometry": strict_file_probe.STRICT_GEOMETRY_SCRIPT, "cleanup": strict_file_probe.STRICT_CLEANUP_SCRIPT}),
+            text=True, capture_output=True, timeout=10, check=True)
+        value = json.loads(result.stdout)
+        self.assertEqual(value["setup"]["status"], "PREPARED")
+        self.assertEqual((value["before"]["belowFold"], value["before"]["focused"], value["before"]["scrollY"]), (True, False, 0))
+        self.assertEqual((value["after"]["inViewport"], value["after"]["focused"], value["after"]["scrollY"]), (True, True, 168))
+        self.assertEqual((value["inserted"], value["removed"], value["stateRemoved"]), (1, 2, True))
+        self.assertEqual(value["cleanup"]["status"], "REMOVED")
+
+    def test_strict_pair_uses_accepted_capabilities_separate_sessions_and_one_native_read_each(self):
+        report, natives, elements, factory, order = self.probe_double()
+        self.assertEqual(order, [(0, "start"), (0, "identity"), (0, "close"), (1, "start"), (1, "identity"), (1, "close")])
+        self.assertEqual(factory.call_args_list, [unittest.mock.call(strict_file_interactability=False), unittest.mock.call(strict_file_interactability=True)])
+        self.assertEqual((report["status"], report["comparison"]["status"], report["comparison"]["outcome"]), ("OBSERVED", "COMPARABLE", "BOTH_FAILED"))
+        self.assertTrue(report["comparison"]["sameNativeIdentity"])
+        self.assertTrue(report["comparison"]["separateNativeSessions"])
+        self.assertTrue(report["comparison"]["strictInteractionObserved"])
+        for index, native in enumerate(natives):
+            native.driver.get.assert_called_once_with("about:blank")
+            native.driver.set_script_timeout.assert_called_once_with(5)
+            native.driver.set_page_load_timeout.assert_called_once_with(5)
+            elements[index].send_keys.assert_called_once_with("/owned/SECRET_FIXTURE.png")
+            native.driver.execute_async_script.assert_called_once_with(native_file_probe.PROBE_READ_SCRIPT, "enabled", 4000)
+            self.assertEqual(report["sessions"][index]["capability"]["status"], "ACCEPTED")
+            self.assertIs(report["sessions"][index]["capability"]["returned"], bool(index))
+            self.assertEqual(report["sessions"][index]["input"]["read"]["error"], {"name": "NotReadableError", "code": 0})
+
+    def test_unaccepted_capability_prevents_selection_and_cannot_be_inferred_from_request(self):
+        for value, reason in [("OMITTED", "CAPABILITY_OMITTED"), (1, "CAPABILITY_TYPE_MISMATCH"),
+                              ("SECRET_CAPABILITY_VALUE", "CAPABILITY_TYPE_MISMATCH"), (False, "CAPABILITY_VALUE_MISMATCH")]:
+            with self.subTest(reason=reason):
+                report, natives, elements, _, _ = self.probe_double(returned_values=(False, value))
+                self.assertEqual(report["status"], "INCONCLUSIVE")
+                self.assertEqual(report["sessions"][1]["capability"]["reason"], reason)
+                natives[1].driver.get.assert_not_called()
+                elements[1].send_keys.assert_not_called()
+                natives[1].driver.execute_async_script.assert_not_called()
+                natives[1].close.assert_called_once_with()
+        def unsupported(natives, *_):
+            error_type = type("SessionNotCreatedException", (Exception,), {})
+            natives[1].start.side_effect = error_type("SECRET_UNSUPPORTED_CAPABILITY")
+        report, natives, elements, _, _ = self.probe_double(change=unsupported)
+        self.assertEqual(report["status"], "INCONCLUSIVE")
+        self.assertEqual(report["sessions"][1]["session"]["start"]["error"]["name"], "SessionNotCreatedException")
+        elements[1].send_keys.assert_not_called()
+
+    def test_untrusted_reads_timing_identity_and_cleanup_failures_keep_comparison_inconclusive(self):
+        for failure in ("untrusted", "timeout", "same-session", "identity", "cleanup", "fixture-changed", "strict-focus", "wrong-bytes"):
+            with self.subTest(failure=failure):
+                def change(natives, elements, before, after):
+                    if failure == "untrusted":
+                        natives[1].driver.execute_async_script.return_value["selection"]["untrustedEvents"] = 1
+                    elif failure == "timeout":
+                        error_type = type("TimeoutException", (Exception,), {})
+                        natives[1].driver.execute_async_script.side_effect = error_type("SECRET_TIMEOUT")
+                    elif failure == "same-session":
+                        natives[1].evidence["sessionSha256"] = natives[0].evidence["sessionSha256"]
+                    elif failure == "identity":
+                        natives[1].evidence["after"]["browser"]["build"] = "changed"
+                    elif failure == "cleanup":
+                        natives[0].close.side_effect = RuntimeError("SECRET_CLEANUP")
+                    elif failure == "fixture-changed":
+                        after["pathAfter"] = {"inode": 2}
+                    elif failure == "strict-focus":
+                        values = list(natives[1].driver.execute_script.side_effect)
+                        values[3]["focused"] = False
+                        natives[1].driver.execute_script.side_effect = values
+                    elif failure == "wrong-bytes":
+                        natives[1].driver.execute_async_script.return_value["read"].update(
+                            {"status": "RESOLVED", "bytesRead": 3, "matchesSelectedBytes": False, "error": None})
+                report, natives, elements, factory, _ = self.probe_double(change=change)
+                self.assertEqual(report["status"], "INCONCLUSIVE")
+                self.assertEqual(report["comparison"]["status"], "INCONCLUSIVE")
+                self.assertIsNone(report["comparison"]["outcome"])
+                self.assertLessEqual(sum(native.driver.execute_async_script.call_count for native in natives), 2)
+                if failure == "cleanup":
+                    self.assertEqual(factory.call_count, 1)
+                    natives[1].start.assert_not_called()
+                    elements[1].send_keys.assert_not_called()
+                if failure == "timeout":
+                    self.assertEqual(report["sessions"][1]["input"]["read"]["timeout"]["status"], "DRIVER_SCRIPT_LIMIT")
+
+    def test_strict_pair_attachment_errors_preserve_original_results_and_three_mode_metadata(self):
+        prior = {"status": "OBSERVED", "session": {"cleanup": {"status": "CLOSED"}}, "nativeIdentity": {"stable": True},
+                 "modes": [{"mode": mode, "read": {"status": "REJECTED"}} for mode in native_file_probe.MODES]}
+        fixture = SafariSeparateFileProbeTests()
+        for failure in (None, "helper", "append"):
+            with self.subTest(failure=failure):
+                reports = fixture.original_run_with_probe(probe_result=prior,
+                    strict_result={"status": "OBSERVED", "productTestCredit": 2, "comparison": {"status": "COMPARABLE"}},
+                    strict_error=RuntimeError("SECRET_STRICT_HELPER") if failure == "helper" else None,
+                    strict_append_error=failure == "append", return_reports=True)
+                metadata = reports["spreadsheet-manual-safari"]["uncountedDiagnostics"]
+                self.assertEqual(metadata["nativeFileReadProbe"], {**prior, "productTestCredit": 0, "countedAsProductEvidence": False})
+                if failure == "append":
+                    self.assertNotIn("nativeStrictFileComparison", metadata)
+                else:
+                    observed = metadata["nativeStrictFileComparison"]
+                    self.assertEqual(observed["productTestCredit"], 0)
+                    self.assertFalse(observed["countedAsProductEvidence"])
+                    self.assertEqual(observed["status"], "INCONCLUSIVE" if failure == "helper" else "OBSERVED")
+                    self.assertNotIn("SECRET_", json.dumps(observed))
 
 
 if __name__ == "__main__":
