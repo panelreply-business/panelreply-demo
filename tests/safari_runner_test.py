@@ -937,6 +937,70 @@ class SafariNativeLogObservationTests(unittest.TestCase):
         self.assertFalse(report["schemaObservation"]["incomplete"])
         self.assertEqual(report["limits"]["commandSeconds"], 8)
 
+    def test_open_panel_consume_failure_requires_exact_message_and_webcontent_without_fixture_attribution(self):
+        message = "WebPage::extendSandboxForFileFromOpenPanel(): Could not consume a sandbox extension"
+        process = "com.apple.WebKit.WebContent"
+        wrong_processes = ["Safari", "safaridriver", "com.apple.WebKit.Networking", "com.apple.WebKit.GPU",
+                           "sandboxd", "kernel", "OtherApp"]
+        near_misses = [message.replace("ForFileFromOpenPanel", "ForFilesFromOpenPanel"),
+                       message.replace("Could not", "could not"),
+                       "Could not consume a sandbox extension",
+                       "SECRET_PREFIX " + message, message + " SECRET_SUFFIX",
+                       message + " for " + self.owned_path]
+        events = [self.event(message, process)] \
+            + [self.event(message, other) for other in wrong_processes] \
+            + [self.event(other, process) for other in near_misses]
+        report, command = self.observation(events)
+        self.assertEqual(report["status"], "MATCHES")
+        self.assertEqual(report["events"], [{"classification": "SANDBOX_EXTENSION_CONSUME_FAILURE",
+            "process": process, "timestamp": "2026-11-28T15:00:05.000000+00:00", "ownedFixtureMatch": False}])
+        self.assertTrue(report["captureComplete"])
+        self.assertFalse(report["eventsTruncated"])
+        self.assertFalse(report["schemaObservation"]["incomplete"])
+        self.assertEqual(report["schemaObservation"]["recordsScanned"], len(events))
+        command.assert_called_once()
+        args = command.call_args.args[0]
+        self.assertEqual(args[:6], ["/usr/bin/log", "show", "--style", "ndjson", "--info", "--debug"])
+        self.assertTrue(args[-1].endswith(' OR (process == "com.apple.WebKit.WebContent" AND message == "' + message + '")'))
+        self.assertEqual(args[-1].count(message), 1)
+        self.assertNotIn("sudo", args)
+        self.assertNotIn(message, json.dumps(report))
+
+    def test_open_panel_consume_failure_keeps_exact_interval_and_unknown_capture_inconclusive(self):
+        message = "WebPage::extendSandboxForFileFromOpenPanel(): Could not consume a sandbox extension"
+        process = "com.apple.WebKit.WebContent"
+        stamps = ["2026-11-28 15:00:00.249999+0000", "2026-11-28 15:00:00.250000+0000",
+                  "2026-11-28 15:00:10.500000+0000", "2026-11-28 15:00:10.500001+0000"]
+        report, command = self.observation([self.event(message, process, stamp) for stamp in stamps])
+        self.assertEqual(report["status"], "MATCHES")
+        self.assertEqual([item["timestamp"] for item in report["events"]],
+                         ["2026-11-28T15:00:00.250000+00:00", "2026-11-28T15:00:10.500000+00:00"])
+        self.assertTrue(all(item["classification"] == "SANDBOX_EXTENSION_CONSUME_FAILURE"
+                            and item["ownedFixtureMatch"] is False for item in report["events"]))
+        self.assertEqual(report["schemaObservation"]["outsideIntervalRecords"], 2)
+        args = command.call_args.args[0]
+        self.assertEqual(args[args.index("--start") + 1], "2026-11-28 15:00:00+0000")
+        self.assertEqual(args[args.index("--end") + 1], "2026-11-28 15:00:11+0000")
+
+        event = self.event(message, process)
+        report, _ = self.observation([{"SECRET_UNKNOWN_SHAPE": "SECRET_CREDENTIALS"}, event])
+        self.assertEqual((report["status"], report["reason"]), ("UNAVAILABLE", "UNSUPPORTED_EVENT_SCHEMA"))
+        self.assertEqual(len(report["events"]), 1)
+        self.assertFalse(report["events"][0]["ownedFixtureMatch"])
+        self.assertTrue(report["schemaObservation"]["incomplete"])
+        data = json.dumps(event).encode()
+        for partial, expected_events in [(data, 0), (data + b"\n", 1)]:
+            with self.subTest(terminated=bool(expected_events)), \
+                    patch.object(log_observer.sys, "platform", "darwin"), \
+                    patch.object(log_observer, "_bounded_stdout", side_effect=log_observer.ObservationUnavailable("COMMAND_TIME_LIMIT", partial)):
+                report = log_observer.observe_upload_logs(self.owned_path, self.started, self.ended)
+            self.assertEqual((report["status"], report["reason"]), ("UNAVAILABLE", "COMMAND_TIME_LIMIT"))
+            self.assertFalse(report["captureComplete"])
+            self.assertEqual(len(report["events"]), expected_events)
+            self.assertTrue(all(item["ownedFixtureMatch"] is False for item in report["events"]))
+            self.assertNotIn("SECRET_", json.dumps(report))
+            self.assertNotIn(message, json.dumps(report))
+
     def test_unknown_log_shapes_stay_inconclusive_and_cannot_hide_later_matching_events(self):
         events = [{"SECRET_UNKNOWN_KEY": "SECRET_VALUE"},
                   self.event("SECRET_MESSAGE", stamp="2026-11-28 15:00:05.123456789+0000"),

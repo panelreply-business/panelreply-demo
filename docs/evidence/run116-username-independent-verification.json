@@ -1,0 +1,828 @@
+{
+  "format": "panelreply-run116-username-independent-verification-v1",
+  "recordedAt": "2026-11-28T21:37:58.479504+00:00",
+  "status": "VERIFIED",
+  "scope": "Read-only verification of saved native artifacts and published Git objects. No test execution.",
+  "runId": 46191938120,
+  "runNumber": 116,
+  "attempt": 1,
+  "jobId": 141124490603,
+  "jobConclusion": "failure",
+  "source": {
+    "publishedHead": "48c8a415d8ac9d8de7c5e5de31e9f4d863dd5c99",
+    "testedMerge": "f6fbf8efca2139974e27d5a938b4b20bd3e262d8",
+    "gitTreeHash": "84565304fb534c78cadee02e6447870f801afe3c",
+    "sourceTreeSha256": "d448ece69af8ab0657d25870566258f93758cb1604049077147e99ae954d6558",
+    "manifestEntries": 228,
+    "allPublishedFileHashesVerified": true,
+    "mergeParentAndTreeMatch": true,
+    "bothReportsCleanAndStable": true,
+    "usernameAuthorCommit": "4c2f5421edb7ef73f1a54b833071891142d5b7a5",
+    "observerFiles": [
+      {
+        "path": "tests/safari_username_observer.py",
+        "publishedSha256": "4d34a4bcbdd77756763d1e457d166bbc1a1ecb27d00fe556e8905074a555f19c",
+        "authorSha256": "6bc36b81d019f11d397906144220ea72cc332a23f24f71fe4becd437afcf7299",
+        "astEqual": true,
+        "byteEqual": false,
+        "exactOneTrailingNewlineRemoved": true
+      },
+      {
+        "path": "tests/safari_username_observer_test.py",
+        "publishedSha256": "64e037728f36a926389da8d59a640458f617af8e99df817dcb52a20f584263c3",
+        "authorSha256": "64e037728f36a926389da8d59a640458f617af8e99df817dcb52a20f584263c3",
+        "astEqual": true,
+        "byteEqual": true,
+        "exactOneTrailingNewlineRemoved": false
+      },
+      {
+        "path": "tests/safari_product_browser_test.py",
+        "publishedSha256": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+        "authorSha256": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+        "astEqual": true,
+        "byteEqual": true,
+        "exactOneTrailingNewlineRemoved": false
+      },
+      {
+        "path": "tests/safari_runner_test.py",
+        "publishedSha256": "a00cc6cc4f7cb597eeee20714b78696e41759a17ef5fdcf3121a1a18fe416f3e",
+        "authorSha256": "a00cc6cc4f7cb597eeee20714b78696e41759a17ef5fdcf3121a1a18fe416f3e",
+        "astEqual": true,
+        "byteEqual": true,
+        "exactOneTrailingNewlineRemoved": false
+      }
+    ]
+  },
+  "artifacts": {
+    "run116-safari.zip": {
+      "filename": "run116-safari.zip",
+      "bytes": 47713,
+      "sha256": "eab25f3263afaec958a95ec9e5e5a4ec5e8de5bf80446c97cfdb438fd9d0960f",
+      "artifactId": 15282257346,
+      "artifactName": "release-native-safari-macos-15-intel-attempt-1",
+      "apiSizeAndDigestMatch": true,
+      "runAndHeadMatch": true
+    },
+    "run116-safari-preview.zip": {
+      "filename": "run116-safari-preview.zip",
+      "bytes": 753040,
+      "sha256": "1334ac851c8753f43f3ad955e2f54b830c22325ac9fbbc22f0b6fcd7a8ec7a28",
+      "artifactId": 15281908183,
+      "artifactName": "preview-native-safari-macos-15-intel-attempt-1",
+      "apiSizeAndDigestMatch": true,
+      "runAndHeadMatch": true
+    }
+  },
+  "apiMetadata": {
+    "filename": "run116-safari-api-metadata.json",
+    "bytes": 15079,
+    "sha256": "824b1c13be6cb235f3e6ff4fa347294e1d360030453e53e13960f5b2acbf77f7"
+  },
+  "expectedSource": {
+    "filename": "run116-expected-source.json",
+    "bytes": 33185,
+    "sha256": "ce9c8311ec0c980af5595a03fa31414133b7e9e7c747979c279ebb3349b2d75c"
+  },
+  "jobLog": {
+    "filename": "run116-native-safari-job.log",
+    "bytes": 79593,
+    "sha256": "140e7561a23102d52847c418d8f03daed21c714df23bcacc1d3336c6e6fad6af"
+  },
+  "rootIntegrationReview": {
+    "filename": "safari-combined-diagnostics-root-review-2026-11-28.json",
+    "bytes": 5539,
+    "sha256": "95b658b035caebf475ccad9d1365f8e10e7d4b57556f290d178df80f24e322a6"
+  },
+  "reportMembers": [
+    {
+      "filename": "callback-safari.json",
+      "bytes": 262342,
+      "sha256": "470d44df86e5e3d8b2b6346aba262f5064aa2a596e03d163dffc5751b0ccd08d"
+    },
+    {
+      "filename": "spreadsheet-manual-safari.json",
+      "bytes": 174996,
+      "sha256": "ece7e3c4a594e4d76064739c978a604e5a7b7f42deef298e5197fd56f01a0590"
+    }
+  ],
+  "native": {
+    "format": "apple-safaridriver-v1",
+    "state": "OBSERVED",
+    "before": {
+      "driver": {
+        "path": "/usr/bin/safaridriver",
+        "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+      },
+      "browser": {
+        "path": "/Applications/Safari.app",
+        "bundleIdentifier": "com.apple.Safari",
+        "version": "26.6",
+        "build": "20624.4.5.18.1",
+        "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+        "executablePath": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+      },
+      "host": {
+        "osVersion": "15.7.9",
+        "osBuild": "24G830",
+        "architecture": "x86_64"
+      }
+    },
+    "after": {
+      "driver": {
+        "path": "/usr/bin/safaridriver",
+        "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+      },
+      "browser": {
+        "path": "/Applications/Safari.app",
+        "bundleIdentifier": "com.apple.Safari",
+        "version": "26.6",
+        "build": "20624.4.5.18.1",
+        "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+        "executablePath": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+      },
+      "host": {
+        "osVersion": "15.7.9",
+        "osBuild": "24G830",
+        "architecture": "x86_64"
+      }
+    },
+    "stable": true,
+    "session": {
+      "browserName": "Safari",
+      "browserVersion": "26.6",
+      "platformName": "macOS",
+      "safari:platformVersion": "15.7.9",
+      "safari:platformBuildVersion": "24G830",
+      "safari:useSimulator": false
+    },
+    "sessionSha256": "9effce322f7a8c617fdb3148a30d6fda8bde3222a14fe5349ad833d081dd3f38",
+    "requestedCapabilities": {
+      "browserName": "safari",
+      "platformName": "mac",
+      "pageLoadStrategy": "normal",
+      "browserVersion": "26.6"
+    },
+    "unavailableSessionCapabilities": []
+  },
+  "originalSixOutcomes": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "status": "PASS",
+      "durationMs": 21213.439,
+      "matchingMethodLogLines": 1
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "status": "PASS",
+      "durationMs": 5749.113,
+      "matchingMethodLogLines": 1
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "status": "PASS",
+      "durationMs": 7406.843,
+      "matchingMethodLogLines": 1
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "ERROR",
+      "durationMs": 20656.659,
+      "matchingMethodLogLines": 1
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "ERROR",
+      "durationMs": 13746.876,
+      "matchingMethodLogLines": 1
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+      "status": "PASS",
+      "durationMs": 5832.505,
+      "matchingMethodLogLines": 1
+    }
+  ],
+  "totals": {
+    "PASS": 4,
+    "FAIL": 0,
+    "ERROR": 2,
+    "NOT_RUN": 0,
+    "SKIP": 0
+  },
+  "infrastructureErrors": [],
+  "usernameObservations": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "originalStatus": "PASS",
+      "observationStatus": "OBSERVED",
+      "originalFillOutcome": "RETURNED",
+      "commands": [
+        {
+          "kind": "CLEAR",
+          "boundary": "CALL",
+          "elapsedMs": 41.298
+        },
+        {
+          "kind": "CLEAR",
+          "boundary": "RETURN",
+          "elapsedMs": 314.077
+        },
+        {
+          "kind": "SEND_KEYS",
+          "boundary": "CALL",
+          "elapsedMs": 314.431,
+          "textLength": 30,
+          "textMatchesFixture": true,
+          "valueListLength": 30,
+          "valueListMatchesFixture": true,
+          "bodyObservation": "INSPECTED"
+        },
+        {
+          "kind": "SEND_KEYS",
+          "boundary": "RETURN",
+          "elapsedMs": 635.055
+        },
+        {
+          "kind": "GET_VALUE",
+          "boundary": "CALL",
+          "elapsedMs": 635.141
+        },
+        {
+          "kind": "GET_VALUE",
+          "boundary": "RETURN",
+          "elapsedMs": 648.62,
+          "resultLength": 30,
+          "resultMatchesFixture": true,
+          "resultObservation": "INSPECTED"
+        }
+      ],
+      "commandBoundaryScope": "SERIALIZED_HTTP_REQUEST",
+      "commandClock": "PYTHON_MONOTONIC_RELATIVE",
+      "commandCleanup": "RESTORED",
+      "clocksShared": false,
+      "dom": {
+        "clock": "DOM_PERFORMANCE_RELATIVE",
+        "eventCount": 129,
+        "maximumEvents": 160,
+        "eventKinds": {
+          "focus": 2,
+          "focusin": 2,
+          "change": 1,
+          "blur": 1,
+          "focusout": 1,
+          "keydown": 31,
+          "beforeinput": 30,
+          "input": 30,
+          "keyup": 31
+        },
+        "initial": {
+          "fixtureMatches": false,
+          "activeTarget": false,
+          "fixturePrefixMatches": true,
+          "valueLength": 0,
+          "selectionEnd": 0,
+          "selectionStart": 0
+        },
+        "final": {
+          "fixtureMatches": true,
+          "activeTarget": true,
+          "fixturePrefixMatches": true,
+          "valueLength": 30,
+          "selectionEnd": 30,
+          "selectionStart": 30
+        },
+        "inputLengths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "allInputEventsTrustedAndFocused": true,
+        "allObservedFixturePrefixesMatch": true,
+        "untrustedEvents": [
+          {
+            "index": 2,
+            "event": "change",
+            "valueLength": 0,
+            "elapsedMs": 203
+          }
+        ],
+        "anyDefaultPrevented": false,
+        "firstKeyEventIndex": 7,
+        "firstKeyElapsedMs": 360,
+        "firstKeyActiveTarget": true,
+        "focusEvents": [
+          {
+            "index": 0,
+            "event": "focus",
+            "elapsedMs": 197,
+            "activeTarget": true
+          },
+          {
+            "index": 1,
+            "event": "focusin",
+            "elapsedMs": 198,
+            "activeTarget": true
+          },
+          {
+            "index": 3,
+            "event": "blur",
+            "elapsedMs": 203,
+            "activeTarget": false
+          },
+          {
+            "index": 4,
+            "event": "focusout",
+            "elapsedMs": 203,
+            "activeTarget": false
+          },
+          {
+            "index": 5,
+            "event": "focus",
+            "elapsedMs": 327,
+            "activeTarget": true
+          },
+          {
+            "index": 6,
+            "event": "focusin",
+            "elapsedMs": 327,
+            "activeTarget": true
+          }
+        ],
+        "firstEventElapsedMs": 197,
+        "lastEventElapsedMs": 604,
+        "cleanup": "REMOVED",
+        "truncated": false,
+        "failed": false
+      },
+      "incomplete": false,
+      "incompleteReasons": [],
+      "rawTextRecorded": false,
+      "passwordObserved": false,
+      "originalActionsRepeated": false,
+      "productTestCredit": 0
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "originalStatus": "PASS",
+      "observationStatus": "OBSERVED",
+      "originalFillOutcome": "RETURNED",
+      "commands": [
+        {
+          "kind": "CLEAR",
+          "boundary": "CALL",
+          "elapsedMs": 4.983
+        },
+        {
+          "kind": "CLEAR",
+          "boundary": "RETURN",
+          "elapsedMs": 31.337
+        },
+        {
+          "kind": "SEND_KEYS",
+          "boundary": "CALL",
+          "elapsedMs": 31.495,
+          "textLength": 30,
+          "textMatchesFixture": true,
+          "valueListLength": 30,
+          "valueListMatchesFixture": true,
+          "bodyObservation": "INSPECTED"
+        },
+        {
+          "kind": "SEND_KEYS",
+          "boundary": "RETURN",
+          "elapsedMs": 174.124
+        },
+        {
+          "kind": "GET_VALUE",
+          "boundary": "CALL",
+          "elapsedMs": 174.206
+        },
+        {
+          "kind": "GET_VALUE",
+          "boundary": "RETURN",
+          "elapsedMs": 179.106,
+          "resultLength": 30,
+          "resultMatchesFixture": true,
+          "resultObservation": "INSPECTED"
+        }
+      ],
+      "commandBoundaryScope": "SERIALIZED_HTTP_REQUEST",
+      "commandClock": "PYTHON_MONOTONIC_RELATIVE",
+      "commandCleanup": "RESTORED",
+      "clocksShared": false,
+      "dom": {
+        "clock": "DOM_PERFORMANCE_RELATIVE",
+        "eventCount": 129,
+        "maximumEvents": 160,
+        "eventKinds": {
+          "focus": 2,
+          "focusin": 2,
+          "change": 1,
+          "blur": 1,
+          "focusout": 1,
+          "keydown": 31,
+          "beforeinput": 30,
+          "input": 30,
+          "keyup": 31
+        },
+        "initial": {
+          "fixtureMatches": false,
+          "activeTarget": false,
+          "fixturePrefixMatches": true,
+          "valueLength": 0,
+          "selectionEnd": 0,
+          "selectionStart": 0
+        },
+        "final": {
+          "fixtureMatches": true,
+          "activeTarget": true,
+          "fixturePrefixMatches": true,
+          "valueLength": 30,
+          "selectionEnd": 30,
+          "selectionStart": 30
+        },
+        "inputLengths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "allInputEventsTrustedAndFocused": true,
+        "allObservedFixturePrefixesMatch": true,
+        "untrustedEvents": [
+          {
+            "index": 2,
+            "event": "change",
+            "valueLength": 0,
+            "elapsedMs": 24
+          }
+        ],
+        "anyDefaultPrevented": false,
+        "firstKeyEventIndex": 7,
+        "firstKeyElapsedMs": 43,
+        "firstKeyActiveTarget": true,
+        "focusEvents": [
+          {
+            "index": 0,
+            "event": "focus",
+            "elapsedMs": 24,
+            "activeTarget": true
+          },
+          {
+            "index": 1,
+            "event": "focusin",
+            "elapsedMs": 24,
+            "activeTarget": true
+          },
+          {
+            "index": 3,
+            "event": "blur",
+            "elapsedMs": 24,
+            "activeTarget": false
+          },
+          {
+            "index": 4,
+            "event": "focusout",
+            "elapsedMs": 24,
+            "activeTarget": false
+          },
+          {
+            "index": 5,
+            "event": "focus",
+            "elapsedMs": 38,
+            "activeTarget": true
+          },
+          {
+            "index": 6,
+            "event": "focusin",
+            "elapsedMs": 38,
+            "activeTarget": true
+          }
+        ],
+        "firstEventElapsedMs": 24,
+        "lastEventElapsedMs": 169,
+        "cleanup": "REMOVED",
+        "truncated": false,
+        "failed": false
+      },
+      "incomplete": false,
+      "incompleteReasons": [],
+      "rawTextRecorded": false,
+      "passwordObserved": false,
+      "originalActionsRepeated": false,
+      "productTestCredit": 0
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "originalStatus": "PASS",
+      "observationStatus": "OBSERVED",
+      "originalFillOutcome": "RETURNED",
+      "commands": [
+        {
+          "kind": "CLEAR",
+          "boundary": "CALL",
+          "elapsedMs": 5.866
+        },
+        {
+          "kind": "CLEAR",
+          "boundary": "RETURN",
+          "elapsedMs": 25.046
+        },
+        {
+          "kind": "SEND_KEYS",
+          "boundary": "CALL",
+          "elapsedMs": 25.197,
+          "textLength": 30,
+          "textMatchesFixture": true,
+          "valueListLength": 30,
+          "valueListMatchesFixture": true,
+          "bodyObservation": "INSPECTED"
+        },
+        {
+          "kind": "SEND_KEYS",
+          "boundary": "RETURN",
+          "elapsedMs": 166.106
+        },
+        {
+          "kind": "GET_VALUE",
+          "boundary": "CALL",
+          "elapsedMs": 166.206
+        },
+        {
+          "kind": "GET_VALUE",
+          "boundary": "RETURN",
+          "elapsedMs": 173.872,
+          "resultLength": 30,
+          "resultMatchesFixture": true,
+          "resultObservation": "INSPECTED"
+        }
+      ],
+      "commandBoundaryScope": "SERIALIZED_HTTP_REQUEST",
+      "commandClock": "PYTHON_MONOTONIC_RELATIVE",
+      "commandCleanup": "RESTORED",
+      "clocksShared": false,
+      "dom": {
+        "clock": "DOM_PERFORMANCE_RELATIVE",
+        "eventCount": 129,
+        "maximumEvents": 160,
+        "eventKinds": {
+          "focus": 2,
+          "focusin": 2,
+          "change": 1,
+          "blur": 1,
+          "focusout": 1,
+          "keydown": 31,
+          "beforeinput": 30,
+          "input": 30,
+          "keyup": 31
+        },
+        "initial": {
+          "fixtureMatches": false,
+          "activeTarget": false,
+          "fixturePrefixMatches": true,
+          "valueLength": 0,
+          "selectionEnd": 0,
+          "selectionStart": 0
+        },
+        "final": {
+          "fixtureMatches": true,
+          "activeTarget": true,
+          "fixturePrefixMatches": true,
+          "valueLength": 30,
+          "selectionEnd": 30,
+          "selectionStart": 30
+        },
+        "inputLengths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "allInputEventsTrustedAndFocused": true,
+        "allObservedFixturePrefixesMatch": true,
+        "untrustedEvents": [
+          {
+            "index": 2,
+            "event": "change",
+            "valueLength": 0,
+            "elapsedMs": 18
+          }
+        ],
+        "anyDefaultPrevented": false,
+        "firstKeyEventIndex": 7,
+        "firstKeyElapsedMs": 35,
+        "firstKeyActiveTarget": true,
+        "focusEvents": [
+          {
+            "index": 0,
+            "event": "focus",
+            "elapsedMs": 18,
+            "activeTarget": true
+          },
+          {
+            "index": 1,
+            "event": "focusin",
+            "elapsedMs": 18,
+            "activeTarget": true
+          },
+          {
+            "index": 3,
+            "event": "blur",
+            "elapsedMs": 18,
+            "activeTarget": false
+          },
+          {
+            "index": 4,
+            "event": "focusout",
+            "elapsedMs": 18,
+            "activeTarget": false
+          },
+          {
+            "index": 5,
+            "event": "focus",
+            "elapsedMs": 30,
+            "activeTarget": true
+          },
+          {
+            "index": 6,
+            "event": "focusin",
+            "elapsedMs": 30,
+            "activeTarget": true
+          }
+        ],
+        "firstEventElapsedMs": 18,
+        "lastEventElapsedMs": 159,
+        "cleanup": "REMOVED",
+        "truncated": false,
+        "failed": false
+      },
+      "incomplete": false,
+      "incompleteReasons": [],
+      "rawTextRecorded": false,
+      "passwordObserved": false,
+      "originalActionsRepeated": false,
+      "productTestCredit": 0
+    }
+  ],
+  "originalFileReadErrors": [
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "originalCallCount": 1,
+      "selectedFileReceiver": true,
+      "status": "REJECTED",
+      "errorName": "NotReadableError",
+      "errorCode": 0,
+      "observerAdditionalReadsStarted": 0,
+      "cleanup": "RESTORED"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "originalCallCount": 1,
+      "selectedFileReceiver": true,
+      "status": "REJECTED",
+      "errorName": "NotReadableError",
+      "errorCode": 0,
+      "observerAdditionalReadsStarted": 0,
+      "cleanup": "RESTORED"
+    }
+  ],
+  "failureScreenshotReferences": [
+    {
+      "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "filename": "spreadsheet-native-safari-test_bound_recovery_revokes_archived_sessions_and_credentials-failure.png",
+      "bytes": 177167,
+      "sha256": "a370c3c290c22e0985cd6ae8b241a7851979665c280732ff12a5cd8d547e3554",
+      "archiveMember": "spreadsheet-native-safari-test_bound_recovery_revokes_archived_sessions_and_credentials-failure.png",
+      "verified": true
+    },
+    {
+      "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "filename": "spreadsheet-native-safari-test_file_upload_source_links_and_unavailable_ocr-failure.png",
+      "bytes": 177262,
+      "sha256": "8dd7235080e2093813583c3ef77320f85f6284f819633fe9de5dbe17906f33e1",
+      "archiveMember": "spreadsheet-native-safari-test_file_upload_source_links_and_unavailable_ocr-failure.png",
+      "verified": true
+    }
+  ],
+  "runtimeProvisioningPresent": false,
+  "installerStepsSkipped": [
+    "Prepare the declared Safari runtime before any native session",
+    "Preserve pre-install runtime and exact offer evidence",
+    "Provision the exact offered Safari runtime once",
+    "Preserve declared Safari provisioning outcome",
+    "Observe the offered Safari-only update without product-test credit"
+  ],
+  "actualHarness": {
+    "controls": 117,
+    "summaryOccurrences": 1,
+    "seconds": 7.814,
+    "localReruns": 0,
+    "productTestCredit": 0
+  },
+  "conclusions": [
+    "All three original callback journeys passed with one complete username observation per case.",
+    "Every observed request text and character list matched the 30-character synthetic fixture.",
+    "Each property response and final DOM state matched the complete fixture. No character loss was observed.",
+    "Each DOM observation retained 129 events with 30 trusted focused input events and lengths 1 through 30.",
+    "Each observation includes one untrusted change event while the value is empty. Do not describe all events as trusted.",
+    "The original six-case gate remains failed because both original File.arrayBuffer upload reads rejected."
+  ],
+  "limitations": [
+    "HTTP request RETURN boundaries do not by themselves prove Selenium high-level command success.",
+    "Original fill RETURNED and original method PASS are separate outcome evidence.",
+    "Python and DOM offsets have different clocks and cannot be directly aligned.",
+    "No raw key, code, data or field value is retained by the username observer.",
+    "Run 116 used stock Safari 26.6. Run 115 typing failures used provisioned Safari 27.2.",
+    "Instrumentation also changes timing. This passing observation does not establish a repair or explain prior character loss.",
+    "The audit did not execute product methods, native commands, tests, installs or retries."
+  ],
+  "additionalProductTestCredit": 0,
+  "verifier": {
+    "filename": "verify_run116_username.py",
+    "bytes": 23155,
+    "sha256": "1bb7738c2b9433b623d0b5d972b096881421e54dc6c05757aeade053b6b6603b"
+  }
+}

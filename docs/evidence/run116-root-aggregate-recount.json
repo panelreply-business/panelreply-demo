@@ -1,0 +1,63 @@
+{
+  "format": "panelreply-root-run116-aggregate-recount-v1",
+  "recordedAt": "2026-11-28T21:44:57.935523+00:00",
+  "runId": 46191938120,
+  "runUrl": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46191938120",
+  "source": {
+    "sourceCommit": "f6fbf8efca2139974e27d5a938b4b20bd3e262d8",
+    "gitTreeHash": "84565304fb534c78cadee02e6447870f801afe3c",
+    "sourceTreeSha256": "d448ece69af8ab0657d25870566258f93758cb1604049077147e99ae954d6558",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "publishedHead": "48c8a415d8ac9d8de7c5e5de31e9f4d863dd5c99",
+  "manifestFiles": 228,
+  "apiMetadataSha256": "a1f38e3ea21a458dee1c6822a0f5f356b4bc97d4c383976e67224ed7bcc86728",
+  "aggregateZipSha256": "954bf887c3265c146795dc89ba4a8c46c324e6b02f57d337553ae05ed235318d",
+  "aggregateJsonSha256": "c5c169b9e7a9213e4580a6764ffb2e20da59764f2de61d0e9358a825670a4f31",
+  "jobs": {
+    "success": 39,
+    "failure": 2
+  },
+  "inventory": {
+    "artifacts": 52,
+    "releaseArchives": 36,
+    "reports": 47,
+    "platformKeys": 29
+  },
+  "product": {
+    "PASS": 32439,
+    "ERROR": 2,
+    "FAIL": 0,
+    "NOT_RUN": 0
+  },
+  "scopes": {
+    "callback": {
+      "PASS": 14164
+    },
+    "spreadsheet": {
+      "PASS": 15933,
+      "ERROR": 2
+    },
+    "shared": {
+      "PASS": 2342
+    }
+  },
+  "distinctCases": 9440,
+  "generatedCases": 7467,
+  "harnessPassExcluded": 529,
+  "observations": 40123,
+  "duplicatesExcluded": 7153,
+  "requirements": {
+    "automatedPASS": 55,
+    "automatedFAIL": 1,
+    "manualNOT_TESTED": 7
+  },
+  "originalSafariOutcomesMatchNativeArtifact": true,
+  "nativeReceiptSha256": "870c41766814a253655c565674ac339b6406f60d48719234b2dcc1faa6c5e4bd",
+  "independentRecountSha256": "2d58e25559dc9d73a5f3a484f3e746912d4b48ce0d8f9d7344b5dde15ad78aff",
+  "policySha256Verified": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216",
+  "activeTarget": 10000,
+  "fullGoalAchieved": false,
+  "scope": "Root read-only recount of downloaded aggregate, source/API bindings, row uniqueness, scope totals, diagnostic exclusions and original Safari outcome agreement. No tests or native operations. Did not reconstruct all 47 raw suite reports. Independent reviewer separately recomputed requirement matching and report completeness."
+}

@@ -121,3 +121,11 @@ establishes that route on the recorded runtime and isolated context. It does
 not repair the product's JSON/base64 request freezing and retry contract. If
 all routes work, origin, input layout, session and timing still differ from the
 original product. If all fail, the lower-level cause remains unresolved.
+
+## Run 116 native result
+
+The first comparison ran on stock Safari 26.6 / 20624.4.5.18.1 on Intel macOS 15.7.9. All 15 isolated controls passed on that Mac. Three fresh selections, the original source/fixture/baseline hashes, upload ordering and closed owned resources were independently verified. [Native receipt](evidence/run116-safari-verification.json).
+
+The arrayBuffer read rejected NotReadableError. The raw File fetch rejected TypeError after declaring 26,973 bytes while delivering zero bytes to the sink. The incomplete request stayed inconclusive and closed before the recorded continuation decision. FormData rejected TypeError, declared zero and delivered an empty body that could not form its multipart envelope. Neither route produced a payload hash or a matching file body. Overall status remains INCONCLUSIVE with process exit one. The optional CI step's success conclusion does not override that artifact result.
+
+This result does not justify changing the production upload format. It leaves the native grant/read cause unresolved. It also does not map an upstream WebKit fix to this shipped binary. The original two spreadsheet errors remain authoritative.

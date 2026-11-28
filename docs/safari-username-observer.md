@@ -30,3 +30,11 @@ All 117 controls passed through the existing combined entrypoint on Linux x86_64
 - [Root integration review](evidence/safari-username-observer-root-review-2026-11-28.json)
 
 Native observation remains pending on the runtime recorded by the next changed-source run. This change does not renew the one-shot Safari installer or adopt durable 27.2 provisioning. It contributes zero product or release credit and leaves the original case outcomes authoritative.
+
+## Run 116 native observation
+
+The first native observation used stock Safari 26.6 / 20624.4.5.18.1 on Intel macOS 15.7.9. All three original callback methods passed. Each first username fill had a complete six-boundary command record, matching 30-character request and property values, 129 bounded events and 30 trusted focused input events with matching prefixes from length one through 30. Each also had one untrusted change event while empty. Original fill RETURNED, wrapper restoration and DOM listener removal were confirmed. No character loss was observed. [Independent native receipt](evidence/run116-username-independent-verification.json).
+
+The published observer differs from the reviewed source by exactly one removed trailing empty line. Root verified identical Python AST and recorded both hashes in the combined integration receipt. The other three candidate files matched exactly. All 117 controls passed on the actual Mac. No test was rerun for that formatting change.
+
+Run 115's missing characters occurred on provisioned Safari 27.2. Runtime and instrumentation both differ, so the Run 116 pass is not a repair or a causal explanation. The original six-case gate still failed on the two spreadsheet file reads.

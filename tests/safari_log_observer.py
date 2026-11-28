@@ -10,6 +10,8 @@ NDJSON support: github.com/apple-oss-distributions/IOHIDFamily/blob/
 777ccd9698845aadf711e32d843c8c9b777431d9/tools/hidlogparse
 WebKit messages: NetworkConnectionToWebProcess.cpp, SandboxExtensionCocoa.mm
 and Platform/IPC/Connection.h at f57a3e54829575e8b25869bdb40c86ad8f90124a.
+The exact open-panel consume-failure message is from WebProcess/WebPage/
+WebPage.cpp at a46cac825f122ffd3b19b27e6f8ab79515c74142.
 These source messages do not establish installed Safari source equivalence.
 """
 
@@ -39,6 +41,7 @@ MISSING = object()
 WEBKIT_PROCESSES = frozenset(("Safari", "safaridriver", "com.apple.WebKit.WebContent",
                              "com.apple.WebKit.Networking", "com.apple.WebKit.GPU"))
 SANDBOX_PROCESSES = frozenset(("sandboxd", "kernel"))
+OPEN_PANEL_CONSUME_FAILURE = "WebPage::extendSandboxForFileFromOpenPanel(): Could not consume a sandbox extension"
 TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:[+-]\d{2}:?\d{2}|Z)\Z")
 SANDBOX_DENIAL = re.compile(r"\bSandbox:\s+(?P<denied_process>Safari|com\.apple\.WebKit\.(?:WebContent|Networking|GPU))"
                             r"\(\d{1,10}\)\s+(?P<system_policy>System Policy:\s+)?deny\(\d{1,8}\)\s+(?P<operation>file-read-(?:data|metadata))\b")
@@ -132,6 +135,9 @@ def _classification(message, process, owned):
             return "SYSTEM_POLICY_FILE_READ_DENIED" if denial.group("system_policy") else "SANDBOX_FILE_READ_DENIED"
     if process not in WEBKIT_PROCESSES:
         return None
+    # This exact statement contains no path and cannot identify our fixture.
+    if process == "com.apple.WebKit.WebContent" and message == OPEN_PANEL_CONSUME_FAILURE:
+        return "SANDBOX_EXTENSION_CONSUME_FAILURE"
     if "could not create a sandbox extension for" in lowered:
         return "SANDBOX_EXTENSION_FAILURE"
     if "registerinternalfilebloburl" in lowered and "replacementpath is not allowed" in lowered:
@@ -307,6 +313,8 @@ def observe_upload_logs(filename, started, ended):
                      'message CONTAINS[c] "invalid message")) OR '
                      '(message CONTAINS "registerInternalBlobURLOptionallyFileBacked" AND '
                      'message CONTAINS "refusing to back a blob with a file path this process is not allowed")))')
+        predicate += ' OR (process == "com.apple.WebKit.WebContent" AND message == ' \
+            + _quote_predicate(OPEN_PANEL_CONSUME_FAILURE) + ')'
         command = ["/usr/bin/log", "show", "--style", "ndjson", "--info", "--debug",
                    "--start", datetime.fromtimestamp(math.floor(started), timezone.utc).strftime("%Y-%m-%d %H:%M:%S%z"),
                    "--end", datetime.fromtimestamp(math.ceil(ended), timezone.utc).strftime("%Y-%m-%d %H:%M:%S%z"),
