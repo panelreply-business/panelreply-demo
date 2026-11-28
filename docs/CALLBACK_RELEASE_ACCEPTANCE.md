@@ -1,5 +1,19 @@
 # Callback release acceptance
 
+## November 28, 2026 — completed Run 118 and reviewed followup
+
+[Run 118](https://github.com/panelreply-business/panelreply-demo/actions/runs/46196504724) completed at 6:00:13 PM America/Detroit. Of 41 jobs, 37 passed, three failed and Apple Silicon was cancelled near its unchanged 35-minute limit. Installed Safari, the selected Intel Mac Firefox spreadsheet job and the aggregate gate failed. The failed-test emails remain unresolved.
+
+Independent and root recounts agree on 32,312 product PASS rows, one FAIL and six NOT_RUN, covering 9,440 distinct cases, including 7,467 generated cases. Exclude 529 harness passes and 7,153 duplicate observations. Callback has 14,078 PASS / three NOT_RUN, spreadsheet 15,919 PASS / one FAIL / three NOT_RUN, and shared scope 2,315 PASS counted once. Requirements remain 49 automated PASS, two FAIL, two BLOCKED, three NOT_TESTED and seven manual NOT_TESTED. Both products remain NO-GO. [Completed source, results and receipts](RUN118_CHECKPOINT_2026_11_28.md).
+
+Native Safari failed NEW_SESSION before any original product method ran. Its six NOT_RUN outcomes do not resolve earlier upload errors. All 119 required controls passed. The optional isolated controls retained 32 PASS, one FAIL and one ERROR, so transport/trace remained skipped. The selected Firefox spreadsheet suite retained 11 PASS and the original five-second login FAIL. Apple Silicon uploaded seven completed reports with 7,285 product PASS, but its three WebKit reports and 122 execution rows are absent. Its 20 log-only WebKit successes receive no credit.
+
+Windows retained its original 15 component passes. The first native SQLite observation collected eight scenarios and 72 phases, retaining 20 strict owner rejections and 18 accepted inspections. Adapter acceptance remains NOT_ESTABLISHED with zero product credit. Ubuntu 26 retained six native OCR passes and 15 strict process-absence observations. Ubuntu 24 remains BLOCKED with zero native cases and an unconfirmed startup cause.
+
+The reviewed followup changes only four of 230 executable paths. It repairs isolated-loopback socket ownership and bounded duplicate draining, with one local run of 40 passing controls. It also captures cached selected-login timing at existing callbacks, with one local run of 19 passing controls and a saved-report comparison preserving the original 11 PASS / one FAIL and entire aggregate exactly. The other 226 executable files, workflow, original product methods, assertions and accounting remain unchanged. The combined manifest is `f213a6ec7970d83fe1e5b098867056fc055ac84ea793e412994d74b086aec31f`. Native/CI acceptance remains pending. [Combined source review](evidence/run118-followup-combined-root-review-2026-11-28.json).
+
+Publish this reviewed followup under the existing development approval and inspect actual CI before claiming a repair. The Apple Silicon stage-observation proposal remains separate. December 7 remediation, the 10,000-case goal with platform evidence, draft PR8, unchanged main and the existing daily schedule remain in force. Keep the previously observed Render services owner-suspended. No merge, deployment, service resume, provider activation, spending, customer-data access or external contact is included.
+
 ## November 28, 2026 — reviewed Safari trace and Windows SQLite observation
 
 The next development checkpoint adds a bounded metadata observer around the existing isolated Safari transport session. It requires a live owned service, a new process-associated file, matching directory/file identity and confirmed close before reading content. Retained records contain structural classes and fixed comparisons. Record framing and own-session correlation remain UNESTABLISHED, and the selection-command conclusion remains null. [Design and source](safari-driver-trace-metadata.md).

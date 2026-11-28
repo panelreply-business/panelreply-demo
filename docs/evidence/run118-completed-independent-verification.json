@@ -1,0 +1,595 @@
+{
+  "format": "panelreply-completed-independent-aggregate-verification-v1",
+  "recordedAt": "2026-11-28T23:06:48.419998+00:00",
+  "runId": 46196504724,
+  "runNumber": 118,
+  "attempt": 1,
+  "conclusion": "failure",
+  "source": {
+    "headCommit": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+    "sourceCommit": "6f534abde2198ed3d974bc2e0a41cc34841fc47c",
+    "gitTreeHash": "4e2c428c6e71afbdb64e8c8bcf6c02bf9216710a",
+    "sourceTreeSha256": "5c15a45c50890f50818080a87cf14f4e5868c8b8ef9c5ea64b8e7ce972355dea",
+    "dirty": false,
+    "cleanCommittedEvidence": true,
+    "manifestFiles": 230,
+    "nativeSourceVerificationFile": "run118-ocr-independent-verification.json",
+    "nativeSourceVerificationSha256": "b55ba888b7626b15d84d63d51d2665082a7574e791626bf321030263c67f3c93"
+  },
+  "apiMetadata": {
+    "file": "run118-final-api-metadata.json",
+    "sha256": "fd71e48eb09fdf7deb78a491967b6b8ad46465e92a71241ef0a4442f70e52778"
+  },
+  "inventory": {
+    "jobs": 41,
+    "jobConclusions": {
+      "success": 37,
+      "failure": 3,
+      "cancelled": 1
+    },
+    "failedJobs": [
+      {
+        "id": 141138785339,
+        "name": "Installed Safari fixed product workflows",
+        "failedSteps": [
+          "Exercise the installed Safari with six product journeys"
+        ]
+      },
+      {
+        "id": 141138785451,
+        "name": "Selected spreadsheet-manual program (macos-15-intel, firefox)",
+        "failedSteps": [
+          "Verify this fixed product entrypoint and its own browser workflows"
+        ]
+      },
+      {
+        "id": 141147975950,
+        "name": "Account for distinct product and platform tests",
+        "failedSteps": [
+          "Report the measured totals and separate release decisions"
+        ]
+      }
+    ],
+    "cancelledJobs": [
+      {
+        "id": 141138785375,
+        "name": "Apple Silicon contracts and selected products",
+        "conclusion": "cancelled"
+      }
+    ],
+    "artifacts": 51,
+    "releaseInputArchives": 36,
+    "aggregateReports": 44,
+    "platformKeys": 28,
+    "diagnosticArtifacts": [
+      {
+        "id": 15284141522,
+        "name": "diagnostic-windows-sqlite-observation-attempt-1",
+        "size_in_bytes": 54340,
+        "digest": "sha256:1dbb6357447934a358806b3736e9ae7705b59b0b71f52ebf17f214d3aa156111"
+      },
+      {
+        "id": 15283238440,
+        "name": "diagnostic-native-safari-pty-inventory-attempt-1",
+        "size_in_bytes": 839,
+        "digest": "sha256:2c9dd265de6c7b717d166ac8480272a958f9d657fbf6a3bc79831fc4ce40340a"
+      }
+    ],
+    "incompleteReports": [
+      "release-native-safari-macos-15-intel-attempt-1/callback-safari.json",
+      "release-native-safari-macos-15-intel-attempt-1/spreadsheet-manual-safari.json",
+      "release-selected-macos-15-intel-spreadsheet-manual-firefox-attempt-1/panelreply-selected-product.json"
+    ],
+    "infrastructureReports": [
+      {
+        "label": "release-native-safari-macos-15-intel-attempt-1/callback-safari.json",
+        "infrastructureErrors": [
+          {
+            "id": "native-safari-session",
+            "status": "ERROR",
+            "classification": "NATIVE_SAFARI_UNAVAILABLE",
+            "diagnostic": "Traceback (most recent call last):\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 540, in _make_request\n    response = conn.getresponse()\n               ^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connection.py\", line 638, in getresponse\n    httplib_response = super().getresponse()\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py\", line 1430, in getresponse\n    response.begin()\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py\", line 331, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py\", line 292, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py\", line 720, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: timed out\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/runner/work/panelreply-demo/panelreply-demo/tests/release_safari_runner.py\", line 184, in start\n    self.driver = webdriver.Remote(command_executor=connection, options=options,\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py\", line 358, in __init__\n    self.start_session(capabilities)\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py\", line 464, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py\", line 566, in execute\n    response = cast(RemoteConnection, self.command_executor).execute(driver_command, params)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/remote_connection.py\", line 435, in execute\n    return self._request(command_info[0], url, body=data)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/remote_connection.py\", line 459, in _request\n    response = self._conn.request(method, url, body=body, headers=headers, timeout=self._client_config.timeout)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/_request_methods.py\", line 143, in request\n    return self.request_encode_body(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/_request_methods.py\", line 278, in request_encode_body\n    return self.urlopen(method, url, **extra_kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/poolmanager.py\", line 459, in urlopen\n    response = conn.urlopen(method, u.request_uri, **kw)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/util/retry.py\", line 510, in increment\n    raise reraise(type(error), error, _stacktrace)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/util/util.py\", line 39, in reraise\n    raise value\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 542, in _make_request\n    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 373, in _raise_timeout\n    raise ReadTimeoutError(\nurllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', port=49173): Read timed out. (read timeout=25)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/runner/work/panelreply-demo/panelreply-demo/tests/release_safari_runner.py\", line 414, in main\n    native.start()\n  File \"/Users/runner/work/panelreply-demo/panelreply-demo/tests/release_safari_runner.py\", line 187, in start\n    raise SafariUnavailable(\"Native Safari session could not start: \" + str(error)[:2000]) from error\nSafariUnavailable: Native Safari session could not start: HTTPConnectionPool(host='localhost', port=49173): Read timed out. (read timeout=25)\n"
+          }
+        ]
+      },
+      {
+        "label": "release-native-safari-macos-15-intel-attempt-1/spreadsheet-manual-safari.json",
+        "infrastructureErrors": [
+          {
+            "id": "native-safari-session",
+            "status": "ERROR",
+            "classification": "NATIVE_SAFARI_UNAVAILABLE",
+            "diagnostic": "Traceback (most recent call last):\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 540, in _make_request\n    response = conn.getresponse()\n               ^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connection.py\", line 638, in getresponse\n    httplib_response = super().getresponse()\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py\", line 1430, in getresponse\n    response.begin()\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py\", line 331, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py\", line 292, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py\", line 720, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: timed out\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/runner/work/panelreply-demo/panelreply-demo/tests/release_safari_runner.py\", line 184, in start\n    self.driver = webdriver.Remote(command_executor=connection, options=options,\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py\", line 358, in __init__\n    self.start_session(capabilities)\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py\", line 464, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py\", line 566, in execute\n    response = cast(RemoteConnection, self.command_executor).execute(driver_command, params)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/remote_connection.py\", line 435, in execute\n    return self._request(command_info[0], url, body=data)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/remote_connection.py\", line 459, in _request\n    response = self._conn.request(method, url, body=body, headers=headers, timeout=self._client_config.timeout)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/_request_methods.py\", line 143, in request\n    return self.request_encode_body(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/_request_methods.py\", line 278, in request_encode_body\n    return self.urlopen(method, url, **extra_kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/poolmanager.py\", line 459, in urlopen\n    response = conn.urlopen(method, u.request_uri, **kw)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/util/retry.py\", line 510, in increment\n    raise reraise(type(error), error, _stacktrace)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/util/util.py\", line 39, in reraise\n    raise value\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 542, in _make_request\n    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 373, in _raise_timeout\n    raise ReadTimeoutError(\nurllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', port=49173): Read timed out. (read timeout=25)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/runner/work/panelreply-demo/panelreply-demo/tests/release_safari_runner.py\", line 414, in main\n    native.start()\n  File \"/Users/runner/work/panelreply-demo/panelreply-demo/tests/release_safari_runner.py\", line 187, in start\n    raise SafariUnavailable(\"Native Safari session could not start: \" + str(error)[:2000]) from error\nSafariUnavailable: Native Safari session could not start: HTTPConnectionPool(host='localhost', port=49173): Read timed out. (read timeout=25)\n"
+          }
+        ]
+      }
+    ]
+  },
+  "aggregate": {
+    "artifactId": 15285271002,
+    "zipSha256": "6439b924124f68ada10f6b380659672e4e744ff6ead1cc74c400f0f6b41b6927",
+    "zipBytes": 1362945,
+    "jsonSha256": "5dd9cb5d1c37410ec111804adfac00fc77eb7920c9b68026c466273af32f8601",
+    "jsonBytes": 38059640,
+    "valid": true,
+    "independentlyRecounted": true,
+    "jobLogFile": "run118-aggregate-job.log",
+    "jobLogSha256": "6cbe201fe37a4d12b38a535a33a324b6bc714e7c5228b5c3e0c8f3e7c43c2dfb",
+    "uniqueExecutionIdentity": [
+      "id",
+      "platformKey"
+    ],
+    "uniqueExecutionsIncludingHarness": 32848,
+    "product": {
+      "total": 32319,
+      "PASS": 32312,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 6,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 1,
+      "ERROR": 0
+    },
+    "distinctCases": {
+      "total": 9440,
+      "generated": 7467,
+      "notMarkedGenerated": 1973,
+      "passingOnEveryObservedPlatform": 9433,
+      "withAnyPass": 9434,
+      "withUnresolvedOutcome": 7
+    },
+    "productScopes": {
+      "callback": {
+        "executions": {
+          "total": 14081,
+          "PASS": 14078,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 3,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 3519,
+          "generated": 2389,
+          "passingOnEveryObservedPlatform": 3516,
+          "withUnresolvedOutcome": 3
+        }
+      },
+      "spreadsheet": {
+        "executions": {
+          "total": 15923,
+          "PASS": 15919,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 3,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 1,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 4220,
+          "generated": 3782,
+          "passingOnEveryObservedPlatform": 4216,
+          "withUnresolvedOutcome": 4
+        }
+      },
+      "shared": {
+        "executions": {
+          "total": 2315,
+          "PASS": 2315,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 1701,
+          "generated": 1296,
+          "passingOnEveryObservedPlatform": 1701,
+          "withUnresolvedOutcome": 0
+        },
+        "availableTo": [
+          "callback",
+          "spreadsheet"
+        ],
+        "counting": "Counted once in portfolio totals, not added to either app-specific bucket."
+      }
+    },
+    "harness": {
+      "total": 529,
+      "PASS": 529,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 0,
+      "ERROR": 0
+    },
+    "observations": 40001,
+    "duplicateObservationsExcluded": 7153,
+    "requirements": {
+      "automated": {
+        "PASS": 49,
+        "FAIL": 2,
+        "NOT_TESTED": 3,
+        "BLOCKED": 2
+      },
+      "manual": {
+        "NOT_TESTED": 7
+      },
+      "unresolvedAutomated": [
+        "client-darwin-firefox",
+        "spreadsheet-manual-program-darwin-intel-firefox",
+        "callback-program-darwin-arm64-webkit",
+        "spreadsheet-manual-program-darwin-arm64-webkit",
+        "client-darwin-arm64-webkit",
+        "callback-program-darwin-x86_64-safari",
+        "spreadsheet-program-darwin-x86_64-safari"
+      ],
+      "matchingAndCompletenessIndependentlyRecomputed": true
+    },
+    "unresolvedProductExecutions": [
+      {
+        "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_data_survives_fixed_entrypoint_restart",
+        "platformKey": "browser/darwin/x86_64/firefox/bundled/desktop",
+        "productScope": "spreadsheet",
+        "status": "FAIL"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "callback",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "callback",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "callback",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "spreadsheet",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "spreadsheet",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "spreadsheet",
+        "status": "NOT_RUN"
+      }
+    ],
+    "safariOriginalProductExecutions": [
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+        "productScope": "callback",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+        "productScope": "callback",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+        "productScope": "callback",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+        "productScope": "spreadsheet",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+        "productScope": "spreadsheet",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+        "productScope": "spreadsheet",
+        "status": "NOT_RUN"
+      }
+    ],
+    "diagnosticArtifactsExcludedFromAggregateInputs": true,
+    "nativeComponentsExcludedFromProductCounts": true,
+    "separatePythonNativeAndDiagnosticControlsExcludedFromAggregateRows": true,
+    "windowsSqliteDiagnosticOutsideReleaseInputs": true,
+    "policy": {
+      "path": "docs/test-milestones.json",
+      "sha256": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216"
+    },
+    "policyBytesMatchPublishedHead": true,
+    "comparisonWithRun117": {
+      "product": {
+        "unchanged": false
+      },
+      "harness": {
+        "unchanged": true
+      },
+      "distinctCases": {
+        "unchanged": false
+      },
+      "productScopes": {
+        "unchanged": false
+      },
+      "observations": {
+        "unchanged": false
+      },
+      "duplicateObservationsExcluded": {
+        "unchanged": true
+      },
+      "requiredPlatforms": {
+        "unchanged": false
+      }
+    },
+    "missingEvidenceComparedWithRun117": {
+      "releaseArchives": [],
+      "reportLabels": [
+        "release-apple-silicon-macos-15-attempt-1/webkit-callback.json",
+        "release-apple-silicon-macos-15-attempt-1/webkit-portable.json",
+        "release-apple-silicon-macos-15-attempt-1/webkit-spreadsheet-manual.json"
+      ],
+      "executionRowsAbsent": 122,
+      "newExecutionRows": 0,
+      "groups": [
+        {
+          "platformKey": "browser/darwin/arm64/webkit/bundled/desktop",
+          "rowsAbsentFromCurrentAggregate": 122,
+          "productScopes": {
+            "callback": 83,
+            "shared": 27,
+            "spreadsheet": 12
+          },
+          "priorStatuses": {
+            "PASS": 122
+          },
+          "currentOutcome": "NO_CURRENT_AGGREGATE_ROW",
+          "currentPassingCredit": 0
+        }
+      ],
+      "scope": "Missing aggregate evidence is not assigned a test outcome. Prior passes do not supply current credit."
+    },
+    "reportCatalogVerifierCorrection": {
+      "initialReadOnlyVerifierResult": "STOPPED_ON_REPORT_CATALOG_ASSERTION",
+      "initialAssumption": "Every release archive still present contains every report listed for that archive in Run 117.",
+      "observedCorrection": "The current Apple Silicon archive is present but contains seven reports. Its three WebKit reports are absent.",
+      "currentCatalogBoundToActualArchive": true,
+      "artifactId": 15285505961,
+      "zipFile": "run118-apple-silicon.zip",
+      "zipBytes": 445442,
+      "zipSha256": "38c5edb702b5e6a51df5ecfd1983171846ac4994c387a4fdecbb82c9b134ad2d",
+      "members": [
+        "chromium-callback.json",
+        "chromium-portable.json",
+        "chromium-spreadsheet-manual.json",
+        "firefox-callback.json",
+        "firefox-portable.json",
+        "firefox-spreadsheet-manual.json",
+        "node.json"
+      ],
+      "missingReportLabels": [
+        "release-apple-silicon-macos-15-attempt-1/webkit-callback.json",
+        "release-apple-silicon-macos-15-attempt-1/webkit-portable.json",
+        "release-apple-silicon-macos-15-attempt-1/webkit-spreadsheet-manual.json"
+      ],
+      "scope": "Audit-reader correction only. No missing or log-only WebKit cases receive product credit. No source, CI gate, test outcome or execution changed."
+    },
+    "numericTargetReached": true,
+    "fullGoalAchieved": false,
+    "productReleaseDecisions": {
+      "callback": "NOT_DETERMINED_BY_TEST_COUNT",
+      "spreadsheet": "NOT_DETERMINED_BY_TEST_COUNT"
+    }
+  },
+  "appleSiliconCompletedAndMissingEvidence": {
+    "receiptFile": "run118-apple-silicon-verification.json",
+    "receiptSha256": "7090ba9d62166187dedb2a5fad2b29c645e666ce286b113e9403f7e16a8c939b",
+    "completedReportRowsMatchAggregate": true,
+    "completedReportRows": {
+      "productPass": 7285,
+      "nodeProductPass": 7041,
+      "browserProductPass": 244,
+      "harnessPass": 112,
+      "productFail": 0,
+      "productError": 0,
+      "infrastructureErrors": 0,
+      "scope": "Only seven finalized reports. This does not count absent WebKit reports or its log-only lines."
+    },
+    "missingReports": [
+      {
+        "member": "webkit-portable.json",
+        "expectedMethods": 92,
+        "classification": "SUITE_STARTED_REPORT_MISSING_AFTER_CANCELLATION",
+        "logOnlyOkMethods": 20,
+        "addedProductCredit": 0
+      },
+      {
+        "member": "webkit-callback.json",
+        "expectedMethods": 18,
+        "classification": "NOT_REACHED_IN_SEQUENTIAL_WORKFLOW",
+        "addedProductCredit": 0
+      },
+      {
+        "member": "webkit-spreadsheet-manual.json",
+        "expectedMethods": 12,
+        "classification": "NOT_REACHED_IN_SEQUENTIAL_WORKFLOW",
+        "addedProductCredit": 0
+      }
+    ],
+    "logOnlyWebKitCredit": 0,
+    "scope": "Completed reports retain their measured credit. The cancelled continuation does not supply a product assertion result or credit for absent reports."
+  },
+  "separateNativeAndDiagnosticEvidence": {
+    "safariReceipt": {
+      "file": "run118-safari-verification.json",
+      "sha256": "4b734d243e6bf3bbf850b954257c409c9c5c028ba364e34035440c753ac0d5c0"
+    },
+    "originalSafariOutcomesMatchAggregate": true,
+    "safariInfrastructure": {
+      "uniqueEvents": 1,
+      "reportedInTwoSuites": true,
+      "classification": "NATIVE_SAFARI_UNAVAILABLE",
+      "stage": "NEW_SESSION",
+      "exception": "urllib3.exceptions.ReadTimeoutError",
+      "configuredReadTimeoutSeconds": 25,
+      "sameDiagnosticInBothReports": true,
+      "diagnosticSha256": "2c37ff89b66a3d336b479a806af6e7b3ff231ded2c5e9d0c2aa4527f656e0c09",
+      "sessionEstablished": false,
+      "startupUnderlyingCause": "UNKNOWN",
+      "cleanupExceptionRecorded": false,
+      "ownedServiceReapAttestationRecorded": false
+    },
+    "safariControlsExcludedFromProductRows": {
+      "required": {
+        "count": 119,
+        "PASS": 119,
+        "FAIL": 0,
+        "ERROR": 0,
+        "seconds": 9.669,
+        "allSourceIdsAppearOnce": true
+      },
+      "isolated": {
+        "count": 34,
+        "PASS": 32,
+        "FAIL": 1,
+        "ERROR": 1,
+        "seconds": 5.006,
+        "allSourceIdsAppearOnce": true,
+        "trace": {
+          "count": 19,
+          "PASS": 19
+        },
+        "existingTransport": {
+          "count": 15,
+          "PASS": 13,
+          "FAIL": 1,
+          "ERROR": 1
+        },
+        "processExit": 1,
+        "apiConclusion": "success",
+        "continueOnErrorBookkeeping": true,
+        "failures": [
+          {
+            "method": "test_empty_raw_body_and_duplicate_request_cannot_establish_file_delivery",
+            "id": "safari_file_transport_test.SafariFileTransportTests.test_empty_raw_body_and_duplicate_request_cannot_establish_file_delivery",
+            "status": "ERROR"
+          },
+          {
+            "method": "test_server_closes_partial_connection_and_unstarted_thread_without_masking_failure",
+            "id": "safari_file_transport_test.SafariFileTransportTests.test_server_closes_partial_connection_and_unstarted_thread_without_masking_failure",
+            "status": "FAIL"
+          }
+        ]
+      },
+      "productCredit": 0
+    },
+    "safariTransportAndTrace": {
+      "status": "NOT_RUN",
+      "workflowStep": "skipped",
+      "artifactPresent": false,
+      "transportControlsPassed": false,
+      "baselinePreviewReceiptPresent": false,
+      "nativeSessionsAttempted": 0,
+      "nativeSelectionsAttempted": 0,
+      "traceAssociationObserved": false,
+      "traceContentObserved": false,
+      "recordFraming": "UNESTABLISHED",
+      "ownSessionCorrelation": "UNESTABLISHED",
+      "selectionCommandConclusion": null,
+      "productCredit": 0
+    },
+    "windowsSqliteReceipt": {
+      "file": "run118-windows-sqlite-independent-verification.json",
+      "sha256": "b38f33c926b95bad36634ec26a874fa2466590b37bcbcd0274145b2657db4679"
+    },
+    "windowsSqliteCollection": {
+      "status": "OBSERVATIONS_COMPLETE",
+      "scenarioTotals": {
+        "observed": 8,
+        "errors": 0,
+        "notRun": 0
+      },
+      "phaseStatusCounts": {
+        "OBSERVED": 72
+      },
+      "strictInspectionObservationCounts": {
+        "REJECTED": 20,
+        "ACCEPTED": 18
+      },
+      "acceptance": "NOT_ESTABLISHED",
+      "releaseCredit": false,
+      "productPassing": 0
+    }
+  },
+  "historicalLoginFailures": {
+    "run112MacFirefoxSpreadsheet": "Cause remains unresolved. Current observed outcome is separate from repair evidence.",
+    "run113MacWebKitCallback": "Cause remains unresolved. Current observed outcome is separate from repair evidence.",
+    "pythonBoundaryMarkersAreNotNativeAssertionTimestamps": true,
+    "currentExecutions": [
+      {
+        "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_data_survives_fixed_entrypoint_restart",
+        "platformKey": "browser/darwin/x86_64/firefox/bundled/desktop",
+        "status": "FAIL"
+      },
+      {
+        "id": "product_browser_test.CallbackProductBrowserTests.test_callback_approved_business_answers_stay_in_this_program",
+        "platformKey": "browser/darwin/x86_64/webkit/bundled/desktop",
+        "status": "PASS"
+      }
+    ]
+  },
+  "ubuntu24OutsideProductCounts": {
+    "status": "BLOCKED",
+    "cases": 0,
+    "classification": {
+      "kind": "worker_startup_cause_unconfirmed",
+      "confirmedExternalBlocker": false,
+      "status": "BLOCKED"
+    },
+    "releaseCredit": false,
+    "productPassing": 0
+  },
+  "readOnlyVerifier": {
+    "file": "recount_run118_aggregate.py",
+    "sha256": "d701a6b1fff4364b76894747438cfeda7dd98c713386c3bfd206800b0a7946bc"
+  },
+  "scope": "Read-only recount of the aggregate execution rows, observation multiplicities, matrix and policy requirements. The current API inventory and downloaded aggregate archive were independently verified. This is not a fresh download or reconstruction of all raw suite archives. No tests, reruns, source edits or publication."
+}

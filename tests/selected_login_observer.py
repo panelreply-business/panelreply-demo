@@ -1,8 +1,9 @@
 """Bounded passive metadata for the existing selected-product login helper.
 
-No browser actions, request interception, response reads, timers or assertions
-are added here. Playwright events describe when this Python client receives an
-event. They do not measure server admission, auth work or browser promise jobs.
+No browser actions, request interception, body/header reads, timers or assertions
+are added here. Event times describe when this Python client receives an event.
+Two stages copy cached relative Request.timing fields for the first login POST
+and workspace GET. Neither clock measures server admission or auth work.
 """
 
 from contextlib import contextmanager
@@ -16,6 +17,21 @@ MAX_OBSERVATIONS = 3
 MAX_EVENTS = 32
 MAX_REQUESTS = 16
 MAX_ELAPSED_MS = 60000
+TIMING_FIELDS = ("domainLookupStart", "domainLookupEnd", "connectStart",
+                 "secureConnectionStart", "connectEnd", "requestStart",
+                 "responseStart", "responseEnd")
+_TIMING_TARGETS = frozenset({"login_post", "workspace_document"})
+_TIMING_STAGES = {"response_headers": "headers", "request_finished": "finished"}
+_TIMING_REASONS = frozenset({"read_failed", "invalid_schema", "missing_fields",
+                            "invalid_fields", "time_order", "repeated_target",
+                            "repeated_stage", "stage_unobserved", "observer_error"})
+_TIMING_PAIRS = (("domainLookupStart", "domainLookupEnd"),
+                 ("connectStart", "connectEnd"),
+                 ("connectStart", "secureConnectionStart"),
+                 ("secureConnectionStart", "connectEnd"),
+                 ("connectEnd", "requestStart"),
+                 ("requestStart", "responseStart"),
+                 ("responseStart", "responseEnd"))
 _EVENTS = frozenset({"observation_started", "request", "route_enter",
                      "route_return", "route_raised", "response_headers",
                      "request_finished", "request_failed",
@@ -31,6 +47,41 @@ _REASONS = frozenset({"observer_error", "invalid_configuration", "clock_unavaila
                       "unobserved_main_frame_target"})
 
 
+def _timing_snapshot(request):
+    """Copy eight cached fields. No RPC, epoch, unknown keys or mutable alias."""
+    try:
+        raw = request.timing
+    except Exception:
+        return {"status": "UNAVAILABLE", "reason": "read_failed"}, ["read_failed"]
+    if type(raw) is not dict:
+        return {"status": "UNAVAILABLE", "reason": "invalid_schema"}, ["invalid_schema"]
+    values, observed, missing, invalid = {}, {}, [], []
+    for field in TIMING_FIELDS:
+        if field not in raw:
+            values[field] = None
+            missing.append(field)
+            continue
+        value = raw[field]
+        if (type(value) not in (int, float)
+                or not (value == -1 or 0 <= value <= MAX_ELAPSED_MS)
+                or not math.isfinite(value)):
+            values[field] = None
+            invalid.append(field)
+            continue
+        values[field] = round(value, 3)
+        if value >= 0:
+            observed[field] = value
+    pairs = [(observed[left], observed[right]) for left, right in _TIMING_PAIRS
+             if left in observed and right in observed]
+    inverted = any(left > right for left, right in pairs)
+    order = ("INCONSISTENT" if inverted else "CONSISTENT" if pairs else "UNESTABLISHED")
+    reasons = (["missing_fields"] if missing else []) + (["invalid_fields"] if invalid else [])
+    if inverted:
+        reasons.append("time_order")
+    return {"status": "PARTIAL" if reasons else "CAPTURED", "valuesMs": values,
+            "missingFields": missing, "invalidFields": invalid, "order": order}, reasons
+
+
 class LoginTimeline:
     def __init__(self, page, origin, product, home, record, clock=time.monotonic):
         self.page = page
@@ -39,6 +90,10 @@ class LoginTimeline:
         self.active = False
         self.listeners = []
         self.requests = []
+        self.timing_targets = set()
+        self.timing = {"status": "NOT_OBSERVED", "requests": [], "omittedRequests": 0,
+                       "incomplete": False, "incompleteReasons": []}
+        self.record["resourceTiming"] = self.timing
         self.started = None
         self.last_ms = 0
         self.allowed = {}
@@ -60,6 +115,31 @@ class LoginTimeline:
         self.record["incomplete"] = True
         if reason not in self.record["incompleteReasons"]:
             self.record["incompleteReasons"].append(reason)
+
+    def flag_timing(self, reason):
+        reason = reason if reason in _TIMING_REASONS else "observer_error"
+        self.timing["incomplete"] = True
+        self.timing["status"] = "INCOMPLETE"
+        if reason not in self.timing["incompleteReasons"]:
+            self.timing["incompleteReasons"].append(reason)
+
+    def capture_timing(self, row, event):
+        stage = _TIMING_STAGES.get(event)
+        selected = row.get("timing")
+        if stage is None or selected is None:
+            return
+        if selected[stage]["status"] != "NOT_OBSERVED":
+            self.flag_timing("repeated_stage")
+            return
+        # Consume this observed stage before any cache copy can fail. A later
+        # duplicate callback must not retry it or relabel it as unobserved.
+        selected[stage] = {"status": "UNAVAILABLE", "reason": "observer_error"}
+        snapshot, reasons = _timing_snapshot(row["request"])
+        selected[stage] = snapshot
+        for reason in reasons:
+            self.flag_timing(reason)
+        if not self.timing["incomplete"]:
+            self.timing["status"] = "CAPTURED"
 
     def elapsed(self):
         try:
@@ -111,6 +191,17 @@ class LoginTimeline:
             self.flag("request_limit")
             return None
         row = {"request": request, "target": target, "issued": False, "done": False}
+        if target in _TIMING_TARGETS:
+            if target in self.timing_targets:
+                self.timing["omittedRequests"] += 1
+                self.flag_timing("repeated_target")
+            else:
+                self.timing_targets.add(target)
+                selected = {"target": target, "requestOrdinal": len(self.requests) + 1,
+                            "headers": {"status": "NOT_OBSERVED"},
+                            "finished": {"status": "NOT_OBSERVED"}}
+                self.timing["requests"].append(selected)
+                row["timing"] = selected
         self.requests.append(row)
         return row
 
@@ -139,6 +230,12 @@ class LoginTimeline:
             if event == "response_headers" and status is None:
                 self.flag("invalid_status")
             self.emit(event, row["target"], status)
+            # The event callback timestamp stays before this cache-only copy.
+            # Duplicate stages cannot overwrite an earlier immutable snapshot.
+            try:
+                self.capture_timing(row, event)
+            except Exception:
+                self.flag_timing("observer_error")
         except Exception:
             self.flag("event_read_failed")
 
@@ -174,6 +271,9 @@ class LoginTimeline:
                 self.flag("request_in_flight_at_stop")
             if any(not row["issued"] for row in self.requests):
                 self.flag("request_event_missing")
+            for selected in self.timing["requests"]:
+                if any(selected[stage]["status"] == "NOT_OBSERVED" for stage in ("headers", "finished")):
+                    self.flag_timing("stage_unobserved")
             self.emit("observation_ended")
         finally:
             self.active = False
@@ -184,6 +284,7 @@ class LoginTimeline:
                     self.flag("listener_detach_failed")
             self.listeners.clear()
             self.requests.clear()
+            self.timing_targets.clear()
 
 
 def _begin(test):

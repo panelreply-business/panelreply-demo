@@ -1,0 +1,263 @@
+{
+  "format": "panelreply-selected-login-resource-timing-verification-v1",
+  "recordedAt": "2026-11-28T22:58:22.680792+00:00",
+  "status": "VERIFIED_LOCAL_CANDIDATE_NATIVE_RESULT_PENDING",
+  "baseCommit": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+  "files": [
+    {
+      "path": "tests/selected_login_observer.py",
+      "bytes": 16773,
+      "sha256": "3f3c6d7e35ed4b01839ade3c4e79b8125df795406d7cfdc2db3f0ea914f0208f"
+    },
+    {
+      "path": "tests/selected_login_observer_test.py",
+      "bytes": 32767,
+      "sha256": "b5ceaff80d6397e3cf072f9e3e9b77f876f76a5d2fc7052afad091785953ddef"
+    },
+    {
+      "path": "docs/selected-login-resource-timing.md",
+      "bytes": 12025,
+      "sha256": "f3494a97c3a93f003cc6611dc6179b18a5b5aae6e233359123f693240ea81016"
+    }
+  ],
+  "sourceIsolation": {
+    "originalControlMethods": 13,
+    "newControlMethods": 6,
+    "allOriginalControlMethodSourceSegmentsExact": true,
+    "protectedSourceFilesByteIdenticalToBase": [
+      {
+        "path": "tests/product_browser_test.py",
+        "sha256": "67e394e308b67c7fb974ffb9f56e2cbc245b2c989101097962498d469258c971"
+      },
+      {
+        "path": "tests/workspace_browser_test.py",
+        "sha256": "1dd8c1d7b2c3e5209b69fa0ccbe745e3393b55afb1cd9845ba63ec3cab23d09e"
+      },
+      {
+        "path": "tests/release_platform_runner.py",
+        "sha256": "72563097acc7c6ace692ab9fc6956dc7eced058968946fe3fc452aadb01c677d"
+      },
+      {
+        "path": ".github/workflows/demo-tests.yml",
+        "sha256": "c18033f18a2b79007d5f03867f35ffc72c6d84b34df750348997ae5e5b553d0a"
+      },
+      {
+        "path": "workspace/login.js",
+        "sha256": "7756811688ab7c5d19f3abc0652fea6c895d7f81938005ff75b906a777aa0dec"
+      },
+      {
+        "path": "workspace/auth.cjs",
+        "sha256": "a9619dbd1231feec4a7f18b1e976dba3da2c83b61f8bdb2dd92420f2a90884c5"
+      },
+      {
+        "path": "workspace/api.cjs",
+        "sha256": "b01e70c9bb360d95b4bebc0dacee6ccde7bb4c5f462fd7ad65feec60d0c9205e"
+      },
+      {
+        "path": "workspace-server.cjs",
+        "sha256": "2060fd95df666c9e71da44b3863f074df0997f8776362ff704ddb160edd01707"
+      },
+      {
+        "path": "callback-server.cjs",
+        "sha256": "7007993d24140e2cb110a9c6ad84d9ce0e65ac0815fc90d7ab49c0d784f0ef22"
+      },
+      {
+        "path": "spreadsheet-server.cjs",
+        "sha256": "f552f097b884ce1ba77ee6afd6a0eaa34aea108dc2bf6745346bbe26abcd5a94"
+      },
+      {
+        "path": "scripts/aggregate-test-evidence.cjs",
+        "sha256": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992"
+      },
+      {
+        "path": "scripts/test-evidence.cjs",
+        "sha256": "760e48c53578bb028a3b0909b6b50931ac3b0a05590d3bf3dd044437ec3ff387"
+      },
+      {
+        "path": "docs/test-milestones.json",
+        "sha256": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216"
+      }
+    ],
+    "executableFilesUnchangedDuringAndAfterFirstControlRun": true,
+    "finalDesignChangedOnlyToRecordVerificationAfterTests": true,
+    "testedDesignSha256": "a6a082993e0ce27e9d225f8d89b7719db4fd5c54cc986f363836d19938a3f32d"
+  },
+  "controls": {
+    "command": "python -B -m unittest discover -s tests -p selected_login_observer_test.py -v",
+    "actualArgv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "selected_login_observer_test.py",
+      "-v"
+    ],
+    "executionCount": 1,
+    "passed": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "testSeconds": 0.03,
+    "processElapsedSeconds": 0.18379569800163154,
+    "exitCode": 0,
+    "runtime": {
+      "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "machine": "x86_64"
+    },
+    "sourceDefinedMethodIds": [
+      "selected_login_observer_test.SelectedLoginObserverTests.test_attach_detach_and_late_events_cannot_replace_return_or_exception",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_cached_timing_caps_preserve_first_stages_and_report_ambiguity",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_cached_timing_faults_cannot_replace_original_return_or_exception",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_cached_timing_malformed_fields_stay_unknown_without_event_failure",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_cached_timing_maximum_metadata_preserves_existing_receipt_limits",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_cached_timing_order_uses_valid_unrounded_values_without_repair",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_cached_timing_snapshots_are_stage_specific_immutable_and_private",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_clock_precision_bounds_and_unavailable_time_are_explicit",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_event_request_and_observation_limits_preserve_original_calls",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_exact_login_helper_actions_assertions_and_default_deadline_are_unchanged",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_native_event_order_and_body_completion_are_passive",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_network_failure_and_http_error_are_distinct_without_error_text",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_observer_setup_and_close_faults_cannot_mask_helper_outcome",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_pending_login_preserves_original_assertion_and_records_unknown_stage",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_python_boundary_failure_keeps_exception_and_ignores_observer_faults",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_python_boundary_markers_preserve_body_order_and_return",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_route_exception_identity_and_single_original_dispatch_survive",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_unknown_targets_and_status_values_cannot_enter_output",
+      "selected_login_observer_test.SelectedLoginObserverTests.test_unreadable_event_and_missing_request_event_are_incomplete_only"
+    ],
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Empty captured standard output; no omitted bytes."
+    },
+    "stderr": {
+      "path": "docs/evidence/selected-login-resource-timing-controls19-2026-11-28.log",
+      "bytes": 3896,
+      "sha256": "9687c7d1cff2ea866ea974a4c3bb20f959f3baaf70e363440f0d04cd9ae10947",
+      "scope": "Exact complete first-execution standard error bytes."
+    },
+    "nativeBrowserLoginServerOrCiActions": 0
+  },
+  "savedReportCompatibility": {
+    "sourceRun": 118,
+    "testedMergeCommit": "6f534abde2198ed3d974bc2e0a41cc34841fc47c",
+    "sourceManifestSha256": "5c15a45c50890f50818080a87cf14f4e5868c8b8ef9c5ea64b8e7ce972355dea",
+    "fixtureJsonSha256": "9227c453e5d5def88a23a05a59cd0b6e9ae5d73271a83a91f66b77dcc14e0da5",
+    "augmentedJsonSha256": "d90fb6635f236cdf126a7e92a7a9e5f30bcb3ba3fd13ad352484f772d7ad7a35",
+    "onlyChangedReportField": "tests[].interactionEvidence",
+    "command": "node verify_login_timing_compatibility.cjs WORKTREE SAVED_FIXTURE_DIRECTORY",
+    "verifierSha256": "e8014b9cea93f1408d9fdad4e83883fe04f39cebc8eaa0ed1c3031c3c4fd1c30",
+    "node": "v24.22.3",
+    "executionCount": 1,
+    "exitCode": 0,
+    "result": {
+      "status": "PASS",
+      "originalMethods": 12,
+      "originalPassing": 11,
+      "originalFailures": 1,
+      "originalFailureRetained": true,
+      "normalizedTestsEqual": true,
+      "completeAggregateEqual": true,
+      "aggregateSha256": "e89d7d6c9c9228072cdbf6dc1468d25e4fee0caa1150ed74fbfe1fffdfd6a9ec",
+      "addedProductCredit": 0,
+      "addedHarnessCredit": 0
+    },
+    "syntheticMaximumObservationBytes": 5832,
+    "syntheticMaximumCaseObservationBytes": 17502,
+    "toolOutput": {
+      "path": "docs/evidence/selected-login-resource-timing-compatibility-2026-11-28.log",
+      "bytes": 755,
+      "sha256": "72ea2739c54a526d15f3eb23bc001ff0c985fcc1e5c1143cacd535e44a204708",
+      "capture": "Saved exact combined exec-tool output transcript. The comparison command did not separately redirect its output streams."
+    },
+    "nativeEvidenceClaimedFromSyntheticMetadata": false
+  },
+  "bounds": {
+    "loginObservationsPerCase": 3,
+    "existingTrackedRequests": 16,
+    "existingEventRecords": 32,
+    "timedTargets": 2,
+    "snapshotsPerTarget": 2,
+    "snapshotsPerObservation": 4,
+    "numericFieldsPerSnapshot": 8,
+    "maximumNonnegativeValueMs": 60000,
+    "unavailableNumericSentinel": -1,
+    "roundingDecimalPlaces": 3,
+    "serializedObservationBytesExclusive": 6000,
+    "serializedCaseObservationBytesExclusive": 18000
+  },
+  "primarySourceProof": {
+    "playwrightPythonVersion": "1.62.0",
+    "pinnedCommit": "3b7c24c3e67dc84f7b0eddd0c5fd2ca685705021",
+    "sources": [
+      {
+        "url": "https://github.com/microsoft/playwright-python/blob/3b7c24c3e67dc84f7b0eddd0c5fd2ca685705021/playwright/_impl/_network.py",
+        "bytes": 34761,
+        "sha256": "53cd3d2c33ef24d77dce78c6e3d1b7da93177664378048251c3ca0f7c5b4b842",
+        "fetchedPinnedUpstreamExactlyMatchesLocalPackage": true
+      },
+      {
+        "url": "https://github.com/microsoft/playwright-python/blob/3b7c24c3e67dc84f7b0eddd0c5fd2ca685705021/playwright/_impl/_browser_context.py",
+        "bytes": 27462,
+        "sha256": "90fae9b60f8bca3c5b90e20c075119bc43cd3a560f296eee7b1ee847b63c0eba",
+        "fetchedPinnedUpstreamExactlyMatchesLocalPackage": true
+      },
+      {
+        "url": "https://playwright.dev/python/docs/api/class-request#request-timing",
+        "purpose": "Definitions and availability of requestStart, responseStart and responseEnd."
+      },
+      {
+        "url": "https://nodejs.org/download/release/v24.19.0/docs/api/crypto.html#cryptoscryptpassword-salt-keylen-options-callback",
+        "purpose": "The unchanged async scrypt operation is a possible measured stage, not an established cause."
+      },
+      {
+        "url": "https://github.com/microsoft/playwright-python/blob/3b7c24c3e67dc84f7b0eddd0c5fd2ca685705021/playwright/sync_api/_generated.py",
+        "bytes": 964930,
+        "sha256": "16d1d28126d64c7198776efb1e36775d3f071f04f1f0bc96817f2e8eeb59f28f",
+        "gitBlobSha1": "5ff1d70b0f1a8b9352c8c10a44fac6ce93019f0d",
+        "installedBytesMatchPinnedGitTree": true
+      },
+      {
+        "url": "https://github.com/microsoft/playwright-python/blob/3b7c24c3e67dc84f7b0eddd0c5fd2ca685705021/playwright/_impl/_impl_to_api_mapping.py",
+        "bytes": 5431,
+        "sha256": "0fbe7a5abb606bbe519b0be953a43411163bd402f748c99cf5b3f289f1355a91",
+        "gitBlobSha1": "8b3cbd75638f1f2bb440abb05b589f236308e85f",
+        "installedBytesMatchPinnedGitTree": true
+      }
+    ],
+    "publicWrapper": {
+      "method": "Request.timing",
+      "body": "mapping.from_impl(self._impl_obj.timing)",
+      "callsSyncOrChannel": false,
+      "mappingCopiesDictionaryAndPreservesNumericPrimitives": true,
+      "upstreamTreeTruncated": false
+    },
+    "implementationFacts": [
+      "Request.timing returns the existing _timing dictionary, with no channel send, browser action or wait.",
+      "Response construction copies supplied timing fields into Request._timing.",
+      "BrowserContext._on_request_finished sets responseEnd before emitting the requestfinished event.",
+      "_set_response_end_timing copies responseEnd into responseStart when the previous responseStart was -1. A finished-only snapshot could obscure that earlier unavailability. Capture a separate header-stage snapshot and label the stage."
+    ]
+  },
+  "independentReview": {
+    "path": "docs/evidence/selected-login-resource-timing-independent-review-2026-11-28.json",
+    "bytes": 5414,
+    "sha256": "59c9d6e39d9bdf9c75dca8cdaf9ef89ce0281283df79d0bdc545ec0af65bed48",
+    "status": "ACCEPTED_SOURCE_AND_SAVED_EVIDENCE",
+    "reviewerRanTests": false,
+    "finalSourceAndDesignHashesBound": true
+  },
+  "verificationLimits": [
+    "All19 controls passed in one local execution on the corrected reviewed source. No earlier execution or same-source retry occurred.",
+    "The native Run118 login failure remains FAIL. No new native login or installation occurred.",
+    "The cache fields may be absent or unavailable in a later native failure. Their actual native availability remains unobserved.",
+    "Python callback receipt times and browser resource intervals have different origins. This change does not align clocks or measure server admission,scrypt duration or navigation commit.",
+    "The responseStart finish fallback is preserved by separate snapshots. A later first-byte value is not automatically independent first-byte evidence.",
+    "Passing local controls and saved-report compatibility add zero product credit and do not establish a production repair."
+  ]
+}

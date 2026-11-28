@@ -45,6 +45,22 @@ class Response:
     json = forbidden
 
 
+class TimingRequest(Request):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.cached = {field: -1 for field in observer.TIMING_FIELDS}
+        self.cached.update({"startTime": SECRET, SECRET: SECRET})
+        self.reads = 0
+        self.read_error = None
+
+    @property
+    def timing(self):
+        self.reads += 1
+        if self.read_error is not None:
+            raise self.read_error
+        return self.cached
+
+
 class Page:
     def __init__(self):
         self.listeners = {}
@@ -441,6 +457,218 @@ class SelectedLoginObserverTests(unittest.TestCase):
             self.assertEqual(snapshots[0], snapshots[1])
             url_assertions = [row for row in snapshots[1] if row[0] == "to_have_url"]
             self.assertEqual(url_assertions, [("to_have_url", "expectation", (ORIGIN + "/panels",), {})])
+
+    def test_cached_timing_snapshots_are_stage_specific_immutable_and_private(self):
+        trace, record, page = timeline()
+        document = TimingRequest(ORIGIN + "/login", "GET")
+        outside = TimingRequest(ORIGIN + "/api/login?" + SECRET)
+        post = TimingRequest()
+        workspace = TimingRequest(ORIGIN + "/panels", "GET")
+        for request in (document, outside, post, workspace):
+            page.fire("request", request)
+            request.cached.update({"requestStart": 2.1254, "responseStart": -1})
+            page.fire("response", Response(request))
+            # Match the pinned client's possible finish-time responseStart fallback.
+            request.cached.update({"responseStart": 7.5, "responseEnd": 7.5})
+            page.fire("requestfinished", request)
+        trace.close()
+        self.assertEqual([r.reads for r in (document, outside, post, workspace)], [0, 0, 2, 2])
+        self.assertFalse(record["incomplete"])
+        timing = record["resourceTiming"]
+        self.assertEqual(timing["status"], "CAPTURED")
+        self.assertFalse(timing["incomplete"])
+        self.assertEqual([(r["target"], r["requestOrdinal"]) for r in timing["requests"]],
+                         [("login_post", 2), ("workspace_document", 3)])
+        for row in timing["requests"]:
+            self.assertEqual(row["headers"]["valuesMs"]["responseStart"], -1)
+            self.assertEqual(row["headers"]["valuesMs"]["responseEnd"], -1)
+            self.assertEqual(row["finished"]["valuesMs"]["responseStart"], 7.5)
+            self.assertEqual(row["finished"]["valuesMs"]["responseEnd"], 7.5)
+            self.assertEqual(row["headers"]["valuesMs"]["requestStart"], 2.125)
+            self.assertEqual(set(row["headers"]["valuesMs"]), set(observer.TIMING_FIELDS))
+        frozen = copy.deepcopy(timing)
+        post.cached.clear()
+        workspace.cached["responseStart"] = SECRET
+        page.fire("response", Response(post))
+        self.assertEqual(timing, frozen)
+        self.assertNotIn("startTime", json.dumps(record))
+        self.assert_private_record(record)
+
+    def test_cached_timing_malformed_fields_stay_unknown_without_event_failure(self):
+        invalid = [True, False, None, SECRET, [], {}, -0.01, -2, 60000.01,
+                   float("nan"), float("inf"), float("-inf"), 10 ** 1000]
+        for value in invalid:
+            with self.subTest(value_type=type(value).__name__):
+                trace, record, page = timeline()
+                request = TimingRequest()
+                request.cached["requestStart"] = value
+                page.fire("request", request)
+                page.fire("response", Response(request))
+                page.fire("requestfinished", request)
+                trace.close()
+                timing = record["resourceTiming"]
+                self.assertTrue(timing["incomplete"])
+                self.assertFalse(record["incomplete"])
+                for stage in ("headers", "finished"):
+                    observed = timing["requests"][0][stage]
+                    self.assertIsNone(observed["valuesMs"]["requestStart"])
+                    self.assertEqual(observed["invalidFields"], ["requestStart"])
+                self.assert_private_record(record)
+        for fault in ("missing", "schema", "read"):
+            with self.subTest(fault=fault):
+                trace, record, page = timeline()
+                request = TimingRequest()
+                if fault == "missing":
+                    del request.cached["responseStart"]
+                elif fault == "schema":
+                    request.cached = [SECRET]
+                else:
+                    request.read_error = RuntimeError(SECRET)
+                page.fire("request", request)
+                page.fire("response", Response(request))
+                page.fire("requestfinished", request)
+                trace.close()
+                observed = record["resourceTiming"]["requests"][0]["headers"]
+                if fault == "missing":
+                    self.assertEqual(observed["missingFields"], ["responseStart"])
+                    self.assertIsNone(observed["valuesMs"]["responseStart"])
+                    self.assertEqual(observed["valuesMs"]["responseEnd"], -1)
+                else:
+                    self.assertEqual(observed, {"status": "UNAVAILABLE", "reason":
+                        "invalid_schema" if fault == "schema" else "read_failed"})
+                self.assertFalse(record["incomplete"])
+                self.assert_private_record(record)
+
+    def test_cached_timing_order_uses_valid_unrounded_values_without_repair(self):
+        cases = [({}, "UNESTABLISHED"),
+                 ({"requestStart": 0, "responseStart": 60000, "responseEnd": 60000}, "CONSISTENT"),
+                 ({"requestStart": 0.0002, "responseStart": 0.0001}, "INCONSISTENT"),
+                 ({"domainLookupStart": 5, "domainLookupEnd": 4}, "INCONSISTENT"),
+                 ({"connectStart": 2, "secureConnectionStart": 1, "connectEnd": 4}, "INCONSISTENT")]
+        for fields, expected in cases:
+            with self.subTest(expected=expected, fields=tuple(fields)):
+                trace, record, page = timeline()
+                request = TimingRequest()
+                request.cached.update(fields)
+                original = copy.deepcopy(request.cached)
+                page.fire("request", request)
+                page.fire("response", Response(request))
+                page.fire("requestfinished", request)
+                trace.close()
+                observed = record["resourceTiming"]["requests"][0]["headers"]
+                self.assertEqual(observed["order"], expected)
+                self.assertEqual(request.cached, original)
+                self.assertEqual("time_order" in record["resourceTiming"]["incompleteReasons"], expected == "INCONSISTENT")
+                self.assertFalse(record["incomplete"])
+                self.assert_private_record(record)
+
+    def test_cached_timing_caps_preserve_first_stages_and_report_ambiguity(self):
+        trace, record, page = timeline()
+        post, duplicate, workspace = TimingRequest(), TimingRequest(), TimingRequest(ORIGIN + "/panels", "GET")
+        for request in (post, duplicate, workspace):
+            page.fire("request", request)
+            page.fire("response", Response(request))
+            page.fire("requestfinished", request)
+        first = copy.deepcopy(record["resourceTiming"]["requests"][0])
+        post.cached["requestStart"] = SECRET
+        for _ in range(20):
+            page.fire("response", Response(post))
+            page.fire("requestfinished", post)
+        trace.close()
+        timing = record["resourceTiming"]
+        self.assertEqual(len(timing["requests"]), 2)
+        self.assertEqual(timing["requests"][0], first)
+        self.assertEqual(timing["omittedRequests"], 1)
+        self.assertTrue({"repeated_target", "repeated_stage"}.issubset(timing["incompleteReasons"]))
+        self.assertEqual([post.reads, duplicate.reads, workspace.reads], [2, 0, 2])
+        self.assertEqual(len(record["events"]), observer.MAX_EVENTS)
+        self.assert_private_record(record)
+
+    def test_cached_timing_faults_cannot_replace_original_return_or_exception(self):
+        for fault in ("property", "snapshot"):
+            for should_raise in (False, True):
+                with self.subTest(fault=fault, should_raise=should_raise):
+                    test = test_object()
+                    request = TimingRequest()
+                    request.read_error = RuntimeError(SECRET) if fault == "property" else None
+                    original, result, calls = AssertionError("original URL assertion"), object(), []
+
+                    @observer.observe_selected_login
+                    def login(test):
+                        calls.append("original login")
+                        test.page.fire("request", request)
+                        test.page.fire("response", Response(request))
+                        test.page.fire("requestfinished", request)
+                        test.page.fire("response", Response(request))
+                        test.page.fire("requestfinished", request)
+                        if should_raise:
+                            raise original
+                        return result
+
+                    snapshot = observer._timing_snapshot
+                    with mock.patch.object(observer, "_timing_snapshot", side_effect=
+                        RuntimeError(SECRET) if fault == "snapshot" else snapshot) as copied:
+                        if should_raise:
+                            with self.assertRaises(AssertionError) as raised:
+                                login(test)
+                            self.assertIs(raised.exception, original)
+                        else:
+                            self.assertIs(login(test), result)
+                        self.assertEqual(copied.call_args_list, [mock.call(request), mock.call(request)])
+                    record = test.interaction_evidence[0]
+                    self.assertEqual(calls, ["original login"])
+                    self.assertFalse(record["incomplete"])
+                    self.assertTrue(record["resourceTiming"]["incomplete"])
+                    timing = record["resourceTiming"]
+                    self.assertIn("repeated_stage", timing["incompleteReasons"])
+                    self.assertNotIn("stage_unobserved", timing["incompleteReasons"])
+                    for stage in ("headers", "finished"):
+                        self.assertEqual(timing["requests"][0][stage], {"status": "UNAVAILABLE", "reason":
+                            "observer_error" if fault == "snapshot" else "read_failed"})
+                    self.assertEqual(request.reads, 0 if fault == "snapshot" else 2)
+                    self.assertTrue(all(not callbacks for callbacks in test.page.listeners.values()))
+                    self.assertIsNone(test._selected_login_observer)
+                    self.assert_private_record(record)
+
+    def test_cached_timing_maximum_metadata_preserves_existing_receipt_limits(self):
+        for mode in ("mixed_unknowns", "maximum_numeric"):
+            with self.subTest(mode=mode):
+                trace, record, page = timeline()
+                trace.clock = lambda: trace.started + 59.999999
+                # Fill the event cap with the longest retained field combination.
+                for _ in range(observer.MAX_EVENTS + 1):
+                    trace.emit("response_headers", "workspace_document", 599)
+                # Ordinals15/16 exercise both digits without timing extra targets.
+                for _ in range(14):
+                    request = Request(ORIGIN + "/login", "GET")
+                    page.fire("request", request)
+                    page.fire("requestfinished", request)
+                for request in (TimingRequest(), TimingRequest(ORIGIN + "/panels", "GET")):
+                    request.cached = ({field: True for field in observer.TIMING_FIELDS[::2]}
+                        if mode == "mixed_unknowns" else
+                        {field: 59999.999 for field in observer.TIMING_FIELDS})
+                    page.fire("request", request)
+                    page.fire("response", Response(request, 599))
+                    page.fire("requestfinished", request)
+                for reason in observer._REASONS:
+                    trace.flag(reason)
+                for reason in observer._TIMING_REASONS:
+                    trace.flag_timing(reason)
+                trace.close()
+                self.assertEqual(len(record["events"]), observer.MAX_EVENTS)
+                self.assertEqual(record["events"][-1]["elapsedMs"], 59999.999)
+                timing = record["resourceTiming"]
+                self.assertEqual([r["requestOrdinal"] for r in timing["requests"]], [15, 16])
+                for row in timing["requests"]:
+                    for stage in ("headers", "finished"):
+                        snapshot = row[stage]
+                        if mode == "mixed_unknowns":
+                            self.assertEqual(snapshot["invalidFields"], list(observer.TIMING_FIELDS[::2]))
+                            self.assertEqual(snapshot["missingFields"], list(observer.TIMING_FIELDS[1::2]))
+                        else:
+                            self.assertEqual(set(snapshot["valuesMs"].values()), {59999.999})
+                self.assert_private_record(record)
+                self.assertLess(len(json.dumps([record] * observer.MAX_OBSERVATIONS).encode()), 18000)
 
 
 if __name__ == "__main__":

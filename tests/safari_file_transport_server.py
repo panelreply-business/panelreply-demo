@@ -128,6 +128,23 @@ def read_body(connection, prefix, length, deadline, clock=time.monotonic, *, pro
     return bytes(data)
 
 
+def discard_body(connection, prefix, length, deadline, clock=time.monotonic, *, progress=None):
+    """Discard one already validated duplicate body without retaining payload."""
+    require(len(prefix) <= length <= MAX_BODY_BYTES, "BODY_FRAMING")
+    count = len(prefix)
+    if progress is not None:
+        progress(count)
+    while count < length:
+        require(clock() < deadline, "REQUEST_TIME_LIMIT")
+        connection.settimeout(max(0.001, deadline - clock()))
+        chunk = connection.recv(min(4096, length - count))
+        require(bool(chunk), "BODY_INCOMPLETE")
+        count += len(chunk)
+        if progress is not None:
+            progress(count)
+    return count
+
+
 class LoopbackSink:
     def __init__(self, expected_bytes, expected_sha256):
         require(type(expected_bytes) is int and 0 < expected_bytes < MAX_BODY_BYTES
@@ -149,6 +166,9 @@ class LoopbackSink:
         self.partial_mode = None
         self.partial_decisions = []
         self.cleanup = "NOT_STARTED"
+        self.listener_close_attempted = False
+        self.close_failed = False
+        self.accepted_close_failed = False
 
     def start(self):
         self.listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -206,7 +226,18 @@ class LoopbackSink:
                 return
             require(mode == current, "MODE_MISMATCH")
             record.update({"route": "PAGE" if method == "GET" else "BODY", "mode": mode})
-            require(not duplicate, "DUPLICATE_BODY")
+            if duplicate:
+                # Authentication, route and length checks already succeeded.
+                # Drain only this bounded body before closing, so unread input
+                # need not turn the intended empty response into a TCP reset.
+                # A failed discard never replaces the duplicate rejection.
+                try:
+                    count = discard_body(connection, prefix, length, deadline,
+                        progress=lambda value: record.update({"bodyBytes": value}))
+                    record.update({"bodyComplete": True, "bodyBytes": count})
+                except Exception:
+                    pass
+                raise RejectedRequest("DUPLICATE_BODY")
             body = read_body(connection, prefix, length, deadline,
                              progress=lambda count: record.update({"bodyBytes": count}))
             record.update({"bodyComplete": True, "bodyBytes": len(body)})
@@ -263,6 +294,9 @@ class LoopbackSink:
                         self.fatal = "ACCEPT_UNAVAILABLE"
                     break
                 with self.lock:
+                    if self.stop.is_set():
+                        self._close_socket_locked(connection, accepted=True)
+                        break
                     self.active = connection
                     self.idle.clear()
                     self.request_count += 1
@@ -272,8 +306,8 @@ class LoopbackSink:
                     else:
                         self._request(connection)
                 finally:
-                    connection.close()
                     with self.lock:
+                        self._close_socket_locked(connection, accepted=True)
                         self.active = None
                         self.idle.set()
                 if self.fatal is not None:
@@ -281,15 +315,31 @@ class LoopbackSink:
         except Exception:
             self.fatal = "SERVER_UNAVAILABLE"
         finally:
-            if self.listener is not None:
-                self.listener.close()
+            with self.lock:
+                self._close_listener_locked()
+
+    def _close_socket_locked(self, connection, *, accepted=False):
+        # The worker owns accepted sockets. The caller holds the same lock
+        # while requesting shutdown, so it never races an FD close/reuse.
+        try:
+            connection.close()
+        except OSError:
+            self.close_failed = True
+            if accepted:
+                self.accepted_close_failed = True
+            self.fatal = self.fatal or "SOCKET_CLOSE_UNCONFIRMED"
+
+    def _close_listener_locked(self):
+        if self.listener is not None and not self.listener_close_attempted:
+            self.listener_close_attempted = True
+            self._close_socket_locked(self.listener)
 
     def snapshot(self):
         with self.lock:
             status = "INCONCLUSIVE" if self.fatal is not None else "AWAITING_MODE_DECISION" if self.partial_mode is not None else "OBSERVED"
             return {"status": status, "reason": self.fatal,
                     "requestCount": self.request_count, "records": deepcopy(self.records), "cleanup": self.cleanup,
-                    "ownedConnection": "CLOSED" if self.active is None and self.idle.is_set() else "ACTIVE",
+                    "ownedConnection": "UNCONFIRMED" if self.accepted_close_failed else "CLOSED" if self.active is None and self.idle.is_set() else "ACTIVE",
                     "pendingPartialMode": self.partial_mode, "partialDecisions": deepcopy(self.partial_decisions),
                     "contentRecorded": False, "headersRecorded": False, "pathsRecorded": False}
 
@@ -315,16 +365,19 @@ class LoopbackSink:
         self.stop.set()
         self.resume.set()
         with self.lock:
-            active = self.active
-        if active is not None:
-            try:
-                active.shutdown(socket.SHUT_RDWR)
-            except OSError:
-                pass
-            active.close()
-        if self.listener is not None:
-            self.listener.close()
+            if self.active is not None:
+                try:
+                    self.active.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass
+            # Once started, the worker closes its listener after the existing
+            # 0.1-second accept wait. It also closes its active socket once.
+            # A thread that never started cannot own listener cleanup.
+            if self.thread is None or self.thread.ident is None:
+                self._close_listener_locked()
         if self.thread is not None and self.thread.ident is not None:
             self.thread.join(JOIN_SECONDS)
-        self.cleanup = "CLOSED" if self.thread is None or not self.thread.is_alive() else "UNCONFIRMED"
+        with self.lock:
+            ended = self.thread is None or not self.thread.is_alive()
+            self.cleanup = "CLOSED" if ended and not self.close_failed else "UNCONFIRMED"
         return self.snapshot()

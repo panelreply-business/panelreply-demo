@@ -1,0 +1,101 @@
+{
+  "format": "panelreply-run118-followup-combined-root-review-v1",
+  "recordedAt": "2026-11-28T22:59:48.959617+00:00",
+  "basePublishedHead": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+  "localIntegratedHeadBeforeCheckpoint": "02981574adfe44c67171838d791f6c9f7bb6144e",
+  "candidateSourceManifestSha256": "f213a6ec7970d83fe1e5b098867056fc055ac84ea793e412994d74b086aec31f",
+  "manifestFiles": 230,
+  "changedExecutablePaths": {
+    "tests/safari_file_transport_server.py": "b1feebe62b1e2e633e89c2ba7c0520718566e1223aa480cd7a2c61c06079aa44",
+    "tests/safari_file_transport_test.py": "bf04739553adb77b7c5f233d0869af5f9837ef714e00f49fce212b27f785dbb1",
+    "tests/selected_login_observer.py": "3f3c6d7e35ed4b01839ade3c4e79b8125df795406d7cfdc2db3f0ea914f0208f",
+    "tests/selected_login_observer_test.py": "b5ceaff80d6397e3cf072f9e3e9b77f876f76a5d2fc7052afad091785953ddef"
+  },
+  "allOtherExecutableManifestEntriesByteEqualBase": true,
+  "unchangedExecutablePaths": 226,
+  "workflowByteEqualBase": true,
+  "originalControlPreservation": [
+    {
+      "path": "tests/safari_file_transport_test.py",
+      "originalMethods": 15,
+      "allOriginalMethodSourceSegmentsExact": true,
+      "newMethods": 6
+    },
+    {
+      "path": "tests/selected_login_observer_test.py",
+      "originalMethods": 13,
+      "allOriginalMethodSourceSegmentsExact": true,
+      "newMethods": 6
+    }
+  ],
+  "sinkOriginalModuleConstantsAndFourParsersOrReadersPreserved": true,
+  "sinkLimits": {
+    "requestSeconds": 5,
+    "joinSeconds": 2,
+    "bodyBytes": 65536,
+    "requests": 12,
+    "serverSeconds": 120
+  },
+  "sourceCorrectionsAccepted": [
+    "Validated duplicate bodies are discarded within the existing length and absolute deadline; duplicate rejection and zero payload credit remain.",
+    "The worker owns socket closure. Caller cancellation only requests shutdown under the ownership lock.",
+    "Accepted-socket close uncertainty survives clearing the active reference; repeated cleanup never retries that close.",
+    "Cached timing stages are consumed before copying, so unexpected observation errors cannot enable repeated capture."
+  ],
+  "savedControlLogs": [
+    {
+      "file": "docs/evidence/safari-loopback-lifecycle-controls40-2026-11-28.log",
+      "sha256": "c726ee4f57221856dca4b96c4f370dc44116a45a6771aa4af75e3786ead00825",
+      "bytes": 8395,
+      "controlsPassed": 40,
+      "eachSourceDefinedControlRecordedOnce": true
+    },
+    {
+      "file": "docs/evidence/selected-login-resource-timing-controls19-2026-11-28.log",
+      "sha256": "9687c7d1cff2ea866ea974a4c3bb20f959f3baaf70e363440f0d04cd9ae10947",
+      "bytes": 3896,
+      "controlsPassed": 19,
+      "eachSourceDefinedControlRecordedOnce": true
+    }
+  ],
+  "newTestsExecutedByRoot": 0,
+  "nativeActionsExecutedByRoot": 0,
+  "primaryTimingSources": {
+    "playwrightPythonCommit": "3b7c24c3e67dc84f7b0eddd0c5fd2ca685705021",
+    "networkSha256": "53cd3d2c33ef24d77dce78c6e3d1b7da93177664378048251c3ca0f7c5b4b842",
+    "browserContextSha256": "90fae9b60f8bca3c5b90e20c075119bc43cd3a560f296eee7b1ee847b63c0eba",
+    "publicSyncWrapperSha256": "16d1d28126d64c7198776efb1e36775d3f071f04f1f0bc96817f2e8eeb59f28f",
+    "mappingSha256": "0fbe7a5abb606bbe519b0be953a43411163bd402f748c99cf5b3f289f1355a91",
+    "rootInspectedCachedGetterWrapperMappingAndFinishFallback": true
+  },
+  "compatibility": {
+    "originalRun118ReportPreserved": true,
+    "PASS": 11,
+    "FAIL": 1,
+    "extraProductCredit": 0,
+    "syntheticMaximumTimingObservationBytes": 5832,
+    "syntheticMaximumTimingCaseBytes": 17502,
+    "originalBounds": {
+      "observationBytesExclusive": 6000,
+      "caseBytesExclusive": 18000
+    },
+    "originalProductMethods": 12,
+    "suite": "Selected Mac Firefox spreadsheet-manual",
+    "rootVerifiedOriginalInputEqualsDownloadedNativeReport": true,
+    "rootVerifiedAugmentationChangesOnlyInteractionEvidence": true,
+    "savedComparisonResultSha256": "8d3b797efdea5dbfbca35fcf16a841defae833c825bd6a443f6fa8a1f480edd2"
+  },
+  "peerReview": {
+    "timing": "59c9d6e39d9bdf9c75dca8cdaf9ef89ce0281283df79d0bdc545ec0af65bed48",
+    "sinkParent": "d385a158737cf0d50c0c18ea761a4ef2953b8778430779bc5341310a1f5ce381",
+    "sinkIndependent": "ccd5c0c5b353ed78b08c67b0a64e7f6d3048c268229309c9491841d466669498"
+  },
+  "limits": [
+    "Linux controls do not establish native Mac repair.",
+    "The Run118 exact reset/cleanup kernel mechanism remains unknown.",
+    "No evidence attributes the Firefox delay to scrypt or establishes a production login repair.",
+    "Run118 original Safari methods remain NOT_RUN; previous upload errors remain unresolved.",
+    "Final Run118 accounting remains pending when this source review is written."
+  ],
+  "scope": "Read-only integration verification of two reviewed candidates. No deadline changes, test removal, fixture substitution, application/authentication changes, product-credit changes, CI reruns or native execution."
+}

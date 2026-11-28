@@ -1,0 +1,215 @@
+{
+  "format": "panelreply-run118-final-checkpoint-review-v1",
+  "recordedAt": "2026-11-28T23:13:37.300498+00:00",
+  "verdict": "ACCEPTED",
+  "materialCorrections": [],
+  "reviewedLocalHead": "02981574adfe44c67171838d791f6c9f7bb6144e",
+  "run118PublishedHead": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+  "run118TestedSource": {
+    "sourceCommit": "6f534abde2198ed3d974bc2e0a41cc34841fc47c",
+    "gitTreeHash": "4e2c428c6e71afbdb64e8c8bcf6c02bf9216710a",
+    "sourceTreeSha256": "5c15a45c50890f50818080a87cf14f4e5868c8b8ef9c5ea64b8e7ce972355dea",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "candidateManifestSha256": "f213a6ec7970d83fe1e5b098867056fc055ac84ea793e412994d74b086aec31f",
+  "candidateChangedExecutableFilesMatchPriorAcceptedHashes": {
+    "tests/safari_file_transport_server.py": "b1feebe62b1e2e633e89c2ba7c0520718566e1223aa480cd7a2c61c06079aa44",
+    "tests/safari_file_transport_test.py": "bf04739553adb77b7c5f233d0869af5f9837ef714e00f49fce212b27f785dbb1",
+    "tests/selected_login_observer.py": "3f3c6d7e35ed4b01839ade3c4e79b8125df795406d7cfdc2db3f0ea914f0208f",
+    "tests/selected_login_observer_test.py": "b5ceaff80d6397e3cf072f9e3e9b77f876f76a5d2fc7052afad091785953ddef"
+  },
+  "reviewedDocuments": [
+    {
+      "path": "docs/RUN118_CHECKPOINT_2026_11_28.md",
+      "bytes": 16229,
+      "sha256": "c3b309bdd7d588a2090abb913ec44737c301f43d70991ed02faf540f76300370"
+    },
+    {
+      "path": "docs/AUTONOMOUS_CONTINUATION.md",
+      "bytes": 117715,
+      "sha256": "60b9e702319d35c7eb4bb43b8769bda08a0af4b854e03a7ee43e371da5ed86fe",
+      "leadingSectionSha256": "2fa34828256d8cc30a20d0713f123383964997db6408df420853c1008fe9b158",
+      "leadingSectionBytes": 3248,
+      "historicalContentsByteEqualHeadAfterSectionRemoval": true
+    },
+    {
+      "path": "docs/CALLBACK_RELEASE_ACCEPTANCE.md",
+      "bytes": 123091,
+      "sha256": "5c60b6e241ff2f90db1c601337f5fedc3c36d8b5ed9821de21f2216765b1bfd8",
+      "leadingSectionSha256": "2fa34828256d8cc30a20d0713f123383964997db6408df420853c1008fe9b158",
+      "leadingSectionBytes": 3248,
+      "historicalContentsByteEqualHeadAfterSectionRemoval": true
+    },
+    {
+      "path": "docs/DEVELOPMENT_PROGRESS.md",
+      "bytes": 179203,
+      "sha256": "782003eeae6d3c91d2a59abe2c0aed685df12719d3c324ccb99a0ad78cce81e2",
+      "leadingSectionSha256": "2fa34828256d8cc30a20d0713f123383964997db6408df420853c1008fe9b158",
+      "leadingSectionBytes": 3248,
+      "historicalContentsByteEqualHeadAfterSectionRemoval": true
+    },
+    {
+      "path": "docs/PRELAUNCH_DEFECTS.md",
+      "bytes": 155774,
+      "sha256": "09ea7d598d3288713bd5b52552c8c068434e790bcdc6ae7c3f22d386ab136219",
+      "leadingSectionSha256": "2fa34828256d8cc30a20d0713f123383964997db6408df420853c1008fe9b158",
+      "leadingSectionBytes": 3248,
+      "historicalContentsByteEqualHeadAfterSectionRemoval": true
+    },
+    {
+      "path": "docs/RELEASE_ACCEPTANCE.md",
+      "bytes": 132931,
+      "sha256": "e7cc5d985eecc9badf13f2f46d941d658385382d186628ac24dfc180e8200038",
+      "leadingSectionSha256": "2fa34828256d8cc30a20d0713f123383964997db6408df420853c1008fe9b158",
+      "leadingSectionBytes": 3248,
+      "historicalContentsByteEqualHeadAfterSectionRemoval": true
+    },
+    {
+      "path": "docs/SPREADSHEET_RELEASE_ACCEPTANCE.md",
+      "bytes": 127805,
+      "sha256": "aed9979e0ea9b385ebbeefd472b4e61751d2c6ab9a96093482bd4ec9742b9bb2",
+      "leadingSectionSha256": "2fa34828256d8cc30a20d0713f123383964997db6408df420853c1008fe9b158",
+      "leadingSectionBytes": 3248,
+      "historicalContentsByteEqualHeadAfterSectionRemoval": true
+    },
+    {
+      "path": "docs/TEST_MILESTONES.md",
+      "bytes": 107826,
+      "sha256": "3f0ec2247d352042ba34074e2dbf6d9363ebd88bea4b79f159543aed0c131e2c",
+      "leadingSectionSha256": "2fa34828256d8cc30a20d0713f123383964997db6408df420853c1008fe9b158",
+      "leadingSectionBytes": 3248,
+      "historicalContentsByteEqualHeadAfterSectionRemoval": true
+    }
+  ],
+  "leadingSectionsIdentical": true,
+  "historicalSectionsPreserved": true,
+  "evidenceInputs": [
+    {
+      "path": "docs/evidence/run118-apple-silicon-verification.json",
+      "bytes": 19824,
+      "sha256": "7090ba9d62166187dedb2a5fad2b29c645e666ce286b113e9403f7e16a8c939b",
+      "matchesFrozenScratchBytes": true
+    },
+    {
+      "path": "docs/evidence/run118-callback-webkit-verification.json",
+      "bytes": 18563,
+      "sha256": "e0c397a11c42b42dedd0496ae55068d7c748324e981f479bde96d6205fe014f1",
+      "matchesFrozenScratchBytes": true
+    },
+    {
+      "path": "docs/evidence/run118-completed-independent-verification.json",
+      "bytes": 32220,
+      "sha256": "0a9f9eec3ac7d18dcde699a186b8618d8b67eaaab50091075867119aca8acfbe",
+      "matchesFrozenScratchBytes": true
+    },
+    {
+      "path": "docs/evidence/run118-final-api-metadata.json",
+      "bytes": 254758,
+      "sha256": "fd71e48eb09fdf7deb78a491967b6b8ad46465e92a71241ef0a4442f70e52778",
+      "matchesFrozenScratchBytes": true
+    },
+    {
+      "path": "docs/evidence/run118-followup-combined-root-review-2026-11-28.json",
+      "bytes": 4937,
+      "sha256": "756a8433e7886d3615f22d20b46328e1c25888ea6db5106895ee89610aa22245",
+      "origin": "Root-authored combined source review, read in place"
+    },
+    {
+      "path": "docs/evidence/run118-native-independent-verification.json",
+      "bytes": 11290,
+      "sha256": "a6f42ef040106a7c508a1f8d99be77f120f32225bc4c1a54fda5cb9cc89c64f0",
+      "matchesFrozenScratchBytes": true
+    },
+    {
+      "path": "docs/evidence/run118-ocr-independent-verification.json",
+      "bytes": 10209,
+      "sha256": "b55ba888b7626b15d84d63d51d2665082a7574e791626bf321030263c67f3c93",
+      "matchesFrozenScratchBytes": true
+    },
+    {
+      "path": "docs/evidence/run118-root-aggregate-recount.json",
+      "bytes": 3775,
+      "sha256": "a0c55490d54161bd0c6f74d1b56afa6a889f635fa51e5495ef3f3c45700ab108",
+      "matchesFrozenScratchBytes": true
+    },
+    {
+      "path": "docs/evidence/run118-safari-verification.json",
+      "bytes": 13440,
+      "sha256": "4b734d243e6bf3bbf850b954257c409c9c5c028ba364e34035440c753ac0d5c0",
+      "matchesFrozenScratchBytes": true
+    },
+    {
+      "path": "docs/evidence/run118-spreadsheet-manual-firefox-verification.json",
+      "bytes": 15613,
+      "sha256": "091a8f7084d22cc75386d53b763ee75a278faaf4a6071fcaf1dfbf39c6e9ada3",
+      "matchesFrozenScratchBytes": true
+    },
+    {
+      "path": "docs/evidence/run118-windows-independent-verification.json",
+      "bytes": 5213,
+      "sha256": "ba89135fdd4d75ce554bd40257389feda45404aa1828a8dec4945bea74dc2a7f",
+      "matchesFrozenScratchBytes": true
+    },
+    {
+      "path": "docs/evidence/run118-windows-sqlite-independent-verification.json",
+      "bytes": 52611,
+      "sha256": "b38f33c926b95bad36634ec26a874fa2466590b37bcbcd0274145b2657db4679",
+      "matchesFrozenScratchBytes": true
+    }
+  ],
+  "rootRecountSha256": "a0c55490d54161bd0c6f74d1b56afa6a889f635fa51e5495ef3f3c45700ab108",
+  "consistency": {
+    "jobs": {
+      "success": 37,
+      "failure": 3,
+      "cancelled": 1
+    },
+    "artifacts": 51,
+    "releaseArchives": 36,
+    "reports": 44,
+    "platformKeys": 28,
+    "product": {
+      "PASS": 32312,
+      "FAIL": 1,
+      "NOT_RUN": 6
+    },
+    "distinctCases": 9440,
+    "generatedCases": 7467,
+    "harnessExcluded": 529,
+    "duplicatesExcluded": 7153,
+    "requirements": {
+      "automated": {
+        "PASS": 49,
+        "FAIL": 2,
+        "BLOCKED": 2,
+        "NOT_TESTED": 3
+      },
+      "manual": {
+        "NOT_TESTED": 7
+      }
+    },
+    "appleSiliconMissingWebKitRows": 122,
+    "appleSiliconLogOnlyCredit": 0
+  },
+  "limitsPreserved": [
+    "Run 118 source and reviewed followup source remain separate. Local controls do not establish native or CI repair.",
+    "Original Safari six NOT_RUN and prior upload errors remain unresolved. Optional control-step success is not process success.",
+    "The Firefox original five-second assertion remains FAIL. Python callbacks do not establish the native assertion deadline or server cause.",
+    "Apple Silicon missing reports receive no outcome or credit. The stalled operation remains unidentified.",
+    "Windows SQLite collection completeness does not establish adapter acceptance. Strict policy rejections and zero product credit remain.",
+    "Ubuntu 24 remains BLOCKED with zero native cases and confirmedExternalBlocker=false.",
+    "Both products remain NO-GO. The existing development approval does not authorize merge, deployment, service resume, spending or external contact."
+  ],
+  "links": {
+    "relativeReferencesChecked": 33,
+    "distinctFiles": 20,
+    "unresolved": []
+  },
+  "privacy": {
+    "reviewedNewProseAndSourceReviewClaims": true,
+    "credentialPrivateKeySignedUrlAuthorizationOrSensitiveBodyPatternFindings": 0,
+    "scope": "Pattern scan of the new sections, checkpoint and Run 118 JSON receipts, plus source hash binding to the accepted bounded metadata observers. No claim of exhaustive secret detection."
+  },
+  "scope": "Read-only final documentation and receipt review. Existing frozen artifact receipts were compared, not rerun. No component audit, product/control test, native session, browser action, source edit or publication performed."
+}

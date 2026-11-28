@@ -1,0 +1,1756 @@
+{
+  "format": "panelreply-windows-sqlite-native-independent-verification-v1",
+  "recordedAt": "2026-11-28T22:30:52.667756+00:00",
+  "verificationStatus": "VERIFIED_RETAINED_EVIDENCE",
+  "runId": 46196504724,
+  "runNumber": 118,
+  "runAttempt": 1,
+  "jobId": 141138785497,
+  "jobConclusion": "success",
+  "source": {
+    "head": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+    "testedMerge": "6f534abde2198ed3d974bc2e0a41cc34841fc47c",
+    "tree": "4e2c428c6e71afbdb64e8c8bcf6c02bf9216710a",
+    "manifestSha256": "5c15a45c50890f50818080a87cf14f4e5868c8b8ef9c5ea64b8e7ce972355dea",
+    "files": 230,
+    "allSourceEntriesMatchExpectedPublishedSource": true
+  },
+  "artifacts": [
+    {
+      "file": "windows-storage-component-evidence-attempt-1.zip",
+      "id": 15284056759,
+      "bytes": 198455,
+      "sha256": "1a1b97aa9acfc32165694da0365b679f88a923aefc83e6c788f48ba0498d7c5a",
+      "name": "windows-storage-component-evidence-attempt-1"
+    },
+    {
+      "file": "run118-windows-sqlite.zip",
+      "id": 15284141522,
+      "bytes": 54340,
+      "sha256": "1dbb6357447934a358806b3736e9ae7705b59b0b71f52ebf17f214d3aa156111",
+      "name": "diagnostic-windows-sqlite-observation-attempt-1"
+    }
+  ],
+  "apiMetadata": {
+    "file": "run118-windows-sqlite-api-metadata.json",
+    "sha256": "59fb84379cd1759fa74692a19db9d5181b353f8df74eab01fab7c8a057c1865b"
+  },
+  "expectedSource": {
+    "file": "run118-expected-source.json",
+    "sha256": "33a3302f68e705a6cab10a59e042835cd1a8df8a887d8e9f1e439df48e124b90"
+  },
+  "jobLog": {
+    "file": "run118-windows-job.log",
+    "sha256": "0a3f1426ddddcc0b2301243513a420473a923c7e6720095586e34d6588ceeaba"
+  },
+  "prerequisites": {
+    "originalNativeCases": 15,
+    "allPassed": true,
+    "outputControls": 19,
+    "originalOutputControlNamesUnchanged": true,
+    "steps": [
+      {
+        "name": "Build the pinned Windows component and separate probe artifacts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-11-28T22:25:19Z",
+        "completed_at": "2026-11-28T22:25:59Z"
+      },
+      {
+        "name": "Record every component case, including unexecuted cases after build failure",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-11-28T22:25:59Z",
+        "completed_at": "2026-11-28T22:26:03Z"
+      },
+      {
+        "name": "Verify component evidence accounting without product credit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-11-28T22:26:03Z",
+        "completed_at": "2026-11-28T22:26:06Z"
+      },
+      {
+        "name": "Verify portable SQLite observer evidence controls without native or product credit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-11-28T22:26:06Z",
+        "completed_at": "2026-11-28T22:26:07Z"
+      },
+      {
+        "name": "Preserve component results and build provenance outside product totals",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-11-28T22:26:07Z",
+        "completed_at": "2026-11-28T22:26:08Z"
+      },
+      {
+        "name": "Observe the eight inactive Windows SQLite scenarios",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-11-28T22:26:08Z",
+        "completed_at": "2026-11-28T22:26:32Z"
+      },
+      {
+        "name": "Preserve inactive SQLite observations outside product totals",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-11-28T22:26:32Z",
+        "completed_at": "2026-11-28T22:26:33Z"
+      }
+    ],
+    "baselineArchiveSha256": "07b84452dce654a92e1af39fcda490416d20969c73a8019d35a6b45aaee59686",
+    "controlsLogSha256": "2a55a66b4ea1646fecec81d1ff941e6643f26db160ea4bc2fda599fbce996305",
+    "componentArtifactPreservedBeforeObservation": true
+  },
+  "nativeIdentity": {
+    "sameBuildAsComponentRun": true,
+    "stableDuringObservation": true,
+    "binaries": [
+      {
+        "name": "panelreply_windows_storage.node",
+        "bytes": 73728,
+        "sha256": "1478ebb6d4443aeebbc9a5a456399cb750669e05ede93a0ecb4007dee397b961",
+        "testInstrumented": false
+      },
+      {
+        "name": "panelreply_windows_storage_probe.node",
+        "bytes": 76800,
+        "sha256": "3e27019d790b26ace693522fe03d334d6bfea36ba4e9568c65b5f513f75acbdd",
+        "testInstrumented": true
+      },
+      {
+        "name": "panelreply_windows_storage_fixture.exe",
+        "bytes": 116224,
+        "sha256": "f478bc5c68ba85453f3f0d7f6e2756b574679df3a1084d08a31e101e53c8ec22",
+        "testInstrumented": false
+      }
+    ],
+    "probeLoaded": false
+  },
+  "report": {
+    "member": "windows-sqlite-observation.json",
+    "sha256": "85cf93093843dda24a25740722a9fcc1c24becb12bca03618da46f9eed196075",
+    "bytes": 782982,
+    "status": "OBSERVATIONS_COMPLETE",
+    "totals": {
+      "observed": 8,
+      "errors": 0,
+      "notRun": 0
+    },
+    "infrastructureErrors": [],
+    "cleanup": {
+      "status": "OBSERVED",
+      "fixtureRemoved": true
+    },
+    "outputCompletion": {
+      "output": "D:\\a\\_temp\\panelreply-windows-sqlite-observation\\windows-sqlite-observation.json",
+      "status": "OBSERVATIONS_COMPLETE",
+      "totals": {
+        "observed": 8,
+        "errors": 0,
+        "notRun": 0
+      },
+      "infrastructureErrors": 0,
+      "acceptance": "NOT_ESTABLISHED",
+      "releaseCredit": false,
+      "productPassing": 0,
+      "outputState": {
+        "report": {
+          "state": "CREATED_RETAINED",
+          "bytesVerified": 782982,
+          "writeStarted": true,
+          "writeVerified": true,
+          "failed": false,
+          "descriptorClosed": true
+        },
+        "journal": {
+          "state": "CREATED_RETAINED",
+          "bytesVerified": 278757,
+          "writeStarted": true,
+          "writeVerified": true,
+          "failed": false,
+          "descriptorClosed": true
+        }
+      }
+    },
+    "bothOutputDescriptorsClosed": true
+  },
+  "journal": {
+    "member": "windows-sqlite-observation.observations.jsonl",
+    "sha256": "d8397b34738359c40c7ba232e460dcca321e9e64b012e8c81613a301ab764dc0",
+    "bytes": 278757,
+    "recordedEvidence": {
+      "bytesVerified": 278757,
+      "sha256OfVerifiedAppends": "d8397b34738359c40c7ba232e460dcca321e9e64b012e8c81613a301ab764dc0",
+      "failed": false,
+      "verification": "OBSERVED",
+      "errorCode": null,
+      "byteLimit": 16777216,
+      "scope": "Expected bytes from verified held-descriptor appends. Compare the retained journal after download. This is not native-storage or hostile-parent acceptance."
+    },
+    "verifiedPrefixMatches": true,
+    "unverifiedSuffixBytes": 0,
+    "phaseRecords": 72,
+    "summaryRecords": 8,
+    "phaseRecordsMatchReport": true
+  },
+  "scenarios": [
+    {
+      "id": "sqlite-created/delete/close",
+      "status": "OBSERVED",
+      "phases": [
+        {
+          "id": "prepared",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "opened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "baseline-committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "transaction-open",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "writer-exited",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "reopened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-exited",
+          "status": "OBSERVED"
+        }
+      ],
+      "errors": [],
+      "cleanup": {
+        "status": "OBSERVED",
+        "leaseClosed": true,
+        "childrenClosed": true,
+        "directoryDeletion": "Deferred until run cleanup."
+      },
+      "children": [
+        {
+          "role": "writer",
+          "pid": 1492,
+          "tokenObservations": 12,
+          "creationFiletime": "134403783697482157",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:11.606Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:11.606Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:11.606Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:11.606Z"
+            }
+          },
+          "termination": null
+        },
+        {
+          "role": "recovery",
+          "pid": 4960,
+          "tokenObservations": 6,
+          "creationFiletime": "134403783717163093",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:12.585Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:12.585Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:12.585Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:12.585Z"
+            }
+          },
+          "termination": null
+        }
+      ]
+    },
+    {
+      "id": "sqlite-created/delete/crash",
+      "status": "OBSERVED",
+      "phases": [
+        {
+          "id": "prepared",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "opened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "baseline-committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "transaction-open",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "writer-terminated",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "reopened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-exited",
+          "status": "OBSERVED"
+        }
+      ],
+      "errors": [],
+      "cleanup": {
+        "status": "OBSERVED",
+        "leaseClosed": true,
+        "childrenClosed": true,
+        "directoryDeletion": "Deferred until run cleanup."
+      },
+      "children": [
+        {
+          "role": "writer",
+          "pid": 7372,
+          "tokenObservations": 8,
+          "creationFiletime": "134403783727895044",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": null,
+            "signal": "SIGKILL",
+            "observedAt": "2026-11-28T22:26:14.007Z"
+          },
+          "closed": {
+            "code": null,
+            "signal": "SIGKILL",
+            "observedAt": "2026-11-28T22:26:14.007Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": null,
+              "signal": "SIGKILL",
+              "observedAt": "2026-11-28T22:26:14.007Z"
+            },
+            "closed": {
+              "code": null,
+              "signal": "SIGKILL",
+              "observedAt": "2026-11-28T22:26:14.007Z"
+            }
+          },
+          "termination": {
+            "reason": "requested crash after uncommitted write",
+            "requestedAt": "2026-11-28T22:26:14.002Z",
+            "signal": "SIGKILL",
+            "requestAccepted": true
+          }
+        },
+        {
+          "role": "recovery",
+          "pid": 6620,
+          "tokenObservations": 6,
+          "creationFiletime": "134403783741195643",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:15.000Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:15.000Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:15.000Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:15.000Z"
+            }
+          },
+          "termination": null
+        }
+      ]
+    },
+    {
+      "id": "sqlite-created/wal/close",
+      "status": "OBSERVED",
+      "phases": [
+        {
+          "id": "prepared",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "opened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "baseline-committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "transaction-open",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "writer-exited",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "reopened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-exited",
+          "status": "OBSERVED"
+        }
+      ],
+      "errors": [],
+      "cleanup": {
+        "status": "OBSERVED",
+        "leaseClosed": true,
+        "childrenClosed": true,
+        "directoryDeletion": "Deferred until run cleanup."
+      },
+      "children": [
+        {
+          "role": "writer",
+          "pid": 3472,
+          "tokenObservations": 12,
+          "creationFiletime": "134403783752064113",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:16.964Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:16.964Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:16.964Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:16.964Z"
+            }
+          },
+          "termination": null
+        },
+        {
+          "role": "recovery",
+          "pid": 1360,
+          "tokenObservations": 6,
+          "creationFiletime": "134403783770756631",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:18.016Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:18.016Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:18.016Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:18.016Z"
+            }
+          },
+          "termination": null
+        }
+      ]
+    },
+    {
+      "id": "sqlite-created/wal/crash",
+      "status": "OBSERVED",
+      "phases": [
+        {
+          "id": "prepared",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "opened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "baseline-committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "transaction-open",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "writer-terminated",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "reopened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-exited",
+          "status": "OBSERVED"
+        }
+      ],
+      "errors": [],
+      "cleanup": {
+        "status": "OBSERVED",
+        "leaseClosed": true,
+        "childrenClosed": true,
+        "directoryDeletion": "Deferred until run cleanup."
+      },
+      "children": [
+        {
+          "role": "writer",
+          "pid": 6896,
+          "tokenObservations": 8,
+          "creationFiletime": "134403783782621961",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": null,
+            "signal": "SIGKILL",
+            "observedAt": "2026-11-28T22:26:19.422Z"
+          },
+          "closed": {
+            "code": null,
+            "signal": "SIGKILL",
+            "observedAt": "2026-11-28T22:26:19.422Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": null,
+              "signal": "SIGKILL",
+              "observedAt": "2026-11-28T22:26:19.422Z"
+            },
+            "closed": {
+              "code": null,
+              "signal": "SIGKILL",
+              "observedAt": "2026-11-28T22:26:19.422Z"
+            }
+          },
+          "termination": {
+            "reason": "requested crash after uncommitted write",
+            "requestedAt": "2026-11-28T22:26:19.416Z",
+            "signal": "SIGKILL",
+            "requestAccepted": true
+          }
+        },
+        {
+          "role": "recovery",
+          "pid": 4724,
+          "tokenObservations": 6,
+          "creationFiletime": "134403783795374658",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:20.405Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:20.405Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:20.405Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:20.405Z"
+            }
+          },
+          "termination": null
+        }
+      ]
+    },
+    {
+      "id": "precreated/delete/close",
+      "status": "OBSERVED",
+      "phases": [
+        {
+          "id": "prepared",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "opened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "baseline-committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "transaction-open",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "writer-exited",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "reopened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-exited",
+          "status": "OBSERVED"
+        }
+      ],
+      "errors": [],
+      "cleanup": {
+        "status": "OBSERVED",
+        "leaseClosed": true,
+        "childrenClosed": true,
+        "directoryDeletion": "Deferred until run cleanup."
+      },
+      "children": [
+        {
+          "role": "writer",
+          "pid": 1704,
+          "tokenObservations": 12,
+          "creationFiletime": "134403783806064267",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:22.382Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:22.382Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:22.382Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:22.382Z"
+            }
+          },
+          "termination": null
+        },
+        {
+          "role": "recovery",
+          "pid": 6888,
+          "tokenObservations": 6,
+          "creationFiletime": "134403783824944728",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:23.440Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:23.440Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:23.440Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:23.440Z"
+            }
+          },
+          "termination": null
+        }
+      ]
+    },
+    {
+      "id": "precreated/delete/crash",
+      "status": "OBSERVED",
+      "phases": [
+        {
+          "id": "prepared",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "opened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "baseline-committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "transaction-open",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "writer-terminated",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "reopened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-exited",
+          "status": "OBSERVED"
+        }
+      ],
+      "errors": [],
+      "cleanup": {
+        "status": "OBSERVED",
+        "leaseClosed": true,
+        "childrenClosed": true,
+        "directoryDeletion": "Deferred until run cleanup."
+      },
+      "children": [
+        {
+          "role": "writer",
+          "pid": 1568,
+          "tokenObservations": 8,
+          "creationFiletime": "134403783836877787",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": null,
+            "signal": "SIGKILL",
+            "observedAt": "2026-11-28T22:26:24.933Z"
+          },
+          "closed": {
+            "code": null,
+            "signal": "SIGKILL",
+            "observedAt": "2026-11-28T22:26:24.933Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": null,
+              "signal": "SIGKILL",
+              "observedAt": "2026-11-28T22:26:24.933Z"
+            },
+            "closed": {
+              "code": null,
+              "signal": "SIGKILL",
+              "observedAt": "2026-11-28T22:26:24.933Z"
+            }
+          },
+          "termination": {
+            "reason": "requested crash after uncommitted write",
+            "requestedAt": "2026-11-28T22:26:24.927Z",
+            "signal": "SIGKILL",
+            "requestAccepted": true
+          }
+        },
+        {
+          "role": "recovery",
+          "pid": 4340,
+          "tokenObservations": 6,
+          "creationFiletime": "134403783850543623",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:25.935Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:25.935Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:25.935Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:25.935Z"
+            }
+          },
+          "termination": null
+        }
+      ]
+    },
+    {
+      "id": "precreated/wal/close",
+      "status": "OBSERVED",
+      "phases": [
+        {
+          "id": "prepared",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "opened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "baseline-committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "transaction-open",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "writer-exited",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "reopened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-exited",
+          "status": "OBSERVED"
+        }
+      ],
+      "errors": [],
+      "cleanup": {
+        "status": "OBSERVED",
+        "leaseClosed": true,
+        "childrenClosed": true,
+        "directoryDeletion": "Deferred until run cleanup."
+      },
+      "children": [
+        {
+          "role": "writer",
+          "pid": 2408,
+          "tokenObservations": 12,
+          "creationFiletime": "134403783861373274",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:27.924Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:27.924Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:27.924Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:27.924Z"
+            }
+          },
+          "termination": null
+        },
+        {
+          "role": "recovery",
+          "pid": 3888,
+          "tokenObservations": 6,
+          "creationFiletime": "134403783880364162",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:28.913Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:28.913Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:28.913Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:28.913Z"
+            }
+          },
+          "termination": null
+        }
+      ]
+    },
+    {
+      "id": "precreated/wal/crash",
+      "status": "OBSERVED",
+      "phases": [
+        {
+          "id": "prepared",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "opened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "baseline-committed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "transaction-open",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "writer-terminated",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "reopened",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-closed",
+          "status": "OBSERVED"
+        },
+        {
+          "id": "recovery-exited",
+          "status": "OBSERVED"
+        }
+      ],
+      "errors": [],
+      "cleanup": {
+        "status": "OBSERVED",
+        "leaseClosed": true,
+        "childrenClosed": true,
+        "directoryDeletion": "Deferred until run cleanup."
+      },
+      "children": [
+        {
+          "role": "writer",
+          "pid": 7580,
+          "tokenObservations": 8,
+          "creationFiletime": "134403783891294888",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": null,
+            "signal": "SIGKILL",
+            "observedAt": "2026-11-28T22:26:30.323Z"
+          },
+          "closed": {
+            "code": null,
+            "signal": "SIGKILL",
+            "observedAt": "2026-11-28T22:26:30.323Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": null,
+              "signal": "SIGKILL",
+              "observedAt": "2026-11-28T22:26:30.323Z"
+            },
+            "closed": {
+              "code": null,
+              "signal": "SIGKILL",
+              "observedAt": "2026-11-28T22:26:30.323Z"
+            }
+          },
+          "termination": {
+            "reason": "requested crash after uncommitted write",
+            "requestedAt": "2026-11-28T22:26:30.318Z",
+            "signal": "SIGKILL",
+            "requestAccepted": true
+          }
+        },
+        {
+          "role": "recovery",
+          "pid": 5456,
+          "tokenObservations": 6,
+          "creationFiletime": "134403783904355452",
+          "primaryTokenElevated": true,
+          "primaryTokenDefaultOwnerDiffersFromUser": true,
+          "exit": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:31.330Z"
+          },
+          "closed": {
+            "code": 0,
+            "signal": null,
+            "observedAt": "2026-11-28T22:26:31.330Z"
+          },
+          "cleanup": {
+            "status": "OBSERVED",
+            "exited": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:31.330Z"
+            },
+            "closed": {
+              "code": 0,
+              "signal": null,
+              "observedAt": "2026-11-28T22:26:31.330Z"
+            }
+          },
+          "termination": null
+        }
+      ]
+    }
+  ],
+  "phaseStatusCounts": {
+    "OBSERVED": 72
+  },
+  "strictPolicyFindings": [
+    {
+      "scenario": "sqlite-created/delete/close",
+      "phase": "closed",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/delete/close",
+      "phase": "writer-exited",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/delete/close",
+      "phase": "recovery-closed",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/delete/close",
+      "phase": "recovery-exited",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/delete/crash",
+      "phase": "writer-terminated",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/delete/crash",
+      "phase": "writer-terminated",
+      "name": "observation.sqlite-journal",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/delete/crash",
+      "phase": "recovery-closed",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/delete/crash",
+      "phase": "recovery-exited",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/wal/close",
+      "phase": "closed",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/wal/close",
+      "phase": "writer-exited",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/wal/close",
+      "phase": "recovery-closed",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/wal/close",
+      "phase": "recovery-exited",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/wal/crash",
+      "phase": "writer-terminated",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/wal/crash",
+      "phase": "writer-terminated",
+      "name": "observation.sqlite-wal",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/wal/crash",
+      "phase": "writer-terminated",
+      "name": "observation.sqlite-shm",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/wal/crash",
+      "phase": "recovery-closed",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "sqlite-created/wal/crash",
+      "phase": "recovery-exited",
+      "name": "observation.sqlite",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "precreated/delete/close",
+      "phase": "prepared",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "84670a0000000c000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 0
+      },
+      "ownerMatchesNodeUser": null,
+      "ownerMatchesNodeDefaultOwner": null,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/delete/close",
+      "phase": "closed",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "84670a0000000c000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/delete/close",
+      "phase": "writer-exited",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "84670a0000000c000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/delete/close",
+      "phase": "recovery-closed",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "84670a0000000c000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/delete/close",
+      "phase": "recovery-exited",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "84670a0000000c000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/delete/crash",
+      "phase": "prepared",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "89670a00000008000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 0
+      },
+      "ownerMatchesNodeUser": null,
+      "ownerMatchesNodeDefaultOwner": null,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/delete/crash",
+      "phase": "writer-terminated",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "89670a00000008000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/delete/crash",
+      "phase": "writer-terminated",
+      "name": "observation.sqlite-journal",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "precreated/delete/crash",
+      "phase": "recovery-closed",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "89670a00000008000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/delete/crash",
+      "phase": "recovery-exited",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "89670a00000008000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/wal/close",
+      "phase": "prepared",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "90670a00000009000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 0
+      },
+      "ownerMatchesNodeUser": null,
+      "ownerMatchesNodeDefaultOwner": null,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/wal/close",
+      "phase": "closed",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "90670a00000009000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/wal/close",
+      "phase": "writer-exited",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "90670a00000009000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/wal/close",
+      "phase": "recovery-closed",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "90670a00000009000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/wal/close",
+      "phase": "recovery-exited",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "90670a00000009000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/wal/crash",
+      "phase": "prepared",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "92670a00000009000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 0
+      },
+      "ownerMatchesNodeUser": null,
+      "ownerMatchesNodeDefaultOwner": null,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/wal/crash",
+      "phase": "writer-terminated",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "92670a00000009000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 4096
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/wal/crash",
+      "phase": "writer-terminated",
+      "name": "observation.sqlite-wal",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "precreated/wal/crash",
+      "phase": "writer-terminated",
+      "name": "observation.sqlite-shm",
+      "result": "REJECTED",
+      "message": "The object owner must equal the current process user SID.",
+      "code": "WRONG_OWNER",
+      "ownerMatchesNodeUser": false,
+      "ownerMatchesNodeDefaultOwner": true,
+      "observedProtectedDacl": false
+    },
+    {
+      "scenario": "precreated/wal/crash",
+      "phase": "recovery-closed",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "92670a00000009000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    },
+    {
+      "scenario": "precreated/wal/crash",
+      "phase": "recovery-exited",
+      "name": "observation.sqlite",
+      "result": "ACCEPTED",
+      "metadata": {
+        "ownerSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "currentUserSid": "S-1-5-21-1995136769-2955844435-1397185536-500",
+        "ownerOnly": true,
+        "protectedDacl": true,
+        "type": "file",
+        "fileId": "92670a00000009000000000000000000",
+        "volumeSerial": "333453060169384722",
+        "links": 1,
+        "bytes": 73728
+      },
+      "ownerMatchesNodeUser": true,
+      "ownerMatchesNodeDefaultOwner": false,
+      "observedProtectedDacl": true
+    }
+  ],
+  "strictPolicyFindingCounts": {
+    "REJECTED": 20,
+    "ACCEPTED": 18
+  },
+  "tokenObservationCount": 128,
+  "verifier": {
+    "file": "verify_run118_windows_sqlite.py",
+    "sha256": "0b2be40fece737e5847540d80aa7bb7aba90d055705cf756c81310c0a572a72d"
+  },
+  "acceptance": "NOT_ESTABLISHED",
+  "releaseCredit": false,
+  "productPassing": 0,
+  "limits": [
+    "Inactive diagnostic only. No Windows product or native-storage adapter acceptance.",
+    "Forced process termination is not a power-loss, machine-crash or storage durability experiment.",
+    "Metadata calls are separate path observations at a paused child boundary, not an atomic snapshot or reparse-race proof.",
+    "Token evidence is the fixed non-impersonating child primary token, not arbitrary thread-token or standard-user acceptance.",
+    "Executable hashes identify pinned image files, not the process mapped executable pages.",
+    "Full temp-file, sidecar-recreation, custom VFS and restore-publication requirements remain open.",
+    "No new test or observer execution was performed by this audit.",
+    "Optional GitHub step conclusions do not establish command success or adapter acceptance.",
+    "Strict policy rejections remain rejections even if all collection phases complete.",
+    "The current observer does not measure TokenDefaultDacl or SQLite compile_options."
+  ]
+}

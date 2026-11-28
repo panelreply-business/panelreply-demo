@@ -1,0 +1,107 @@
+{
+  "format": "panelreply-selected-login-resource-timing-independent-source-review-v1",
+  "recordedAt": "2026-11-28T22:53:14.868194+00:00",
+  "status": "ACCEPTED_SOURCE_REVIEW",
+  "baseCommit": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+  "files": {
+    "tests/selected_login_observer.py": {
+      "sha256": "3f3c6d7e35ed4b01839ade3c4e79b8125df795406d7cfdc2db3f0ea914f0208f",
+      "bytes": 16773
+    },
+    "tests/selected_login_observer_test.py": {
+      "sha256": "b5ceaff80d6397e3cf072f9e3e9b77f876f76a5d2fc7052afad091785953ddef",
+      "bytes": 32767
+    },
+    "docs/selected-login-resource-timing.md": {
+      "sha256": "f3494a97c3a93f003cc6611dc6179b18a5b5aae6e233359123f693240ea81016",
+      "bytes": 12025
+    }
+  },
+  "reviewedProperties": [
+    "Only cached relative Request.timing fields for the first login POST and workspace GET are copied at the two existing callback stages.",
+    "Each stage is consumed as UNAVAILABLE/observer_error before the helper runs. Duplicate callbacks cannot retry unexpected failures.",
+    "Eight fixed field names, finite numeric values from zero to 60,000 or exact -1, three-decimal copies and fixed reason labels exclude epoch time, URLs, bodies, headers, credentials and raw error text.",
+    "Request and stage bounds, separate timing incompleteness, immutable snapshots, original return/exception preservation and listener cleanup remain explicit.",
+    "All 13 original control ASTs match the base. Six added controls preserve those assertions.",
+    "Product browser methods, workflow and aggregate implementation remain byte-identical to the base.",
+    "Python event/API-boundary timestamps remain separate from browser-reported relative timing. Missing fields and finish-time responseStart fallback remain qualified."
+  ],
+  "rootFindingResolved": "Unexpected snapshot errors previously left a stage NOT_OBSERVED. The corrected source consumes it first, and the added fault control repeats both callbacks and asserts exactly two helper attempts total.",
+  "pinnedPublicSource": {
+    "package": "Playwright 1.62.0",
+    "syncWrapper": {
+      "file": "playwright/sync_api/_generated.py",
+      "sha256": "16d1d28126d64c7198776efb1e36775d3f071f04f1f0bc96817f2e8eeb59f28f",
+      "gitBlob": "5ff1d70b0f1a8b9352c8c10a44fac6ce93019f0d",
+      "reviewedBody": "return mapping.from_impl(self._impl_obj.timing)"
+    },
+    "mapping": {
+      "file": "playwright/_impl/_impl_to_api_mapping.py",
+      "sha256": "0fbe7a5abb606bbe519b0be953a43411163bd402f748c99cf5b3f289f1355a91",
+      "gitBlob": "8b3cbd75638f1f2bb440abb05b589f236308e85f",
+      "scope": "Read installed pinned source and independently computed both Git blob identities. Mapping copies dictionaries and primitive values without _sync or channel calls. This is not a CI-host package-file measurement."
+    }
+  },
+  "staticSizeArithmetic": {
+    "method": "Constructed bounded metadata from literal field/reason catalogs for serialization-length arithmetic only. Did not import or execute the observer or its controls.",
+    "eventElapsedMs": 59999.999,
+    "eventRecords": 32,
+    "requestOrdinals": [
+      15,
+      16
+    ],
+    "snapshots": 4,
+    "mixedMissingAndInvalid": {
+      "observationBytes": 5831,
+      "threeObservationBytes": 17499
+    },
+    "maximumNumeric": {
+      "observationBytes": 5427,
+      "threeObservationBytes": 16287
+    },
+    "limits": {
+      "observationBytesLessThan": 6000,
+      "threeObservationBytesLessThan": 18000
+    }
+  },
+  "reviewerExecution": {
+    "productTests": 0,
+    "harnessControls": 0,
+    "nativeBrowser": 0,
+    "requestsOrServers": 0,
+    "CI": 0
+  },
+  "remainingValidation": "No source-review blocker. Author owns execution. Reviewer read the saved 19-control log and the compatibility records without rerunning their commands. Native timing observations and the underlying login cause remain pending.",
+  "historicalOutcome": "Run 118 Firefox original URL assertion remains FAIL. Earlier Run 112/113 causes remain unresolved. No production code, deadline or password parameter changes.",
+  "authorValidationRead": {
+    "controls": {
+      "file": "selected-login-resource-timing-controls19-2026-11-28.stderr.log",
+      "sha256": "9687c7d1cff2ea866ea974a4c3bb20f959f3baaf70e363440f0d04cd9ae10947",
+      "bytes": 3896,
+      "uniquePassingControlIds": 19,
+      "allCandidateIdsExactlyOnce": true,
+      "seconds": 0.03,
+      "savedResult": "OK"
+    },
+    "compatibility": {
+      "resultFile": "run118-artifacts/login-timing-compatibility/result.json",
+      "sha256": "8d3b797efdea5dbfbca35fcf16a841defae833c825bd6a443f6fa8a1f480edd2",
+      "reportedWholeAggregateEqual": true,
+      "reportPairIndependentlyEqualAfterRemovingOnlyInteractionEvidence": true,
+      "originalStatuses": {
+        "FAIL": 1,
+        "PASS": 11
+      },
+      "fixtureMetadata": {
+        "scope": "Synthetic maximum bounded metadata for saved-report compatibility only, not observed native events",
+        "singleObservationBytes": 5832,
+        "threeObservationBytes": 17502,
+        "originalSha256": "9227c453e5d5def88a23a05a59cd0b6e9ae5d73271a83a91f66b77dcc14e0da5",
+        "augmentedSha256": "d90fb6635f236cdf126a7e92a7a9e5f30bcb3ba3fd13ad352484f772d7ad7a35",
+        "caseCount": 12,
+        "sourceTreeSha256": "5c15a45c50890f50818080a87cf14f4e5868c8b8ef9c5ea64b8e7ce972355dea"
+      },
+      "validationRerunByReviewer": false
+    }
+  }
+}

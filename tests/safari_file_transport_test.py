@@ -530,6 +530,207 @@ new Promise(resolve => new Function(SCRIPT)('http://127.0.0.1:1234', 'array-buff
             for path, raw in protected.items(): self.assertEqual(path.read_bytes(), raw)
             self.assertEqual(list(output.iterdir()), [])
 
+    def test_duplicate_discard_preserves_rejection_and_never_hashes_or_serves_payload(self):
+        for variant in ("prefetched", "split", "incomplete", "timeout", "bad-prefix", "unauthenticated"):
+            with self.subTest(variant=variant):
+                sink = server.LoopbackSink(3, "a" * 64)
+                sink.authority, sink.mode = "127.0.0.1:1", "raw-file"
+                sink.deadline = server.time.monotonic() + server.SERVER_SECONDS
+                sink.records = [{"route": "BODY", "mode": "raw-file"}]
+                token = "wrong" if variant == "unauthenticated" else sink.token
+                raw = ("POST /sink/raw-file HTTP/1.1\r\nHost: " + sink.authority
+                    + "\r\nOrigin: http://" + sink.authority + "\r\nX-PanelReply-File-Probe: " + token
+                    + "\r\nContent-Type: image/png\r\nContent-Length: 3\r\n\r\n").encode()
+                prefix = b"abc" if variant == "prefetched" else b"abcd" if variant == "bad-prefix" else b"a"
+                connection = Mock()
+                connection.recv.side_effect = [b"b", b"c"] if variant == "split" else [b""]
+                if variant == "timeout":
+                    connection.recv.side_effect = TimeoutError("PRIVATE_DISCARD_ERROR")
+                with patch.object(server, "read_headers", return_value=(raw, bytearray(prefix))), \
+                     patch.object(server, "discard_body", wraps=server.discard_body) as discard, \
+                     patch.object(server.hashlib, "sha256") as hashing:
+                    sink._request(connection)
+                record = sink.records[-1]
+                self.assertEqual(record["reason"], "POST_ORIGIN_OR_TOKEN" if variant == "unauthenticated" else "DUPLICATE_BODY")
+                self.assertEqual(record["status"], "INCONCLUSIVE")
+                self.assertEqual(record["bodyComplete"], variant in {"prefetched", "split"})
+                for key in ("payloadBytes", "payloadSha256", "matchesFixture"):
+                    self.assertIsNone(record[key])
+                hashing.assert_not_called()
+                connection.sendall.assert_not_called()
+                self.assertEqual(sink.snapshot()["status"], "INCONCLUSIVE")
+                self.assertIsNone(sink.partial_mode)
+                self.assertNotIn("PRIVATE_DISCARD_ERROR", json.dumps(sink.snapshot()))
+                if variant == "unauthenticated":
+                    discard.assert_not_called()
+                    connection.recv.assert_not_called()
+                else:
+                    discard.assert_called_once()
+                if variant in {"prefetched", "bad-prefix"}:
+                    connection.recv.assert_not_called()
+                if variant in {"prefetched", "split"}:
+                    self.assertEqual(record["bodyBytes"], 3)
+
+    def test_duplicate_discard_keeps_absolute_deadline_and_declared_byte_bound(self):
+        connection, counts = Mock(), []
+        connection.recv.side_effect = [b"b", b"cd"]
+        clock = Mock(side_effect=[4, 4.5, 4.75, 4.875])
+        self.assertEqual(server.discard_body(connection, b"a", 4, 5, clock, progress=counts.append), 4)
+        self.assertEqual(counts, [1, 2, 4])
+        self.assertEqual([call.args for call in connection.recv.call_args_list], [(3,), (2,)])
+        self.assertEqual([call.args for call in connection.settimeout.call_args_list], [(0.5,), (0.125,)])
+        connection.reset_mock()
+        with self.assertRaisesRegex(server.RejectedRequest, "REQUEST_TIME_LIMIT"):
+            server.discard_body(connection, b"", 1, 5, lambda: 6)
+        connection.recv.assert_not_called()
+        for prefix, length in ((b"extra", 1), (b"", server.MAX_BODY_BYTES + 1)):
+            with self.subTest(length=length), self.assertRaisesRegex(server.RejectedRequest, "BODY_FRAMING"):
+                server.discard_body(connection, prefix, length, 5, lambda: 0)
+            connection.recv.assert_not_called()
+        connection.recv.side_effect = lambda count: b"x" * count
+        self.assertEqual(server.discard_body(connection, b"", server.MAX_BODY_BYTES, 5, lambda: 0), server.MAX_BODY_BYTES)
+        self.assertTrue(all(0 < call.args[0] <= 4096 for call in connection.recv.call_args_list))
+
+    def test_worker_keeps_close_ownership_when_caller_cancels_before_or_during_read(self):
+        for stage in ("before-read", "during-read"):
+            with self.subTest(stage=stage):
+                sink = server.LoopbackSink(1, "a" * 64)
+                sink.authority, sink.deadline = "127.0.0.1:1", server.time.monotonic() + server.SERVER_SECONDS
+                connection, listener = Mock(), Mock()
+                sink.listener = listener
+                listener.accept.return_value = (connection, ("127.0.0.1", 1))
+                entered, shutdown = threading.Event(), threading.Event()
+                closed, shutdown_locks = [], []
+                connection.close.side_effect = lambda: closed.append(("connection", threading.get_ident(), sink.lock.locked()))
+                listener.close.side_effect = lambda: closed.append(("listener", threading.get_ident(), sink.lock.locked()))
+                def signal_shutdown(how):
+                    shutdown_locks.append(sink.lock.locked())
+                    shutdown.set()
+                connection.shutdown.side_effect = signal_shutdown
+                request = sink._request
+                def blocked_read(_count):
+                    entered.set()
+                    if not shutdown.wait(server.JOIN_SECONDS):
+                        raise TimeoutError("LOCAL_CONTROL_BARRIER")
+                    return b""
+                if stage == "during-read":
+                    connection.recv.side_effect = blocked_read
+                else:
+                    connection.recv.return_value = b""
+                    def before_request(value):
+                        entered.set()
+                        if not shutdown.wait(server.JOIN_SECONDS):
+                            raise TimeoutError("LOCAL_CONTROL_BARRIER")
+                        request(value)
+                    sink._request = before_request
+                sink.thread = threading.Thread(target=sink._serve, daemon=True)
+                sink.thread.start()
+                try:
+                    self.assertTrue(entered.wait(server.JOIN_SECONDS))
+                    result = sink.close()
+                    self.assertEqual(result["cleanup"], "CLOSED")
+                    self.assertFalse(sink.thread.is_alive())
+                    connection.shutdown.assert_called_once_with(socket.SHUT_RDWR)
+                    self.assertEqual(shutdown_locks, [True])
+                    self.assertEqual(closed, [("connection", sink.thread.ident, True), ("listener", sink.thread.ident, True)])
+                    self.assertEqual(result["ownedConnection"], "CLOSED")
+                finally:
+                    shutdown.set()
+                    sink.stop.set()
+                    if sink.thread.is_alive():
+                        sink.thread.join(server.JOIN_SECONDS)
+
+    def test_accept_returning_after_stop_is_closed_without_request_publication(self):
+        sink = server.LoopbackSink(1, "a" * 64)
+        sink.deadline = server.time.monotonic() + server.SERVER_SECONDS
+        connection, listener = Mock(), Mock()
+        sink.listener = listener
+        entered, release = threading.Event(), threading.Event()
+        closed, joins = [], []
+        def accept_after_stop():
+            entered.set()
+            if not release.wait(server.JOIN_SECONDS):
+                raise TimeoutError("LOCAL_ACCEPT_BARRIER")
+            return connection, ("127.0.0.1", 1)
+        listener.accept.side_effect = accept_after_stop
+        connection.close.side_effect = lambda: closed.append(("connection", threading.get_ident()))
+        listener.close.side_effect = lambda: closed.append(("listener", threading.get_ident()))
+        sink._request = Mock()
+        sink.thread = threading.Thread(target=sink._serve, daemon=True)
+        join = sink.thread.join
+        def release_on_join(timeout):
+            joins.append(timeout)
+            self.assertTrue(sink.stop.is_set())
+            release.set()
+            join(timeout)
+        sink.thread.join = release_on_join
+        sink.thread.start()
+        try:
+            self.assertTrue(entered.wait(server.JOIN_SECONDS))
+            result = sink.close()
+            self.assertEqual(joins, [server.JOIN_SECONDS])
+            self.assertEqual(result["cleanup"], "CLOSED")
+            self.assertFalse(sink.thread.is_alive())
+            sink._request.assert_not_called()
+            connection.shutdown.assert_not_called()
+            self.assertEqual(result["requestCount"], 0)
+            self.assertEqual(result["records"], [])
+            self.assertEqual(result["ownedConnection"], "CLOSED")
+            self.assertEqual(closed, [("connection", sink.thread.ident), ("listener", sink.thread.ident)])
+        finally:
+            release.set()
+            sink.stop.set()
+            if sink.thread.is_alive():
+                join(server.JOIN_SECONDS)
+
+    def test_failed_socket_close_is_not_retried_or_reported_as_confirmed(self):
+        sink = server.LoopbackSink(1, "a" * 64)
+        sink.listener = Mock()
+        sink.listener.close.side_effect = OSError("PRIVATE_SOCKET_CLOSE")
+        for _attempt in range(2):
+            result = sink.close()
+            self.assertEqual(result["cleanup"], "UNCONFIRMED")
+            self.assertEqual(result["ownedConnection"], "CLOSED")
+            self.assertEqual(result["reason"], "SOCKET_CLOSE_UNCONFIRMED")
+            self.assertNotIn("PRIVATE_SOCKET_CLOSE", json.dumps(result))
+        sink.listener.close.assert_called_once()
+
+    def test_failed_accepted_close_keeps_connection_uncertain_without_retaining_or_retrying_it(self):
+        for stage in ("published", "late-accept"):
+            with self.subTest(stage=stage):
+                sink = server.LoopbackSink(1, "a" * 64)
+                sink.deadline = server.time.monotonic() + server.SERVER_SECONDS
+                connection, listener = Mock(), Mock()
+                sink.listener = listener
+                connection.close.side_effect = OSError("PRIVATE_ACCEPTED_CLOSE")
+                def accepted():
+                    if stage == "late-accept":
+                        sink.stop.set()
+                    return connection, ("127.0.0.1", 1)
+                listener.accept.side_effect = accepted
+                sink._request = Mock(side_effect=lambda _connection: sink.stop.set())
+                sink.thread = threading.Thread(target=sink._serve, daemon=True)
+                sink.thread.start()
+                sink.thread.join(server.JOIN_SECONDS)
+                self.assertFalse(sink.thread.is_alive())
+                self.assertIsNone(sink.active)
+                self.assertTrue(sink.idle.is_set())
+                self.assertEqual(sink.snapshot()["ownedConnection"], "UNCONFIRMED")
+                for _attempt in range(2):
+                    result = sink.close()
+                    self.assertEqual(result["cleanup"], "UNCONFIRMED")
+                    self.assertEqual(result["ownedConnection"], "UNCONFIRMED")
+                    self.assertEqual(result["reason"], "SOCKET_CLOSE_UNCONFIRMED")
+                    self.assertNotIn("PRIVATE_ACCEPTED_CLOSE", json.dumps(result))
+                self.assertEqual(result["requestCount"], int(stage == "published"))
+                if stage == "published":
+                    sink._request.assert_called_once_with(connection)
+                else:
+                    sink._request.assert_not_called()
+                connection.close.assert_called_once()
+                listener.close.assert_called_once()
+                connection.shutdown.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
