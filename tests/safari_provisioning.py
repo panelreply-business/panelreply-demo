@@ -18,9 +18,10 @@ import release_safari_runner as runner
 import safari_pty_inventory as transport
 import safari_update_experiment as historic
 import safari_update_inventory as inventory
+from safari_provisioning_output import observe_output, completion_evidence_matches
 
 
-PRIOR_HEAD = "4281ee4df413ab27ab4e47705a4e1f2cc5bb674d"
+PRIOR_HEAD = "59703284a5eed9bef2ed1014d159e119d57c1d0b"
 REQUIRED_ENV = "PANELREPLY_SAFARI_PROVISIONING_REQUIRED"
 PREPARE_NAME = "safari-provisioning-preflight.json"
 RESULT_NAME = "safari-provisioning-result.json"
@@ -240,12 +241,13 @@ def run_installer():
     command, stdout, stderr = transport._capture(historic.INSTALL_ARGV, INSTALL_SECONDS, stdout_pty=True,
         max_bytes=MAX_BYTES, term_seconds=TERM_SECONDS, kill_seconds=KILL_SECONDS)
     command["phaseObservation"] = phase_observation(stdout, stderr, command["captureComplete"])
-    command["outputObservation"] = historic._install_output(stdout, stderr)
+    command["outputObservation"], command["provisioningOutputObservation"] = observe_output(stdout, stderr, command["captureComplete"])
     command.update({"cancellationEstablished": False, "rollbackEstablished": False})
     command["installationOutcome"] = "COMMAND_REPORTED_SUCCESS" if command["status"] == "COMPLETED" \
         and command["returnCode"] == 0 and command["captureComplete"] is True and command["descriptors"] == "CLOSED" \
         and command["cleanup"] == "OWNED_PROCESS_REAPED" and command["forcedStop"] is False \
-        and command["outputObservation"]["status"] == "RECOGNIZED_COMPLETION" else "UNKNOWN"
+        and command["outputObservation"]["status"] == "RECOGNIZED_COMPLETION" \
+        and command["provisioningOutputObservation"]["status"] == "RECOGNIZED_COMPLETION" else "UNKNOWN"
     return command
 
 
@@ -341,6 +343,7 @@ def validate_for_native(path, source):
             and command["outputObservation"]["status"] == "RECOGNIZED_COMPLETION"
             and command["outputObservation"]["targetCompletionReported"] is True
             and command["outputObservation"]["completionReported"] is True, "INSTALL_OUTCOME_UNCONFIRMED")
+        require(completion_evidence_matches(command), "PROVISIONING_OUTPUT_EVIDENCE_UNCONFIRMED")
         require(value.get("preflightUpload") == _upload_receipt(os.environ), "PREFLIGHT_UPLOAD_UNCONFIRMED")
         preflight = _preflight_receipt(path.parent / PREPARE_NAME, source)
         require(historic._file_hash(path.parent / PREPARE_NAME) == value["preflightFileSha256"], "PREFLIGHT_CHANGED")

@@ -1,0 +1,253 @@
+{
+  "format": "panelreply-independent-ocr-verification-v1",
+  "recordedAt": "2026-11-28T20:30:33.058994+00:00",
+  "runId": 46186391491,
+  "runNumber": 114,
+  "runUrl": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46186391491",
+  "source": {
+    "head": "59703284a5eed9bef2ed1014d159e119d57c1d0b",
+    "testedMerge": "735099538888c8b1fc56d321b4356f1d483037ac",
+    "tree": "96228868ce86fa45b442897b8c48d3c65bfcfd77",
+    "manifestSha256": "9a32181d4a2a333a222f51bcf9cdff3ffb09d7d85cc0cf92694b2297966d44f0",
+    "files": 221,
+    "allManifestBytesMatchPublishedHead": true,
+    "supervisorSha256": "7a12adc164c401b627a323eb1d38df5e99000cb8655e9e9710847b6e7185b80e",
+    "controlsSha256": "85f3f2c66a8edbc776dc2616bcb91092ed63fc47067e3d3e231b275508b5dd0b"
+  },
+  "hosts": {
+    "ubuntu24": {
+      "jobId": 141107142892,
+      "jobConclusion": "success",
+      "artifactId": 15279687737,
+      "artifactFile": "run114-ocr-ubuntu24.zip",
+      "artifactSha256": "2ff1b82ff2501cc6658424a8dc1c888c9958ece1bfc1904c20eeb87e20d721e1",
+      "artifactBytes": 24111,
+      "logFile": "run114-ocr-ubuntu24-job.log",
+      "logSha256": "f3bc9126b56462287642bd855a29a42e3e85a10f97b24e71a8d038362d1d142a",
+      "supervisorControls": {
+        "passed": 17,
+        "failures": 0,
+        "skips": 0,
+        "seconds": 0.535,
+        "ownedChildEnumeration": "kernel /proc child list",
+        "modeledChildListFlag": false,
+        "shutdownTermRegression": "PASS",
+        "ownershipUnitControls": 4,
+        "processControls": 13,
+        "nativeOcrCredit": 0
+      },
+      "nativeStatus": "BLOCKED",
+      "nativeCases": 0,
+      "observerExecution": {
+        "attempts": 1,
+        "exitCode": 2,
+        "signal": null,
+        "spawnErrorCode": null,
+        "timedOut": false,
+        "outputLimitExceeded": false,
+        "parseError": false,
+        "killRequested": false,
+        "stdoutBytes": 1564,
+        "stdoutBytesRetained": 1564,
+        "stdoutSha256": "b49e84bbfc3d57d38ff5a36835ca0c0b0b287cb703566f7bcb7812005ed8ddd9",
+        "stderrBytes": 0,
+        "stderrBytesRetained": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rawStderrIncluded": false,
+        "stdoutLimitBytes": 131072,
+        "stderrLimitBytes": 4096,
+        "timeoutMs": 240000
+      },
+      "reportSha256": "6a826cc72020cdd8cd7b7cf5864dfca83e4121c74fef9728946f33561f0bfdc4",
+      "stableSource": true,
+      "stableDependency": true,
+      "dependencySha256": "becb00df88d8a02281636a079e6a7cdee9ab79e139c6589ecef019351e14651f",
+      "runnerImage": {
+        "imageOs": {
+          "state": "OBSERVED",
+          "value": "ubuntu24"
+        },
+        "imageVersion": {
+          "state": "OBSERVED",
+          "value": "20261122.23.1"
+        },
+        "provenance": "Two selected runner environment labels. Observed OS and kernel fields remain separate."
+      },
+      "releaseCredit": false,
+      "productPassing": 0,
+      "reason": "isolation_unavailable",
+      "readinessDiagnostic": {
+        "stage": "engine_version",
+        "exitCode": 1,
+        "signal": null,
+        "spawnErrorCode": null,
+        "closed": true,
+        "stderrBytesObserved": 61,
+        "stderr": "bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted\n",
+        "stderrBytesRetained": 61,
+        "stderrTruncated": false
+      },
+      "classification": {
+        "kind": "worker_startup_cause_unconfirmed",
+        "confirmedExternalBlocker": false,
+        "status": "BLOCKED"
+      },
+      "observerExitCode": 2,
+      "scope": "Observed normal readiness exit is preserved after repair. Startup cause remains unconfirmed, with zero native isolation cases."
+    },
+    "ubuntu26": {
+      "jobId": 141107142941,
+      "jobConclusion": "success",
+      "artifactId": 15279004251,
+      "artifactFile": "run114-ocr-ubuntu26.zip",
+      "artifactSha256": "f36c6e7d80d74e0398077cada51fb1c2f0bf550d965e9aadbc2c293ce6004289",
+      "artifactBytes": 26247,
+      "logFile": "run114-ocr-ubuntu26-job.log",
+      "logSha256": "a25514dc74908ab44439ee439fadbffd1ba44b92f79d32acbc0a5fe68c5b6a6c",
+      "supervisorControls": {
+        "passed": 17,
+        "failures": 0,
+        "skips": 0,
+        "seconds": 0.686,
+        "ownedChildEnumeration": "kernel /proc child list",
+        "modeledChildListFlag": false,
+        "shutdownTermRegression": "PASS",
+        "ownershipUnitControls": 4,
+        "processControls": 13,
+        "nativeOcrCredit": 0
+      },
+      "nativeStatus": "PASS",
+      "nativeCases": 6,
+      "observerExecution": {
+        "attempts": 1,
+        "exitCode": 0,
+        "signal": null,
+        "spawnErrorCode": null,
+        "timedOut": false,
+        "outputLimitExceeded": false,
+        "parseError": false,
+        "killRequested": false,
+        "stdoutBytes": 27377,
+        "stdoutBytesRetained": 27377,
+        "stdoutSha256": "31c51e3db08eb8a86b797d2cad2ae02eea170e2d3cb2319bc6007a4d8543c82a",
+        "stderrBytes": 0,
+        "stderrBytesRetained": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rawStderrIncluded": false,
+        "stdoutLimitBytes": 131072,
+        "stderrLimitBytes": 4096,
+        "timeoutMs": 240000
+      },
+      "reportSha256": "986c51f278f45d24fbc5162e652be84b3249c6ff6793f6f8153d37394649d547",
+      "stableSource": true,
+      "stableDependency": true,
+      "dependencySha256": "a8675cb86862301e3c765e65898f5b6acc5b8902196eed406b94c47995eb2527",
+      "runnerImage": {
+        "imageOs": {
+          "state": "OBSERVED",
+          "value": "ubuntu26"
+        },
+        "imageVersion": {
+          "state": "OBSERVED",
+          "value": "20261122.9.1"
+        },
+        "provenance": "Two selected runner environment labels. Observed OS and kernel fields remain separate."
+      },
+      "releaseCredit": false,
+      "productPassing": 0,
+      "nativeFailures": 0,
+      "originalSixCaseNamesUnchanged": true,
+      "caseResults": [
+        {
+          "name": "host-only canary unreadable and runtime/root mounts read only",
+          "status": "PASS",
+          "pids": {
+            "supervisor": 3092,
+            "wrapper": 3093,
+            "native": 3094
+          },
+          "allThreeStrictlyAbsent": true
+        },
+        {
+          "name": "separate network namespace and IPv4 IPv6 Unix socket creation denied",
+          "status": "PASS",
+          "pids": {
+            "supervisor": 3113,
+            "wrapper": 3114,
+            "native": 3115
+          },
+          "allThreeStrictlyAbsent": true
+        },
+        {
+          "name": "nonroot identity no capabilities no privilege escalation no worker forks and process bounds",
+          "status": "PASS",
+          "pids": {
+            "supervisor": 3134,
+            "wrapper": 3135,
+            "native": 3136
+          },
+          "allThreeStrictlyAbsent": true
+        },
+        {
+          "name": "actual image recognition and normalization execute inside the required worker",
+          "status": "PASS",
+          "scope": "Actual recognition and normalization, no injected process identity probe."
+        },
+        {
+          "name": "cancel terminates the wrapper and its actual namespace child",
+          "status": "PASS",
+          "pids": {
+            "supervisor": 3176,
+            "wrapper": 3177,
+            "native": 3178
+          },
+          "allThreeStrictlyAbsent": true
+        },
+        {
+          "name": "timeout terminates the wrapper and its actual namespace child",
+          "status": "PASS",
+          "pids": {
+            "supervisor": 3197,
+            "wrapper": 3198,
+            "native": 3199
+          },
+          "allThreeStrictlyAbsent": true
+        }
+      ],
+      "strictSignalZeroAbsenceProbes": 15,
+      "observerAddedProbesWaitsRetries": 0
+    }
+  },
+  "controlNames": [
+    "SupervisorOwnershipTests.test_cleanup_deadline_or_ownership_error_cannot_report_success",
+    "SupervisorOwnershipTests.test_cleanup_never_signals_a_primary_pid_after_waitpid_reaps_it",
+    "SupervisorOwnershipTests.test_owned_child_list_is_fixed_bounded_and_closes_the_descriptor",
+    "SupervisorOwnershipTests.test_transient_empty_child_list_does_not_establish_process_absence",
+    "SupervisorProcessTests.test_cancel_reaps_owned_children_that_ignore_term_and_change_session",
+    "SupervisorProcessTests.test_command_line_rejects_an_unconfined_command",
+    "SupervisorProcessTests.test_completed_cli_rejection_keeps_status_under_shutdown_term",
+    "SupervisorProcessTests.test_direct_monitor_kill_exposes_zombie_until_the_owner_waits",
+    "SupervisorProcessTests.test_early_cancel_reaps_live_startup_child_without_parent_death_signal",
+    "SupervisorProcessTests.test_isolated_interpreter_ignores_ambient_site_customization",
+    "SupervisorProcessTests.test_native_signal_dispositions_do_not_inherit_python_ignored_signals",
+    "SupervisorProcessTests.test_natural_wrapper_exit_reaps_an_adopted_live_child",
+    "SupervisorProcessTests.test_normal_exit_preserves_binary_input_output_and_exit_code",
+    "SupervisorProcessTests.test_parent_death_requests_cleanup_without_killing_the_reaper",
+    "SupervisorProcessTests.test_parent_identity_mismatch_starts_no_worker",
+    "SupervisorProcessTests.test_seccomp_descriptor_is_forwarded_without_supervisor_descriptors",
+    "SupervisorProcessTests.test_unavailable_owned_child_interface_starts_no_worker"
+  ],
+  "apiMetadataSha256": "fc37f127c8c66d987668ef91ae6be2151957d44d25138424ca6842bb25566b72",
+  "assertionsAndClassificationUnchangedFromRun110": {
+    "head": "a84af17af829b3f63622010ba82a0e900d11d2de",
+    "byteIdenticalPaths": [
+      "workspace/ocr.cjs",
+      "workspace/ocr-isolation.cjs",
+      "scripts/test-ocr-isolation.cjs",
+      "scripts/observe-ocr-isolation.cjs",
+      "scripts/ocr-isolation-diagnostics.cjs",
+      "scripts/ocr-process-diagnostics.cjs"
+    ]
+  },
+  "scope": "Completed native OCR jobs only. One attempt per host, no local tests, reruns, code edits, or publication. Supervisor controls are uncredited. Ubuntu 24 remains BLOCKED/0 and does not inherit Ubuntu 26 native acceptance."
+}

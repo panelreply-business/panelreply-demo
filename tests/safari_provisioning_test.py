@@ -45,8 +45,9 @@ def completed_capture():
 
 
 def completed_install():
+    completion, output_evidence = provision.observe_output(SUCCESS_OUTPUT, b"", True)
     return {**completed_capture(), "installationOutcome": "COMMAND_REPORTED_SUCCESS",
-            "outputObservation": provision.historic._install_output(SUCCESS_OUTPUT, b""),
+            "outputObservation": completion, "provisioningOutputObservation": output_evidence,
             "cancellationEstablished": False, "rollbackEstablished": False}
 
 

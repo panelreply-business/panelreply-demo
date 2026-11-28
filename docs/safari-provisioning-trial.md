@@ -1,5 +1,32 @@
 # One Safari provisioning trial before native sessions
 
+## November 28, 2026 Run 114 and the provisioning output wrapper
+
+[Run 114](https://github.com/panelreply-business/panelreply-demo/actions/runs/46186391491) passed all 99 native harness controls. Its PREPARED preflight uploaded before one fixed installer invocation. That command returned exit zero after 24.499498 seconds, with 312 captured stdout bytes, no stderr, both streams at EOF, reaped ownership, closed descriptors and no forced stop. A subsequent read-only identity observation reported Safari and safaridriver 27.2, build 20625.2.8.18.4, on the unchanged Intel macOS 15.7.9/24G830 host. Source, preflight bytes and fixture remained unchanged.
+
+The historical parser rejected physical line 4 as INSTALL_OUTPUT_UNRECOGNIZED. The phase observer retained app-quit, download, install and completion labels, plus three unknown lines. It retained no raw or reversibly encoded installer text and no captured-stream hash. Those three lines cannot be reconstructed. The outcome remains UNKNOWN/INCONCLUSIVE, no second confirmation identity or native session exists, and all six original methods remain NOT_RUN. The final verification receipt has SHA-256 `288f008b4fa4b1b4afc76846b4fc33b880a192a669a6d28d4551ebe49d4f3a8c`.
+
+The next candidate adds a provisioning-only wrapper. It keeps `historic._install_output` byte-for-byte unchanged. Before filtering anything, it validates the complete original captured bytes against the existing combined-byte, UTF-8, control-character, physical-line, line-byte and stdout-final-terminator bounds. Physical lines use only the historical CR/LF normalization. It does not use broader Unicode line splitting. Stderr passes untouched to the historical parser.
+
+The wrapper may remove at most one contiguous six-line block before any download, installation, progress or completion line. After the historical whitespace trim, the exact block is:
+
+```text
+Attempting to quit apps: (
+    "com.apple.Safari.SafariQuickLookPreview",
+    "com.apple.Safari"
+)
+Waiting for user to quit any relevant apps
+Successfully quit all apps
+```
+
+Both fixed IDs, their order, the comma, list close and ordered wait/success messages are required. Duplicate, foreign, reordered, missing, separated or misplaced lines fail. The remaining text must satisfy the unchanged historical completion grammar. Errors, restart/session actions, unknown text, partial capture and post-completion extras still block native authorization. The reported app-quit success does not establish process absence.
+
+[Issue 279](https://github.com/Macjutsu/super/issues/279) supplies this first-hand shape on another runtime. Its transcript ends in an installation error and remains rejected by the controls. It is neither an Apple output contract nor evidence of the missing Run 114 text. This prospective recognition does not change Run 114's result.
+
+Future receipts add a bounded sequence of fixed line variants and original physical line indexes for each stream. Unknown text appears only as UNKNOWN. Each stream includes its byte count and SHA-256. Incomplete capture uses CAPTURED_PREFIX, never a claim to hash complete output. Sequence storage stays within the original 2,048-line bounds per stream and the 256 KiB combined capture limit. The record identifies the six removed physical lines and the historical parser's remaining line count. Native receipt admission verifies this fixed evidence alongside all existing command, cleanup, uploaded-preflight, source, fixture and installation checks. The earlier phase counter remains informational.
+
+Only the next own-PR8 transition from published `59703284a5eed9bef2ed1014d159e119d57c1d0b`, attempt 1, can enter the renewed fresh-worker trial. All other admission, installer, runtime and original six-method requirements stay intact. The local controls execute no Apple installer or native browser. Native acceptance remains pending.
+
 ## November 28, 2026 Run 113 and the cleanup-control correction
 
 [Run 113](https://github.com/panelreply-business/panelreply-demo/actions/runs/46184574972) admitted the transition from `7d497820` to `4281ee4`, but its native harness recorded 96 passes and one failure among 97 controls. The new synthetic Python-child byte-cap control passed its 257-byte limit assertions and then reported cleanup UNCONFIRMED. Its log included a subprocess-still-running ResourceWarning. That control supplied a 0.05-second TERM wait and a 0.5-second KILL/reap wait. The evidence does not identify whether the terminal cleanup failure was a timeout or an OSError, or establish a kernel cause.
@@ -12,7 +39,7 @@ The capture helper adds only fixed cleanup stage/class metadata. Expected TERM-w
 
 Final source and preflight-file observations are now independent. An unavailable observation remains null. A missing preflight file cannot relabel a successful source comparison as mutation. Confirmed provisioning still requires both observations to be exactly true.
 
-After verifying zero installer attempts in Run 113, this changed-source trial renews only the next own-PR8 transition from published `4281ee4`, attempt 1. It does not rerun Run 113 or authorize a repeated attempt. Native acceptance remains pending.
+After verifying zero installer attempts in Run 113, the changed-source trial renewed only the next own-PR8 transition from published `4281ee4`, attempt 1, for Run 114. It did not rerun Run 113 or authorize a repeated attempt. Native acceptance remained pending.
 
 ## Trial scope
 
@@ -32,7 +59,7 @@ The fresh-worker order avoids opening Safari through our native harness before t
 
 ## Exact admission and evidence order
 
-Only the next own-repository PR 8 synchronize event from `4281ee4df413ab27ab4e47705a4e1f2cc5bb674d`, on attempt 1, can enter the trial. Admission also requires the open, unmerged `feature/interactive-dual-product-site` pull request into `main`, matching own-repository identities, matching event head/after SHA, the PR merge ref and the hosted Intel macOS environment. The registered workflow already accepts this event. No new dispatch route, token permission or main-branch change is needed.
+Only the next own-repository PR 8 synchronize event from `59703284a5eed9bef2ed1014d159e119d57c1d0b`, on attempt 1, can enter the trial. Admission also requires the open, unmerged `feature/interactive-dual-product-site` pull request into `main`, matching own-repository identities, matching event head/after SHA, the PR merge ref and the hosted Intel macOS environment. The registered workflow already accepts this event. No new dispatch route, token permission or main-branch change is needed.
 
 1. Read clean source, fixture, installed app/driver/host identity and ordinary update inventory. No native session starts.
 2. Persist and upload the preflight JSON. Require the upload's successful outcome, artifact ID and SHA-256 digest before installation.
