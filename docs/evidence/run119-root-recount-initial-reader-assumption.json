@@ -1,0 +1,7 @@
+{
+  "initialReaderRun": "root_recount_run119.py",
+  "exitCode": 1,
+  "failedAssertion": "line153 grouped raw requirement.kind as automated instead of preserving actual browser/node kinds then normalizing non-manual requirements",
+  "productOrCIExecution": false,
+  "correction": "Normalize non-manual requirement kinds to automated for the summary counter, matching the declared counting policy. All prior source, inventory, product ledger, ARM catalog and native outcome checks reached this final assertion successfully."
+}

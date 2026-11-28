@@ -1,0 +1,127 @@
+{
+  "format": "panelreply-run119-safari-focused-independent-review-v1",
+  "recordedAt": "2026-11-28T23:27:13.505752+00:00",
+  "verdict": "ACCEPTED_WITH_RETAINED_LIMITS",
+  "materialCorrections": [],
+  "runId": 46200721216,
+  "head": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "testedMerge": "659f5049b72412b0cc56072b959354581142c3a8",
+  "tree": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+  "manifestSha256": "f213a6ec7970d83fe1e5b098867056fc055ac84ea793e412994d74b086aec31f",
+  "sourceEntries": 230,
+  "apiMetadata": {
+    "file": "run119-safari-api-metadata.json",
+    "sha256": "3844f70f039805e9596857c239fe518a05a90b598f524c2d82317e0def9a4ee0"
+  },
+  "artifacts": [
+    {
+      "file": "run119-safari.zip",
+      "artifactId": 15285955602,
+      "bytes": 48123,
+      "sha256": "7a211adc15aff599066374075592793cadfee8d5bbccbbe8b0a976a9775841d1"
+    },
+    {
+      "file": "run119-safari-transport.zip",
+      "artifactId": 15285940769,
+      "bytes": 4167,
+      "sha256": "070c9ca30fd461d975ccb17c906ca7043f88f1e6ed19a67b978d5dbfe3abceaf"
+    },
+    {
+      "file": "run119-safari-pty.zip",
+      "artifactId": 15285603730,
+      "bytes": 2267,
+      "sha256": "cc61905d514d72bf3936c5e67b0adaa1a7c852f1bad527b55ebd5bb3d1a0687e"
+    },
+    {
+      "file": "run119-safari-previews.zip",
+      "artifactId": 15285499477,
+      "bytes": 752974,
+      "sha256": "7c7f4da440eb06426add6dcd2f94462c725e1ff0eff072c29006b246920e8d86"
+    }
+  ],
+  "originalReportedOutcomes": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+      "status": "PASS"
+    }
+  ],
+  "sourceAndInstallationStable": true,
+  "baselineAndPriorPtyBytesBoundToDiagnostic": true,
+  "controls": {
+    "required": {
+      "PASS": 119,
+      "seconds": 9.659
+    },
+    "isolated": {
+      "PASS": 40,
+      "seconds": 0.775
+    },
+    "nativeProductCreditFromControls": 0
+  },
+  "transport": {
+    "status": "INCONCLUSIVE",
+    "stopReason": "SERVER_STATE_UNCONFIRMED",
+    "sessionCleanup": "CLOSED",
+    "serverCleanup": "CLOSED",
+    "ownedConnection": "CLOSED",
+    "sourceFixtureAndBaselineUnchanged": true,
+    "threeModePagesRemoved": true,
+    "rawBody": {
+      "bytes": 0,
+      "complete": false,
+      "reason": "BODY_INCOMPLETE"
+    },
+    "multipartBody": {
+      "bytes": 0,
+      "complete": true,
+      "reason": "MULTIPART_START"
+    },
+    "scope": "Final owned cleanup does not erase the earlier stop reason or establish successful file delivery or OS-wide process absence."
+  },
+  "trace": {
+    "status": "UNAVAILABLE",
+    "reason": "LOG_ASSOCIATION_MISSING",
+    "ownSessionCorrelation": "UNESTABLISHED",
+    "recordFraming": "UNESTABLISHED",
+    "content": "NOT_READ",
+    "selectionCommandConclusion": null,
+    "oneLsofCommandCompletedAndOwnedProcessReaped": true,
+    "ownedMetadataDescriptors": {
+      "opened": 6,
+      "closeAttempts": 6,
+      "state": "CLOSED"
+    },
+    "scope": "A known owned service/session digest and one new regular candidate did not establish a process-open log association. No trace content, session attribution, selection result, grant or denial follows."
+  },
+  "pty": {
+    "ownedCommandsReapedAndDescriptorsClosed": true,
+    "causalIsolation": false,
+    "nameMatchesDoNotEstablishBinaryIdentityPersistenceOrInstallerBlocker": true
+  },
+  "log": {
+    "file": "run119-native-safari-job.log",
+    "bytes": 86445,
+    "sha256": "1427eb8facdab5fe2423edcd54c5ccb72acdfabda23e73429a3ab23b4022942a"
+  },
+  "scope": "Independent read of the four already-downloaded artifact archives, saved API/log and expected source snapshot. No download, execution, native session, source edit or test rerun. Preview images were digest-checked, not visually reviewed. Current control success does not establish product upload repair or the cause of the Run 118 native-session failure."
+}

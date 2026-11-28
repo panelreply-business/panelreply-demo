@@ -432,5 +432,217 @@ class SafariDriverTraceTests(unittest.TestCase):
                 if stage != "construct": observer.finish.assert_called_once()
 
 
+class SafariAssociationCounterTests(unittest.TestCase):
+    directory = Path("/owned/PRIVATE_DIRECTORY")
+    name = "PRIVATE_TRACE_NAME.txt"
+    metadata = {"device": 0xDEADBEEF, "inode": 9876543210}
+
+    def record(self, descriptor=7, *, kind=b"REG", access=b"w", name=True, device=None, inode=None):
+        values = [b"f" + str(descriptor).encode()]
+        if access is not None:
+            values.append(b"a" + access)
+        if kind is not None:
+            values.append(b"t" + kind)
+        values.append(b"D" + (hex(self.metadata["device"]).encode() if device is None else device))
+        values.append(b"i" + (str(self.metadata["inode"]).encode() if inode is None else inode))
+        if name is not None:
+            values.append(b"n" + (os.fsencode(str(self.directory / self.name)) if name is True else name))
+        return b"\x00".join(values) + b"\x00\n"
+
+    def parse(self, raw, collector):
+        return trace.parse_association(raw, 12345, self.directory, {self.name: self.metadata}, collector=collector)
+
+    def assert_private(self, value):
+        serialized = json.dumps(value)
+        for private in ("PRIVATE", str(self.directory), self.name, hex(self.metadata["device"]),
+                        str(self.metadata["inode"]), "raw", "sha256"):
+            self.assertNotIn(private, serialized)
+        self.assertEqual(set(value), {"filterCounts"})
+
+    def test_filter_funnel_preserves_missing_unique_and_ambiguous_decisions(self):
+        prefix = b"p12345\x00\n" + b"".join((
+            self.record(0, kind=b"CHR"), self.record(1, access=b"r"),
+            self.record(2, access=None), self.record(3, access=b"PRIVATE_ACCESS"),
+            self.record(4, name=b"/PRIVATE_OTHER_NAME"), self.record(5, access=b"u", name=None)))
+        expected = dict.fromkeys(trace.ASSOCIATION_COUNTER_KEYS, 0)
+        expected.update({"fileRecords": 6, "regularRecords": 5, "accessWriteOnly": 1,
+            "accessReadWrite": 1, "accessReadOnly": 1, "accessMissingOrOther": 2, "writableRegularRecords": 2})
+        for matches, reason in ((0, "LOG_ASSOCIATION_MISSING"), (1, None), (2, "LOG_ASSOCIATION_AMBIGUOUS")):
+            with self.subTest(matches=matches):
+                collector = {}
+                raw = prefix + self.record() * matches
+                if reason is None:
+                    result = self.parse(raw, collector)
+                    self.assertEqual(result[0], self.name)
+                    self.assertIs(result[1], self.metadata)
+                else:
+                    with self.assertRaises(trace.Unavailable) as raised:
+                        self.parse(raw, collector)
+                    self.assertEqual(raised.exception.args, (reason,))
+                counts = dict(expected)
+                for key in ("fileRecords", "regularRecords", "accessWriteOnly", "writableRegularRecords",
+                            "candidatePathMatches", "identitySyntaxValid", "deviceMatches", "inodeMatches", "identityMatches"):
+                    counts[key] += matches
+                self.assertEqual(collector["filterCounts"], {"status": "OBSERVED", "scanComplete": True,
+                    "scope": "COMPLETE_RECORD_SET", "counts": counts})
+                self.assert_private(collector)
+
+    def test_identity_rejection_retains_only_an_incomplete_validated_prefix(self):
+        for device, inode, reason, syntax, device_matches, inode_matches in (
+                (b"0x1", None, "LSOF_IDENTITY_MISMATCH", 1, 0, 1),
+                (None, b"1", "LSOF_IDENTITY_MISMATCH", 1, 1, 0),
+                (b"0x1", b"1", "LSOF_IDENTITY_MISMATCH", 1, 0, 0),
+                (b"PRIVATE_DEVICE", None, "LSOF_IDENTITY_UNCONFIRMED", 0, 0, 0),
+                (None, b"PRIVATE_INODE", "LSOF_IDENTITY_UNCONFIRMED", 0, 0, 0)):
+            with self.subTest(reason=reason, syntax=syntax, deviceMatch=device_matches, inodeMatch=inode_matches):
+                collector = {}
+                raw = b"p12345\x00\n" + self.record(device=device, inode=inode) + self.record(8)
+                with self.assertRaises(trace.Unavailable) as raised:
+                    self.parse(raw, collector)
+                self.assertEqual(raised.exception.args, (reason,))
+                observation = collector["filterCounts"]
+                self.assertEqual((observation["status"], observation["scanComplete"], observation["scope"]),
+                    ("INCOMPLETE", False, "VALIDATED_PREFIX"))
+                self.assertEqual(observation["counts"], {"fileRecords": 1, "regularRecords": 1,
+                    "accessWriteOnly": 1, "accessReadWrite": 0, "accessReadOnly": 0, "accessMissingOrOther": 0,
+                    "writableRegularRecords": 1, "candidatePathMatches": 1, "identitySyntaxValid": syntax,
+                    "deviceMatches": device_matches, "inodeMatches": inode_matches, "identityMatches": 0})
+                self.assert_private(collector)
+
+    def test_schema_byte_record_and_descriptor_rejections_do_not_claim_a_complete_scan(self):
+        one = self.record()
+        invalid = [
+            (b"", "LSOF_FORMAT_UNCONFIRMED", 0),
+            (b"p12345\x00\n" + one[:-1], "LSOF_FORMAT_UNCONFIRMED", 0),
+            (b"x" * (trace.LSOF_BYTES - 1) + b"\x00\n", "LSOF_FORMAT_UNCONFIRMED", 0),
+            (b"p12346\x00\n" + one, "LSOF_PID_UNCONFIRMED", 0),
+            (b"p12345\x00\n" + one.replace(b"f7\x00aw", b"aw\x00f7"), "LSOF_FILE_SET_UNCONFIRMED", 0),
+            (b"p12345\x00\n" + one + b"f8\x00XPRIVATE\x00\n", "LSOF_FIELD_UNCONFIRMED", 1),
+            (b"p12345\x00\n" + one + b"f8\x00aw\x00ar\x00\n", "LSOF_FIELD_UNCONFIRMED", 1),
+            (b"p12345\x00\n" + one + self.record(256), "LSOF_DESCRIPTOR_UNCONFIRMED", 1),
+            (b"p12345\x00\n" + b"f0\x00\n" * 257, "LSOF_RECORD_LIMIT", 0)]
+        for raw, reason, records in invalid:
+            with self.subTest(reason=reason, bytes=len(raw), records=records):
+                collector = {}
+                with self.assertRaises(trace.Unavailable) as raised:
+                    self.parse(raw, collector)
+                self.assertEqual(raised.exception.args, (reason,))
+                observation = collector["filterCounts"]
+                self.assertEqual((observation["status"], observation["scanComplete"], observation["scope"]),
+                    ("INCOMPLETE", False, "VALIDATED_PREFIX"))
+                self.assertEqual(observation["counts"]["fileRecords"], records)
+                self.assertTrue(all(type(value) is int and 0 <= value <= 256 for value in observation["counts"].values()))
+                self.assert_private(collector)
+        collector = {}
+        with self.assertRaisesRegex(trace.Unavailable, "^LOG_ASSOCIATION_MISSING$"):
+            self.parse(b"p12345\x00\n" + b"".join(b"f" + str(index).encode() + b"\x00\n" for index in range(256)), collector)
+        self.assertIs(collector["filterCounts"]["scanComplete"], True)
+        self.assertEqual(collector["filterCounts"]["counts"]["fileRecords"], 256)
+        self.assertEqual(sum(collector["filterCounts"]["counts"].values()), 256)
+
+    def test_counter_update_and_snapshot_faults_preserve_original_return_and_exception(self):
+        class BrokenCopy(dict):
+            def copy(self):
+                raise OSError("PRIVATE_COUNTER_COPY")
+        original_require = trace.require
+        original_error = trace.Unavailable("LSOF_IDENTITY_MISMATCH")
+        def require(value, reason):
+            if not value and reason == "LSOF_IDENTITY_MISMATCH":
+                raise original_error
+            return original_require(value, reason)
+        def broken_update(counts, event, fields, metadata):
+            counts["PRIVATE_PARTIAL_COUNTER"] = "PRIVATE_VALUE"
+            raise RuntimeError("PRIVATE_COUNTER_UPDATE")
+        for stage in ("update", "snapshot"):
+            for reject in (False, True):
+                with self.subTest(stage=stage, reject=reject):
+                    collector = {}
+                    raw = b"p12345\x00\n" + self.record(inode=b"1" if reject else None)
+                    replacement = broken_update if stage == "update" else lambda *_: BrokenCopy(
+                        dict.fromkeys(trace.ASSOCIATION_COUNTER_KEYS, 0))
+                    with patch.object(trace._AssociationCounts, "_updated", side_effect=replacement), \
+                            patch.object(trace, "require", side_effect=require):
+                        if reject:
+                            with self.assertRaises(trace.Unavailable) as raised:
+                                self.parse(raw, collector)
+                            self.assertIs(raised.exception, original_error)
+                        else:
+                            result = self.parse(raw, collector)
+                            self.assertEqual(result[0], self.name)
+                            self.assertIs(result[1], self.metadata)
+                    self.assertEqual(collector["filterCounts"], {"status": "UNAVAILABLE", "scanComplete": False,
+                        "scope": "UNAVAILABLE", "counts": None, "reason": "COUNTER_OBSERVER_FAILED"})
+                    self.assert_private(collector)
+
+    def test_invalid_counter_state_and_unaccepted_collectors_never_export_values_or_completeness(self):
+        class HostileCollector(dict):
+            def __setitem__(self, key, value):
+                raise AssertionError("PRIVATE_COLLECTOR_HOOK_MUST_NOT_RUN")
+        raw = b"p12345\x00\n" + self.record()
+        for collector in (None, [], HostileCollector()):
+            with self.subTest(collector=type(collector).__name__):
+                result = self.parse(raw, collector)
+                self.assertEqual(result[0], self.name)
+                self.assertIs(result[1], self.metadata)
+                if isinstance(collector, dict):
+                    self.assertEqual(collector, {})
+        invalid = []
+        for value in (-1, 257, True, "PRIVATE_VALUE"):
+            counts = dict.fromkeys(trace.ASSOCIATION_COUNTER_KEYS, 0)
+            counts["fileRecords"] = value
+            invalid.append(counts)
+        counts = dict.fromkeys(trace.ASSOCIATION_COUNTER_KEYS, 0)
+        counts["PRIVATE_KEY"] = "PRIVATE_VALUE"
+        invalid.append(counts)
+        counts = dict.fromkeys(trace.ASSOCIATION_COUNTER_KEYS, 0)
+        counts["regularRecords"] = 1
+        invalid.append(counts)
+        for counts in invalid:
+            with self.subTest(variant=len(counts), valueType=type(counts["fileRecords"]).__name__):
+                collector = {}
+                with patch.object(trace._AssociationCounts, "_updated", return_value=counts):
+                    result = self.parse(raw, collector)
+                self.assertIs(result[1], self.metadata)
+                self.assertEqual(collector["filterCounts"], {"status": "UNAVAILABLE", "scanComplete": False,
+                    "scope": "UNAVAILABLE", "counts": None, "reason": "COUNTER_OBSERVER_FAILED"})
+                self.assert_private(collector)
+
+    def test_existing_trace_entrypoint_retains_missing_association_and_reads_no_content(self):
+        with TemporaryDirectory() as temporary:
+            home = Path(temporary).resolve()
+            (home / "Library/Logs").mkdir(parents=True)
+            capture = Mock()
+            observer = trace.TraceMetadata(home=home, platform="darwin", enabled=True, capture=capture)
+            observer.before_start()
+            directory = home / "Library/Logs/com.apple.WebDriver"
+            directory.mkdir()
+            path = directory / "PRIVATE_TRACE_NAME.txt"
+            path.write_text("PRIVATE_LOG_CONTENT")
+            capture.return_value = (deepcopy(COMMAND), fields(path, access=b"r"), b"")
+            with patch.object(trace.os, "read", wraps=os.read) as reading:
+                observer.before_close(native(Process()), FIXTURE)
+                result = observer.finish(True)
+            reading.assert_not_called()
+            capture.assert_called_once_with(["/usr/sbin/lsof", "-nP", "-a", "-p", "12345", "-d", "0-255", "-F0pfaDint"],
+                2, stdout_pty=False, max_bytes=65536)
+            self.assertEqual(result["status"], "UNAVAILABLE")
+            self.assertEqual(result["reason"], "LOG_ASSOCIATION_MISSING")
+            self.assertEqual(result["content"], {"status": "NOT_READ"})
+            self.assertEqual(result["association"]["status"], "NOT_RUN")
+            self.assertEqual(result["metadataDescriptors"], "CLOSED")
+            self.assertEqual(result["productTestCredit"], 0)
+            self.assertIs(result["countedAsProductEvidence"], False)
+            self.assertEqual(result["ownSessionCorrelation"], "UNESTABLISHED")
+            self.assertIsNone(result["selectionCommandConclusion"])
+            observation = result["association"]["filterCounts"]
+            expected = dict.fromkeys(trace.ASSOCIATION_COUNTER_KEYS, 0)
+            expected.update({"fileRecords": 1, "regularRecords": 1, "accessReadOnly": 1})
+            self.assertEqual(observation, {"status": "OBSERVED", "scanComplete": True,
+                "scope": "COMPLETE_RECORD_SET", "counts": expected})
+            self.assert_private({"filterCounts": observation})
+            for private in (str(path), FIXTURE, SESSION, "PRIVATE_LOG_CONTENT"):
+                self.assertNotIn(private, json.dumps(result))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

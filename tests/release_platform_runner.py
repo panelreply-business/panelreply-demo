@@ -21,6 +21,7 @@ import time
 import unittest
 
 from browser_engine import browser_evidence
+from arm_stage_observer import finish_observation, stage, start_observation
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -128,32 +129,34 @@ class EvidenceResult(unittest.TextTestResult):
         self.started = {}
 
     def startTest(self, test):
-        super().startTest(test)
-        identifier = test.id()
-        if identifier in self.records:
-            raise RuntimeError("Duplicate test method in one platform run: " + identifier)
-        self.started[identifier] = time.monotonic()
-        method = getattr(test, test._testMethodName)
-        profile = getattr(method, "device_profile_id", "desktop")
-        self.records[identifier] = {"id": identifier, "platformKey": platform_key(profile),
-                                    "productScope": product_scope(test),
-                                    "profile": profile, "emulated": profile != "desktop",
-                                    "emulatedDevice": getattr(method, "device_name", None),
-                                    "status": "RUNNING", "durationMs": 0}
+        with stage("result_start", test):
+            super().startTest(test)
+            identifier = test.id()
+            if identifier in self.records:
+                raise RuntimeError("Duplicate test method in one platform run: " + identifier)
+            self.started[identifier] = time.monotonic()
+            method = getattr(test, test._testMethodName)
+            profile = getattr(method, "device_profile_id", "desktop")
+            self.records[identifier] = {"id": identifier, "platformKey": platform_key(profile),
+                                        "productScope": product_scope(test),
+                                        "profile": profile, "emulated": profile != "desktop",
+                                        "emulatedDevice": getattr(method, "device_name", None),
+                                        "status": "RUNNING", "durationMs": 0}
 
     def outcome(self, test, status, detail=None):
-        identifier = test.id()
-        record = self.records.get(identifier)
-        if record is None:
-            self.infrastructure_errors.append({"id": identifier, "status": status,
-                                               "diagnostic": detail})
-            return
-        severity = {"RUNNING": 0, "PASS": 1, "SKIP": 2, "EXPECTED_FAILURE": 2,
-                    "UNEXPECTED_SUCCESS": 3, "FAIL": 4, "ERROR": 5}
-        if severity[status] >= severity[record["status"]]:
-            record["status"] = status
-        if detail:
-            record.setdefault("diagnostics", []).append(detail[:8000])
+        with stage("result_update", test):
+            identifier = test.id()
+            record = self.records.get(identifier)
+            if record is None:
+                self.infrastructure_errors.append({"id": identifier, "status": status,
+                                                   "diagnostic": detail})
+                return
+            severity = {"RUNNING": 0, "PASS": 1, "SKIP": 2, "EXPECTED_FAILURE": 2,
+                        "UNEXPECTED_SUCCESS": 3, "FAIL": 4, "ERROR": 5}
+            if severity[status] >= severity[record["status"]]:
+                record["status"] = status
+            if detail:
+                record.setdefault("diagnostics", []).append(detail[:8000])
 
     def addSuccess(self, test):
         super().addSuccess(test)
@@ -191,15 +194,16 @@ class EvidenceResult(unittest.TextTestResult):
             self.outcome(test, status, subtest.id() + "\n" + self._exc_info_to_string(err, test))
 
     def stopTest(self, test):
-        identifier = test.id()
-        self.records[identifier]["durationMs"] = round((time.monotonic() - self.started[identifier]) * 1000, 3)
-        if hasattr(test, "descriptor"):
-            self.records[identifier]["emulation"] = test.descriptor
-        if hasattr(test, "touch_evidence"):
-            self.records[identifier]["touchEvidence"] = test.touch_evidence
-        if hasattr(test, "interaction_evidence"):
-            self.records[identifier]["interactionEvidence"] = test.interaction_evidence
-        super().stopTest(test)
+        with stage("result_stop", test):
+            identifier = test.id()
+            self.records[identifier]["durationMs"] = round((time.monotonic() - self.started[identifier]) * 1000, 3)
+            if hasattr(test, "descriptor"):
+                self.records[identifier]["emulation"] = test.descriptor
+            if hasattr(test, "touch_evidence"):
+                self.records[identifier]["touchEvidence"] = test.touch_evidence
+            if hasattr(test, "interaction_evidence"):
+                self.records[identifier]["interactionEvidence"] = test.interaction_evidence
+            super().stopTest(test)
 
 
 def main():
@@ -236,67 +240,74 @@ def main():
         print(f"Collected {len(identifiers)} methods. No tests executed.")
         return 0
     source = source_evidence()
-    started = time.monotonic()
-    result = unittest.TextTestRunner(verbosity=2, resultclass=EvidenceResult).run(suite)
-    records = []
-    for test in expected:
-        method = getattr(test, test._testMethodName)
-        profile = getattr(method, "device_profile_id", "desktop")
-        records.append(result.records.get(test.id(), {
-            "id": test.id(), "platformKey": platform_key(profile), "profile": profile,
-            "productScope": product_scope(test),
-            "emulated": profile != "desktop", "emulatedDevice": getattr(method, "device_name", None),
-            "status": "NOT_RUN", "durationMs": 0,
-        }))
-    totals = {label: sum(item["status"] == status for item in records) for label, status in {
-        "passed": "PASS", "failed": "FAIL", "errors": "ERROR", "skipped": "SKIP",
-        "expectedFailures": "EXPECTED_FAILURE", "unexpectedSuccesses": "UNEXPECTED_SUCCESS",
-        "notRun": "NOT_RUN", "incomplete": "RUNNING",
-    }.items()}
-    after = source_evidence()
-    source_changed = after["sourceTreeSha256"] != source["sourceTreeSha256"] or after["sourceCommit"] != source["sourceCommit"]
-    passed = totals["passed"] == len(expected) and not result.infrastructure_errors and not source_changed
-    blocked = not result.records and bool(result.infrastructure_errors) and all(
-        item.get("classification") == "BROWSER_RUNTIME_UNAVAILABLE" for item in result.infrastructure_errors)
-    report = {
-        "format": "panelreply-platform-evidence-v1", "suite": args.suite, **source,
-        "deploymentMode": "callback" if args.suite == "callback-mobile" else
-                          "spreadsheet" if args.suite == "spreadsheet-manual" else
-                          args.suite if args.suite in SELECTED_PRODUCT_CLASSES else
-                          "combined" if args.suite in {"baseline", "private", "mobile"} else "static-demo",
-        "status": "PASS" if passed else "BLOCKED" if blocked else "FAIL", "expectedMethods": len(expected),
-        "expectedProfiles": profiles,
-        "sourceChangedDuringRun": source_changed,
-        "sourceTreeSha256After": after["sourceTreeSha256"],
-        "durationMs": round((time.monotonic() - started) * 1000, 3),
-        "platform": {"os": platform.system(), "release": platform.release(),
-                     "architecture": platform.machine(), "python": platform.python_version(),
-                     "node": command("node", "--version"),
-                     "playwright": importlib.metadata.version("playwright"),
-                     "browserEngine": os.environ.get("PANELREPLY_BROWSER", "chromium"),
-                     "browserChannel": browser_variant(),
-                     "observedBrowsers": browser_evidence(),
-                     "emulated": args.suite in {"mobile", "callback-mobile"}},
-        "tests": records, "totals": totals,
-        "infrastructureErrors": result.infrastructure_errors,
-        "blocked": ["Browser runtime unavailable; no browser cases executed."] if blocked else [],
-        "scope": "Fixed callback program with product-bound synthetic data and emulated phone/tablet touch contexts on the private Linux server; no physical device evidence."
-                 if args.suite == "callback-mobile" else
-                 "Private Linux server with emulated device contexts; no physical device evidence."
-                 if args.suite == "mobile" else
-                 "Fixed spreadsheet product on macOS: manual entry/correction, private source storage, CSV/XLSX, restart and bound recovery. Native OCR is unavailable and asserted fail-closed; no extraction support claim."
-                 if args.suite == "spreadsheet-manual" else
-                 f"Selected {args.suite} program on its fixed entrypoint and product-bound synthetic data; desktop engine only."
-                 if args.suite in SELECTED_PRODUCT_CLASSES else
-                 "Private Linux workflow integration; desktop engine only, no physical device evidence."
-                 if args.suite in {"baseline", "private"} else
-                 "Portable static/client UI on this OS/browser; no Windows/macOS private server or native OCR claim.",
-        "counting": "One method per OS/architecture/browser/channel/device-profile. Subtests and assertions are not extra cases. Reruns of an identical key do not add coverage.",
-    }
-    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print("PANELREPLY_PLATFORM_RESULT=" + json.dumps({"output": str(output), "status": report["status"],
-          "suite": args.suite, "totals": totals, "infrastructureErrors": len(result.infrastructure_errors)}))
-    return 0 if passed else 1
+    try:
+        start_observation(source, expected, identifiers, args.suite)
+        started = time.monotonic()
+        with stage("suite_run"):
+            result = unittest.TextTestRunner(verbosity=2, resultclass=EvidenceResult).run(suite)
+        records = []
+        for test in expected:
+            method = getattr(test, test._testMethodName)
+            profile = getattr(method, "device_profile_id", "desktop")
+            records.append(result.records.get(test.id(), {
+                "id": test.id(), "platformKey": platform_key(profile), "profile": profile,
+                "productScope": product_scope(test),
+                "emulated": profile != "desktop", "emulatedDevice": getattr(method, "device_name", None),
+                "status": "NOT_RUN", "durationMs": 0,
+            }))
+        totals = {label: sum(item["status"] == status for item in records) for label, status in {
+            "passed": "PASS", "failed": "FAIL", "errors": "ERROR", "skipped": "SKIP",
+            "expectedFailures": "EXPECTED_FAILURE", "unexpectedSuccesses": "UNEXPECTED_SUCCESS",
+            "notRun": "NOT_RUN", "incomplete": "RUNNING",
+        }.items()}
+        with stage("source_after"):
+            after = source_evidence()
+        source_changed = after["sourceTreeSha256"] != source["sourceTreeSha256"] or after["sourceCommit"] != source["sourceCommit"]
+        passed = totals["passed"] == len(expected) and not result.infrastructure_errors and not source_changed
+        blocked = not result.records and bool(result.infrastructure_errors) and all(
+            item.get("classification") == "BROWSER_RUNTIME_UNAVAILABLE" for item in result.infrastructure_errors)
+        report = {
+            "format": "panelreply-platform-evidence-v1", "suite": args.suite, **source,
+            "deploymentMode": "callback" if args.suite == "callback-mobile" else
+                              "spreadsheet" if args.suite == "spreadsheet-manual" else
+                              args.suite if args.suite in SELECTED_PRODUCT_CLASSES else
+                              "combined" if args.suite in {"baseline", "private", "mobile"} else "static-demo",
+            "status": "PASS" if passed else "BLOCKED" if blocked else "FAIL", "expectedMethods": len(expected),
+            "expectedProfiles": profiles,
+            "sourceChangedDuringRun": source_changed,
+            "sourceTreeSha256After": after["sourceTreeSha256"],
+            "durationMs": round((time.monotonic() - started) * 1000, 3),
+            "platform": {"os": platform.system(), "release": platform.release(),
+                         "architecture": platform.machine(), "python": platform.python_version(),
+                         "node": command("node", "--version"),
+                         "playwright": importlib.metadata.version("playwright"),
+                         "browserEngine": os.environ.get("PANELREPLY_BROWSER", "chromium"),
+                         "browserChannel": browser_variant(),
+                         "observedBrowsers": browser_evidence(),
+                         "emulated": args.suite in {"mobile", "callback-mobile"}},
+            "tests": records, "totals": totals,
+            "infrastructureErrors": result.infrastructure_errors,
+            "blocked": ["Browser runtime unavailable; no browser cases executed."] if blocked else [],
+            "scope": "Fixed callback program with product-bound synthetic data and emulated phone/tablet touch contexts on the private Linux server; no physical device evidence."
+                     if args.suite == "callback-mobile" else
+                     "Private Linux server with emulated device contexts; no physical device evidence."
+                     if args.suite == "mobile" else
+                     "Fixed spreadsheet product on macOS: manual entry/correction, private source storage, CSV/XLSX, restart and bound recovery. Native OCR is unavailable and asserted fail-closed; no extraction support claim."
+                     if args.suite == "spreadsheet-manual" else
+                     f"Selected {args.suite} program on its fixed entrypoint and product-bound synthetic data; desktop engine only."
+                     if args.suite in SELECTED_PRODUCT_CLASSES else
+                     "Private Linux workflow integration; desktop engine only, no physical device evidence."
+                     if args.suite in {"baseline", "private"} else
+                     "Portable static/client UI on this OS/browser; no Windows/macOS private server or native OCR claim.",
+            "counting": "One method per OS/architecture/browser/channel/device-profile. Subtests and assertions are not extra cases. Reruns of an identical key do not add coverage.",
+        }
+        with stage("report_write"):
+            output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print("PANELREPLY_PLATFORM_RESULT=" + json.dumps({"output": str(output), "status": report["status"],
+              "suite": args.suite, "totals": totals, "infrastructureErrors": len(result.infrastructure_errors)}))
+        return 0 if passed else 1
+    finally:
+        finish_observation()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,11 @@
+{
+  "format": "panelreply-run119-followup-read-only-normalization-correction-v1",
+  "initialExitCode": 1,
+  "initialFailure": "AssertionError: docs/RUN119_CHECKPOINT_2026_11_28.md",
+  "initialAssumption": "Removing only the inserted followup section should restore the prior checkpoint bytes.",
+  "finding": "The explicitly requested earlier ARM-status sentence also changed from source-review pending to source review and local controls passed after Run 119. Git diff contains that one status update plus the new section.",
+  "correction": "Normalize only that exact reviewed status sentence as well. The complete prior checkpoint bytes then match its frozen review hash.",
+  "testProcessesRun": 0,
+  "productSourceChanged": false,
+  "documentationChangedByReviewer": false
+}

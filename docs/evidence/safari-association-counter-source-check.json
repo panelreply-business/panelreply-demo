@@ -1,0 +1,55 @@
+{
+  "base": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "execution": {
+    "browserRun": false,
+    "ciRun": false,
+    "controlsRun": false,
+    "installerRun": false,
+    "nativeCommandsRun": false
+  },
+  "files": {
+    "docs/safari-log-association-counters.md": {
+      "bytes": 6783,
+      "sha256": "19eaaee166da78bd90b1a228dd9991f2af5f0960237eef7f3f69e0e7d5743c90"
+    },
+    "tests/safari_driver_trace.py": {
+      "bytes": 28187,
+      "sha256": "8b73a0d281866f996bcbd0dafbb9efb3048bd515cc86510abae4b84b3c3d17eb"
+    },
+    "tests/safari_driver_trace_transport_test.py": {
+      "bytes": 39414,
+      "sha256": "e5ca040e7ff711c87d27874fe8b4cca3da321029197ff2f5a87e926070099dcf"
+    }
+  },
+  "format": "panelreply-safari-association-counter-source-review-v1",
+  "productTestCredit": 0,
+  "proof": {
+    "existingTraceClassSourceExact": true,
+    "existingTraceControls": 19,
+    "existingTraceModuleAstEqualAfterRemovingOnlyNewClass": true,
+    "existingTransportControls": 21,
+    "expectedCombinedControls": 46,
+    "helperAstEqualAfterRemovingOnlyCollectorDeclarationsCallsWrapperAndKeyword": true,
+    "newCounterControls": [
+      "test_filter_funnel_preserves_missing_unique_and_ambiguous_decisions",
+      "test_identity_rejection_retains_only_an_incomplete_validated_prefix",
+      "test_schema_byte_record_and_descriptor_rejections_do_not_claim_a_complete_scan",
+      "test_counter_update_and_snapshot_faults_preserve_original_return_and_exception",
+      "test_invalid_counter_state_and_unaccepted_collectors_never_export_values_or_completeness",
+      "test_existing_trace_entrypoint_retains_missing_association_and_reads_no_content"
+    ],
+    "protectedSourceHashes": {
+      ".github/workflows/demo-tests.yml": "c18033f18a2b79007d5f03867f35ffc72c6d84b34df750348997ae5e5b553d0a",
+      "tests/release_safari_runner.py": "6741ca7f700dbf2e4e71ddb1e70094d6007f213d822ed57bedaa105b72cc0d09",
+      "tests/safari_file_transport_probe.py": "56c7611ca4ed04c5969fbc61d7e0b3ebcb6e91666daf312194cb5134e9180182",
+      "tests/safari_file_transport_server.py": "b1feebe62b1e2e633e89c2ba7c0520718566e1223aa480cd7a2c61c06079aa44",
+      "tests/safari_file_transport_test.py": "bf04739553adb77b7c5f233d0869af5f9837ef714e00f49fce212b27f785dbb1",
+      "tests/safari_product_browser_test.py": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+      "tests/safari_provisioning.py": "d2053e8cb94348660325c55b83507a7a35e15633bc59d6eeb0cd583502f180bc",
+      "tests/safari_pty_inventory.py": "34feadfacce1fafec077e3c901f6c650beb23fb7d16331bc8565b306fa743816",
+      "tests/safari_runner_test.py": "4b59669827c444a3e08489cc7d0a24c2337d11fbff9df44999263d3356961265",
+      "tests/safari_update_experiment.py": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7"
+    }
+  },
+  "status": "STATIC_PRESERVATION_VERIFIED_CONTROLS_NOT_EXECUTED"
+}

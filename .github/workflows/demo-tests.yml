@@ -881,12 +881,22 @@ jobs:
         run: |
           python -m pip install -r tests/browser-requirements.txt
           python -m playwright install --with-deps chromium firefox webkit
+      - name: Prepare optional ARM WebKit stage capture
+        id: arm-stage-prep
+        continue-on-error: true
+        env:
+          PANELREPLY_ARM_STAGE_OBSERVATION: '1'
+        run: python tests/arm_stage_observer.py --prepare
       - name: Exercise actual arm64 clients and fixed product entrypoints
         # Continue independent suites to preserve failures and coverage. No retry
         # or fallback engine may turn an unavailable platform into a pass.
         shell: bash
         env:
           TMPDIR: ${{ runner.temp }}
+          # The observer also requires actual Darwin/arm64, bundled WebKit and
+          # the portable suite. It never changes the original release report.
+          PANELREPLY_ARM_STAGE_OBSERVATION: '1'
+          PANELREPLY_ARM_STAGE_PREPARED: ${{ steps.arm-stage-prep.outcome == 'success' && steps.arm-stage-prep.outputs.panelreply_arm_stage_owned == 'true' && '1' || '0' }}
         run: |
           result=0
           for browser in chromium firefox webkit; do
@@ -909,6 +919,15 @@ jobs:
         with:
           name: preview-apple-silicon-macos-15-attempt-${{ github.run_attempt }}
           path: ${{ runner.temp }}/panelreply-arm-previews/**/*.jpg
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Preserve uncounted ARM WebKit stage records
+        if: ${{ always() && steps.arm-stage-prep.outcome == 'success' && steps.arm-stage-prep.outputs.panelreply_arm_stage_owned == 'true' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-apple-silicon-webkit-stages-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/panelreply-arm-stage-diagnostic/stages.ndjson
           if-no-files-found: ignore
           retention-days: 30
 

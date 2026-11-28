@@ -1,0 +1,178 @@
+{
+  "format": "panelreply-run119-followup-combined-independent-review-v1",
+  "verdict": "ACCEPTED",
+  "reviewer": "panelreply_recent_audit",
+  "scope": "Read-only integration, saved logs and documentation review. No candidate imports, tests, native/browser/server actions, CI reruns or publication.",
+  "localHead": "227eb5a81709adb99fdcc2e59f9dc89fe6b00813",
+  "publishedBase": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "source": {
+    "sourceTreeSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+    "sourceFileCount": 232,
+    "canonicalBytes": 27453,
+    "acceptedCandidateHashes": {
+      "tests/safari_driver_trace.py": "8b73a0d281866f996bcbd0dafbb9efb3048bd515cc86510abae4b84b3c3d17eb",
+      "tests/safari_driver_trace_transport_test.py": "e5ca040e7ff711c87d27874fe8b4cca3da321029197ff2f5a87e926070099dcf",
+      "tests/arm_stage_observer.py": "346f3005ac830cd17dc76abd2bc9ca125a2981c89c5fa28260ccc14a1ed8ce6d",
+      "tests/arm_stage_observer_test.py": "07793e2b7a4306f8011c3d44f4115fb5bd052bf0b4b9d4dd3726972274613e60",
+      "tests/intake_browser_test.py": "8bcc393b64167643a7f6d25f0e2066bfd151f66f0f6544a7c4ede70a920f8ba5",
+      "tests/release_platform_runner.py": "94e7b0cd7ee3559a8deaf5893fbb4eaccb15e9c8ef11b9fa5377e81f07888aa4",
+      ".github/workflows/demo-tests.yml": "ae31be7f56543dfe76a4f3fd044ac9dafa0a943e25f0514bf52e91b9c22608ba"
+    },
+    "allSevenAcceptedBytesPreserved": true,
+    "baseEntriesReadFromGit": 230,
+    "changedExistingPaths": [
+      ".github/workflows/demo-tests.yml",
+      "tests/intake_browser_test.py",
+      "tests/release_platform_runner.py",
+      "tests/safari_driver_trace.py",
+      "tests/safari_driver_trace_transport_test.py"
+    ],
+    "newPaths": [
+      "tests/arm_stage_observer.py",
+      "tests/arm_stage_observer_test.py"
+    ],
+    "removedPaths": [],
+    "unchangedBaseEntries": 225,
+    "membershipReconstructedFromUnchangedSourcePolicy": true
+  },
+  "savedLocalControls": {
+    "association46": {
+      "file": "safari-association-counter-controls46-2026-11-28.log",
+      "bytes": 9765,
+      "sha256": "6109317f53e7657b9636c5144e13862ddd4236937d87790da01bd14b41675c5e",
+      "pass": 46,
+      "distinctSourceIds": 46,
+      "eachExactlyOnce": true,
+      "seconds": 0.379
+    },
+    "arm31": {
+      "file": "arm-stage-observer-controls31-2026-11-28.log",
+      "bytes": 5989,
+      "sha256": "30f626511b23d04dd32372cb539e6d432202287efe9d444fff0883cb0b0ab611",
+      "pass": 31,
+      "distinctSourceIds": 31,
+      "eachExactlyOnce": true,
+      "seconds": 0.212
+    },
+    "shared119": {
+      "file": "run119-combined-safari-controls119-2026-11-28.log",
+      "bytes": 25784,
+      "sha256": "ff88d4f79474f26db6a04457988e7383799f21a2adf85a31580447ac5703441a",
+      "pass": 119,
+      "distinctSourceIds": 119,
+      "eachExactlyOnce": true,
+      "seconds": 4.849
+    }
+  },
+  "shared119": {
+    "verificationReceipt": "run119-combined-safari-controls119-verification.json",
+    "verificationSha256": "c9f8b9de06bed2ededc7d243552254cc3dd0610b6c18b4e72e78cd705bc8d46f",
+    "exitCode": 0,
+    "runs": 1,
+    "sourceBeforeAfterEqualsCurrentManifest": true,
+    "sourceModules": {
+      "safari_runner_test": 57,
+      "safari_update_experiment_test": 12,
+      "safari_pty_inventory_test": 16,
+      "safari_provisioning_test": 16,
+      "safari_provisioning_output_test": 8,
+      "safari_username_observer_test": 10
+    },
+    "bothRootReadOnlyReaderAssumptionsRetained": true,
+    "initialReaderReceiptSha256": "4f2069c11d6c4aaea7f54f6978ca7beaf31a8942aa7c6429eb598a8ee3611506",
+    "focused46Or31Repeated": false
+  },
+  "documentation": {
+    "hashes": {
+      "docs/AUTONOMOUS_CONTINUATION.md": "589b65fb25468fe3be8056833a6462bb4236f105f055f8a4dadcf14f466ca3d8",
+      "docs/CALLBACK_RELEASE_ACCEPTANCE.md": "0da0894e351bb2fc4753475c0c62305af08cc381a0d7d01c0be80af86275cfe5",
+      "docs/DEVELOPMENT_PROGRESS.md": "ace5a2dfdfe713a882bbcd560c9083e009fe0ec3789df7b8ce4900f10aa8d893",
+      "docs/PRELAUNCH_DEFECTS.md": "280c3abf8c43455f538861d78f4e4f3fc889cdfe60ece950a63ea8485a0268c3",
+      "docs/RELEASE_ACCEPTANCE.md": "8c448a3d29776e03cc37c263bfd4a1ad27e3faf4276b6acae51a42066c49bb0e",
+      "docs/RUN119_CHECKPOINT_2026_11_28.md": "823a565beb998d8b64b5d3611996d54b9c158b8cc27307068d862d42f35d84cf",
+      "docs/SPREADSHEET_RELEASE_ACCEPTANCE.md": "161bde8e321e57f2771e3778795e55a97a46941ac72a0600f380a93c57be3ec1",
+      "docs/TEST_MILESTONES.md": "9a60f8eac4b030b2d7f793404414c50f164d3523fd05867b6c5448dfa8be3bc9",
+      "docs/arm-webkit-stage-observation.md": "b7fbe2b6c8af102aa72b63589d88cd5a0cea2c5d3ac20634ba939dcafabf1277",
+      "docs/safari-log-association-counters.md": "035ef8579cd144ab3eaa383d98e7db6415f0199493b6bc900657f01a4cfe6758"
+    },
+    "sevenSummaryChangesOnlyApprovedFollowupAndContinuationQualification": true,
+    "checkpointEarlierContentPreservedExceptReviewedArmStatusQualification": true,
+    "oldRun119ReviewAndCopiedEvidenceBytePreserved": true,
+    "copiedRun119EvidenceFiles": 14,
+    "armDesignTwoHistoryParagraphsQualified": true,
+    "relativeLinksChecked": 1229,
+    "materialCorrectionsRemaining": []
+  },
+  "priorRun119": {
+    "runId": 46200721216,
+    "source": {
+      "headCommit": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+      "sourceCommit": "659f5049b72412b0cc56072b959354581142c3a8",
+      "gitTreeHash": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+      "sourceTreeSha256": "f213a6ec7970d83fe1e5b098867056fc055ac84ea793e412994d74b086aec31f",
+      "dirty": false,
+      "cleanCommittedEvidence": true,
+      "manifestFiles": 230,
+      "nativeSourceVerificationFile": "run119-ocr-independent-verification.json",
+      "nativeSourceVerificationSha256": "9a8a80c09c8887e7386cbd3992089029eca6bf37be61ff1049d4d1a0a0d865f1"
+    },
+    "jobs": {
+      "success": 39,
+      "failure": 2
+    },
+    "productPASS": 32439,
+    "productERROR": 2,
+    "distinctCases": 9440,
+    "harnessExcluded": 529,
+    "duplicateObservationsExcluded": 7153,
+    "requirements": {
+      "automated": {
+        "PASS": 55,
+        "FAIL": 1
+      },
+      "manual": {
+        "NOT_TESTED": 7
+      },
+      "unresolvedAutomated": [
+        "spreadsheet-program-darwin-x86_64-safari"
+      ],
+      "matchingAndCompletenessIndependentlyRecomputed": true
+    },
+    "accountingUnchangedByDiagnosticFollowup": true
+  },
+  "boundReceipts": {
+    "combinedRoot": {
+      "file": "run119-followup-combined-root-review.json",
+      "bytes": 37155,
+      "sha256": "58137daf8f578b30fd21bac5a8fee937a9a7449fa788e8afa3cb2e4b933f6739"
+    },
+    "priorCheckpointReview": {
+      "file": "run119-checkpoint-independent-review.json",
+      "sha256": "7821bbefc307799375c3743c3ac39972d1b8d5abf04eb8747a2f26e9bb4ea9ca"
+    },
+    "independentNormalizationCorrection": {
+      "file": "run119-followup-independent-normalization-correction.json",
+      "sha256": "220bb95b5f3cce77993c2cd1c33710f1bb0d38e7d4957dfee40cc0f58547983d"
+    },
+    "associationIndependent": {
+      "file": "safari-association-counter-independent-source-review.json",
+      "sha256": "688e908921f188fb47ebc2fc6fe089cd164c5ac3d15272425a75da35cccddab3"
+    },
+    "armIndependentSource": {
+      "file": "arm-stage-observer-independent-source-review.json",
+      "sha256": "10343622b24f35bc2a3e9bc95beeafdac822d52a2cdcb27c15f483c84955a81a"
+    },
+    "armIndependentSavedControls": {
+      "file": "arm-stage-observer-independent-control-review.json",
+      "sha256": "c6626604da43bf91601dcf0de950253e86b214549bf54a4421d495f9669a9e29"
+    }
+  },
+  "limits": [
+    "Current local controls do not establish hosted Safari or ARM acceptance.",
+    "The original Safari upload failures, prior selected-login delay and Run 118 stall receive no causal repair credit.",
+    "Native/diagnostic metadata and local controls add zero product credit.",
+    "Both products remain NO-GO and existing operational restrictions remain in the checkpoint."
+  ],
+  "testsExecutedByReviewer": 0,
+  "productCreditAdded": 0
+}

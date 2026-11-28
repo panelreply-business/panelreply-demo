@@ -1,0 +1,444 @@
+{
+  "format": "panelreply-apple-silicon-independent-verification-v1",
+  "recordedAt": "2026-11-28T23:29:42.454223+00:00",
+  "runId": 46200721216,
+  "runNumber": 119,
+  "attempt": 1,
+  "source": {
+    "head": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+    "testedMerge": "659f5049b72412b0cc56072b959354581142c3a8",
+    "tree": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+    "manifestSha256": "f213a6ec7970d83fe1e5b098867056fc055ac84ea793e412994d74b086aec31f",
+    "files": 230,
+    "allManifestBytesMatchPublishedHead": true,
+    "originalRunnerWorkflowAndProductFilesByteEqualRun118": {
+      ".github/workflows/demo-tests.yml": "c18033f18a2b79007d5f03867f35ffc72c6d84b34df750348997ae5e5b553d0a",
+      "tests/release_platform_runner.py": "72563097acc7c6ace692ab9fc6956dc7eced058968946fe3fc452aadb01c677d",
+      "tests/browser_test.py": "7fad1ada328f8adb8030ac3663acc2d9e2d8debee44c1cba84613aa7c9d79488",
+      "tests/intake_browser_test.py": "75bce2172ec53c70b3a5022cdb2034aec18533d7a589ac620b05845b5ad4db9e",
+      "tests/product_browser_test.py": "67e394e308b67c7fb974ffb9f56e2cbc245b2c989101097962498d469258c971",
+      "tests/browser_engine.py": "af33fc4c4534b03434fa2b0a415a5169bdb21efe78e4c30927a536b3abddb8a9"
+    }
+  },
+  "job": {
+    "id": 141152065529,
+    "name": "Apple Silicon contracts and selected products",
+    "conclusion": "success",
+    "startedAt": "2026-11-28T23:16:36Z",
+    "completedAt": "2026-11-28T23:27:13Z",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-node@v4",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Run actions/setup-python@v6",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Require actual Apple Silicon provenance",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Exercise portable Node contracts on arm64",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Install the three browser engines",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Exercise actual arm64 clients and fixed product entrypoints",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Preserve Apple Silicon source and platform evidence",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Preserve Apple Silicon screenshots for visual review",
+        "conclusion": "success"
+      },
+      {
+        "number": 18,
+        "name": "Post Run actions/setup-python@v6",
+        "conclusion": "success"
+      },
+      {
+        "number": 19,
+        "name": "Post Run actions/setup-node@v4",
+        "conclusion": "success"
+      },
+      {
+        "number": 20,
+        "name": "Post Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "number": 21,
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15285134246,
+    "name": "release-apple-silicon-macos-15-attempt-1",
+    "file": "run119-apple-silicon.zip",
+    "bytes": 502803,
+    "sha256": "017f19d9411c1291a5ad7a95cea287ef3c3ac062e101c36c59694a4103081829",
+    "members": [
+      "chromium-callback.json",
+      "chromium-spreadsheet-manual.json",
+      "chromium-portable.json",
+      "firefox-callback.json",
+      "firefox-portable.json",
+      "firefox-spreadsheet-manual.json",
+      "node.json",
+      "webkit-callback.json",
+      "webkit-portable.json",
+      "webkit-spreadsheet-manual.json"
+    ]
+  },
+  "reports": [
+    {
+      "member": "chromium-callback.json",
+      "bytes": 154705,
+      "sha256": "a65e71449a2c0aa2c14e751ddab7ee487dbeac8e0c0a5e5ce11e23091ba7f53b",
+      "suite": "callback",
+      "tests": 18,
+      "outcomes": {
+        "PASS": 18
+      },
+      "productOutcomes": {
+        "PASS": 18
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "7c894d1a3702c73fbbc461a3a19bc390935d9c5054a3d7562a777baca89c382d",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "chromium",
+        "browserChannel": "bundled"
+      }
+    },
+    {
+      "member": "chromium-spreadsheet-manual.json",
+      "bytes": 121390,
+      "sha256": "e6560a807eb4346e3022c3d53da8b6fded48fd86c517a07920f60f3028f2b446",
+      "suite": "spreadsheet-manual",
+      "tests": 12,
+      "outcomes": {
+        "PASS": 12
+      },
+      "productOutcomes": {
+        "PASS": 12
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "805ff3f7b30307492b4eacbb4d34fc3684c9b5b4ac209a2a5d2fe5d95b775acc",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "chromium",
+        "browserChannel": "bundled"
+      }
+    },
+    {
+      "member": "chromium-portable.json",
+      "bytes": 72448,
+      "sha256": "775cc3c114a4ffde0c66773328a611e6159278e839883f951bc3097f1dbb9361",
+      "suite": "portable",
+      "tests": 92,
+      "outcomes": {
+        "PASS": 92
+      },
+      "productOutcomes": {
+        "PASS": 92
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "188fc806a0f99c25964925065803798b4b8f9ca10238e4ed5e5124b680c7097a",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "chromium",
+        "browserChannel": "bundled"
+      }
+    },
+    {
+      "member": "firefox-callback.json",
+      "bytes": 154831,
+      "sha256": "8229ca2de86474858c21b29023ea290c6fc0735d038511e39448795726802698",
+      "suite": "callback",
+      "tests": 18,
+      "outcomes": {
+        "PASS": 18
+      },
+      "productOutcomes": {
+        "PASS": 18
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "7c894d1a3702c73fbbc461a3a19bc390935d9c5054a3d7562a777baca89c382d",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "firefox",
+        "browserChannel": "bundled"
+      }
+    },
+    {
+      "member": "firefox-portable.json",
+      "bytes": 72385,
+      "sha256": "c3d918e862ba421c6c3cf39b1e102fc2e37d411aefdf5e52fd4cb59351d783a6",
+      "suite": "portable",
+      "tests": 92,
+      "outcomes": {
+        "PASS": 92
+      },
+      "productOutcomes": {
+        "PASS": 92
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "188fc806a0f99c25964925065803798b4b8f9ca10238e4ed5e5124b680c7097a",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "firefox",
+        "browserChannel": "bundled"
+      }
+    },
+    {
+      "member": "firefox-spreadsheet-manual.json",
+      "bytes": 121500,
+      "sha256": "431fdef4bd2724fbc6b7703238f4df71a277ed7ded58f651d3ef53fbdeb63238",
+      "suite": "spreadsheet-manual",
+      "tests": 12,
+      "outcomes": {
+        "PASS": 12
+      },
+      "productOutcomes": {
+        "PASS": 12
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "805ff3f7b30307492b4eacbb4d34fc3684c9b5b4ac209a2a5d2fe5d95b775acc",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "firefox",
+        "browserChannel": "bundled"
+      }
+    },
+    {
+      "member": "node.json",
+      "bytes": 4433537,
+      "sha256": "5df0963fb3c55c9549ff7528b4d0d0f1b14894e65b9ced94084d40bc8b640adf",
+      "suite": "node-portable",
+      "tests": 7153,
+      "outcomes": {
+        "PASS": 7153
+      },
+      "productOutcomes": {
+        "PASS": 7041
+      },
+      "harnessOutcomes": {
+        "PASS": 112
+      },
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "89acd6f58f49d60dadae3da44b8737621382271617a8ea13d02c6105d71f9171",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3"
+      }
+    },
+    {
+      "member": "webkit-callback.json",
+      "bytes": 154845,
+      "sha256": "0b3f39f8cc3097461864c0900ebbaf9fa18b74d575e6be0e27c1eccbbe38ad2b",
+      "suite": "callback",
+      "tests": 18,
+      "outcomes": {
+        "PASS": 18
+      },
+      "productOutcomes": {
+        "PASS": 18
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "7c894d1a3702c73fbbc461a3a19bc390935d9c5054a3d7562a777baca89c382d",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "webkit",
+        "browserChannel": "bundled"
+      }
+    },
+    {
+      "member": "webkit-portable.json",
+      "bytes": 72631,
+      "sha256": "4b340ea37c5bddb5f202d3eb8976ab229957311cf6063519c5080f742421cd2d",
+      "suite": "portable",
+      "tests": 92,
+      "outcomes": {
+        "PASS": 92
+      },
+      "productOutcomes": {
+        "PASS": 92
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "188fc806a0f99c25964925065803798b4b8f9ca10238e4ed5e5124b680c7097a",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "webkit",
+        "browserChannel": "bundled"
+      }
+    },
+    {
+      "member": "webkit-spreadsheet-manual.json",
+      "bytes": 121555,
+      "sha256": "b04b59a1ce2d88ab7d619ce020fafba11972bf5354ce2b65aa6212bb8a99e535",
+      "suite": "spreadsheet-manual",
+      "tests": 12,
+      "outcomes": {
+        "PASS": 12
+      },
+      "productOutcomes": {
+        "PASS": 12
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "805ff3f7b30307492b4eacbb4d34fc3684c9b5b4ac209a2a5d2fe5d95b775acc",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "webkit",
+        "browserChannel": "bundled"
+      }
+    }
+  ],
+  "completedReportRows": {
+    "product": {
+      "PASS": 7407
+    },
+    "harness": {
+      "PASS": 112
+    }
+  },
+  "missingPlannedReports": [],
+  "missingReportAssignedOutcomes": false,
+  "logOnlyProductCredit": 0,
+  "inputs": [
+    {
+      "file": "run119-final-api-metadata.json",
+      "bytes": 256778,
+      "sha256": "be2d9b923ce8f52c97eb14539f75f7030db9d32a556c15f4d84ed31dd34bf054"
+    },
+    {
+      "file": "run119-apple-silicon-job.log",
+      "bytes": 120783,
+      "sha256": "78115a378a22173549fd0583ef487b2159e133e2520304dff6c937f59dd1414f"
+    },
+    {
+      "file": "run119-safari-expected-source.json",
+      "bytes": 33660,
+      "sha256": "48c728f2f06ea51203e342191fde68a757895c4f585b1b71eaef35ad1f56e0a6"
+    },
+    {
+      "file": "run119-safari-merge-api.json",
+      "bytes": 2967,
+      "sha256": "fc804c51df32f00d55aaeee499b002da7f34e5f51eb18948afcd0f97dd2500af"
+    },
+    {
+      "file": "run118-apple-silicon.zip",
+      "bytes": 445442,
+      "sha256": "38c5edb702b5e6a51df5ecfd1983171846ac4994c387a4fdecbb82c9b134ad2d"
+    }
+  ],
+  "verifier": {
+    "file": "verify_run119_apple_silicon.py",
+    "sha256": "aaa752884d55d230458176614282c145ea9760a7f9f3adf2189f9b494691cc25"
+  },
+  "scope": "Read-only evidence audit. Counts come from actual completed report rows with their original outcomes. Missing reports and log-only lines receive no status or credit. A passing current run does not establish a cause or repair of the Run 118 stall. No browser, native test, control test, CI rerun, source edit or publication."
+}

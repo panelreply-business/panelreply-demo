@@ -1,0 +1,46 @@
+{
+  "format": "panelreply-safari-association-root-source-review-v1",
+  "recordedAt": "2026-11-28T23:43:45.682622+00:00",
+  "base": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "status": "SOURCE_ACCEPTED_CONTROL_RUN_PENDING",
+  "sourceSha256": "8b73a0d281866f996bcbd0dafbb9efb3048bd515cc86510abae4b84b3c3d17eb",
+  "controlsSha256": "e5ca040e7ff711c87d27874fe8b4cca3da321029197ff2f5a87e926070099dcf",
+  "originalHelperWholeModuleAstPreservedAfterRemovingOnlyApprovedObservation": true,
+  "originalTraceControlsModuleAstPreserved": true,
+  "originalTraceClassTextPreserved": true,
+  "protectedPathsByteEqual": [
+    "tests/safari_file_transport_test.py",
+    "tests/safari_file_transport_server.py",
+    "tests/safari_file_transport_probe.py",
+    "tests/release_safari_runner.py",
+    "tests/safari_product_browser_test.py",
+    "tests/safari_runner_test.py",
+    "tests/safari_provisioning.py",
+    "tests/safari_update_experiment.py",
+    "tests/safari_pty_inventory.py",
+    ".github/workflows/demo-tests.yml"
+  ],
+  "newControls": [
+    "test_filter_funnel_preserves_missing_unique_and_ambiguous_decisions",
+    "test_identity_rejection_retains_only_an_incomplete_validated_prefix",
+    "test_schema_byte_record_and_descriptor_rejections_do_not_claim_a_complete_scan",
+    "test_counter_update_and_snapshot_faults_preserve_original_return_and_exception",
+    "test_invalid_counter_state_and_unaccepted_collectors_never_export_values_or_completeness",
+    "test_existing_trace_entrypoint_retains_missing_association_and_reads_no_content"
+  ],
+  "expectedCombinedControls": 46,
+  "sourceReview": [
+    "Fixed counters only from already captured bytes; no new command, wait, browser action, read permission or product credit.",
+    "Existing framing/PID/field/FD/type/access/path/device/inode rejection remains exact.",
+    "Early original rejection records incomplete validated-prefix counts. Complete record loop is separate from association success.",
+    "Private updates latch ordinary faults and publish one validated fixed snapshot. Unsupported collector subclasses receive no hooks.",
+    "Counts cannot reveal raw names, paths, FD/device/inode values, strings, hashes or session data.",
+    "Existing trace entrypoint and six descriptor cleanup outcomes remain governed by original logic."
+  ],
+  "limits": [
+    "Run119 raw capture is discarded, so the unknown subfilter cannot be reconstructed.",
+    "Source reviews and synthetic controls do not establish native logger ownership or repair the two product errors."
+  ],
+  "executedTests": false,
+  "nativeActions": false
+}

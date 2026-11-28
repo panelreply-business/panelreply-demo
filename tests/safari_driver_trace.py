@@ -272,35 +272,127 @@ def _open_parent(home, descriptors):
         raise
 
 
-def parse_association(raw, pid, directory, candidates):
+ASSOCIATION_COUNTER_KEYS = ("fileRecords", "regularRecords", "accessWriteOnly", "accessReadWrite",
+    "accessReadOnly", "accessMissingOrOther", "writableRegularRecords", "candidatePathMatches",
+    "identitySyntaxValid", "deviceMatches", "inodeMatches", "identityMatches")
+
+
+class _AssociationCounts:
+    """Publish fixed counts without changing the association parser's decision."""
+    def __init__(self, collector):
+        self.collector = collector if type(collector) is dict else None
+        self.counts = None
+        self.failed = True
+        if self.collector is None:
+            return
+        try:
+            self.collector["filterCounts"] = {"status": "UNAVAILABLE", "scanComplete": False,
+                "scope": "UNAVAILABLE", "counts": None, "reason": "COUNTER_OBSERVER_FAILED"}
+            self.counts = dict.fromkeys(ASSOCIATION_COUNTER_KEYS, 0)
+            self.failed = False
+        except Exception:
+            pass
+
+    @staticmethod
+    def _updated(counts, event, fields, metadata):
+        updated = counts.copy()
+        if event == "FILE_RECORD":
+            updated["fileRecords"] += 1
+            if fields.get(b"t") == b"REG":
+                updated["regularRecords"] += 1
+                key = {b"w": "accessWriteOnly", b"u": "accessReadWrite", b"r": "accessReadOnly"}.get(
+                    fields.get(b"a"), "accessMissingOrOther")
+                updated[key] += 1
+        elif event == "WRITABLE_REGULAR":
+            updated["writableRegularRecords"] += 1
+        elif event == "CANDIDATE_PATH":
+            updated["candidatePathMatches"] += 1
+        elif event == "IDENTITY_SYNTAX":
+            updated["identitySyntaxValid"] += 1
+            updated["deviceMatches"] += int(int(fields[b"D"], 16) == metadata["device"])
+            updated["inodeMatches"] += int(int(fields[b"i"]) == metadata["inode"])
+        elif event == "IDENTITY_MATCH":
+            updated["identityMatches"] += 1
+        else:
+            raise ValueError("Unknown counter event")
+        if set(updated) != set(ASSOCIATION_COUNTER_KEYS) or any(
+                type(value) is not int or not 0 <= value <= 256 for value in updated.values()):
+            raise ValueError("Invalid counter state")
+        return updated
+
+    def record(self, event, fields=None, metadata=None):
+        if self.failed:
+            return
+        try:
+            self.counts = self._updated(self.counts, event, fields, metadata)
+        except Exception:
+            self.failed = True
+
+    def finish(self, scan_complete):
+        if self.collector is None or self.failed:
+            return
+        try:
+            counts = self.counts.copy()
+            if type(counts) is not dict or set(counts) != set(ASSOCIATION_COUNTER_KEYS) or any(
+                    type(value) is not int or not 0 <= value <= 256 for value in counts.values()):
+                raise ValueError("Invalid counter state")
+            require(counts["regularRecords"] <= counts["fileRecords"]
+                and counts["regularRecords"] == sum(counts[key] for key in (
+                    "accessWriteOnly", "accessReadWrite", "accessReadOnly", "accessMissingOrOther"))
+                and counts["writableRegularRecords"] == counts["accessWriteOnly"] + counts["accessReadWrite"]
+                and counts["candidatePathMatches"] <= counts["writableRegularRecords"]
+                and counts["identitySyntaxValid"] <= counts["candidatePathMatches"]
+                and counts["deviceMatches"] <= counts["identitySyntaxValid"]
+                and counts["inodeMatches"] <= counts["identitySyntaxValid"]
+                and counts["identityMatches"] <= min(counts["deviceMatches"], counts["inodeMatches"]),
+                "COUNTER_OBSERVER_FAILED")
+            self.collector["filterCounts"] = {"status": "OBSERVED" if scan_complete else "INCOMPLETE",
+                "scanComplete": scan_complete, "scope": "COMPLETE_RECORD_SET" if scan_complete else "VALIDATED_PREFIX",
+                "counts": counts}
+        except Exception:
+            pass
+
+
+def parse_association(raw, pid, directory, candidates, *, collector=None):
     """Parse explicit NUL lsof fields without exporting their names/values."""
-    require(raw and len(raw) <= LSOF_BYTES and raw.endswith(b"\x00\n"), "LSOF_FORMAT_UNCONFIRMED")
-    blocks = raw.split(b"\x00\n")[:-1]
-    require(1 <= len(blocks) <= 257, "LSOF_RECORD_LIMIT")
-    require(blocks[0] == ("p" + str(pid)).encode(), "LSOF_PID_UNCONFIRMED")
-    matches = []
-    for block in blocks[1:]:
-        require(block.startswith(b"f"), "LSOF_FILE_SET_UNCONFIRMED")
-        fields = {}
-        for field in block.split(b"\x00"):
-            require(field and field[:1] in (b"f", b"a", b"D", b"i", b"n", b"t"), "LSOF_FIELD_UNCONFIRMED")
-            key = field[:1]
-            require(key not in fields, "LSOF_FIELD_UNCONFIRMED")
-            fields[key] = field[1:]
-        require(re.fullmatch(rb"[0-9]{1,3}", fields.get(b"f", b"")) and int(fields[b"f"]) <= 255,
-                "LSOF_DESCRIPTOR_UNCONFIRMED")
-        if fields.get(b"t") != b"REG" or fields.get(b"a") not in {b"w", b"u"}:
-            continue
-        for name, metadata in candidates.items():
-            if fields.get(b"n") != os.fsencode(str(directory / name)):
+    observation = _AssociationCounts(collector)
+    scan_complete = False
+    try:
+        require(raw and len(raw) <= LSOF_BYTES and raw.endswith(b"\x00\n"), "LSOF_FORMAT_UNCONFIRMED")
+        blocks = raw.split(b"\x00\n")[:-1]
+        require(1 <= len(blocks) <= 257, "LSOF_RECORD_LIMIT")
+        require(blocks[0] == ("p" + str(pid)).encode(), "LSOF_PID_UNCONFIRMED")
+        matches = []
+        for block in blocks[1:]:
+            require(block.startswith(b"f"), "LSOF_FILE_SET_UNCONFIRMED")
+            fields = {}
+            for field in block.split(b"\x00"):
+                require(field and field[:1] in (b"f", b"a", b"D", b"i", b"n", b"t"), "LSOF_FIELD_UNCONFIRMED")
+                key = field[:1]
+                require(key not in fields, "LSOF_FIELD_UNCONFIRMED")
+                fields[key] = field[1:]
+            require(re.fullmatch(rb"[0-9]{1,3}", fields.get(b"f", b"")) and int(fields[b"f"]) <= 255,
+                    "LSOF_DESCRIPTOR_UNCONFIRMED")
+            observation.record("FILE_RECORD", fields)
+            if fields.get(b"t") != b"REG" or fields.get(b"a") not in {b"w", b"u"}:
                 continue
-            require(re.fullmatch(rb"0x[0-9a-fA-F]{1,16}", fields.get(b"D", b""))
-                    and re.fullmatch(rb"[0-9]{1,20}", fields.get(b"i", b"")), "LSOF_IDENTITY_UNCONFIRMED")
-            require(int(fields[b"D"], 16) == metadata["device"] and int(fields[b"i"]) == metadata["inode"],
-                    "LSOF_IDENTITY_MISMATCH")
-            matches.append((name, metadata))
-    require(len(matches) == 1, "LOG_ASSOCIATION_MISSING" if not matches else "LOG_ASSOCIATION_AMBIGUOUS")
-    return matches[0]
+            observation.record("WRITABLE_REGULAR")
+            for name, metadata in candidates.items():
+                if fields.get(b"n") != os.fsencode(str(directory / name)):
+                    continue
+                observation.record("CANDIDATE_PATH")
+                require(re.fullmatch(rb"0x[0-9a-fA-F]{1,16}", fields.get(b"D", b""))
+                        and re.fullmatch(rb"[0-9]{1,20}", fields.get(b"i", b"")), "LSOF_IDENTITY_UNCONFIRMED")
+                observation.record("IDENTITY_SYNTAX", fields, metadata)
+                require(int(fields[b"D"], 16) == metadata["device"] and int(fields[b"i"]) == metadata["inode"],
+                        "LSOF_IDENTITY_MISMATCH")
+                observation.record("IDENTITY_MATCH")
+                matches.append((name, metadata))
+        scan_complete = True
+        require(len(matches) == 1, "LOG_ASSOCIATION_MISSING" if not matches else "LOG_ASSOCIATION_AMBIGUOUS")
+        return matches[0]
+    finally:
+        observation.finish(scan_complete)
 
 
 class TraceMetadata:
@@ -385,7 +477,8 @@ class TraceMetadata:
             require(command.get("status") == "COMPLETED" and command.get("returnCode") == 0
                     and command.get("captureComplete") is True and command.get("cleanup") == "OWNED_PROCESS_REAPED"
                     and command.get("descriptors") == "CLOSED" and not stderr, "LSOF_CAPTURE_UNCONFIRMED")
-            self.candidate = parse_association(stdout, pid, self.home / "Library/Logs/com.apple.WebDriver", candidates)
+            self.candidate = parse_association(stdout, pid, self.home / "Library/Logs/com.apple.WebDriver", candidates,
+                collector=self.result["association"])
             self.result["association"].update({"status": "PROCESS_OPEN_ASSOCIATION", "writableRegularDescriptor": True,
                 "sameDeviceAndInode": True, "newEntry": True, "soleWriterEstablished": False, "creationEstablished": False})
         except Unavailable as error:

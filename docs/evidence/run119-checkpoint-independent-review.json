@@ -1,0 +1,422 @@
+{
+  "copiedEvidence": {
+    "followup-publication-manifest-2026-11-28.json": {
+      "byteExact": true,
+      "bytes": 10761,
+      "original": "/workspace/scratch/295f657b2ab3/run118-artifacts/followup-publication-manifest-2026-11-28.json",
+      "sha256": "680ca0fd72a27329a5314696850e0276e2c47c7c4522012b3fa3a7aad79fe5a1"
+    },
+    "followup-publication-receipt-2026-11-28.json": {
+      "byteExact": true,
+      "bytes": 2120,
+      "original": "/workspace/scratch/295f657b2ab3/run118-artifacts/followup-publication-receipt-2026-11-28.json",
+      "sha256": "a105ea1c62c05207b7a3e841fec2d234fa008a327ed1734a9aa4b85952d20c54"
+    },
+    "run119-apple-silicon-verification.json": {
+      "byteExact": true,
+      "bytes": 13764,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-apple-silicon-verification.json",
+      "sha256": "cf54cd7bd6537a9f0a2e4c5c23aa0ff10dadb2953e765e761aa561b61e629f0b"
+    },
+    "run119-callback-webkit-verification.json": {
+      "byteExact": true,
+      "bytes": 65801,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-callback-webkit-verification.json",
+      "sha256": "ea763f49d4eafaaa3ca203391a41e3ad41ae3a9c8d6d100e3770e8d76f749c84"
+    },
+    "run119-completed-independent-verification.json": {
+      "byteExact": true,
+      "bytes": 16338,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-completed-independent-verification.json",
+      "sha256": "5eddc1f125dc57b20b5b2a0cdaaa20099ccdc12d6712fd1a07799a74ebc7b91e"
+    },
+    "run119-final-api-metadata.json": {
+      "byteExact": true,
+      "bytes": 256778,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-final-api-metadata.json",
+      "sha256": "be2d9b923ce8f52c97eb14539f75f7030db9d32a556c15f4d84ed31dd34bf054"
+    },
+    "run119-ocr-independent-verification.json": {
+      "byteExact": true,
+      "bytes": 10208,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-ocr-independent-verification.json",
+      "sha256": "9a8a80c09c8887e7386cbd3992089029eca6bf37be61ff1049d4d1a0a0d865f1"
+    },
+    "run119-root-aggregate-recount.json": {
+      "byteExact": true,
+      "bytes": 3486,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-root-aggregate-recount.json",
+      "sha256": "36059b2e750b9e2d5033f1d2f9af09471d4663f6c3b30f2d77601b8b556a6716"
+    },
+    "run119-root-recount-initial-reader-assumption.json": {
+      "byteExact": true,
+      "bytes": 525,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-root-recount-initial-reader-assumption.json",
+      "sha256": "2c2f67dd4af31afdbaa5092de822002d7b12e3ad35d41a0aa19a70ab114f63ab"
+    },
+    "run119-safari-focused-independent-review.json": {
+      "byteExact": true,
+      "bytes": 4684,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-safari-focused-independent-review.json",
+      "sha256": "fac381a3bfadba5a2281690c1b9f8b3fdae2c8bec7577673e577ed69841309ba"
+    },
+    "run119-safari-verification.json": {
+      "byteExact": true,
+      "bytes": 26098,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-safari-verification.json",
+      "sha256": "9ba2993326d6024af9c7f224a17e4806f6e2314c310c7ba7b190e02ee702263d"
+    },
+    "run119-spreadsheet-manual-firefox-verification.json": {
+      "byteExact": true,
+      "bytes": 48519,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-spreadsheet-manual-firefox-verification.json",
+      "sha256": "8069651d9cb55076d4a7b70793ab59c4df7b6b2436928b39bd19e0fc1433cd67"
+    },
+    "run119-windows-independent-verification.json": {
+      "byteExact": true,
+      "bytes": 5213,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-windows-independent-verification.json",
+      "sha256": "aa2284508a11e27912b87c53d99e16ed4681d0c92e2be2950dc9f6f23e09ff57"
+    },
+    "run119-windows-sqlite-independent-verification.json": {
+      "byteExact": true,
+      "bytes": 52618,
+      "original": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-windows-sqlite-independent-verification.json",
+      "sha256": "dde7d64ceb3560b180496577ebf5e59245a2c2571e53b9596cc63a8368477518"
+    }
+  },
+  "format": "panelreply-run119-checkpoint-independent-review-v1",
+  "limitsReviewed": [
+    "The two failed CI jobs share the native Safari spreadsheet requirement, not two independent product defects.",
+    "The Mac harness repair and original product upload failures remain separate.",
+    "Current selected-Mac passes and restored ARM reports do not establish a cause or repair of historical login/stall failures.",
+    "No discarded lsof output is reconstructed. No trace file content, own-session command conclusion or owned-service reaping is claimed.",
+    "Windows component and SQLite collection are not adapter or application acceptance and add zero product credit.",
+    "Ubuntu 24 remains BLOCKED/0 with unconfirmed cause and does not inherit Ubuntu 26 acceptance.",
+    "Prospective follow-up wording is not attributed to Run 119 tested source."
+  ],
+  "localLinks": [
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/followup-publication-receipt-2026-11-28.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/followup-publication-manifest-2026-11-28.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-root-recount-initial-reader-assumption.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-final-api-metadata.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-completed-independent-verification.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-root-aggregate-recount.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-safari-verification.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-safari-focused-independent-review.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "safari-loopback-lifecycle.md"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-spreadsheet-manual-firefox-verification.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-callback-webkit-verification.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "selected-login-resource-timing.md"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-apple-silicon-verification.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-windows-independent-verification.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-windows-sqlite-independent-verification.json"
+    },
+    {
+      "from": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "target": "evidence/run119-ocr-independent-verification.json"
+    },
+    {
+      "from": "docs/AUTONOMOUS_CONTINUATION.md",
+      "target": "RUN119_CHECKPOINT_2026_11_28.md"
+    },
+    {
+      "from": "docs/CALLBACK_RELEASE_ACCEPTANCE.md",
+      "target": "RUN119_CHECKPOINT_2026_11_28.md"
+    },
+    {
+      "from": "docs/DEVELOPMENT_PROGRESS.md",
+      "target": "RUN119_CHECKPOINT_2026_11_28.md"
+    },
+    {
+      "from": "docs/PRELAUNCH_DEFECTS.md",
+      "target": "RUN119_CHECKPOINT_2026_11_28.md"
+    },
+    {
+      "from": "docs/RELEASE_ACCEPTANCE.md",
+      "target": "RUN119_CHECKPOINT_2026_11_28.md"
+    },
+    {
+      "from": "docs/SPREADSHEET_RELEASE_ACCEPTANCE.md",
+      "target": "RUN119_CHECKPOINT_2026_11_28.md"
+    },
+    {
+      "from": "docs/TEST_MILESTONES.md",
+      "target": "RUN119_CHECKPOINT_2026_11_28.md"
+    }
+  ],
+  "materialCorrections": [],
+  "newestProgressSections": {
+    "docs/AUTONOMOUS_CONTINUATION.md": {
+      "bytes": 3291,
+      "existingHistoryPreserved": true,
+      "sha256": "4cbee7a9b08b8b6f49c27ca3127f191eda71be57271c00e9c2d61cbdcbe05042"
+    },
+    "docs/CALLBACK_RELEASE_ACCEPTANCE.md": {
+      "bytes": 3291,
+      "existingHistoryPreserved": true,
+      "sha256": "4cbee7a9b08b8b6f49c27ca3127f191eda71be57271c00e9c2d61cbdcbe05042"
+    },
+    "docs/DEVELOPMENT_PROGRESS.md": {
+      "bytes": 3291,
+      "existingHistoryPreserved": true,
+      "sha256": "4cbee7a9b08b8b6f49c27ca3127f191eda71be57271c00e9c2d61cbdcbe05042"
+    },
+    "docs/PRELAUNCH_DEFECTS.md": {
+      "bytes": 3291,
+      "existingHistoryPreserved": true,
+      "sha256": "4cbee7a9b08b8b6f49c27ca3127f191eda71be57271c00e9c2d61cbdcbe05042"
+    },
+    "docs/RELEASE_ACCEPTANCE.md": {
+      "bytes": 3291,
+      "existingHistoryPreserved": true,
+      "sha256": "4cbee7a9b08b8b6f49c27ca3127f191eda71be57271c00e9c2d61cbdcbe05042"
+    },
+    "docs/SPREADSHEET_RELEASE_ACCEPTANCE.md": {
+      "bytes": 3291,
+      "existingHistoryPreserved": true,
+      "sha256": "4cbee7a9b08b8b6f49c27ca3127f191eda71be57271c00e9c2d61cbdcbe05042"
+    },
+    "docs/TEST_MILESTONES.md": {
+      "bytes": 3291,
+      "existingHistoryPreserved": true,
+      "sha256": "4cbee7a9b08b8b6f49c27ca3127f191eda71be57271c00e9c2d61cbdcbe05042"
+    }
+  },
+  "publishedHead": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "recordedAt": "2026-11-28T23:51:12.365570+00:00",
+  "reviewedDocuments": {
+    "docs/AUTONOMOUS_CONTINUATION.md": {
+      "bytes": 121006,
+      "sha256": "4bba1bc61c343f295417c2cf54779f74e7057121d3d0064045ba5fb6e45a1b68"
+    },
+    "docs/CALLBACK_RELEASE_ACCEPTANCE.md": {
+      "bytes": 126382,
+      "sha256": "435b9f2ad119d6436cf932372650af5137b71f2fd8af4626c792ddbf013378b8"
+    },
+    "docs/DEVELOPMENT_PROGRESS.md": {
+      "bytes": 182494,
+      "sha256": "da3fd378180016b4a3ea28cf5df274abc68e734d78e5837d1f469169f4fd3554"
+    },
+    "docs/PRELAUNCH_DEFECTS.md": {
+      "bytes": 159065,
+      "sha256": "8b77dcfcdfa1b3dc4492157a060ec32ebeac7d476969c31fe0c6398caeacd211"
+    },
+    "docs/RELEASE_ACCEPTANCE.md": {
+      "bytes": 136222,
+      "sha256": "f057bf9ad3e2f0a28cf976c98479d6cd5ed426f4dacb825c1428a545ad246ba4"
+    },
+    "docs/RUN119_CHECKPOINT_2026_11_28.md": {
+      "bytes": 12805,
+      "sha256": "461e204472b90ac2d40e36b2ba1c03d3266920cffa8354bb526f0d7b6fc5f284"
+    },
+    "docs/SPREADSHEET_RELEASE_ACCEPTANCE.md": {
+      "bytes": 131096,
+      "sha256": "af6dd398db70119ed7db14e3adb384284ffbca0a7b0decac2cd7bfec737be866"
+    },
+    "docs/TEST_MILESTONES.md": {
+      "bytes": 111117,
+      "sha256": "607d4e71e1f8b79a15f33ca0f0ef8c2f37c2bdce2bb2a6e504a15dd261716ce7"
+    }
+  },
+  "runId": 46200721216,
+  "runNumber": 119,
+  "savedEvidenceChecks": {
+    "aggregateJsonSha256": "bce7e2da8bc5914454d9ac80274653be1f609412142211e8bbdb748ee59c5eb4",
+    "aggregateZipSha256": "d5f0977a1e96a88d78275ec984121b870288988ac8a6ef1588f393393a4419ee",
+    "armReports": [
+      {
+        "harnessPass": 0,
+        "member": "chromium-callback.json",
+        "productPass": 18
+      },
+      {
+        "harnessPass": 0,
+        "member": "chromium-spreadsheet-manual.json",
+        "productPass": 12
+      },
+      {
+        "harnessPass": 0,
+        "member": "chromium-portable.json",
+        "productPass": 92
+      },
+      {
+        "harnessPass": 0,
+        "member": "firefox-callback.json",
+        "productPass": 18
+      },
+      {
+        "harnessPass": 0,
+        "member": "firefox-portable.json",
+        "productPass": 92
+      },
+      {
+        "harnessPass": 0,
+        "member": "firefox-spreadsheet-manual.json",
+        "productPass": 12
+      },
+      {
+        "harnessPass": 112,
+        "member": "node.json",
+        "productPass": 7041
+      },
+      {
+        "harnessPass": 0,
+        "member": "webkit-callback.json",
+        "productPass": 18
+      },
+      {
+        "harnessPass": 0,
+        "member": "webkit-portable.json",
+        "productPass": 92
+      },
+      {
+        "harnessPass": 0,
+        "member": "webkit-spreadsheet-manual.json",
+        "productPass": 12
+      }
+    ],
+    "changedExistingStatusRows": 7,
+    "detroitTime": "2026-11-28 18:27:37 EST",
+    "distinctCases": 9440,
+    "distinctCasesAdded": 0,
+    "duplicatesExcluded": 7153,
+    "finalApiUpdateUtc": "2026-11-28T23:27:37Z",
+    "finalJobCounts": {
+      "failure": 2,
+      "success": 39
+    },
+    "generatedCases": 7467,
+    "harnessExcluded": 529,
+    "nativeSafari": {
+      "isolatedControlsPass": 40,
+      "isolatedSeconds": 0.775,
+      "productError": 2,
+      "productPass": 4,
+      "requiredControlsPass": 119,
+      "requiredSeconds": 9.659,
+      "serviceExitObserved": false,
+      "trace": "UNAVAILABLE/LOG_ASSOCIATION_MISSING",
+      "traceContentsRead": false,
+      "transportStopReason": "SERVER_STATE_UNCONFIRMED"
+    },
+    "notMarkedGenerated": 1973,
+    "observations": 40123,
+    "ocr": {
+      "confirmedExternalBlocker": false,
+      "supervisorControlsPerHost": 17,
+      "ubuntu24NativeCases": 0,
+      "ubuntu24ReadinessExit": 1,
+      "ubuntu24ReadinessSignal": null,
+      "ubuntu24Status": "BLOCKED",
+      "ubuntu26NativePass": 6,
+      "ubuntu26StrictAbsenceObservations": 15
+    },
+    "passingOnEveryObservedPlatform": 9438,
+    "product": {
+      "ERROR": 2,
+      "PASS": 32439
+    },
+    "rawProductRowsRecounted": true,
+    "requirements": {
+      "automated": {
+        "FAIL": 1,
+        "PASS": 55
+      },
+      "manual": {
+        "NOT_TESTED": 7
+      }
+    },
+    "restoredArmWebkitRows": 122,
+    "restoredScopes": {
+      "callback": 83,
+      "shared": 27,
+      "spreadsheet": 12
+    },
+    "scopes": {
+      "callback": {
+        "PASS": 14164
+      },
+      "shared": {
+        "PASS": 2342
+      },
+      "spreadsheet": {
+        "ERROR": 2,
+        "PASS": 15933
+      }
+    },
+    "selectedFirefox": {
+      "capturedSnapshots": 52,
+      "events": 299,
+      "observations": 13,
+      "productPass": 12
+    },
+    "selectedWebkit": {
+      "capturedSnapshots": 72,
+      "events": 414,
+      "observations": 18,
+      "productPass": 18
+    },
+    "timingIntervalsMatchSavedSummary": true,
+    "unresolvedAutomated": [
+      "spreadsheet-program-darwin-x86_64-safari"
+    ],
+    "windows": {
+      "acceptance": "NOT_ESTABLISHED",
+      "acceptedInspections": 18,
+      "journalRecords": 80,
+      "originalComponentPass": 15,
+      "productCredit": 0,
+      "sqlitePhases": 72,
+      "sqliteScenarios": 8,
+      "strictRejections": 20,
+      "tokenObservations": 128
+    }
+  },
+  "scope": "Read-only document and saved-evidence review. Raw aggregate rows, current ARM report counts, selected timing summary and copied receipt bytes were checked. Existing verified native/Windows/OCR receipts supply their component boundaries. No fresh artifact download or reconstruction of every suite archive. No product/harness tests, native/browser actions, root edits or publication. Operational restrictions and previously observed suspended services/schedule were retained, not re-queried.",
+  "status": "ACCEPTED_NO_MATERIAL_CORRECTIONS"
+}
