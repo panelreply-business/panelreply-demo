@@ -1,0 +1,88 @@
+{
+  "format": "panelreply-root-aggregate-recount-v1",
+  "recordedAt": "2026-11-28T18:13:39.282583+00:00",
+  "runId": 46171806777,
+  "artifactId": 15274557456,
+  "source": {
+    "sourceCommit": "11795284c626bc3d1a35d72139eabd9697202bb7",
+    "gitTreeHash": "fb17bc8b926fb052cce3d552aa05a98e7d247a58",
+    "sourceTreeSha256": "5b7f60b89013669129c9bc362886a79e13f56c348a98d1340f920c8603869668",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "archive": {
+    "path": "/workspace/scratch/295f657b2ab3/run109-artifacts/run109-aggregate.zip",
+    "zipBytes": 1365693,
+    "zipSha256": "64bd23de01275a31966328876875677e4bf6411bd92c20c766646b9560e0627a",
+    "member": "panelreply-release-aggregate.json",
+    "memberBytes": 38189052,
+    "memberSha256": "b7013b1ba4965de74fdb70fc78ea2c0a5bfab1a57161d5062cffb7eb8c7edaac"
+  },
+  "summary": {
+    "product": {
+      "total": 32441,
+      "PASS": 32438,
+      "FAIL": 1,
+      "ERROR": 2
+    },
+    "harness": {
+      "total": 529,
+      "PASS": 529
+    },
+    "distinctCases": 9440,
+    "generatedDistinct": 7467,
+    "duplicateObservationsExcluded": 7153,
+    "scopes": {
+      "callback": {
+        "executions": 14164,
+        "counts": {
+          "PASS": 14163,
+          "FAIL": 1
+        },
+        "distinct": 3519
+      },
+      "spreadsheet": {
+        "executions": 15935,
+        "counts": {
+          "PASS": 15933,
+          "ERROR": 2
+        },
+        "distinct": 4220
+      },
+      "shared": {
+        "executions": 2342,
+        "counts": {
+          "PASS": 2342
+        },
+        "distinct": 1701
+      }
+    },
+    "automatedRequirements": {
+      "PASS": 54,
+      "FAIL": 2
+    },
+    "manualRequirements": {
+      "NOT_TESTED": 7
+    }
+  },
+  "failedExecutions": [
+    {
+      "id": "browser_test.DemoBrowserTests.test_keyboard_access_to_every_control",
+      "platformKey": "browser/darwin/x86_64/webkit/bundled/desktop",
+      "status": "FAIL"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "status": "ERROR"
+    }
+  ],
+  "activeTarget": 10000,
+  "fullGoalAchieved": false,
+  "scope": "Independently recounted aggregate execution rows and their identities, statuses, scopes and duplicate exclusion. This is not a rebuild from every raw suite artifact. Native component checks remain separate and uncredited."
+}

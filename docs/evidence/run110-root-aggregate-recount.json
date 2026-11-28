@@ -1,0 +1,119 @@
+{
+  "format": "panelreply-root-aggregate-recount-v1",
+  "recordedAt": "2026-11-28T18:15:53.544975+00:00",
+  "runId": 46173512581,
+  "artifactId": 15275047721,
+  "archive": {
+    "name": "run110-aggregate.zip",
+    "bytes": 1365557,
+    "sha256": "2a1400e67fed197130face57420aad5fa762ea5643804362c8609ddf7df353eb",
+    "member": "panelreply-release-aggregate.json",
+    "memberBytes": 38189023,
+    "memberSha256": "b92bb40698b5e2eaaef2c6a908446f4898063e0fe5e5f92641afb8081d6751da"
+  },
+  "source": {
+    "sourceCommit": "e38fec042da74c2df2dd02887eadd1c45a243a27",
+    "gitTreeHash": "a95d7c876b2076d2a1d533f1b6668e0dd81e33af",
+    "sourceTreeSha256": "6166381d14ff911509b1ada7550e3111997a70f300b1e66f5537634a8821ba00",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "summary": {
+    "product": {
+      "total": 32441,
+      "PASS": 32439,
+      "ERROR": 2
+    },
+    "harness": {
+      "total": 529,
+      "PASS": 529
+    },
+    "distinctCases": 9440,
+    "generatedDistinct": 7467,
+    "duplicateObservationsExcluded": 7153,
+    "scopes": {
+      "callback": {
+        "executions": 14164,
+        "counts": {
+          "PASS": 14164
+        },
+        "distinct": 3519
+      },
+      "spreadsheet": {
+        "executions": 15935,
+        "counts": {
+          "PASS": 15933,
+          "ERROR": 2
+        },
+        "distinct": 4220
+      },
+      "shared": {
+        "executions": 2342,
+        "counts": {
+          "PASS": 2342
+        },
+        "distinct": 1701
+      }
+    },
+    "automatedRequirements": {
+      "PASS": 55,
+      "FAIL": 1
+    },
+    "manualRequirements": {
+      "NOT_TESTED": 7
+    }
+  },
+  "failedExecutions": [
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "status": "ERROR"
+    }
+  ],
+  "knownProjectRecovery": [
+    {
+      "platformKey": "browser/darwin/arm64/chromium/bundled/desktop",
+      "status": "PASS"
+    },
+    {
+      "platformKey": "browser/darwin/arm64/firefox/bundled/desktop",
+      "status": "PASS"
+    },
+    {
+      "platformKey": "browser/darwin/arm64/webkit/bundled/desktop",
+      "status": "PASS"
+    },
+    {
+      "platformKey": "browser/darwin/x86_64/chromium/bundled/desktop",
+      "status": "PASS"
+    },
+    {
+      "platformKey": "browser/darwin/x86_64/firefox/bundled/desktop",
+      "status": "PASS"
+    },
+    {
+      "platformKey": "browser/darwin/x86_64/webkit/bundled/desktop",
+      "status": "PASS"
+    },
+    {
+      "platformKey": "browser/linux/x86_64/chromium/bundled/desktop",
+      "status": "PASS"
+    },
+    {
+      "platformKey": "browser/linux/x86_64/firefox/bundled/desktop",
+      "status": "PASS"
+    },
+    {
+      "platformKey": "browser/linux/x86_64/webkit/bundled/desktop",
+      "status": "PASS"
+    }
+  ],
+  "activeTarget": 10000,
+  "fullGoalAchieved": false,
+  "scope": "Independent recount of aggregate execution rows, identities, statuses, scopes and duplicate exclusion, not a rebuild from all raw suite archives. Native OCR and Windows component gates remain separately assessed with zero product credit. Ubuntu24 native FAIL/0 is retained outside the product ledger."
+}

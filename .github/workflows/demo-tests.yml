@@ -560,6 +560,12 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
+      - name: Record the optional update experiment budget
+        if: >-
+          github.event_name == 'pull_request' && github.event.action == 'synchronize' &&
+          github.event.number == 8 && github.run_attempt == '1' &&
+          github.event.before == 'a84af17af829b3f63622010ba82a0e900d11d2de'
+        run: echo "PANELREPLY_SAFARI_JOB_START=$(/bin/date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -579,6 +585,7 @@ jobs:
           PANELREPLY_CAPTURE_DIR: ${{ runner.temp }}/panelreply-native-safari-previews
         run: python tests/release_safari_runner.py --output-dir "${{ runner.temp }}/panelreply-native-safari-evidence"
       - name: Preserve actual Safari results and unexecuted cases
+        id: native_safari_baseline
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -587,11 +594,67 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Preserve native Safari screenshots
+        id: native_safari_baseline_previews
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: preview-native-safari-macos-15-intel-attempt-${{ github.run_attempt }}
           path: ${{ runner.temp }}/panelreply-native-safari-previews/*.png
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Observe the offered Safari-only update without product-test credit
+        id: safari_update_experiment
+        # The approved next PR 8 transition only. Later updates and reruns do
+        # not match. Both original artifact uploads must finish before install.
+        # The original six-case step above retains its failure and gate status.
+        if: >-
+          always() && !cancelled() &&
+          github.event_name == 'pull_request' && github.event.action == 'synchronize' &&
+          github.event.number == 8 && github.run_attempt == '1' &&
+          github.repository == 'panelreply-business/panelreply-demo' &&
+          github.event.repository.full_name == github.repository &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.repo.full_name == github.repository &&
+          github.event.pull_request.head.ref == 'feature/interactive-dual-product-site' &&
+          github.event.pull_request.base.ref == 'main' &&
+          github.event.pull_request.state == 'open' && github.event.pull_request.merged == false &&
+          github.ref == 'refs/pull/8/merge' &&
+          github.event.before == 'a84af17af829b3f63622010ba82a0e900d11d2de' &&
+          github.event.after == github.event.pull_request.head.sha &&
+          steps.native_safari_baseline.outcome == 'success' &&
+          steps.native_safari_baseline_previews.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 18
+        env:
+          TMPDIR: ${{ runner.temp }}
+          PANELREPLY_SAFARI_UPDATE_OPT_IN: Safari27.2SequoiaAuto-27.2
+          PANELREPLY_BASELINE_ARTIFACT_ID: ${{ steps.native_safari_baseline.outputs.artifact-id }}
+          PANELREPLY_BASELINE_ARTIFACT_DIGEST: ${{ steps.native_safari_baseline.outputs.artifact-digest }}
+          PANELREPLY_BASELINE_UPLOAD_OUTCOME: ${{ steps.native_safari_baseline.outcome }}
+          PANELREPLY_BASELINE_PREVIEWS_ARTIFACT_ID: ${{ steps.native_safari_baseline_previews.outputs.artifact-id }}
+          PANELREPLY_BASELINE_PREVIEWS_ARTIFACT_DIGEST: ${{ steps.native_safari_baseline_previews.outputs.artifact-digest }}
+          PANELREPLY_BASELINE_PREVIEWS_UPLOAD_OUTCOME: ${{ steps.native_safari_baseline_previews.outcome }}
+        run: >-
+          python tests/safari_update_experiment.py --execute-offered-update
+          --baseline-dir "${{ runner.temp }}/panelreply-native-safari-evidence"
+          --output-dir "${{ runner.temp }}/panelreply-safari-update-experiment"
+      - name: Preserve uncredited Safari update observations
+        if: always() && (steps.safari_update_experiment.outcome == 'success' || steps.safari_update_experiment.outcome == 'failure')
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-native-safari-update-macos-15-intel-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/panelreply-safari-update-experiment/*.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Preserve uncredited Safari update screenshots
+        if: always() && (steps.safari_update_experiment.outcome == 'success' || steps.safari_update_experiment.outcome == 'failure')
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-native-safari-update-previews-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/panelreply-safari-update-experiment/previews/*.png
           if-no-files-found: ignore
           retention-days: 30
 

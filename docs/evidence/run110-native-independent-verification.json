@@ -1,0 +1,305 @@
+{
+  "format": "panelreply-independent-native-artifact-verification-v1",
+  "recordedAt": "2026-11-28T18:20:28.457639+00:00",
+  "run": {
+    "id": 46173512581,
+    "run_number": 110,
+    "head_sha": "a84af17af829b3f63622010ba82a0e900d11d2de",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-28T18:00:48Z",
+    "updated_at": "2026-11-28T18:12:50Z",
+    "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46173512581"
+  },
+  "source": {
+    "head": "a84af17af829b3f63622010ba82a0e900d11d2de",
+    "testedMerge": "e38fec042da74c2df2dd02887eadd1c45a243a27",
+    "tree": "a95d7c876b2076d2a1d533f1b6668e0dd81e33af",
+    "manifestSha256": "6166381d14ff911509b1ada7550e3111997a70f300b1e66f5537634a8821ba00",
+    "files": 213,
+    "allManifestBytesMatchPublishedHead": true,
+    "mergeApiRecord": "run110-tested-merge.json",
+    "mergeTreeEqualsPublishedHeadTree": true
+  },
+  "matrix": {
+    "jobs": 41,
+    "success": 38,
+    "failure": 3,
+    "failedJobs": [
+      {
+        "id": 141066986021,
+        "name": "Installed Safari fixed product workflows"
+      },
+      {
+        "id": 141066986089,
+        "name": "Restricted OCR worker verification"
+      },
+      {
+        "id": 141070279142,
+        "name": "Account for distinct product and platform tests"
+      }
+    ]
+  },
+  "ocr": {
+    "ubuntu26": {
+      "file": "run110-ocr-ubuntu26.zip",
+      "id": 15274956770,
+      "sha256": "77388293aa08af80a101b46629d9708fafd4259c4591e6f2f029c00d0af60387",
+      "bytes": 25526,
+      "jobId": 141066986026,
+      "jobName": "Restricted OCR host compatibility (ubuntu-26.04)",
+      "jobConclusion": "success",
+      "status": "PASS",
+      "nativeStatus": "PASS",
+      "cases": 6,
+      "stableSource": true,
+      "stableDependency": true,
+      "productPassing": 0,
+      "releaseCredit": false,
+      "failures": 0,
+      "originalSixNamesUnchangedFromRun109": true,
+      "strictSignalZeroAbsenceProbes": 15,
+      "caseResults": [
+        {
+          "name": "host-only canary unreadable and runtime/root mounts read only",
+          "status": "PASS",
+          "pids": {
+            "supervisor": 3170,
+            "wrapper": 3171,
+            "native": 3172
+          },
+          "allThreeStrictlyAbsent": true
+        },
+        {
+          "name": "separate network namespace and IPv4 IPv6 Unix socket creation denied",
+          "status": "PASS",
+          "pids": {
+            "supervisor": 3191,
+            "wrapper": 3192,
+            "native": 3193
+          },
+          "allThreeStrictlyAbsent": true
+        },
+        {
+          "name": "nonroot identity no capabilities no privilege escalation no worker forks and process bounds",
+          "status": "PASS",
+          "pids": {
+            "supervisor": 3214,
+            "wrapper": 3215,
+            "native": 3216
+          },
+          "allThreeStrictlyAbsent": true
+        },
+        {
+          "name": "actual image recognition and normalization execute inside the required worker",
+          "status": "PASS",
+          "scope": "Actual image recognition and normalization, no diagnostic process identity injection."
+        },
+        {
+          "name": "cancel terminates the wrapper and its actual namespace child",
+          "status": "PASS",
+          "pids": {
+            "supervisor": 3256,
+            "wrapper": 3257,
+            "native": 3258
+          },
+          "allThreeStrictlyAbsent": true
+        },
+        {
+          "name": "timeout terminates the wrapper and its actual namespace child",
+          "status": "PASS",
+          "pids": {
+            "supervisor": 3277,
+            "wrapper": 3278,
+            "native": 3279
+          },
+          "allThreeStrictlyAbsent": true
+        }
+      ],
+      "observerAddedProbesWaitsRetries": 0
+    },
+    "ubuntu24": {
+      "file": "run110-ocr-ubuntu24.zip",
+      "id": 15274398554,
+      "sha256": "65b0897a00757123aa2ddd4466b1c1dff32c25b6a9bd6cc238f85255cd2fd66f",
+      "bytes": 23351,
+      "jobId": 141066986089,
+      "jobName": "Restricted OCR worker verification",
+      "jobConclusion": "failure",
+      "status": "FAIL",
+      "nativeStatus": "FAIL",
+      "cases": 0,
+      "stableSource": true,
+      "stableDependency": true,
+      "productPassing": 0,
+      "releaseCredit": false,
+      "reason": "isolation_supervisor_unavailable",
+      "readinessDiagnostic": {
+        "stage": "engine_version",
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawnErrorCode": null,
+        "closed": true,
+        "stderrBytesObserved": 61,
+        "stderr": "bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted\n",
+        "stderrBytesRetained": 61,
+        "stderrTruncated": false
+      },
+      "classification": {
+        "kind": "isolation_supervisor_unavailable",
+        "confirmedExternalBlocker": false,
+        "status": "FAIL"
+      },
+      "relabeled": false,
+      "scope": "Required readiness failed before any native method. This run predates the finalization repair."
+    }
+  },
+  "windows": {
+    "file": "run110-windows.zip",
+    "id": 15274861363,
+    "sha256": "5784070b776a97b02b633ed739ba0a47f769cf41423e14e29d60a3d968d9f8c2",
+    "bytes": 197592,
+    "jobId": 141066986049,
+    "jobName": "Windows private storage component",
+    "jobConclusion": "success",
+    "totals": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "notRun": 0,
+      "todo": 0
+    },
+    "stableSource": true,
+    "stableNativeIdentity": true,
+    "buildManifestSha256": "3c55e63b5e1d79abda3c2271c4be0b6a6358b04d10fe10591b734682a7c9d676",
+    "nativeBinaries": [
+      {
+        "name": "panelreply_windows_storage.node",
+        "bytes": 73728,
+        "sha256": "1b074ca0cde33c3c3903db5a05a8a659588907415bb1030445962636ae10bb20",
+        "testInstrumented": false,
+        "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+      },
+      {
+        "name": "panelreply_windows_storage_probe.node",
+        "bytes": 76800,
+        "sha256": "4991c40391ad05157224c544a96b7b7a5da734aeb5b0edf81dd061c8d1d41561",
+        "testInstrumented": true,
+        "projectSha256": "79d0f9b49e9a04e147ab9eaedc096751c6009b4ec07715367e0f9ba1218a6f85"
+      },
+      {
+        "name": "panelreply_windows_storage_fixture.exe",
+        "bytes": 116224,
+        "sha256": "591227eb09aba31cacc2089cec19b36311a8d961b1b08f268b43b633d7b7a958",
+        "testInstrumented": false,
+        "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+      }
+    ],
+    "configuredToolchainDigestVerified": true,
+    "checksumManifestDigestVerified": true,
+    "caseResults": [
+      {
+        "name": "WNS.private_create_roundtrip",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.exclusive_create_preserves_existing",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.root_security_rejection",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.different_owner_rejection",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.child_security_and_hardlink_rejection",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.path_and_argument_boundaries",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.held_parent_rename_barriers",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.attribute_only_reparse_countertest",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.existing_reparse_paths_rejected",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.concurrent_exclusive_publication",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.anonymous_io_denial",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.concurrent_writer_read_refusal",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.lease_receiver_close_and_worker_cleanup",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.instrumented_relative_create_race",
+        "status": "PASS",
+        "testInstrumented": true
+      },
+      {
+        "name": "WNS.instrumented_probe_cleanup_and_isolation",
+        "status": "PASS",
+        "testInstrumented": true
+      }
+    ],
+    "allFifteenStartedAndCompleted": true,
+    "fixtureCleaned": true,
+    "fourRejectedRootIdentitiesUnchanged": true,
+    "unprotectedFixtureDaclPresentNonNullAndUnprotected": true,
+    "emptyDaclDirectoryAndFileCleanupVerified": true,
+    "probeCallbackLeaseCleanupVerified": true,
+    "logAndObservationDigestsVerified": true,
+    "infrastructureErrors": [],
+    "releaseCredit": false,
+    "productPassing": 0,
+    "scope": "Inactive Windows component only, 13 production-binary and two instrumented-probe cases. No application integration or product release credit."
+  },
+  "unchangedFromRun109": {
+    "head": "bc666b9d38011ddb013012e30e81a7df09046e81",
+    "byteIdenticalPaths": [
+      "workspace/ocr.cjs",
+      "workspace/ocr-isolation.cjs",
+      "workspace/ocr-supervisor.py",
+      "scripts/test-ocr-isolation.cjs",
+      "scripts/observe-ocr-isolation.cjs",
+      "scripts/ocr-process-diagnostics.cjs",
+      "tests/ocr_supervisor_test.py",
+      "tests/windows-storage.windows.cjs",
+      "workspace/native/windows-storage/fixture.cc"
+    ]
+  },
+  "scope": "Read-only audit of completed CI artifacts. No code edits, new executions, retries, classifications changed, or repair credit for later source. Aggregate product accounting remains a separate audit."
+}

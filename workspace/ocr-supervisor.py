@@ -213,4 +213,7 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # Finish the bounded cleanup path before exiting. Python teardown resets
+    # signal handlers, allowing a late TERM to replace that status.
+    # Worker output and diagnostics use raw descriptors, not Python buffers.
+    os._exit(main())

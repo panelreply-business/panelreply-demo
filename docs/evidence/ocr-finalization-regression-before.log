@@ -1,0 +1,27 @@
+Ownership enumeration: MODELED; native cases 0
+test_completed_cli_rejection_keeps_status_under_shutdown_term (__main__.SupervisorProcessTests.test_completed_cli_rejection_keeps_status_under_shutdown_term) ... FAIL
+
+======================================================================
+FAIL: test_completed_cli_rejection_keeps_status_under_shutdown_term (__main__.SupervisorProcessTests.test_completed_cli_rejection_keeps_status_under_shutdown_term)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/295f657b2ab3/panelreply-ocr-finalization/tests/ocr_supervisor_test.py", line 390, in test_completed_cli_rejection_keeps_status_under_shutdown_term
+    self.assertEqual((child.returncode, output, error), (125, b"", b""))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (-15, b'', b'') != (125, b'', b'')
+
+First differing element 0:
+-15
+125
+
+- (-15, b'', b'')
+?  -
+
++ (125, b'', b'')
+?   +
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.042s
+
+FAILED (failures=1)

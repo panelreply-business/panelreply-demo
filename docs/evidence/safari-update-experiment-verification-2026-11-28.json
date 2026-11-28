@@ -1,0 +1,225 @@
+{
+  "format": "panelreply-safari-update-experiment-preparation-v1",
+  "createdAt": "2026-11-28T18:33:28.053914+00:00",
+  "status": "PREPARED_LOCAL_VERIFICATION_PASSED",
+  "productTestCredit": 0,
+  "countedAsProductEvidence": false,
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-update-experiment",
+  "branch": "continuation/safari-update-experiment-2026-11-28",
+  "baseCommit": "a84af17af829b3f63622010ba82a0e900d11d2de",
+  "commit": "376e6b8227ce08f63002fbe87e70269ee14b3a98",
+  "gitTreeHash": "cf866d3ef4dcb85a00602d24c70695d631375178",
+  "workingTreeStatus": [],
+  "changedFiles": {
+    ".github/workflows/demo-tests.yml": {
+      "sha256": "cdc30c12bfa90557ae9d9dc91cad5b9162df8267fcd3762fb4e5b1927925220b",
+      "bytes": 36466
+    },
+    "docs/safari-update-experiment.md": {
+      "sha256": "e7b9ebd92b1e61f008bf673798bb9be6c5edd068678d3e7d5d5fbb7a65e2c783",
+      "bytes": 7766
+    },
+    "tests/safari_runner_test.py": {
+      "sha256": "0d4602df4f567bee4800889f115a99147857eeea74ea4b4c1525c24adcd1bbc0",
+      "bytes": 129958
+    },
+    "tests/safari_update_experiment.py": {
+      "sha256": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7",
+      "bytes": 30220
+    },
+    "tests/safari_update_experiment_test.py": {
+      "sha256": "fe180e3dace46f24e633f6c4508dd0f6ed61d2d3faaac79f856a8c6854dcef1c",
+      "bytes": 27961
+    }
+  },
+  "unchangedFromBase": {
+    "tests/release_safari_runner.py": {
+      "sha256": "eddf22493a071d1f0b6acae9826efa5b19437c9093622cff84b1c292ef4bac9c",
+      "bytes": 26371
+    },
+    "tests/safari_product_browser_test.py": {
+      "sha256": "0b99e73dcc0f3db2bdf2a42e440f589ff96e79d94d3a3f9fe39b35fe5d04333c",
+      "bytes": 63826
+    },
+    "tests/safari_native_file_probe.py": {
+      "sha256": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc",
+      "bytes": 21832
+    },
+    "tests/safari_strict_file_probe.py": {
+      "sha256": "763013650e2b6ee3dada764b9590745fded05ced664f62415fa232079b92867c",
+      "bytes": 16322
+    },
+    "tests/safari_update_inventory.py": {
+      "sha256": "6ae2b68ce7e5901e83d9b69ad10731897e1b4c0a5bba310231925da37fefcdca",
+      "bytes": 14215
+    },
+    "scripts/aggregate-test-evidence.cjs": {
+      "sha256": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992",
+      "bytes": 41758
+    },
+    "workspace/panels.js": {
+      "sha256": "7c5a360d174f164f023f5d8e232b2559b1ad41497af078f6b094ef0953cf3a91",
+      "bytes": 49114
+    },
+    "workspace/panels.html": {
+      "sha256": "35bf53bc3d638b5daa6b14ec8ea8f43ceeb731143293f5772ee7ce1db56bea6d",
+      "bytes": 12302
+    }
+  },
+  "verification": {
+    "focusedHarness": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "safari_update_experiment_test.py",
+        "-v"
+      ],
+      "tests": 12,
+      "elapsedSeconds": 0.248,
+      "status": "PASS",
+      "evidence": "captured tool result"
+    },
+    "fullHarness": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "safari_runner_test.py",
+        "-v"
+      ],
+      "tests": 67,
+      "elapsedSeconds": 3.674,
+      "status": "PASS",
+      "executionsOnFinalSource": 1,
+      "log": "/workspace/scratch/295f657b2ab3/safari-harness67-update-experiment-2026-11-28.log",
+      "sha256": "1de0af22db8db2b44b15f20410e2fd156ca2f20a20bd90723a102ea16a8ce85b",
+      "bytes": 14717
+    },
+    "compile": {
+      "status": "PASS",
+      "files": [
+        "tests/safari_runner_test.py",
+        "tests/safari_update_experiment.py",
+        "tests/safari_update_experiment_test.py"
+      ]
+    },
+    "gitDiffCheck": "PASS",
+    "workflowStructure": "PASS: job timeout 25, original six-case step and exit unchanged, both baseline uploads precede optional step, diagnostic artifact names separate",
+    "independentSourceReview": {
+      "agent": "/root/recovery_browser_check/native_selection_review",
+      "status": "ACCEPTED",
+      "testsRunByReviewer": false,
+      "remainingBlockers": []
+    },
+    "runtime": {
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "python": "3.12.14",
+      "node": "v24.22.3"
+    }
+  },
+  "candidate": {
+    "target": "Safari27.2SequoiaAuto-27.2",
+    "fixedInstallerArgv": [
+      "/usr/bin/sudo",
+      "-n",
+      "--",
+      "/usr/sbin/softwareupdate",
+      "--install",
+      "Safari27.2SequoiaAuto-27.2"
+    ],
+    "attemptLimit": 1,
+    "installerSeconds": 600,
+    "postObservationSeconds": 360,
+    "outputByteCap": 262144,
+    "jobLimitSeconds": 1500,
+    "preinstallElapsedLimitSeconds": 300,
+    "additionalReserveSeconds": 240,
+    "admission": {
+      "repository": "panelreply-business/panelreply-demo",
+      "event": "pull_request",
+      "action": "synchronize",
+      "pullRequest": 8,
+      "before": "a84af17af829b3f63622010ba82a0e900d11d2de",
+      "afterMatchesHeadSha": true,
+      "headBranch": "feature/interactive-dual-product-site",
+      "baseBranch": "main",
+      "runAttempt": 1,
+      "originalArtifactUploadIdsAndDigestsRequired": true,
+      "cancelledRunExcluded": true
+    },
+    "offeredActionRequirement": "NOT_REPORTED",
+    "restartRequired": "UNKNOWN",
+    "postRuntime": {
+      "browserVersion": "27.2",
+      "driverMustAgreeWithAppVersionAndBuild": true,
+      "osVersion": "15.7.9",
+      "osBuild": "24G830",
+      "architecture": "x86_64"
+    },
+    "baselineGateUnchanged": true,
+    "postMethods": 6,
+    "extraPostProbes": 0,
+    "checkpointStates": [
+      "INSTALL_ATTEMPT_STARTED with UNKNOWN installation outcome",
+      "POST_OBSERVATION_ATTEMPT_STARTED with six EXECUTION_UNCONFIRMED cases"
+    ],
+    "artifactPrefix": "diagnostic-",
+    "postReportFormat": "panelreply-uncredited-safari-update-observation-v1"
+  },
+  "baselineOfferEvidence": {
+    "workflowRun": 46173512581,
+    "artifactId": 15274603601,
+    "artifactPath": "/workspace/scratch/295f657b2ab3/run110-artifacts/run110-safari.zip",
+    "apiAndDownloadedSha256": "e4047939802bcba43ece6d91d545e7d4a887d806ae5ac96902ffa2a6723579eb",
+    "verifiedSourceEntries": 213
+  },
+  "execution": {
+    "sudoExecuted": false,
+    "softwareupdateExecuted": false,
+    "nativeSafariExecuted": false,
+    "pushed": false,
+    "workflowDispatched": false
+  },
+  "primarySources": [
+    {
+      "url": "https://www.apple.com/server/docs/Command_Line_v10.4_2nd_Ed.pdf",
+      "scope": "Historical Apple install-by-listed-identifier syntax, printed page 50. No current output-format or no-restart guarantee."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners#administrative-privileges",
+      "scope": "Hosted macOS passwordless sudo."
+    },
+    {
+      "url": "https://github.com/sudo-project/sudo/blob/SUDO_1_9_13p2/docs/sudo.man.in",
+      "scope": "Noninteractive sudo and signal-forwarding limits."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request",
+      "scope": "Synchronize event, merge ref/commit and distinct PR head SHA."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context",
+      "scope": "Webhook event payload and incrementing run-attempt counter."
+    },
+    {
+      "url": "https://github.com/octokit/webhooks/blob/main/payload-schemas/api.github.com/pull_request/synchronize.schema.json",
+      "scope": "Required action, number, before, after, pull_request and repository fields."
+    }
+  ],
+  "limitations": [
+    "Local harness validation does not establish successful native installation or repaired Safari file access.",
+    "The admission is scoped to the next named event and its first attempt, not a persistent global replay lock.",
+    "NOT_REPORTED action remains unknown. Successful command output and Safari 27.2 observations do not prove no pending restart.",
+    "Timeout or forced owned-process cleanup cannot establish cancellation or rollback of update-service work.",
+    "All post-update methods and reports remain uncredited and cannot replace the required baseline gate."
+  ]
+}

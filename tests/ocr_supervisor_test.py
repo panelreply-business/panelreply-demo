@@ -356,6 +356,41 @@ else:
                                 capture_output=True, timeout=3, check=False)
         self.assertEqual((result.returncode, result.stdout, result.stderr), (125, b"", b""))
 
+    def test_completed_cli_rejection_keeps_status_under_shutdown_term(self):
+        # CPython resets custom signals before collecting final cycles. Send
+        # one real TERM in that phase without resetting handlers ourselves.
+        # The actual CLI first rejects its own PID as the expected parent,
+        # after signal setup but before it can fork a worker.
+        reader, writer = os.pipe()
+        os.close(writer)
+        bootstrap = f"""
+import gc,os,runpy,signal,sys
+gc.disable()
+class LateTerm:
+    def __del__(self, kill=os.kill, pid=os.getpid, finalizing=sys.is_finalizing,
+                number=signal.SIGTERM):
+        if finalizing(): kill(pid(),number)
+probe=LateTerm()
+probe.cycle=probe
+del probe
+os.dup2({reader},3)
+os.set_inheritable(3,True)
+if {reader}!=3: os.close({reader})
+sys.argv=[{str(HELPER)!r},str(os.getpid()),'/usr/bin/bwrap','--version']
+runpy.run_path({str(HELPER)!r},run_name='__main__')
+"""
+        try:
+            child = subprocess.Popen([PYTHON, "-I", "-S", "-B", "-c", bootstrap],
+                                     stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                     stderr=subprocess.PIPE, pass_fds=(reader,))
+        finally:
+            os.close(reader)
+        self.children.append(child)
+        output, error = child.communicate(timeout=3)
+        self.assertEqual((child.returncode, output, error), (125, b"", b""))
+        self.assertTrue(absent(child.pid))
+        self.assertEqual(self.registry.read_bytes(), b"")
+
     def test_parent_death_requests_cleanup_without_killing_the_reaper(self):
         worker = """
 import json,os,signal

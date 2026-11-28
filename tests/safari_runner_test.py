@@ -1842,5 +1842,10 @@ class SafariUpdateInventoryTests(unittest.TestCase):
                 self.assertEqual(observed["status"], "NOT_ATTEMPTED")
 
 
+# The opt-in installer harness uses doubles and tiny local Python children.
+# It never executes sudo, softwareupdate, a browser or product methods.
+from safari_update_experiment_test import SafariUpdateExperimentTests
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

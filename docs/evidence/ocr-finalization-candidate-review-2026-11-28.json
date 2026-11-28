@@ -1,0 +1,148 @@
+{
+  "format": "panelreply-ocr-finalization-candidate-review-v1",
+  "recordedAt": "2026-11-28T18:14:48.482577+00:00",
+  "baseCommit": "a84af17af829b3f63622010ba82a0e900d11d2de",
+  "candidateCommit": "8e4b1baf83782ac4e6fbd10828a19a69b8da16a1",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-ocr-finalization",
+  "branch": "continuation/ocr-finalization-2026-11-28",
+  "sourceManifestSha256": "55afb77e6d5e853f7e5117e892e8243bf56c58ea1086ad7d731d39bae68250d0",
+  "sourceManifestEntries": 213,
+  "changedFiles": [
+    "workspace/ocr-supervisor.py",
+    "tests/ocr_supervisor_test.py"
+  ],
+  "failureEvidence": {
+    "runId": 46173512581,
+    "jobId": 141066986089,
+    "artifactId": 15274398554,
+    "zip": "run110-ocr-ubuntu24.zip",
+    "zipSha256": "65b0897a00757123aa2ddd4466b1c1dff32c25b6a9bd6cc238f85255cd2fd66f",
+    "reportEntry": "panelreply-ocr-isolation-ubuntu-24.04.json",
+    "reportSha256": "685cac1518f310a05fd47153faa2ad4382ca84bb116202f5ee7f04a628907721",
+    "sourceCommit": "e38fec042da74c2df2dd02887eadd1c45a243a27",
+    "gitTreeHash": "a95d7c876b2076d2a1d533f1b6668e0dd81e33af",
+    "sourceManifestSha256": "6166381d14ff911509b1ada7550e3111997a70f300b1e66f5537634a8821ba00",
+    "all213SourceEntriesMatchBaseCommit": true,
+    "sourceCleanStable": true,
+    "nativeStatus": "FAIL",
+    "nativeCases": 0,
+    "reason": "isolation_supervisor_unavailable",
+    "readinessRecords": [
+      {
+        "stage": "isolation_version",
+        "exitCode": 0,
+        "signal": null,
+        "spawnErrorCode": null,
+        "closed": true,
+        "stderrBytesObserved": 0,
+        "stderr": "",
+        "stderrBytesRetained": 0,
+        "stderrTruncated": false
+      },
+      {
+        "stage": "engine_version",
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawnErrorCode": null,
+        "closed": true,
+        "stderrBytesObserved": 61,
+        "stderr": "bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted\n",
+        "stderrBytesRetained": 61,
+        "stderrTruncated": false
+      }
+    ]
+  },
+  "causalFinding": {
+    "proved": "Ordinary interpreter shutdown can replace a completed supervisor rejection status with SIGTERM after CPython restores default signal dispositions.",
+    "baselineControlExit": 125,
+    "baselineLateSignalExit": -15,
+    "candidateControlExit": 125,
+    "candidateConfiguredLateSignalExit": 125,
+    "candidateFinalizationPhaseEntered": false,
+    "experimentWorkerForked": false,
+    "experimentInterpreter": "Python 3.13.5",
+    "ciSignalSender": "NOT_ESTABLISHED",
+    "ciSenderInference": "Node sends TERM when an input/seccomp stream errors. A denied Bubblewrap startup can close those readers before the supervisor finishes exiting. Run 110 did not record the actual sending path.",
+    "limits": "The regression sends one self-owned TERM from a cyclic finalizer during real interpreter shutdown. The candidate bypasses that shutdown phase, so the configured finalizer does not send a signal after the repair. This is not native OCR acceptance."
+  },
+  "implementation": "Replace only the top-level raise SystemExit(main()) with os._exit(main()). main and every supervisor function are unchanged. The bounded cleanup path returns before the exit syscall. No Python output buffer is used by supervisor diagnostics or worker forwarding.",
+  "sourceReview": {
+    "allSupervisorFunctionAstsUnchanged": true,
+    "all16ExistingTestMethodAstsUnchanged": true,
+    "nativeVerifierUnchanged": true,
+    "nodeRuntimeAndClassificationUnchanged": true,
+    "sandboxArgumentsAndPolicyUnchanged": true,
+    "parentLifecycleReview": "APPROVED; comment changed to late TERM because the sender remains inferred",
+    "onlyPostTestChange": "Comment-only removal of pipe-error qualifier. Tested and final runtime ASTs are identical.",
+    "testedHelperSha256": "fb93fc254c6bd586e4abdb488bcefe750e49bc9e21a297e7dff5a12895173db6",
+    "finalHelperSha256": "7a12adc164c401b627a323eb1d38df5e99000cb8655e9e9710847b6e7185b80e"
+  },
+  "validation": {
+    "newRegression": "SupervisorProcessTests.test_completed_cli_rejection_keeps_status_under_shutdown_term",
+    "baselineFocused": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "observedExit": -15,
+      "expectedExit": 125
+    },
+    "candidateFullProcessSuite": {
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "skip": 0,
+      "seconds": 1.235,
+      "command": "/usr/bin/python3 -I -S -B tests/ocr_supervisor_test.py --modeled-child-list",
+      "modeledOwnedChildEnumeration": true,
+      "ownershipUnitControls": 4,
+      "processControls": 13,
+      "scope": "Only owned-child enumeration uses the existing explicit local model. Actual fork/adoption/kill/wait/signal-0 controls run in the kernel. The new actual-CLI test rejects before a worker fork and does not replace the production child-list function."
+    },
+    "diffCheck": "PASS",
+    "nativeOcrCases": 0,
+    "ordinaryHostedAcceptance": "PENDING"
+  },
+  "files": {
+    "reproduce_supervisor_finalization.py": {
+      "sha256": "ef00e623c8b2131ca661b87b40da86475dbbda165c3b1244d07ae883fbb0713e"
+    },
+    "ocr-finalization-baseline-reproduction.json": {
+      "sha256": "d8d89fbea3377a839e5bc7b9f0be7e1c9cfc8db85bfc78e05ab871641bacc289"
+    },
+    "ocr-finalization-after-reproduction.json": {
+      "sha256": "8a6c68872619e02dcc1f38ebdd785cb9b8a7e0c4787f89abb67224634d2fe813"
+    },
+    "ocr-finalization-regression-before.log": {
+      "sha256": "9bc757b8fafbd9c0574eba44d84ae7b2957b23b5eaba030b18741f5bb6ef9055"
+    },
+    "ocr-finalization-python-after.log": {
+      "sha256": "bc255c9bd8f13a74ea98029e363dc6a3c81746984f01516d49eb0af1e5a62e07"
+    }
+  },
+  "primarySources": [
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.3/Modules/signalmodule.c",
+      "finding": "_PySignal_Fini restores SIG_DFL for custom handlers."
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.3/Python/pylifecycle.c",
+      "finding": "Interpreter finalization calls _PySignal_Fini before PyGC_Collect and module finalization."
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.13.5/Modules/signalmodule.c",
+      "finding": "Same custom-handler reset in the version used for the local reproduction."
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.13.5/Python/pylifecycle.c",
+      "finding": "Same signal-before-finalizer ordering in the version used for the local reproduction."
+    },
+    {
+      "url": "https://docs.python.org/3.13/library/os.html#os._exit",
+      "finding": "_exit exits without Python cleanup handlers or stdio flushing. Here it runs only after the explicit supervisor cleanup path returns."
+    }
+  ],
+  "releaseCredit": 0,
+  "scope": "Bounded lifecycle repair. Original failures retained, no blocked relabel, added waiting, retries, weakened absence assertion, privilege/policy change, unconfined fallback or push.",
+  "gitTreeHash": "45b4417f15876ade56d7bc1f5079fcb2912f80f4",
+  "cleanWorktree": true
+}
