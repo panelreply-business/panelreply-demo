@@ -1845,6 +1845,7 @@ class SafariUpdateInventoryTests(unittest.TestCase):
 # The opt-in installer harness uses doubles and tiny local Python children.
 # It never executes sudo, softwareupdate, a browser or product methods.
 from safari_update_experiment_test import SafariUpdateExperimentTests
+from safari_pty_inventory_test import SafariPtyInventoryTests
 
 
 if __name__ == "__main__":

@@ -1,0 +1,104 @@
+{
+  "format": "panelreply-ocr24-netlink-source-review-v1",
+  "recordedAt": "2026-11-28T19:13:01.940151+00:00",
+  "scope": "Source-only review of existing Run 111 evidence. No code, policy, build, workflow or CI execution changes. No new native cases.",
+  "run": {
+    "id": 46176746812,
+    "publishedHead": "b7f435ed2d42b9f8349aa294c1da7e6eaf9d2380",
+    "testedMerge": "4041b02ade8776eea2b0186514e9165ba49306b1",
+    "sourceManifestSha256": "ffaad5834395ca64a8181f18b846ddfd5e6694ade23fa2a11de2df5ce13969e7",
+    "artifactId": 15275559137,
+    "artifactSha256": "990444bc0dfa112a9260993e6d4dd8c929868c739249c2919a3b81f843302ed7"
+  },
+  "retainedNativeOutcome": {
+    "status": "BLOCKED",
+    "cases": 0,
+    "reason": "isolation_unavailable",
+    "classification": {
+      "kind": "worker_startup_cause_unconfirmed",
+      "confirmedExternalBlocker": false,
+      "status": "BLOCKED"
+    },
+    "readiness": {
+      "stage": "engine_version",
+      "exitCode": 1,
+      "signal": null,
+      "spawnErrorCode": null,
+      "closed": true,
+      "stderrBytesObserved": 61,
+      "stderr": "bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted\n",
+      "stderrBytesRetained": 61,
+      "stderrTruncated": false
+    },
+    "productCredit": 0
+  },
+  "pinnedUpstream": {
+    "commit": "2a76602a8c71f36c1527cf9fc3417d9149822e0c",
+    "networkUrl": "https://github.com/containers/bubblewrap/blob/2a76602a8c71f36c1527cf9fc3417d9149822e0c/network.c",
+    "networkBytes": 5429,
+    "networkSha256": "1cfe04fcc38d33d5197feb96fc503d3fd51d234fb9392699a00bf4780ed6e9f0",
+    "setupUrl": "https://github.com/containers/bubblewrap/blob/2a76602a8c71f36c1527cf9fc3417d9149822e0c/bubblewrap.c",
+    "errorPrinterUrl": "https://github.com/containers/bubblewrap/blob/2a76602a8c71f36c1527cf9fc3417d9149822e0c/utils.c"
+  },
+  "sourceLocations": [
+    {
+      "file": "network.c",
+      "lines": "150-177",
+      "finding": "The existing loopback request resolves lo, opens and binds NETLINK_ROUTE, then requests RTM_NEWADDR for IPv4 127.0.0.1/8."
+    },
+    {
+      "file": "network.c",
+      "lines": "56-59, 74-91, 102-109, 181-182",
+      "finding": "A send or receive syscall failure, response-validation failure, or nonzero NLMSG_ERROR can all reach the same RTM_NEWADDR error printer. The existing evidence does not identify which branch executed."
+    },
+    {
+      "file": "network.c",
+      "lines": "85-91",
+      "finding": "NLMSG_ERROR payload is read as uint32_t. Zero returns success. Every nonzero value returns -1 without assigning errno from the signed kernel error."
+    },
+    {
+      "file": "utils.c",
+      "lines": "71-82",
+      "finding": "die_with_error snapshots current errno, formats strerror of that saved value and exits 1. Thus the suffix may reflect an earlier errno when the nonzero-reply branch runs."
+    },
+    {
+      "file": "bubblewrap.c",
+      "lines": "725-768, 831-845, 3017-3075, 3205-3229, 3388-3402, 3494-3498",
+      "finding": "Namespace clone precedes loopback_setup. The early cap-drop path uses PR_CAPBSET_DROP. Final capset privilege drop and our supplied seccomp program occur after loopback setup. The application seccomp socket-denial rules are not yet applied at the observed failure stage."
+    }
+  ],
+  "releasedFixCheck": {
+    "latestReleaseApi": "https://api.github.com/repos/containers/bubblewrap/releases/latest",
+    "latestReleaseUrl": "https://github.com/containers/bubblewrap/releases/tag/v0.13.1",
+    "latestTag": "v0.13.1",
+    "publishedAt": "2026-10-14T12:21:00Z",
+    "resolvedCommit": "362936aea0d5c6e70f7af75d2d44b5a914cb4ba2",
+    "networkUrl": "https://github.com/containers/bubblewrap/blob/362936aea0d5c6e70f7af75d2d44b5a914cb4ba2/network.c",
+    "networkSha256": "1cfe04fcc38d33d5197feb96fc503d3fd51d234fb9392699a00bf4780ed6e9f0",
+    "byteIdenticalToPinned": true,
+    "alsoComparedRelease": "v0.13.0",
+    "release0130Url": "https://github.com/containers/bubblewrap/blob/v0.13.0/network.c",
+    "release0130ByteIdentical": true,
+    "currentMainCommit": "10041dc38b56305317862a0f69d61f8f2113f774",
+    "currentMainNetworkUrl": "https://github.com/containers/bubblewrap/blob/10041dc38b56305317862a0f69d61f8f2113f774/network.c",
+    "currentMainByteIdentical": true,
+    "conclusion": "Neither later published release nor current main fixes this missing-errno propagation. This does not establish that a version change would fix the host startup failure."
+  },
+  "hostContextLimit": {
+    "bothObserved": "kernel 7.0.0-1020-azure, parent label unconfined, AppArmor enabled, apparmor_restrict_unprivileged_userns=1, parent Seccomp=0",
+    "ubuntu24": "All three probed bwrap profile files are absent. Loaded profile listing is EACCES.",
+    "ubuntu26": "bwrap-userns-restrict file is present. Loaded profile listing is EACCES.",
+    "interpretation": "This difference supports a host-policy hypothesis, but file presence and parent labels do not establish the worker attachment or the failed capability. No external cause is confirmed."
+  },
+  "primaryNetlinkReference": "https://docs.kernel.org/userspace-api/netlink/intro.html#netlink-message-types",
+  "inferenceLimit": "The artifact establishes failure during the RTM_NEWADDR transaction. Its Operation not permitted suffix does not establish that the kernel reply was EPERM, that the NLMSG_ERROR branch ran, or that AppArmor caused the failure. Preserve BLOCKED/0, worker_startup_cause_unconfirmed and confirmedExternalBlocker=false.",
+  "futureDiagnostic": {
+    "status": "PROPOSAL_ONLY_NOT_ADDED_TO_CURRENT_CI_PLAN",
+    "observation": "A separately reviewed diagnostic-only copy could retain the same pinned setup arguments and operations, then emit one bounded structured record of the failed send/receive/validation stage or the validated signed NLMSG_ERROR.error. Read the existing reply without another network request.",
+    "limits": "Keep the pinned production binary and original native gate unchanged. No privilege or policy changes, extra retry, product-test credit or external-cause classification from errno text alone."
+  },
+  "newNativeCases": 0,
+  "newCiJobs": 0,
+  "sourceChanges": 0,
+  "policyChanges": 0
+}

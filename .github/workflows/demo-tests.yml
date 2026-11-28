@@ -658,6 +658,39 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+      - name: Observe read-only Safari inventory through PTY stdout
+        id: safari_pty_inventory
+        # Original sessions and both baseline uploads finish first. This pass
+        # cannot run after an attempted update, and cannot change the gate.
+        if: >-
+          always() && !cancelled() && steps.safari_update_experiment.outcome == 'skipped' &&
+          steps.native_safari_baseline.outcome == 'success' &&
+          steps.native_safari_baseline_previews.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          TMPDIR: ${{ runner.temp }}
+          PANELREPLY_PRIOR_UPDATE_STEP: ${{ steps.safari_update_experiment.outcome }}
+          PANELREPLY_BASELINE_ARTIFACT_ID: ${{ steps.native_safari_baseline.outputs.artifact-id }}
+          PANELREPLY_BASELINE_ARTIFACT_DIGEST: ${{ steps.native_safari_baseline.outputs.artifact-digest }}
+          PANELREPLY_BASELINE_UPLOAD_OUTCOME: ${{ steps.native_safari_baseline.outcome }}
+          PANELREPLY_BASELINE_PREVIEWS_ARTIFACT_ID: ${{ steps.native_safari_baseline_previews.outputs.artifact-id }}
+          PANELREPLY_BASELINE_PREVIEWS_ARTIFACT_DIGEST: ${{ steps.native_safari_baseline_previews.outputs.artifact-digest }}
+          PANELREPLY_BASELINE_PREVIEWS_UPLOAD_OUTCOME: ${{ steps.native_safari_baseline_previews.outcome }}
+        run: >-
+          python tests/safari_pty_inventory.py
+          --baseline-dir "${{ runner.temp }}/panelreply-native-safari-evidence"
+          --output-dir "${{ runner.temp }}/panelreply-safari-pty-inventory"
+      - name: Preserve uncredited Safari PTY inventory observations
+        if: always() && (steps.safari_pty_inventory.outcome == 'success' || steps.safari_pty_inventory.outcome == 'failure')
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-native-safari-pty-inventory-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/panelreply-safari-pty-inventory/*.json
+          if-no-files-found: ignore
+          retention-days: 30
+
   apple-silicon-release:
     name: Apple Silicon contracts and selected products
     # Standard public-repository arm64 runner, never a paid -large/-xlarge label.

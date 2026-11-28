@@ -1,5 +1,19 @@
 # Safari-only update experiment
 
+## November 28, 2026 Run 111 — completed attempt, outcome UNKNOWN
+
+[Run 111](https://github.com/panelreply-business/panelreply-demo/actions/runs/46176746812) tested head `b7f435ed2d42b9f8349aa294c1da7e6eaf9d2380`, merge `4041b02ade8776eea2b0186514e9165ba49306b1`, tree `3cc86d65556b3e5081becb098ddf68040da4d682`, and clean/stable 215-file manifest `ffaad5834395ca64a8181f18b846ddfd5e6694ade23fa2a11de2df5ce13969e7`. It completed with 39 successful jobs and two failures: installed Safari and the aggregate gate. [Final inventory](evidence/run111-final-api-metadata.json).
+
+The event admission matched the approved transition from `a84af17` to `b7f435ed` on own-repository PR8, attempt 1. The original JSON upload completed at 18:42:03 UTC and its screenshots at 18:42:06 UTC, before the experiment invocation. Original outcomes remained four PASS / two ERROR: callback three PASS and spreadsheet one PASS / two ERROR. Native installation and fixture identities matched the required preconditions. [Baseline verification](evidence/run111-safari-baseline-verification.json).
+
+The one fixed `Safari27.2SequoiaAuto-27.2` installation attempt timed out at 600 seconds. Captured stdout and stderr were both zero bytes. The report records `COMMAND_TIME_LIMIT`, forced stop and owned-process reaping, with installation outcome UNKNOWN and overall status INCONCLUSIVE. Cancellation and rollback remain unestablished. No after-install runtime or fixture observation exists. The post child never launched and all six post methods remain NOT_RUN. Source and baseline files stayed unchanged. [Experiment verification](evidence/run111-safari-experiment-verification.json).
+
+The optional step's API conclusion is success because it uses `continue-on-error`. The actual experiment exited 1. That bookkeeping supplies no evidence of installation success, Safari 27.2 execution or repaired uploads. The diagnostic JSON artifact contributes zero product credit and is excluded by the aggregate's `release-*` input filter. There is no post-observation report or diagnostic screenshot artifact.
+
+The ledger remains 32,439 product PASS / two Safari ERROR, 9,440 distinct cases including 7,467 marked generated, with 529 harness passes and 7,153 duplicate observations excluded. Requirements remain 55 automated PASS / one FAIL / seven manual NOT_TESTED. [Aggregate recount](evidence/run111-completed-independent-verification.json). Separately, both Ubuntu hosts pass the 17 supervisor controls and the exit regression. Ubuntu 26 passes all six native isolation methods. Ubuntu 24 remains BLOCKED / zero native cases with `worker_startup_cause_unconfirmed` and `confirmedExternalBlocker=false`. [OCR verification](evidence/run111-ocr-independent-verification.json).
+
+Both products remain NO-GO. The active target remains 10,000 and the full goal remains incomplete. Preserve the original gate, assertions, notification reporting, draft PR8, unchanged main and owner-suspended services. Existing provider, spending, live-data and customer-contact restrictions remain in force. The sections below retain the experiment design reviewed before Run 111. They do not establish a completed installation or post-update test result.
+
 This candidate observes whether the offered Safari update changes the two native upload failures. It does not replace the required installed-Safari gate or add product-test credit.
 
 ## Admission and evidence order

@@ -1,0 +1,136 @@
+{
+  "format": "panelreply-safari-pty-inventory-verification-v1",
+  "recordedAt": "2026-11-28T19:17:20.161379+00:00",
+  "productTestCredit": 0,
+  "countedAsProductEvidence": false,
+  "baseCommit": "b7f435ed2d42b9f8349aa294c1da7e6eaf9d2380",
+  "candidateIndexTree": "5539fe55d68e95a8aebe3ec7e3fd79cb4cf11e6a",
+  "branch": "continuation/safari-pty-inventory-2026-11-28",
+  "files": [
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "bytes": 38530,
+      "sha256": "5b3edb17bc1c9ad0c0d38e900bf37e8bb941ed88567fb35d9a3e7caf4e5e1510"
+    },
+    {
+      "path": "docs/safari-pty-inventory.md",
+      "bytes": 6798,
+      "sha256": "ea42264899afd4e3f7d45d5d18f88295cb0f9db2000d3c8d1b8bc4f2aacae7ac"
+    },
+    {
+      "path": "tests/safari_pty_inventory.py",
+      "bytes": 22142,
+      "sha256": "5154154243d5fdecf7ad6b10e6b5297116ba897d1e4354809c08fb65092d3dcf"
+    },
+    {
+      "path": "tests/safari_pty_inventory_test.py",
+      "bytes": 20032,
+      "sha256": "52d11aa3ceeb56b40d79604341f450995e542bb782219cbcd48ac38b69a4d7bd"
+    },
+    {
+      "path": "tests/safari_runner_test.py",
+      "bytes": 130020,
+      "sha256": "555e45e51a67b9b99c9edd924841fd8c5220efc8641b94783822eec285d6d368"
+    }
+  ],
+  "localRuntime": {
+    "system": "Linux",
+    "release": "6.18.57",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "node": "v24.22.3"
+  },
+  "verification": {
+    "fullHarness": {
+      "command": "python -m unittest discover -s tests -p safari_runner_test.py -v",
+      "executionsOnFinalSource": 1,
+      "tests": 80,
+      "status": "PASS",
+      "seconds": 4.636,
+      "logPath": "/workspace/scratch/295f657b2ab3/safari-harness80-pty-inventory-2026-11-28.log",
+      "logSha256": "dae39116b0cd2f296135bf7c77542e7d722ed173d4dd27bab03276bff8cde0d3"
+    },
+    "finalAdmissionControl": {
+      "tests": 1,
+      "preconditionVariants": 5,
+      "status": "PASS",
+      "seconds": 0.012
+    },
+    "compile": "PASS",
+    "stagedDiffCheck": "PASS",
+    "yamlStructure": "PASS",
+    "workflowAddsOnlyTwoDiagnosticSteps": true,
+    "originalNativeJobMinutes": 25,
+    "originalWorkflowTextAfterRemovingAddedStepsIdentical": true,
+    "originalRunnerInventoryInstallerAndAggregateFilesUnchanged": [
+      "tests/release_safari_runner.py",
+      "tests/safari_product_browser_test.py",
+      "tests/safari_update_inventory.py",
+      "tests/safari_update_experiment.py",
+      "tests/safari_update_experiment_test.py",
+      "scripts/aggregate-test-evidence.cjs"
+    ],
+    "existingHarnessAssertionsUnchanged": true
+  },
+  "independentReview": {
+    "status": "ACCEPTED",
+    "scope": [
+      "transport",
+      "EOF and I/O errors",
+      "time and byte bounds",
+      "owned-process and descriptor cleanup",
+      "source and upload admission",
+      "baseline artifact isolation",
+      "test controls",
+      "workflow",
+      "documentation"
+    ],
+    "reviewerExecutedTests": false,
+    "freshSourceCleanlinessCorrectionAccepted": true
+  },
+  "observations": {
+    "commands": [
+      "/bin/ps -A -c -o comm=",
+      "/usr/sbin/softwareupdate --list"
+    ],
+    "processCommandSeconds": 2,
+    "inventoryCommandSeconds": 30,
+    "eachCombinedByteLimit": 65536,
+    "processPhysicalLineLimit": 512,
+    "processLineByteLimit": 2048,
+    "termSeconds": 1,
+    "killSeconds": 1,
+    "stdoutTransport": "PTY for inventory only",
+    "stdin": "DEVNULL",
+    "stderrTransport": "PIPE",
+    "controllingTerminalConfigured": false,
+    "inputForwarding": false,
+    "originalReportsChanged": false,
+    "newArtifactPrefix": "diagnostic-native-safari-pty-inventory",
+    "installerInvocations": 0,
+    "nativeSafariSessionsInvokedLocally": 0,
+    "appleCommandsInvokedLocally": 0
+  },
+  "limitations": [
+    "Local tests use synthetic Python children and doubles, not native Safari or softwareupdate.",
+    "Native PTY capture remains pending actual CI evidence.",
+    "The one process snapshot observes exact reported-name matches, not binary identity, persistence or an install blocker.",
+    "PTY and prior pipe inventory occur at different times and do not isolate buffering, service, cache or network causes.",
+    "The Run 111 installation outcome and timeout cause remain unknown. This adds no installation attempt."
+  ],
+  "primarySources": [
+    "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/stdio.3.html",
+    "https://docs.python.org/3.12/library/subprocess.html",
+    "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/openpty.3.html",
+    "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/setsid.2.html",
+    "https://github.com/apple-oss-distributions/adv_cmds/blob/main/ps/keyword.c",
+    "https://github.com/apple-oss-distributions/adv_cmds/blob/main/ps/print.c",
+    "https://github.com/apple-oss-distributions/adv_cmds/blob/main/ps/ps.1",
+    "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/tty_dev.c",
+    "https://github.com/torvalds/linux/blob/v6.11/drivers/tty/n_tty.c"
+  ],
+  "localCommit": "289296d1b815454a904712d847bc9e348aa74724",
+  "localTree": "5539fe55d68e95a8aebe3ec7e3fd79cb4cf11e6a",
+  "worktreeCleanAfterCommit": true,
+  "pushed": false
+}
