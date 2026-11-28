@@ -1848,6 +1848,7 @@ from safari_update_experiment_test import SafariUpdateExperimentTests
 from safari_pty_inventory_test import SafariPtyInventoryTests
 from safari_provisioning_test import SafariProvisioningTests
 from safari_provisioning_output_test import SafariProvisioningOutputTests
+from safari_username_observer_test import SafariUsernameObserverTests
 
 
 if __name__ == "__main__":

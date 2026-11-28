@@ -1,5 +1,11 @@
 # One Safari provisioning trial before native sessions
 
+## Completed Run 115 result and current admission
+
+[Run 115](https://github.com/panelreply-business/panelreply-demo/actions/runs/46188403518) confirmed the one fixed installation after 107/107 native harness controls. Its 312-byte complete stdout matched the new exact typed sequence and recorded stream hash. The command returned exit zero, with confirmed cleanup and unchanged source, fixture and host. Repeated observations agreed on Safari and safaridriver 27.2 / `20625.2.8.18.4`. All six original methods ran once. Their results were one PASS, three callback username-entry FAIL and two source-upload ERROR. Both original native file reads still rejected NotReadableError. No additional installer or retry ran. [Completed verification](evidence/run115-safari-verification.json).
+
+The installation and grammar were verified on this worker. The runtime did not meet product acceptance and is not a verified file-read fix. Durable provisioning remains deferred. The fixed predecessor admission below records the completed one-shot trial and is not renewed for the next branch synchronization. Future diagnostic observations must name the runtime actually installed on that worker. Historical Run 114 output remains unknown. The completed [Run 115 checkpoint](AUTONOMOUS_CONTINUATION.md) supersedes the pending wording in the dated design sections below.
+
 ## November 28, 2026 Run 114 and the provisioning output wrapper
 
 [Run 114](https://github.com/panelreply-business/panelreply-demo/actions/runs/46186391491) passed all 99 native harness controls. Its PREPARED preflight uploaded before one fixed installer invocation. That command returned exit zero after 24.499498 seconds, with 312 captured stdout bytes, no stderr, both streams at EOF, reaped ownership, closed descriptors and no forced stop. A subsequent read-only identity observation reported Safari and safaridriver 27.2, build 20625.2.8.18.4, on the unchanged Intel macOS 15.7.9/24G830 host. Source, preflight bytes and fixture remained unchanged.

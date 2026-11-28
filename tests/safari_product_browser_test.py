@@ -28,6 +28,7 @@ import uuid
 
 from safari_fixture_observer import observe_fixture
 from safari_log_observer import observe_upload_logs
+from safari_username_observer import observe_callback_username_fill
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -442,10 +443,11 @@ class SafariProductHarness(unittest.TestCase):
     def fill(self, selector, value):
         element = self.element(selector)
         self.wait.until(lambda _driver: element.is_enabled())
-        element.clear()
-        if value:
-            element.send_keys(value)
-        self.assertEqual(element.get_property("value"), value)
+        with observe_callback_username_fill(self, selector, value, element):
+            element.clear()
+            if value:
+                element.send_keys(value)
+            self.assertEqual(element.get_property("value"), value)
 
     def select(self, selector, value, expected=None):
         element = self.element(selector)

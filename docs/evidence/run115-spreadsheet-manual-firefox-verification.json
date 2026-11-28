@@ -1,0 +1,461 @@
+{
+  "format": "panelreply-selected-login-native-verification-v2",
+  "recordedAt": "2026-11-28T20:57:09.274383+00:00",
+  "runId": 46188403518,
+  "jobId": 141113408603,
+  "jobConclusion": "success",
+  "source": {
+    "head": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+    "testedMerge": "6ef9509b1bf27ab86b3d8c7c72dcb81cc4623c3e",
+    "tree": "5f96bd7fa4b442e8c66bbe8090d9e8910e886b4b",
+    "manifestSha256": "7ad315a82a568cce2db4a3bab3cb307b2f47945f7cc717eb0a53681677106ea3",
+    "files": 223,
+    "allManifestBytesMatchPublishedHead": true,
+    "dirty": false,
+    "stable": true
+  },
+  "artifact": {
+    "id": 15280287838,
+    "file": "run115-spreadsheet-manual-firefox.zip",
+    "bytes": 15268,
+    "sha256": "7337a8c3e54af6427c7b2c6ec5b4f345b5667f879881be0891f2a149d1dfbf46",
+    "jsonSha256": "f8c67993055aeba765f582a3589cb3808be7381e5c6cf8938eafc16a3daca5bf"
+  },
+  "apiMetadata": {
+    "file": "run115-spreadsheet-manual-firefox-api.json",
+    "sha256": "7e5c331a5c89958bec0e0935511b95278ae43c7972bad78558c2a7186c5be3e9"
+  },
+  "log": {
+    "file": "run115-spreadsheet-manual-firefox-job.log",
+    "sha256": "7e0968442fc8da879f0f7609f8dc985601c8f66043f0bef52f0f846a317d596d"
+  },
+  "mergeMetadata": {
+    "file": "run115-tested-merge.json",
+    "sha256": "904413268f5c6774a85a6e66edf0538f8ebc26574d2e436e2a051553598e131d"
+  },
+  "platform": {
+    "os": "Darwin",
+    "release": "24.6.0",
+    "architecture": "x86_64",
+    "python": "3.12.10",
+    "node": "v24.19.0",
+    "playwright": "1.62.0",
+    "browserEngine": "firefox",
+    "browserChannel": "bundled",
+    "observedBrowsers": [
+      {
+        "engine": "firefox",
+        "channel": "bundled",
+        "version": "153.0",
+        "executableOverride": false,
+        "executablePath": null
+      },
+      {
+        "engine": "firefox",
+        "channel": "bundled",
+        "version": "153.0",
+        "executableOverride": false,
+        "executablePath": null
+      }
+    ],
+    "emulated": false
+  },
+  "totals": {
+    "passed": 12,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expectedFailures": 0,
+    "unexpectedSuccesses": 0,
+    "notRun": 0,
+    "incomplete": 0
+  },
+  "infrastructureErrors": [],
+  "observationChecks": {
+    "observations": 13,
+    "events": 299,
+    "incompleteObservations": [],
+    "allSchemaKeysAndValuesAllowlisted": true,
+    "allCaseObservationLimitsRespected": true,
+    "allEventLimitsRespected": true,
+    "allTimingsFiniteBoundedAndNondecreasing": true,
+    "allBoundarySequencesNormal": true,
+    "rawUrlsBodiesHeadersCredentialsTokensOrExceptionTextExported": false,
+    "bounds": {
+      "observationsPerCase": 3,
+      "eventsPerObservation": 32,
+      "internallyTrackedRequests": 16,
+      "elapsedMeasurementClampMs": 60000
+    },
+    "maxSubmitCallDurationMs": 615.482,
+    "maxUrlAssertionCallDurationMs": 1795.684
+  },
+  "originalCases": [
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_data_survives_fixed_entrypoint_restart",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 402.113,
+          "submit_action_return": 629.752,
+          "url_assertion_enter": 629.805,
+          "url_assertion_return": 2425.489,
+          "submitCallDurationMs": 227.639,
+          "urlAssertionCallDurationMs": 1795.684
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_inconsistent_source_receipt_retries_original_image_once",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 289.356,
+          "submit_action_return": 417.239,
+          "url_assertion_enter": 417.274,
+          "url_assertion_return": 1986.546,
+          "submitCallDurationMs": 127.883,
+          "urlAssertionCallDurationMs": 1569.272
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_layout_and_controls_at_phone_tablet_desktop_widths",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 359.955,
+          "submit_action_return": 486.294,
+          "url_assertion_enter": 486.334,
+          "url_assertion_return": 1149.452,
+          "submitCallDurationMs": 126.339,
+          "urlAssertionCallDurationMs": 663.118
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_login_navigation_and_callback_routes_are_absent",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 262.065,
+          "submit_action_return": 304.896,
+          "url_assertion_enter": 304.921,
+          "url_assertion_return": 860.055,
+          "submitCallDurationMs": 42.831,
+          "urlAssertionCallDurationMs": 555.134
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_malformed_project_receipts_preserve_drafts_and_reconcile_once",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 425.953,
+          "submit_action_return": 545.514,
+          "url_assertion_enter": 545.538,
+          "url_assertion_return": 1166.288,
+          "submitCallDurationMs": 119.561,
+          "urlAssertionCallDurationMs": 620.75
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_reselects_same_label_after_unreadable_file",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 170.329,
+          "submit_action_return": 277.249,
+          "url_assertion_enter": 277.297,
+          "url_assertion_return": 713.212,
+          "submitCallDurationMs": 106.92,
+          "urlAssertionCallDurationMs": 435.915
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_save_reopen_correct_and_download_both_formats",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 153.922,
+          "submit_action_return": 269.87,
+          "url_assertion_enter": 269.895,
+          "url_assertion_return": 682.553,
+          "submitCallDurationMs": 115.948,
+          "urlAssertionCallDurationMs": 412.658
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_sign_out_revokes_its_named_program_session",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 143.313,
+          "submit_action_return": 266.772,
+          "url_assertion_enter": 266.789,
+          "url_assertion_return": 679.054,
+          "submitCallDurationMs": 123.459,
+          "urlAssertionCallDurationMs": 412.265
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_source_upload_and_reopen_preserve_private_image",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 170.326,
+          "submit_action_return": 281.464,
+          "url_assertion_enter": 281.484,
+          "url_assertion_return": 722.96,
+          "submitCallDurationMs": 111.138,
+          "urlAssertionCallDurationMs": 441.476
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_uncertain_update_requires_validated_explicit_reload",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 204.283,
+          "submit_action_return": 328.743,
+          "url_assertion_enter": 328.774,
+          "url_assertion_return": 847.921,
+          "submitCallDurationMs": 124.46,
+          "urlAssertionCallDurationMs": 519.147
+        }
+      ]
+    },
+    {
+      "id": "macos_product_browser_test.MacSpreadsheetProductBrowserTests.test_spreadsheet_bound_restore_rejects_old_session_and_preserves_private_source",
+      "status": "PASS",
+      "observations": 2,
+      "events": 46,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 602.122,
+          "submit_action_return": 1217.604,
+          "url_assertion_enter": 1217.632,
+          "url_assertion_return": 2198.851,
+          "submitCallDurationMs": 615.482,
+          "urlAssertionCallDurationMs": 981.219
+        },
+        {
+          "submit_action_enter": 628.494,
+          "submit_action_return": 1084.921,
+          "url_assertion_enter": 1084.941,
+          "url_assertion_return": 1487.888,
+          "submitCallDurationMs": 456.427,
+          "urlAssertionCallDurationMs": 402.947
+        }
+      ]
+    },
+    {
+      "id": "macos_product_browser_test.MacSpreadsheetProductBrowserTests.test_spreadsheet_native_ocr_unavailable_preserves_manual_rows_and_source",
+      "status": "PASS",
+      "observations": 1,
+      "events": 23,
+      "pythonCallBoundaries": [
+        {
+          "submit_action_enter": 144.634,
+          "submit_action_return": 250.422,
+          "url_assertion_enter": 250.447,
+          "url_assertion_return": 646.725,
+          "submitCallDurationMs": 105.788,
+          "urlAssertionCallDurationMs": 396.278
+        }
+      ]
+    }
+  ],
+  "formerlyFailingCase": {
+    "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_data_survives_fixed_entrypoint_restart",
+    "priorFailingRun": 112,
+    "priorStatus": "FAIL",
+    "run115Status": "PASS",
+    "methodDurationMs": 15615.393,
+    "methodDurationIsNotLoginRequestDuration": true,
+    "interactionEvidence": [
+      {
+        "kind": "selected-login-passive-timeline",
+        "events": [
+          {
+            "event": "observation_started",
+            "elapsedMs": 0.0
+          },
+          {
+            "event": "request",
+            "elapsedMs": 23.115,
+            "target": "login_document"
+          },
+          {
+            "event": "route_enter",
+            "elapsedMs": 24.388,
+            "target": "login_document"
+          },
+          {
+            "event": "route_return",
+            "elapsedMs": 32.162,
+            "target": "login_document"
+          },
+          {
+            "event": "response_headers",
+            "elapsedMs": 39.501,
+            "target": "login_document",
+            "status": 200
+          },
+          {
+            "event": "request_finished",
+            "elapsedMs": 50.212,
+            "target": "login_document"
+          },
+          {
+            "event": "main_frame_navigation",
+            "elapsedMs": 91.57,
+            "target": "login_document"
+          },
+          {
+            "event": "submit_action_enter",
+            "elapsedMs": 402.113
+          },
+          {
+            "event": "request",
+            "elapsedMs": 624.465,
+            "target": "login_post"
+          },
+          {
+            "event": "route_enter",
+            "elapsedMs": 626.23,
+            "target": "login_post"
+          },
+          {
+            "event": "submit_action_return",
+            "elapsedMs": 629.752
+          },
+          {
+            "event": "url_assertion_enter",
+            "elapsedMs": 629.805
+          },
+          {
+            "event": "route_return",
+            "elapsedMs": 635.388,
+            "target": "login_post"
+          },
+          {
+            "event": "response_headers",
+            "elapsedMs": 1666.566,
+            "target": "login_post",
+            "status": 200
+          },
+          {
+            "event": "request_finished",
+            "elapsedMs": 1667.563,
+            "target": "login_post"
+          },
+          {
+            "event": "request",
+            "elapsedMs": 2012.154,
+            "target": "workspace_document"
+          },
+          {
+            "event": "route_enter",
+            "elapsedMs": 2012.959,
+            "target": "workspace_document"
+          },
+          {
+            "event": "route_return",
+            "elapsedMs": 2040.66,
+            "target": "workspace_document"
+          },
+          {
+            "event": "response_headers",
+            "elapsedMs": 2066.592,
+            "target": "workspace_document",
+            "status": 200
+          },
+          {
+            "event": "request_finished",
+            "elapsedMs": 2089.62,
+            "target": "workspace_document"
+          },
+          {
+            "event": "main_frame_navigation",
+            "elapsedMs": 2210.578,
+            "target": "workspace_document"
+          },
+          {
+            "event": "url_assertion_return",
+            "elapsedMs": 2425.489
+          },
+          {
+            "event": "observation_ended",
+            "elapsedMs": 2728.402
+          }
+        ],
+        "incomplete": false,
+        "incompleteReasons": []
+      }
+    ],
+    "pythonCallBoundaries": {
+      "submit_action_enter": 402.113,
+      "submit_action_return": 629.752,
+      "url_assertion_enter": 629.805,
+      "url_assertion_return": 2425.489,
+      "submitCallDurationMs": 227.639,
+      "urlAssertionCallDurationMs": 1795.684
+    },
+    "loginPostCallbackOffsetsMs": {
+      "request": 624.465,
+      "route_enter": 626.23,
+      "route_return": 635.388,
+      "response_headers": 1666.566,
+      "request_finished": 1667.563
+    },
+    "postRequestToHeadersCallbackDeltaMs": 1042.101,
+    "postRouteReturnToHeadersCallbackDeltaMs": 1031.178,
+    "workspaceNavigationCallbackOffsetMs": 2210.578
+  },
+  "preservation": {
+    "base": "4281ee4df413ab27ab4e47705a4e1f2cc5bb674d",
+    "methodBodiesCompared": 42,
+    "originalMethodsAndAssertionsPreservedAfterUnwrappingTwoBoundaryContexts": true,
+    "originalUrlAssertionDeadlineMs": 5000,
+    "noDeadlineOverrides": true,
+    "noRetryOrExtraRequest": true,
+    "byteIdenticalPaths": [
+      "workspace/login.js",
+      "workspace/auth.cjs",
+      "workspace/api.cjs",
+      "tests/release_platform_runner.py",
+      "tests/browser-requirements.txt",
+      "tests/macos_product_browser_test.py"
+    ],
+    "originalCaseIdsAndOrderPreserved": true
+  },
+  "interpretation": "All original cases pass in this run. This does not establish the cause of either historical first-login failure or credit a production repair. Event offsets describe Python callback receipt. Boundary markers describe Python API entry/return/exception, not the native assertion timer start, polling deadline, result timestamp or returned snapshot time. Request-finished is not proof of application JSON parsing. Earlier failing outcomes remain preserved.",
+  "scope": "Read-only verification of completed CI evidence. No local browser run, source edit, rerun or publication. Interaction metadata adds no product cases."
+}

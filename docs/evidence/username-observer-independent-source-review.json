@@ -1,0 +1,53 @@
+{
+  "format": "panelreply-independent-diagnostic-source-review-v1",
+  "recordedAt": "2026-11-28T21:17:43.965Z",
+  "candidate": "callback-username-observer",
+  "baseCommit": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-username-observer",
+  "verdict": "SOURCE_ACCEPTED",
+  "files": {
+    "tests/safari_username_observer.py": "6bc36b81d019f11d397906144220ea72cc332a23f24f71fe4becd437afcf7299",
+    "tests/safari_username_observer_test.py": "64e037728f36a926389da8d59a640458f617af8e99df817dcb52a20f584263c3",
+    "tests/safari_product_browser_test.py": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+    "tests/safari_runner_test.py": "a00cc6cc4f7cb597eeee20714b78696e41759a17ef5fdcf3121a1a18fe416f3e"
+  },
+  "sourcePreservation": {
+    "originalClassMethodBodiesCompared": 39,
+    "normalization": "Unwrap exactly one observe_callback_username_fill context in SafariProductHarness.fill.",
+    "allOriginalClassMethodBodiesPreserved": true,
+    "originalProductMethods": 6,
+    "unchangedPaths": [
+      "tests/release_safari_runner.py",
+      "tests/safari_provisioning.py",
+      "tests/safari_pty_inventory.py",
+      "tests/safari_native_file_probe.py",
+      "tests/safari_strict_file_probe.py",
+      "tests/safari-requirements.txt",
+      ".github/workflows/demo-tests.yml",
+      "scripts/aggregate-test-evidence.cjs",
+      "docs/test-milestones.json"
+    ]
+  },
+  "reviewedProperties": [
+    "Only the first synthetic username fill in each of the three existing callback methods is eligible.",
+    "Original clear, conditional send_keys, property read and assertion remain in their original order with unchanged arguments.",
+    "The owned executor wrapper forwards original arguments, response identity and original exceptions.",
+    "The wrapper becomes inactive before restoration and cleanup, so failed restoration cannot inspect later password calls.",
+    "DOM listeners are passive and attached only to the owned username element. Cleanup runs before the fill returns, removes only owned listeners and records any uncertain cleanup without replacing the original outcome.",
+    "Captured values are fixed labels, booleans, bounded lengths and separate relative clock offsets. No raw field, key, request, response, URL, session identifier or error text is exported.",
+    "Unknown or incomplete serialized HTTP command sequences remain INCOMPLETE. A transport return is not high-level Selenium command success.",
+    "Unavailable property comparisons remain null. Oversized command bodies are rejected before encoding, then checked by UTF-8 byte length.",
+    "DOM events are limited to 160 and command boundary events to 16. Clock measurements are bounded at 120000 ms and explicitly not shared.",
+    "Observation failures and original early exceptions retain their original product outcomes. Metadata adds zero product cases."
+  ],
+  "validation": {
+    "sourceReview": true,
+    "independentAstComparison": true,
+    "testControlsRead": 10,
+    "unitTestsExecutedByReviewer": 0,
+    "nativeCasesExecutedByReviewer": 0,
+    "originalLoginCauseEstablished": false,
+    "productionRepairCredit": false,
+    "scope": "Read-only source review and static AST comparison. The author owns control execution and final integration. This receipt does not establish native Safari behavior."
+  }
+}

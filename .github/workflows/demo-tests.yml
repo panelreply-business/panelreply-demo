@@ -754,6 +754,7 @@ jobs:
           --baseline-dir "${{ runner.temp }}/panelreply-native-safari-evidence"
           --output-dir "${{ runner.temp }}/panelreply-safari-pty-inventory"
       - name: Preserve uncredited Safari PTY inventory observations
+        id: safari_pty_inventory_upload
         if: always() && (steps.safari_pty_inventory.outcome == 'success' || steps.safari_pty_inventory.outcome == 'failure')
         continue-on-error: true
         uses: actions/upload-artifact@v4
@@ -761,6 +762,55 @@ jobs:
           name: diagnostic-native-safari-pty-inventory-attempt-${{ github.run_attempt }}
           path: ${{ runner.temp }}/panelreply-safari-pty-inventory/*.json
           if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Check the isolated native File transport diagnostic controls
+        id: safari_file_transport_controls
+        # These controls cover only the new diagnostic. They cannot prevent
+        # the original six methods or their evidence uploads from running.
+        if: >-
+          always() && !cancelled() && env.PANELREPLY_SAFARI_PROVISIONING_REQUIRED == 'false' &&
+          steps.native_safari_harness.outcome == 'success' &&
+          steps.safari_provisioning_install.outcome == 'skipped' &&
+          steps.safari_update_experiment.outcome == 'skipped' &&
+          steps.native_safari_baseline.outcome == 'success' &&
+          steps.native_safari_baseline_previews.outcome == 'success' &&
+          steps.safari_pty_inventory_upload.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python tests/safari_file_transport_test.py
+      - name: Compare native File reads and loopback request bodies
+        id: safari_file_transport
+        # This owns a separate session only after finalized reports, prior
+        # diagnostic cleanup and all upload receipts. No installer runs here.
+        if: always() && !cancelled() && steps.safari_file_transport_controls.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          TMPDIR: ${{ runner.temp }}
+          PANELREPLY_PRIOR_UPDATE_STEP: ${{ steps.safari_update_experiment.outcome }}
+          PANELREPLY_BASELINE_ARTIFACT_ID: ${{ steps.native_safari_baseline.outputs.artifact-id }}
+          PANELREPLY_BASELINE_ARTIFACT_DIGEST: ${{ steps.native_safari_baseline.outputs.artifact-digest }}
+          PANELREPLY_BASELINE_UPLOAD_OUTCOME: ${{ steps.native_safari_baseline.outcome }}
+          PANELREPLY_BASELINE_PREVIEWS_ARTIFACT_ID: ${{ steps.native_safari_baseline_previews.outputs.artifact-id }}
+          PANELREPLY_BASELINE_PREVIEWS_ARTIFACT_DIGEST: ${{ steps.native_safari_baseline_previews.outputs.artifact-digest }}
+          PANELREPLY_BASELINE_PREVIEWS_UPLOAD_OUTCOME: ${{ steps.native_safari_baseline_previews.outcome }}
+          PANELREPLY_PRIOR_PTY_ARTIFACT_ID: ${{ steps.safari_pty_inventory_upload.outputs.artifact-id }}
+          PANELREPLY_PRIOR_PTY_ARTIFACT_DIGEST: ${{ steps.safari_pty_inventory_upload.outputs.artifact-digest }}
+          PANELREPLY_PRIOR_PTY_UPLOAD_OUTCOME: ${{ steps.safari_pty_inventory_upload.outcome }}
+        run: >-
+          python tests/safari_file_transport_probe.py
+          --baseline-dir "${{ runner.temp }}/panelreply-native-safari-evidence"
+          --prior-pty-file "${{ runner.temp }}/panelreply-safari-pty-inventory/safari-pty-inventory.json"
+          --output-dir "${{ runner.temp }}/panelreply-safari-file-transport"
+      - name: Preserve the uncredited native File transport comparison
+        if: always() && (steps.safari_file_transport.outcome == 'success' || steps.safari_file_transport.outcome == 'failure')
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-native-safari-file-transport-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/panelreply-safari-file-transport/*.json
+          if-no-files-found: error
           retention-days: 30
 
   apple-silicon-release:

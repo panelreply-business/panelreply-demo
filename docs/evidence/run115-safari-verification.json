@@ -1,0 +1,863 @@
+{
+  "format": "panelreply-run115-native-safari-verification-v1",
+  "recordedAt": "2026-11-28T20:54:49.055281+00:00",
+  "runId": 46188403518,
+  "jobId": 141113408317,
+  "jobConclusion": "failure",
+  "addedProductTestCredit": 0,
+  "countedAsProductEvidence": false,
+  "source": {
+    "publishedCommit": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+    "testedMergeCommit": "6ef9509b1bf27ab86b3d8c7c72dcb81cc4623c3e",
+    "gitTreeHash": "5f96bd7fa4b442e8c66bbe8090d9e8910e886b4b",
+    "sourceTreeSha256": "7ad315a82a568cce2db4a3bab3cb307b2f47945f7cc717eb0a53681677106ea3",
+    "manifestFiles": 223,
+    "allManifestEntriesVerifiedAgainstPublishedCommit": true,
+    "mergeApiTreeAndParentVerified": true,
+    "clean": true,
+    "stable": true,
+    "allReportAndDiagnosticSourceSummariesAgree": true,
+    "independentSourceUnchanged": true,
+    "independentPreflightFileUnchanged": true,
+    "protectedProductRunnerHistoricalParserPolicyAndAggregationBytes": {
+      "tests/safari_product_browser_test.py": "0b99e73dcc0f3db2bdf2a42e440f589ff96e79d94d3a3f9fe39b35fe5d04333c",
+      "tests/release_safari_runner.py": "69d4d3eddcfa6fb8aee5fff05fbc2bac556a15595215640eb34f29d3bdc156c2",
+      "tests/safari_update_experiment.py": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7",
+      "docs/test-milestones.json": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216",
+      "scripts/test-evidence.cjs": "760e48c53578bb028a3b0909b6b50931ac3b0a05590d3bf3dd044437ec3ff387"
+    }
+  },
+  "artifacts": {
+    "native": {
+      "id": 15280089783,
+      "name": "release-native-safari-macos-15-intel-attempt-1",
+      "filename": "run115-safari.zip",
+      "bytes": 36105,
+      "sha256": "ffa5a227288570d0ae5f6b9d69bbc463aad3f6bd1859ab4cdd6660059cf156d2",
+      "apiDigestVerified": true,
+      "entries": {
+        "callback-safari.json": {
+          "bytes": 51343,
+          "sha256": "dfc3e0b337618746a303570fb0d3a377dddaf94c8d0f16b5901bceb3a720b985"
+        },
+        "spreadsheet-manual-safari.json": {
+          "bytes": 153923,
+          "sha256": "79339a095564cc698b130e9438cc38a24fa86141128d065c2e642f5cd33a3632"
+        }
+      }
+    },
+    "preflight": {
+      "id": 15281165019,
+      "name": "diagnostic-native-safari-provisioning-preflight-attempt-1",
+      "filename": "run115-safari-preflight.zip",
+      "bytes": 2316,
+      "sha256": "ceca6bde4c978d4e37d0aab6135c378eac45c08f79840a8be25cb273b782ec99",
+      "apiDigestVerified": true,
+      "entries": {
+        "safari-provisioning-preflight.json": {
+          "bytes": 5885,
+          "sha256": "6d5466f0c966b3eafe55964c7aed9264a4073fe2127b08666d2242056ad1fcab"
+        }
+      }
+    },
+    "provisioning": {
+      "id": 15280277404,
+      "name": "diagnostic-native-safari-provisioning-attempt-1",
+      "filename": "run115-safari-provisioning.zip",
+      "bytes": 3033,
+      "sha256": "2612730821c10e703bf6d56aeba29e05519481dcc19ecd0dd2ea4f946896fd06",
+      "apiDigestVerified": true,
+      "entries": {
+        "safari-provisioning-result.json": {
+          "bytes": 9347,
+          "sha256": "9505831e2840d75373f1f743f639e819a6182871fa13dfb151a395e0c0670679"
+        }
+      }
+    },
+    "screenshots": {
+      "id": 15280966545,
+      "name": "preview-native-safari-macos-15-intel-attempt-1",
+      "filename": "run115-safari-preview.zip",
+      "bytes": 722344,
+      "sha256": "3065134c95294d636f385ffa9d0514bedca7115717e9db4441d60a878dd1a233",
+      "apiDigestVerified": true,
+      "entries": {
+        "callback-native-safari-test_contact_hold_and_keyboard_dirty_edit_guard-failure.png": {
+          "bytes": 103198,
+          "sha256": "17f9c428b5878da63c74a4e1c5307ce4f5a3bbd3ea757b9bd8e4f9f1b8fa17ad"
+        },
+        "callback-native-safari-test_intake_status_persistence_and_sign_out-failure.png": {
+          "bytes": 103035,
+          "sha256": "6e1ed8bed4555b65201cf2109494da6279a06c1a601864bccf13ccad706303c6"
+        },
+        "callback-native-safari-test_schedule_reschedule_outcome_follow_up_and_cancel-failure.png": {
+          "bytes": 102880,
+          "sha256": "054be3e557e1cb4f549b9e86c1206b3ccfc59be828fa28fe7baf291166256e4c"
+        },
+        "spreadsheet-native-safari-corrections.png": {
+          "bytes": 169460,
+          "sha256": "f42af540d41edcea8305e1f98da93717780a0eb52d948422321c1fd9c579b76f"
+        },
+        "spreadsheet-native-safari-test_bound_recovery_revokes_archived_sessions_and_credentials-failure.png": {
+          "bytes": 176582,
+          "sha256": "888f92a8e848b15e6203c2f9f8d280ceeaaa28969d6b84c4136f67576a9f0894"
+        },
+        "spreadsheet-native-safari-test_file_upload_source_links_and_unavailable_ocr-failure.png": {
+          "bytes": 176678,
+          "sha256": "a469a56fd8bb00c61f01453eb5baa1be20294bb4be1296dd14d07c4e99dd77d8"
+        }
+      }
+    }
+  },
+  "harness": {
+    "run": 107,
+    "pass": 107,
+    "seconds": 8.24,
+    "harnessOnlyModeFalseObserved": true,
+    "productTestCredit": 0
+  },
+  "preflight": {
+    "status": "PREPARED",
+    "nativeSessionsStarted": 0,
+    "installerInvocations": 0,
+    "offer": {
+      "identifier": "Safari27.2SequoiaAuto-27.2",
+      "title": "Safari",
+      "version": "27.2",
+      "recommended": "YES",
+      "actionRequirement": "NOT_REPORTED"
+    },
+    "upload": {
+      "artifactId": "15281165019",
+      "artifactSha256": "ceca6bde4c978d4e37d0aab6135c378eac45c08f79840a8be25cb273b782ec99",
+      "uploadOutcome": "success"
+    },
+    "fileSha256MatchesUploadedEntry": true,
+    "processSnapshot": {
+      "status": "OBSERVED",
+      "command": {
+        "status": "COMPLETED",
+        "argv": [
+          "/bin/ps",
+          "-A",
+          "-c",
+          "-o",
+          "comm="
+        ],
+        "returnCode": 0,
+        "startedAt": "2026-11-28T20:50:23.699754+00:00",
+        "captureComplete": true,
+        "stdoutBytes": 7202,
+        "stderrBytes": 0,
+        "stdoutFirstByteMs": 97.976,
+        "stderrFirstByteMs": null,
+        "elapsedMs": 98.203,
+        "stdoutEnd": "EMPTY_READ",
+        "stderrEnd": "EMPTY_READ",
+        "stdoutTransport": "PIPE",
+        "stdin": "DEVNULL",
+        "stderrTransport": "PIPE",
+        "controllingTerminalConfigured": false,
+        "inputForwarding": false,
+        "byteLimitExceeded": false,
+        "forcedStop": false,
+        "stopAction": "NONE",
+        "cleanup": "OWNED_PROCESS_REAPED",
+        "descriptors": "CLOSED",
+        "cleanupEscalation": null,
+        "cleanupFailure": null,
+        "ownedChildRunningAtCleanup": false
+      },
+      "reportedNameMatches": {
+        "SAFARI_NAME": 0,
+        "SAFARIDRIVER_NAME": 0,
+        "SOFTWAREUPDATE_NAME": 0,
+        "SOFTWAREUPDATED_NAME": 2
+      },
+      "capturedPhysicalLines": 459,
+      "physicalLines": 459,
+      "unmatchedNameLines": 457,
+      "binaryIdentityEstablished": false,
+      "persistenceEstablished": false,
+      "installerBlockerEstablished": false
+    },
+    "nameCountsDoNotEstablishProcessAbsenceOrBlocker": true
+  },
+  "provisioning": {
+    "status": "CONFIRMED",
+    "phase": "PROVISIONING_CONFIRMED",
+    "admission": {
+      "event": "pull_request",
+      "action": "synchronize",
+      "pullRequest": 8,
+      "before": "59703284a5eed9bef2ed1014d159e119d57c1d0b",
+      "after": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+      "runId": "46188403518",
+      "runAttempt": 1,
+      "testedMergeCommit": "6ef9509b1bf27ab86b3d8c7c72dcb81cc4623c3e"
+    },
+    "jobBudget": {
+      "firstStepElapsedSeconds": 40.106,
+      "jobLimitSeconds": 1500,
+      "installLimitSeconds": 600,
+      "remainingAfterInstallCapSeconds": 859.8943190574646
+    },
+    "installerAttempts": 1,
+    "command": {
+      "status": "COMPLETED",
+      "argv": [
+        "/usr/bin/sudo",
+        "-n",
+        "--",
+        "/usr/sbin/softwareupdate",
+        "--install",
+        "Safari27.2SequoiaAuto-27.2"
+      ],
+      "returnCode": 0,
+      "startedAt": "2026-11-28T20:50:26.106732+00:00",
+      "captureComplete": true,
+      "stdoutBytes": 312,
+      "stderrBytes": 0,
+      "stdoutFirstByteMs": 45.645,
+      "stderrFirstByteMs": null,
+      "elapsedMs": 24333.873,
+      "stdoutEnd": "EMPTY_READ",
+      "stderrEnd": "EMPTY_READ",
+      "stdoutTransport": "PTY",
+      "stdin": "DEVNULL",
+      "stderrTransport": "PIPE",
+      "controllingTerminalConfigured": false,
+      "inputForwarding": false,
+      "byteLimitExceeded": false,
+      "forcedStop": false,
+      "stopAction": "NONE",
+      "cleanup": "OWNED_PROCESS_REAPED",
+      "descriptors": "CLOSED",
+      "cleanupEscalation": null,
+      "cleanupFailure": null,
+      "ownedChildRunningAtCleanup": false,
+      "phaseObservation": {
+        "status": "INCOMPLETE",
+        "captureComplete": true,
+        "counts": {
+          "TOOL_HEADER": 1,
+          "FINDING_UPDATES": 1,
+          "ATTEMPTING_APP_QUIT": 1,
+          "WAITING_FOR_APP_QUIT": 1,
+          "APPS_QUIT_REPORTED": 1,
+          "DOWNLOADING_TARGET": 1,
+          "TARGET_DOWNLOAD_REPORTED": 1,
+          "INSTALLING_TARGET": 1,
+          "DOWNLOAD_PROGRESS": 0,
+          "INSTALL_PROGRESS": 0,
+          "TARGET_COMPLETION_REPORTED": 1,
+          "COMMAND_DONE_REPORTED": 1,
+          "INSTALL_ERROR_REPORTED": 0,
+          "RESTART_OR_SESSION_ACTION_REPORTED": 0
+        },
+        "linesInspected": 15,
+        "unknownLines": 3,
+        "incompleteLines": 0,
+        "lastRecognizedPhaseByStream": {
+          "stdout": "COMMAND_DONE_REPORTED",
+          "stderr": null
+        },
+        "crossStreamOrderEstablished": false,
+        "rawOutputRecorded": false,
+        "completionAdmission": false
+      },
+      "outputObservation": {
+        "status": "RECOGNIZED_COMPLETION",
+        "restartObservation": "NOT_INDICATED_IN_CAPTURED_OUTPUT",
+        "targetCompletionReported": true,
+        "completionReported": true,
+        "lines": 9,
+        "rawOutputRecorded": false
+      },
+      "provisioningOutputObservation": {
+        "format": "panelreply-safari-provisioning-output-v1",
+        "status": "RECOGNIZED_COMPLETION",
+        "captureComplete": true,
+        "boundsValidated": true,
+        "historicalParserDelegated": true,
+        "stderrUnchanged": true,
+        "appQuitBlocks": 1,
+        "removedPhysicalLines": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "rawOutputRecorded": false,
+        "reportedQuitDoesNotEstablishProcessAbsence": true,
+        "streams": {
+          "stdout": {
+            "capturedBytes": 312,
+            "sha256": "f5ffafd642bbfd687cc76eb79aab4cbe0648f6fb4d08eb87b65c38bfb88b097b",
+            "hashScope": "COMPLETE_CAPTURE",
+            "finalTerminator": true,
+            "physicalLines": 15,
+            "sequenceComplete": true,
+            "sequence": [
+              {
+                "line": 1,
+                "variant": "TOOL_HEADER"
+              },
+              {
+                "line": 2,
+                "variant": "EMPTY"
+              },
+              {
+                "line": 3,
+                "variant": "FINDING_UPDATES"
+              },
+              {
+                "line": 4,
+                "variant": "APP_QUIT_LIST_START"
+              },
+              {
+                "line": 5,
+                "variant": "APP_QUIT_QUICKLOOK_COMMA"
+              },
+              {
+                "line": 6,
+                "variant": "APP_QUIT_SAFARI_FINAL"
+              },
+              {
+                "line": 7,
+                "variant": "APP_QUIT_LIST_END"
+              },
+              {
+                "line": 8,
+                "variant": "APP_QUIT_WAIT"
+              },
+              {
+                "line": 9,
+                "variant": "APP_QUIT_SUCCESS_REPORTED"
+              },
+              {
+                "line": 10,
+                "variant": "EMPTY"
+              },
+              {
+                "line": 11,
+                "variant": "DOWNLOADING_SAFARI"
+              },
+              {
+                "line": 12,
+                "variant": "DOWNLOADED_SAFARI"
+              },
+              {
+                "line": 13,
+                "variant": "INSTALLING_SAFARI"
+              },
+              {
+                "line": 14,
+                "variant": "TARGET_COMPLETION_SAFARI"
+              },
+              {
+                "line": 15,
+                "variant": "COMMAND_DONE"
+              }
+            ]
+          },
+          "stderr": {
+            "capturedBytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "hashScope": "COMPLETE_CAPTURE",
+            "finalTerminator": false,
+            "physicalLines": 0,
+            "sequenceComplete": true,
+            "sequence": []
+          }
+        },
+        "delegatedPhysicalLines": 9
+      },
+      "cancellationEstablished": false,
+      "rollbackEstablished": false,
+      "installationOutcome": "COMMAND_REPORTED_SUCCESS"
+    },
+    "installationBefore": {
+      "browser": {
+        "bundleIdentifier": "com.apple.Safari",
+        "version": "26.6",
+        "build": "20624.4.5.18.1",
+        "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+        "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+      },
+      "driver": {
+        "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+      },
+      "host": {
+        "osVersion": "15.7.9",
+        "osBuild": "24G830",
+        "architecture": "x86_64"
+      }
+    },
+    "installationAfterAndConfirmed": {
+      "browser": {
+        "bundleIdentifier": "com.apple.Safari",
+        "version": "27.2",
+        "build": "20625.2.8.18.4",
+        "infoPlistSha256": "940d0b45c0ec1876cbcf6175e32a78f8538d5eb4a04d73b7cdc5172c5608151a",
+        "executableSha256": "baa397d621a5ef53d9db794e704b24ec9b3a0fd4113fbbfeaf967860ba368083"
+      },
+      "driver": {
+        "version": "Included with Safari 27.2 (20625.2.8.18.4)",
+        "sha256": "93862ecc211a77ff9f2d401acb349cab6bbf12917ec2b8c4f766da2515c06530"
+      },
+      "host": {
+        "osVersion": "15.7.9",
+        "osBuild": "24G830",
+        "architecture": "x86_64"
+      }
+    },
+    "hostUnchanged": true,
+    "fixtureBytes": 26973,
+    "fixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+    "fixtureMetadataUnchanged": true,
+    "sourceUnchanged": true,
+    "preflightFileUnchanged": true,
+    "nativeMethodsAuthorized": true,
+    "receiptSha256": "9505831e2840d75373f1f743f639e819a6182871fa13dfb151a395e0c0670679",
+    "cancellationEstablished": false,
+    "rollbackEstablished": false
+  },
+  "native": {
+    "identity": {
+      "format": "apple-safaridriver-v1",
+      "state": "OBSERVED",
+      "before": {
+        "driver": {
+          "path": "/usr/bin/safaridriver",
+          "version": "Included with Safari 27.2 (20625.2.8.18.4)",
+          "sha256": "93862ecc211a77ff9f2d401acb349cab6bbf12917ec2b8c4f766da2515c06530"
+        },
+        "browser": {
+          "path": "/Applications/Safari.app",
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "27.2",
+          "build": "20625.2.8.18.4",
+          "infoPlistSha256": "940d0b45c0ec1876cbcf6175e32a78f8538d5eb4a04d73b7cdc5172c5608151a",
+          "executablePath": "/Applications/Safari.app/Contents/MacOS/Safari",
+          "executableSha256": "baa397d621a5ef53d9db794e704b24ec9b3a0fd4113fbbfeaf967860ba368083"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      },
+      "after": {
+        "driver": {
+          "path": "/usr/bin/safaridriver",
+          "version": "Included with Safari 27.2 (20625.2.8.18.4)",
+          "sha256": "93862ecc211a77ff9f2d401acb349cab6bbf12917ec2b8c4f766da2515c06530"
+        },
+        "browser": {
+          "path": "/Applications/Safari.app",
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "27.2",
+          "build": "20625.2.8.18.4",
+          "infoPlistSha256": "940d0b45c0ec1876cbcf6175e32a78f8538d5eb4a04d73b7cdc5172c5608151a",
+          "executablePath": "/Applications/Safari.app/Contents/MacOS/Safari",
+          "executableSha256": "baa397d621a5ef53d9db794e704b24ec9b3a0fd4113fbbfeaf967860ba368083"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      },
+      "stable": true,
+      "session": {
+        "browserName": "Safari",
+        "browserVersion": "27.2",
+        "platformName": "macOS",
+        "safari:platformVersion": "15.7.9",
+        "safari:platformBuildVersion": "24G830",
+        "safari:useSimulator": false
+      },
+      "sessionSha256": "240bd3ca996017bb04909bdafe62492e590b9c9724228637c971439f0e4a14bb",
+      "requestedCapabilities": {
+        "browserName": "safari",
+        "platformName": "mac",
+        "pageLoadStrategy": "normal",
+        "browserVersion": "27.2"
+      },
+      "unavailableSessionCapabilities": []
+    },
+    "runtime": {
+      "os": "Darwin",
+      "release": "24.6.0",
+      "architecture": "x86_64",
+      "python": "3.12.10",
+      "node": "v24.19.0",
+      "selenium": "4.54.0",
+      "browserEngine": "webkit",
+      "browserChannel": "safari",
+      "emulated": false
+    },
+    "sameSessionForAllSix": true,
+    "nativeReceiptBindingVerified": true,
+    "freshBeforeAndAfterIdentitiesMatchConfirmedProvisioning": true,
+    "infrastructureErrors": 0
+  },
+  "originalSix": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "status": "FAIL",
+      "durationMs": 7724.079
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "status": "FAIL",
+      "durationMs": 2641.381
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "status": "FAIL",
+      "durationMs": 2683.503
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "ERROR",
+      "durationMs": 19100.113
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "ERROR",
+      "durationMs": 16986.722
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+      "status": "PASS",
+      "durationMs": 8904.145
+    }
+  ],
+  "productTotals": {
+    "PASS": 1,
+    "FAIL": 3,
+    "ERROR": 2,
+    "NOT_RUN": 0
+  },
+  "requiredGate": "FAILED",
+  "originalSixExecutedOnce": true,
+  "callbackFailures": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "stage": "LOGIN_USERNAME_NATIVE_VALUE_ASSERTION",
+      "assertion": "AssertionError: 'sfari-callback-1@example.test' != 'safari-callback-1@example.test'",
+      "causeEstablished": false,
+      "inputTimelineAvailable": false
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "stage": "LOGIN_USERNAME_NATIVE_VALUE_ASSERTION",
+      "assertion": "AssertionError: 'afari-callback-2@example.test' != 'safari-callback-2@example.test'",
+      "causeEstablished": false,
+      "inputTimelineAvailable": false
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "stage": "LOGIN_USERNAME_NATIVE_VALUE_ASSERTION",
+      "assertion": "AssertionError: 'afari-callback-3@example.test' != 'safari-callback-3@example.test'",
+      "causeEstablished": false,
+      "inputTimelineAvailable": false
+    }
+  ],
+  "spreadsheetUploadFailures": [
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "originalRead": {
+        "maximumCalls": 4,
+        "calls": [
+          {
+            "status": "REJECTED",
+            "selectedFileReceiver": true,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "argumentCount": 0
+          }
+        ],
+        "originalExceptionCaptured": true,
+        "fileContentRecorded": false,
+        "additionalReadsStarted": 0,
+        "errorMessagesRecorded": false,
+        "scope": "original product File.arrayBuffer call",
+        "exceptionFields": [
+          "name",
+          "code"
+        ],
+        "format": "panelreply-original-file-read-v1",
+        "overflow": false,
+        "cleanup": "RESTORED",
+        "status": "INSTALLED"
+      },
+      "trustedInputChangeClick": true,
+      "hostFixtureReadAndStableBeforeAfter": true,
+      "fixtureBytes": 26973,
+      "fixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+      "savedSources": 0,
+      "nativeLogObservation": {
+        "format": "panelreply-native-upload-log-v1",
+        "status": "UNAVAILABLE",
+        "events": [],
+        "scope": "original failed synthetic upload interval",
+        "rawMessagesRecorded": false,
+        "pathsRecorded": false,
+        "credentialsRecorded": false,
+        "captureComplete": true,
+        "limits": {
+          "intervalSeconds": 60,
+          "commandSeconds": 8,
+          "stopSeconds": 1,
+          "combinedBytes": 262144,
+          "eventBytes": 16384,
+          "scannedEvents": 128,
+          "recordedEvents": 16,
+          "schemaSamples": 4
+        },
+        "intervalStart": "2026-11-28T20:51:41.267576+00:00",
+        "intervalEnd": "2026-11-28T20:51:51.676690+00:00",
+        "queryRounding": "enclosing seconds; records filtered to exact interval",
+        "eventsTruncated": false,
+        "schemaObservation": {
+          "format": "panelreply-native-log-schema-v1",
+          "incomplete": true,
+          "recordsScanned": 1,
+          "eventRecords": 0,
+          "objectsWithoutEventMessage": 1,
+          "unknownRecords": 1,
+          "outsideIntervalRecords": 0,
+          "maximumSamples": 4,
+          "samples": [
+            {
+              "reason": "OBJECT_WITHOUT_EVENT_MESSAGE",
+              "lineIndex": 1,
+              "jsonType": "OBJECT",
+              "fields": {
+                "eventMessage": "MISSING",
+                "timestamp": "MISSING",
+                "processImagePath": "MISSING",
+                "eventType": "MISSING",
+                "messageType": "MISSING",
+                "processID": "MISSING",
+                "subsystem": "MISSING"
+              },
+              "timestampShape": {
+                "separator": "MISSING_OR_OTHER",
+                "fractionDigits": null,
+                "timezone": "MISSING_OR_OTHER"
+              },
+              "processPathShape": "MISSING_OR_OTHER"
+            }
+          ],
+          "samplesTruncated": false
+        },
+        "reason": "UNSUPPORTED_EVENT_SCHEMA"
+      },
+      "afterFailureArrayBufferAndFileReader": "NotReadableError",
+      "windowPolicyEvents": 0
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "originalRead": {
+        "maximumCalls": 4,
+        "calls": [
+          {
+            "status": "REJECTED",
+            "selectedFileReceiver": true,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "argumentCount": 0
+          }
+        ],
+        "originalExceptionCaptured": true,
+        "fileContentRecorded": false,
+        "additionalReadsStarted": 0,
+        "errorMessagesRecorded": false,
+        "scope": "original product File.arrayBuffer call",
+        "exceptionFields": [
+          "name",
+          "code"
+        ],
+        "format": "panelreply-original-file-read-v1",
+        "overflow": false,
+        "cleanup": "RESTORED",
+        "status": "INSTALLED"
+      },
+      "trustedInputChangeClick": true,
+      "hostFixtureReadAndStableBeforeAfter": true,
+      "fixtureBytes": 26973,
+      "fixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+      "savedSources": 0,
+      "nativeLogObservation": {
+        "format": "panelreply-native-upload-log-v1",
+        "status": "UNAVAILABLE",
+        "events": [],
+        "scope": "original failed synthetic upload interval",
+        "rawMessagesRecorded": false,
+        "pathsRecorded": false,
+        "credentialsRecorded": false,
+        "captureComplete": true,
+        "limits": {
+          "intervalSeconds": 60,
+          "commandSeconds": 8,
+          "stopSeconds": 1,
+          "combinedBytes": 262144,
+          "eventBytes": 16384,
+          "scannedEvents": 128,
+          "recordedEvents": 16,
+          "schemaSamples": 4
+        },
+        "intervalStart": "2026-11-28T20:51:58.871745+00:00",
+        "intervalEnd": "2026-11-28T20:52:09.137921+00:00",
+        "queryRounding": "enclosing seconds; records filtered to exact interval",
+        "eventsTruncated": false,
+        "schemaObservation": {
+          "format": "panelreply-native-log-schema-v1",
+          "incomplete": true,
+          "recordsScanned": 7,
+          "eventRecords": 6,
+          "objectsWithoutEventMessage": 1,
+          "unknownRecords": 1,
+          "outsideIntervalRecords": 6,
+          "maximumSamples": 4,
+          "samples": [
+            {
+              "reason": "OBJECT_WITHOUT_EVENT_MESSAGE",
+              "lineIndex": 7,
+              "jsonType": "OBJECT",
+              "fields": {
+                "eventMessage": "MISSING",
+                "timestamp": "MISSING",
+                "processImagePath": "MISSING",
+                "eventType": "MISSING",
+                "messageType": "MISSING",
+                "processID": "MISSING",
+                "subsystem": "MISSING"
+              },
+              "timestampShape": {
+                "separator": "MISSING_OR_OTHER",
+                "fractionDigits": null,
+                "timezone": "MISSING_OR_OTHER"
+              },
+              "processPathShape": "MISSING_OR_OTHER"
+            }
+          ],
+          "samplesTruncated": false
+        },
+        "reason": "UNSUPPORTED_EVENT_SCHEMA"
+      },
+      "afterFailureArrayBufferAndFileReader": "NotReadableError",
+      "windowPolicyEvents": 0
+    }
+  ],
+  "manualCorrectionsAndNativeDownloads": {
+    "status": "PASS",
+    "downloads": [
+      {
+        "format": "csv",
+        "filename": "panelreply-project-7fa86545-0458-4b18-b6bf-c57b34b7fcf4.csv",
+        "status": "OBSERVED",
+        "trigger": "native WebDriver export button",
+        "expectedBytes": 183,
+        "expectedSha256": "9a64fff99663de28e705c6f3f0320bc3f35bf9e09d2c0f70ba1c5db8feaa87a8",
+        "bytes": 183,
+        "sha256": "9a64fff99663de28e705c6f3f0320bc3f35bf9e09d2c0f70ba1c5db8feaa87a8"
+      },
+      {
+        "format": "xlsx",
+        "filename": "panelreply-project-7fa86545-0458-4b18-b6bf-c57b34b7fcf4.xlsx",
+        "status": "OBSERVED",
+        "trigger": "native WebDriver export button",
+        "expectedBytes": 9095,
+        "expectedSha256": "2e8a86834db92cd503b3638013fb39ec59091b0083dc37b6e500b690c6d7777f",
+        "bytes": 9095,
+        "sha256": "2e8a86834db92cd503b3638013fb39ec59091b0083dc37b6e500b690c6d7777f"
+      }
+    ]
+  },
+  "failureScreenshotsMatchedToReport": [
+    {
+      "filename": "callback-native-safari-test_contact_hold_and_keyboard_dirty_edit_guard-failure.png",
+      "bytes": 103198,
+      "sha256": "17f9c428b5878da63c74a4e1c5307ce4f5a3bbd3ea757b9bd8e4f9f1b8fa17ad"
+    },
+    {
+      "filename": "callback-native-safari-test_intake_status_persistence_and_sign_out-failure.png",
+      "bytes": 103035,
+      "sha256": "6e1ed8bed4555b65201cf2109494da6279a06c1a601864bccf13ccad706303c6"
+    },
+    {
+      "filename": "callback-native-safari-test_schedule_reschedule_outcome_follow_up_and_cancel-failure.png",
+      "bytes": 102880,
+      "sha256": "054be3e557e1cb4f549b9e86c1206b3ccfc59be828fa28fe7baf291166256e4c"
+    },
+    {
+      "filename": "spreadsheet-native-safari-test_bound_recovery_revokes_archived_sessions_and_credentials-failure.png",
+      "bytes": 176582,
+      "sha256": "888f92a8e848b15e6203c2f9f8d280ceeaaa28969d6b84c4136f67576a9f0894"
+    },
+    {
+      "filename": "spreadsheet-native-safari-test_file_upload_source_links_and_unavailable_ocr-failure.png",
+      "bytes": 176678,
+      "sha256": "a469a56fd8bb00c61f01453eb5baa1be20294bb4be1296dd14d07c4e99dd77d8"
+    }
+  ],
+  "oldInstallerAndPtySteps": "SKIPPED",
+  "threeModeStrictAndInventoryAttachments": "NOT_RUN_IN_PROVISIONED_MODE",
+  "optionalStepBookkeeping": "The installer step API reports success and its complete receipt independently confirms command success. The required original six-product step exits 1 with one PASS, three FAIL and two ERROR.",
+  "timeline": {
+    "preflightPrepared": "2026-11-28T20:50:23.9655620Z",
+    "preflightUploaded": "2026-11-28T20:50:25.4401130Z",
+    "installerHelperInvoked": "2026-11-28T20:50:25.4587020Z",
+    "provisioningConfirmed": "2026-11-28T20:50:51.9327950Z",
+    "provisioningRecordUploaded": "2026-11-28T20:50:53.5541900Z",
+    "requiredRunnerInvoked": "2026-11-28T20:50:53.5715090Z",
+    "requiredResultsUploaded": "2026-11-28T20:52:27.8233750Z",
+    "nativeScreenshotsUploaded": "2026-11-28T20:52:30.1318130Z"
+  },
+  "jobLog": {
+    "path": "run115-native-safari-job.log",
+    "sha256": "420623d3cce327d8e1df14464e4734c6e21032a799f5136ee189d01efa62cd98",
+    "kind": "saved decoded tool transcript"
+  },
+  "rootProvisioningObservation": {
+    "path": "run115-root-provisioning-observation.json",
+    "sha256": "72ca159be432f9d7bd294fc058960392c0702b4043afb01df0c649a9b97ac576",
+    "scope": "Root independently verified artifact digest, command and bindings, and matched this Run 115 stdout hash and byte count to the committed exact success-block fixture with CRLF. No Run 114 reconstruction."
+  },
+  "independentReview": {
+    "status": "ACCEPTED_NO_FACTUAL_CORRECTION",
+    "reviewer": "/root/recovery_browser_check/native_selection_review",
+    "scope": [
+      "All four API-bound ZIP digests",
+      "Both complete 223-entry manifests",
+      "Preflight upload before installer and provisioning upload before original runner",
+      "One installer command, complete transport and exact typed block",
+      "Provisioning receipt SHA and matching confirmed/native before/native after Safari 27.2 identities",
+      "Six original method IDs and actual outcomes",
+      "Five failure screenshot references",
+      "Original rejected reads, trusted events, fixture stability and inconclusive native logs"
+    ],
+    "limits": "Raw stdout is absent. Its reported hash is source/artifact-bound and can be compared with a candidate byte sequence, but fixed tokens alone cannot independently recompute or recover the captured output."
+  },
+  "conclusions": [
+    "The one admitted Safari-only installation was confirmed before the original six methods started.",
+    "Both original native File.arrayBuffer calls still reject with NotReadableError on Safari 27.2. This runtime update did not resolve the observed upload failure on this worker.",
+    "Three callback methods fail at exact native username entry before completing login. The observed missing characters do not establish why they were lost.",
+    "This run retains no matching in-interval native denial event. Its incomplete log schema remains inconclusive and cannot establish that no denial occurred.",
+    "One manual correction and native download method passes, with matching newly observed CSV and XLSX bytes.",
+    "The trial does not meet the six-native-PASS condition for durable provisioning. No gate replacement, additional installation or fallback was performed.",
+    "Run 114 remains UNKNOWN with six NOT_RUN. New typed output evidence applies only to Run 115."
+  ]
+}
