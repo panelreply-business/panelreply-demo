@@ -142,6 +142,9 @@ class NativeSafari:
 
     def start(self):
         self.evidence["before"] = installation_evidence()
+        expected = getattr(self, "expected_installation", None)
+        if expected is not None and safe_installation_identity(self.evidence["before"]) != expected:
+            raise SafariUnavailable("Declared runtime identity changed before the native session")
         if importlib.metadata.version("selenium") != SELENIUM_VERSION:
             raise RuntimeError("The native runner requires its pinned Selenium client")
         from selenium import webdriver
@@ -379,6 +382,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--list", action="store_true")
+    parser.add_argument("--provisioning-receipt")
     args = parser.parse_args()
     output = Path(args.output_dir).resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -393,7 +397,17 @@ def main():
     native = NativeSafari()
     results = {}
     infrastructure = []
+    provisioning_required = os.environ.get("PANELREPLY_SAFARI_PROVISIONING_REQUIRED", "false") != "false"
+    provisioning = {"status": "UNCONFIRMED", "productTestCredit": 0, "countedAsProductEvidence": False} if provisioning_required else None
     try:
+        if provisioning_required:
+            if not args.provisioning_receipt:
+                raise SafariUnavailable("Declared runtime provisioning receipt is required")
+            from safari_provisioning import validate_for_native
+            provisioning = validate_for_native(Path(args.provisioning_receipt), source)
+            if provisioning.get("status") != "CONFIRMED":
+                raise SafariUnavailable("Declared runtime provisioning was not confirmed")
+            native.expected_installation = provisioning["expectedInstallation"]
         native.start()
         for name, tests in suites.items():
             SUITES[name].native = native
@@ -449,12 +463,16 @@ def main():
             "counting": "One method per fixed product and actual Safari desktop platform. Six methods total. No assertion, setup, fixture, retry or harness credit.",
         }
         filename = output / (name + ".json")
+        if provisioning is not None:
+            report["runtimeProvisioning"] = provisioning
         filename.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         reports[name] = report
         print("PANELREPLY_SAFARI_RESULT=" + json.dumps({"output": str(filename), "status": report["status"],
                                                        "suite": name, "totals": totals}))
         all_pass = all_pass and passed
     try:
+        if provisioning_required:
+            return 0 if all_pass else 1
         diagnostic_report = attach_uncounted_file_probe(output, reports, native, source_changed, infrastructure)
         if diagnostic_report is not None:
             strict_report = attach_uncounted_strict_file_probe(output, diagnostic_report)

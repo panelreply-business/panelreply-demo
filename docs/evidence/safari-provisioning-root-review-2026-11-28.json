@@ -1,0 +1,47 @@
+{
+  "format": "panelreply-safari-provisioning-root-review-v1",
+  "baseCommit": "7d4978206535ff81531ee0a1ce2d171caa2afa29",
+  "candidateCommit": "be1435f9aee5c95dd73abc2de4098467373bf2b4",
+  "integrationCommit": "09a2eb00d528a2387c5ea7a53773ea47bd0bfbf2",
+  "candidateFilesVerified": {
+    ".github/workflows/demo-tests.yml": "6229de211a9b27f31bb4dee333b2d2f287b15a0cf3f66587b48b0ea094857bfc",
+    "docs/safari-provisioning-trial.md": "94362729dc18ab62ea022c8a40b5c3e8db0b23f79c830b2f0c910af1545eeeeb",
+    "docs/safari-pty-inventory.md": "2bc3bb348eae84bf097e8473960c29f0ccfc4e5ec4e48883cdfa3068caf54637",
+    "tests/safari_provisioning.py": "a611abef71c3efc87d66c6e76c4a97af100e04b4fbfc70a7dbe099108d95139a",
+    "tests/safari_provisioning_test.py": "ba9d1694897604f75ea7461984f03bd4cf22ff9a962575d16b47ba2a78d96de0",
+    "tests/safari_pty_inventory.py": "00d92d07e8c3d5428c2edef74455beffcd3a2a18606ce1ff348addc84d4315e1",
+    "tests/safari_pty_inventory_test.py": "79d067114f7e49a7d2cf90be228d234b98305e55b44a599085aab9473aade224",
+    "tests/release_safari_runner.py": "69d4d3eddcfa6fb8aee5fff05fbc2bac556a15595215640eb34f29d3bdc156c2",
+    "tests/safari_runner_test.py": "50043484f25f574d125038d6fa23f4e8dbbd34df4f54ed3a3cb65c6a5ec9c336"
+  },
+  "protectedFilesByteIdentical": {
+    "tests/safari_product_browser_test.py": "0b99e73dcc0f3db2bdf2a42e440f589ff96e79d94d3a3f9fe39b35fe5d04333c",
+    "tests/safari_update_experiment.py": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7",
+    "tests/safari_update_inventory.py": "6ae2b68ce7e5901e83d9b69ad10731897e1b4c0a5bba310231925da37fefcdca",
+    "tests/safari_native_file_probe.py": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc",
+    "tests/safari_strict_file_probe.py": "763013650e2b6ee3dada764b9590745fded05ced664f62415fa232079b92867c",
+    "docs/test-milestones.json": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216",
+    "scripts/aggregate-test-evidence.cjs": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992",
+    "tests/release_platform_runner.py": "72563097acc7c6ace692ab9fc6956dc7eced058968946fe3fc452aadb01c677d",
+    "workspace/login.js": "7756811688ab7c5d19f3abc0652fea6c895d7f81938005ff75b906a777aa0dec",
+    "workspace/auth.cjs": "a9619dbd1231feec4a7f18b1e976dba3da2c83b61f8bdb2dd92420f2a90884c5",
+    "workspace/api.cjs": "b01e70c9bb360d95b4bebc0dacee6ccde7bb4c5f462fd7ad65feec60d0c9205e"
+  },
+  "allOtherWorkflowJobsAndTopLevelFieldsUnchanged": true,
+  "workflowHarnessFalseOverrideOnly": true,
+  "workflowPreflightUploadBeforeInstall": true,
+  "host": "macos-15-intel",
+  "jobMinutes": 25,
+  "originalSixMethodMapAndOutcomeExpressionsUnchanged": true,
+  "controlsReviewed": 97,
+  "nativeInstallerExecutedLocally": false,
+  "nativeProductExecutionPending": true,
+  "reviewFindingsResolved": [
+    "Fresh output directory creation before checkpoint write",
+    "Separate last recognized phase per stream without cross-stream order claim",
+    "Harness-only false mode override and true actual trial mode",
+    "Fresh runtime comparison before WebDriver startup",
+    "Unknown installation cannot be authorized by a later target-version observation"
+  ],
+  "productTestCreditAdded": 0
+}

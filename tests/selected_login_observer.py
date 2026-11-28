@@ -1,0 +1,279 @@
+"""Bounded passive metadata for the existing selected-product login helper.
+
+No browser actions, request interception, response reads, timers or assertions
+are added here. Playwright events describe when this Python client receives an
+event. They do not measure server admission, auth work or browser promise jobs.
+"""
+
+from contextlib import contextmanager
+from functools import wraps
+import math
+import time
+
+
+KIND = "selected-login-passive-timeline"
+MAX_OBSERVATIONS = 3
+MAX_EVENTS = 32
+MAX_REQUESTS = 16
+MAX_ELAPSED_MS = 60000
+_EVENTS = frozenset({"observation_started", "request", "route_enter",
+                     "route_return", "route_raised", "response_headers",
+                     "request_finished", "request_failed",
+                     "main_frame_navigation", "observation_ended"})
+_TARGETS = frozenset({"login_document", "login_post", "workspace_document"})
+_REASONS = frozenset({"observer_error", "invalid_configuration", "clock_unavailable",
+                      "clock_order", "elapsed_limit", "event_limit", "request_limit",
+                      "observation_limit", "nested_observation", "listener_attach_failed",
+                      "listener_detach_failed", "event_read_failed", "invalid_status",
+                      "request_in_flight_at_stop", "request_event_missing",
+                      "unobserved_main_frame_target"})
+
+
+class LoginTimeline:
+    def __init__(self, page, origin, product, home, record, clock=time.monotonic):
+        self.page = page
+        self.record = record
+        self.clock = clock
+        self.active = False
+        self.listeners = []
+        self.requests = []
+        self.started = None
+        self.last_ms = 0
+        self.allowed = {}
+        homes = {"callback": "/", "spreadsheet": "/panels"}
+        if (type(origin) is not str or len(origin) > 100
+                or not origin.startswith("http://127.0.0.1:")
+                or not origin.removeprefix("http://127.0.0.1:").isascii()
+                or not origin.removeprefix("http://127.0.0.1:").isdigit()
+                or not 0 < int(origin.removeprefix("http://127.0.0.1:")) <= 65535
+                or type(product) is not str or product not in homes or home != homes[product]):
+            self.flag("invalid_configuration")
+        else:
+            self.allowed = {("GET", origin + "/login"): "login_document",
+                            ("POST", origin + "/api/login"): "login_post",
+                            ("GET", origin + home): "workspace_document"}
+
+    def flag(self, reason):
+        reason = reason if reason in _REASONS else "observer_error"
+        self.record["incomplete"] = True
+        if reason not in self.record["incompleteReasons"]:
+            self.record["incompleteReasons"].append(reason)
+
+    def elapsed(self):
+        try:
+            now = self.clock()
+            if type(now) not in (int, float) or not math.isfinite(now):
+                raise ValueError
+            if self.started is None:
+                self.started = now
+            value = (now - self.started) * 1000
+            if value > MAX_ELAPSED_MS:
+                self.flag("elapsed_limit")
+                value = MAX_ELAPSED_MS
+            value = round(value, 3)
+            if value < self.last_ms:
+                self.flag("clock_order")
+                value = self.last_ms
+            self.last_ms = value
+        except Exception:
+            self.flag("clock_unavailable")
+        return self.last_ms
+
+    def emit(self, event, target=None, status=None):
+        if not self.active:
+            return
+        if event not in _EVENTS or (target is not None and target not in _TARGETS):
+            self.flag("observer_error")
+            return
+        if len(self.record["events"]) >= MAX_EVENTS:
+            self.flag("event_limit")
+            return
+        row = {"event": event, "elapsedMs": self.elapsed()}
+        if target is not None:
+            row["target"] = target
+        if status is not None:
+            if type(status) is int and 100 <= status <= 599:
+                row["status"] = status
+            else:
+                self.flag("invalid_status")
+        self.record["events"].append(row)
+
+    def track(self, request):
+        for row in self.requests:
+            if row["request"] is request:
+                return row
+        target = self.allowed.get((request.method, request.url))
+        if target is None:
+            return None
+        if len(self.requests) >= MAX_REQUESTS:
+            self.flag("request_limit")
+            return None
+        row = {"request": request, "target": target, "issued": False, "done": False}
+        self.requests.append(row)
+        return row
+
+    def receive(self, event, value):
+        if not self.active:
+            return
+        try:
+            if event == "main_frame_navigation":
+                if value is not self.page.main_frame:
+                    return
+                target = self.allowed.get(("GET", value.url))
+                if target not in ("login_document", "workspace_document"):
+                    self.flag("unobserved_main_frame_target")
+                    return
+                self.emit(event, target)
+                return
+            request = value.request if event == "response_headers" else value
+            row = self.track(request)
+            if row is None:
+                return
+            if event == "request":
+                row["issued"] = True
+            elif event in ("request_finished", "request_failed"):
+                row["done"] = True
+            status = value.status if event == "response_headers" else None
+            if event == "response_headers" and status is None:
+                self.flag("invalid_status")
+            self.emit(event, row["target"], status)
+        except Exception:
+            self.flag("event_read_failed")
+
+    def route(self, event, route):
+        if not self.active:
+            return
+        try:
+            row = self.track(route.request)
+            if row is not None:
+                self.emit(event, row["target"])
+        except Exception:
+            self.flag("event_read_failed")
+
+    def start(self):
+        self.active = True
+        self.emit("observation_started")
+        for native, label in (("request", "request"), ("response", "response_headers"),
+                              ("requestfinished", "request_finished"),
+                              ("requestfailed", "request_failed"),
+                              ("framenavigated", "main_frame_navigation")):
+            callback = lambda value, event=label: self.receive(event, value)
+            # Retain the pair before registration so a partially failing on()
+            # still gets a best-effort removal of this observer's own callback.
+            self.listeners.append((native, callback))
+            try:
+                self.page.on(native, callback)
+            except Exception:
+                self.flag("listener_attach_failed")
+
+    def close(self):
+        try:
+            if any(not row["done"] for row in self.requests):
+                self.flag("request_in_flight_at_stop")
+            if any(not row["issued"] for row in self.requests):
+                self.flag("request_event_missing")
+            self.emit("observation_ended")
+        finally:
+            self.active = False
+            for event, callback in self.listeners:
+                try:
+                    self.page.remove_listener(event, callback)
+                except Exception:
+                    self.flag("listener_detach_failed")
+            self.listeners.clear()
+            self.requests.clear()
+
+
+def _begin(test):
+    observer = None
+    record = None
+    try:
+        current = getattr(test, "_selected_login_observer", None)
+        if current is not None:
+            current.flag("nested_observation")
+            return None
+        evidence = getattr(test, "interaction_evidence", None)
+        if evidence is None:
+            evidence = []
+            test.interaction_evidence = evidence
+        if type(evidence) is not list:
+            return None
+        owned = [row for row in evidence if type(row) is dict and row.get("kind") == KIND]
+        if len(owned) >= MAX_OBSERVATIONS:
+            owned[-1]["incomplete"] = True
+            if "observation_limit" not in owned[-1]["incompleteReasons"]:
+                owned[-1]["incompleteReasons"].append("observation_limit")
+            return None
+        record = {"kind": KIND, "events": [], "incomplete": False, "incompleteReasons": []}
+        evidence.append(record)
+        observer = LoginTimeline(test.page, test.origin, test.product_id, test.home_path, record)
+        test._selected_login_observer = observer
+        observer.start()
+        return observer
+    except Exception:
+        if record is not None:
+            record["incomplete"] = True
+            record["incompleteReasons"].append("observer_error")
+        if observer is not None:
+            return observer
+        return None
+
+
+def _end(test, observer):
+    if observer is None:
+        return
+    try:
+        observer.close()
+    except Exception:
+        observer.active = False
+        observer.flag("observer_error")
+    finally:
+        try:
+            if getattr(test, "_selected_login_observer", None) is observer:
+                test._selected_login_observer = None
+        except Exception:
+            pass
+
+
+def observe_selected_login(method):
+    @wraps(method)
+    def observed(test, *args, **kwargs):
+        observer = None
+        try:
+            observer = _begin(test)
+        except Exception:
+            pass
+        try:
+            return method(test, *args, **kwargs)
+        finally:
+            try:
+                _end(test, observer)
+            except Exception:
+                pass
+    return observed
+
+
+@contextmanager
+def observe_login_route(test, route):
+    observer = None
+    try:
+        observer = getattr(test, "_selected_login_observer", None)
+        if observer is not None:
+            observer.route("route_enter", route)
+    except Exception:
+        observer = None
+    try:
+        yield
+    except BaseException:
+        try:
+            if observer is not None:
+                observer.route("route_raised", route)
+        except Exception:
+            pass
+        raise
+    else:
+        try:
+            if observer is not None:
+                observer.route("route_return", route)
+        except Exception:
+            pass

@@ -227,10 +227,47 @@ os.write(2, b'final-stderr\\n')
         self.assertFalse(observed["persistenceEstablished"])
         self.assertFalse(observed["installerBlockerEstablished"])
         self.assertNotIn("SECRET", json.dumps(observed))
-        for stdout, stderr in ((b"\n" * 513, b""), (b"other\n" * 513, b""), (b"Safari", b""),
+        for stdout, stderr in ((b"\n" * 2049, b""), (b"other\n" * 2049, b""), (b"Safari", b""),
                 (b"\xff\n", b""), (b"bad\0name\n", b""), (b"x" * 2049 + b"\n", b""), (raw, b"SECRET")):
             with self.subTest(bytes=len(stdout)), self.assertRaises(observer.ObservationStopped):
                 observer._process_counts(stdout, stderr)
+
+    def test_process_captured_line_count_survives_rejection_and_keeps_name_counts_unknown(self):
+        self.assertEqual(observer.MAX_PROCESS_LINES, 2048)
+        self.assertEqual((observer.MAX_BYTES, observer.PROCESS_SECONDS), (65536, 2))
+        boundary = b"other\n" * 2047 + b"Safari\n"
+        with patch.object(observer, "_capture", return_value=(completed_command(observer.PROCESS_ARGV), boundary, b"")) as capture:
+            accepted = observer.observe_processes()
+        capture.assert_called_once_with(observer.PROCESS_ARGV, 2)
+        self.assertEqual(accepted["status"], "OBSERVED")
+        self.assertEqual((accepted["capturedPhysicalLines"], accepted["physicalLines"]), (2048, 2048))
+        self.assertEqual(accepted["reportedNameMatches"]["SAFARI_NAME"], 1)
+        self.assertEqual(accepted["unmatchedNameLines"], 2047)
+
+        overflow_prefix = (b"SECRET\n" * 9363)[:65536]
+        cases = [
+            (boundary + b"Safari\n", b"", 2049, None, "PROCESS_LINE_LIMIT"),
+            (b"\n" * 2049, b"", 2049, None, "PROCESS_LINE_LIMIT"),
+            (b"Safari\n\xff\n", b"", 2, None, "PROCESS_OUTPUT_UNCONFIRMED"),
+            (b"Safari\nSECRET", b"", 2, None, "PROCESS_OUTPUT_UNCONFIRMED"),
+            (b"Safari\n", b"SECRET", 1, None, "PROCESS_OUTPUT_UNCONFIRMED"),
+            (overflow_prefix, b"", 9363, "COMMAND_BYTE_LIMIT", "PROCESS_COMMAND_UNCONFIRMED"),
+            (b"Safari\nSECRET", b"", 2, "COMMAND_TIME_LIMIT", "PROCESS_COMMAND_UNCONFIRMED"),
+            (b"", b"", 0, "COMMAND_NOT_ACCESSIBLE", "PROCESS_COMMAND_UNCONFIRMED"),
+        ]
+        for stdout, stderr, lines, command_reason, reason in cases:
+            command = completed_command(observer.PROCESS_ARGV)
+            if command_reason:
+                command.update({"status": "INCONCLUSIVE", "captureComplete": False, "reason": command_reason})
+            with self.subTest(lines=lines, command=command_reason, reason=reason), \
+                    patch.object(observer, "_capture", return_value=(command, stdout, stderr)) as capture:
+                result = observer.observe_processes()
+            capture.assert_called_once_with(observer.PROCESS_ARGV, 2)
+            self.assertEqual(result["status"], "INCONCLUSIVE")
+            self.assertEqual(result["reason"], reason)
+            self.assertEqual(result["capturedPhysicalLines"], lines)
+            self.assertIsNone(result["reportedNameMatches"])
+            self.assertNotIn("SECRET", json.dumps(result))
 
     def test_commands_are_read_only_fixed_once_and_unknown_inventory_text_is_not_exported(self):
         def capture(argv, seconds, **kwargs):

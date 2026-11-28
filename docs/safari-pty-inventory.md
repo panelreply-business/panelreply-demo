@@ -28,16 +28,20 @@ The command selects, downloads and installs no update. The helper quits no appli
 
 ## Bounds and incomplete observations
 
+Run 112 exceeded the original 512-line process parser limit. The 2,048-line limit provides fourfold parser headroom while retaining the same 64 KiB capture cap and 2-second command deadline.
+
 | Operation | Bound |
 | --- | --- |
 | Process command | 2 seconds |
-| Process output | 64 KiB combined, 512 physical lines, 2,048 bytes per line |
+| Process output | 64 KiB combined, 2,048 physical lines, 2,048 bytes per line |
 | PTY inventory command | 30 seconds |
 | PTY inventory output | 64 KiB combined |
 | Owned-process cleanup | TERM, up to 1 second, then KILL and up to 1 second to reap |
 | Workflow diagnostic step | 4 minutes, including existing bounded source/runtime reads and artifact preparation |
 
 The reader may read one extra byte to detect overflow. It retains at most 64 KiB and reports the limit violation. It records stream byte counts, first-byte timing, EOF mechanism, command outcome and cleanup state. Raw output, process arguments and process paths never enter the diagnostic artifact.
+
+The process observation records `capturedPhysicalLines` before command or parser validation, including when a limit is exceeded. It counts LF-delimited captured stdout and one final fragment if the capture does not end with LF. This count describes only the retained capture when output is incomplete. Rejected output keeps reported-name counts null and the observation inconclusive.
 
 An empty read is stream EOF. On Linux only, EIO from the owned PTY master is treated as the platform's peer-closure convention. EIO on Darwin, from stderr or from another descriptor remains an I/O error. Success still requires both streams drained, exit status zero, all owned descriptors closed and the owned child reaped. EOF alone does not establish child exit. Cleanup failure, timeout, unknown output or changed identity stays inconclusive.
 

@@ -1,0 +1,60 @@
+{
+  "format": "panelreply-selected-login-observer-root-review-v1",
+  "baseCommit": "7d4978206535ff81531ee0a1ce2d171caa2afa29",
+  "candidateCommit": "e73ad4ff77f3a27b466aa57ab898741b764be317",
+  "integrationCommit": "ebea94a589ffe5a754d63a204aa9b8b36096af3a",
+  "exactCandidateFiles": [
+    {
+      "path": "docs/evidence/selected-login-observer-controls-2026-11-28.log",
+      "sha256": "f2a77c2bc66bcdf96ba75036d907eb7d1b8ea02077dd940f55520c00777e9d76"
+    },
+    {
+      "path": "docs/evidence/selected-login-observer-verification-2026-11-28.json",
+      "sha256": "e4800fab4964bf31fd7ee81d349bfcbe548b9418db995f1563352e76fe387e55"
+    },
+    {
+      "path": "docs/selected-login-observer.md",
+      "sha256": "aaabf5f23c1ab7fe3588ee84e5d49e40a5531433043715682b5c05893584458f"
+    },
+    {
+      "path": "tests/product_browser_test.py",
+      "sha256": "1244f319eda7adfdb7469be2954034847581764e0cfd73bedfda0efb64ac2286"
+    },
+    {
+      "path": "tests/selected_login_observer.py",
+      "sha256": "c1baa9f47fd6bfb559d752dbae16cbad516456d394983f10f216f34159234dc5"
+    },
+    {
+      "path": "tests/selected_login_observer_test.py",
+      "sha256": "50eabb7457ba35f6dcd15987e94a91023b37d5caad41a0f7eb1a8ce5a09cf385"
+    }
+  ],
+  "originalMethodsCompared": 42,
+  "originalTestMethodsCompared": 29,
+  "allOriginalBodiesPreserved": true,
+  "onlyRouteObservationWrapperAndLoginDecoratorAdded": true,
+  "protectedByteIdenticalPaths": [
+    "workspace/login.js",
+    "workspace/auth.cjs",
+    "workspace/api.cjs",
+    "tests/release_platform_runner.py",
+    "scripts/aggregate-test-evidence.cjs",
+    "docs/test-milestones.json"
+  ],
+  "pinnedPlaywrightVersionInspected": "1.62.0",
+  "passivePropertiesInspected": [
+    "Request.url",
+    "Request.method",
+    "Response.request",
+    "Response.status",
+    "Page.main_frame",
+    "Frame.url"
+  ],
+  "propertiesReturnCachedFieldsWithoutNewRpc": true,
+  "controlReceiptReviewed": "docs/evidence/selected-login-observer-verification-2026-11-28.json",
+  "focusedControlsRecorded": 11,
+  "rootDidNotRepeatAgentControls": true,
+  "browserExecutionPerformed": false,
+  "productTestCreditAdded": 0,
+  "remainingLimit": "Run112 initial-login cause remains unconfirmed. Client callback times cannot establish server admission or application promise completion."
+}

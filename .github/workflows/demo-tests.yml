@@ -559,6 +559,20 @@ jobs:
     name: Installed Safari fixed product workflows
     runs-on: macos-15-intel
     timeout-minutes: 25
+    env:
+      PANELREPLY_SAFARI_PROVISIONING_REQUIRED: >-
+        ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' &&
+          github.event.number == 8 && github.run_attempt == '1' &&
+          github.repository == 'panelreply-business/panelreply-demo' &&
+          github.event.repository.full_name == github.repository &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.repo.full_name == github.repository &&
+          github.event.pull_request.head.ref == 'feature/interactive-dual-product-site' &&
+          github.event.pull_request.base.ref == 'main' &&
+          github.event.pull_request.state == 'open' && github.event.pull_request.merged == false &&
+          github.ref == 'refs/pull/8/merge' &&
+          github.event.before == '7d4978206535ff81531ee0a1ce2d171caa2afa29' &&
+          github.event.after == github.event.pull_request.head.sha }}
     steps:
       - name: Record the optional update experiment budget
         if: >-
@@ -566,6 +580,9 @@ jobs:
           github.event.number == 8 && github.run_attempt == '1' &&
           github.event.before == 'a84af17af829b3f63622010ba82a0e900d11d2de'
         run: echo "PANELREPLY_SAFARI_JOB_START=$(/bin/date +%s)" >> "$GITHUB_ENV"
+      - name: Record the declared Safari provisioning budget
+        if: env.PANELREPLY_SAFARI_PROVISIONING_REQUIRED == 'true'
+        run: echo "PANELREPLY_SAFARI_PROVISIONING_START=$(/bin/date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -576,14 +593,68 @@ jobs:
       - name: Install the pinned native WebDriver client
         run: python -m pip install -r tests/safari-requirements.txt
       - name: Check native Safari evidence handling without product-test credit
+        id: native_safari_harness
+        env:
+          # Controls opt in with test doubles. They never activate provisioning.
+          PANELREPLY_SAFARI_PROVISIONING_REQUIRED: 'false'
         run: python -m unittest discover -s tests -p safari_runner_test.py -v
+      - name: Prepare the declared Safari runtime before any native session
+        id: safari_provisioning_preflight
+        if: >-
+          always() && !cancelled() && env.PANELREPLY_SAFARI_PROVISIONING_REQUIRED == 'true' &&
+          steps.native_safari_harness.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: >-
+          python tests/safari_provisioning.py --prepare
+          --output-dir "${{ runner.temp }}/panelreply-safari-provisioning"
+      - name: Preserve pre-install runtime and exact offer evidence
+        id: safari_provisioning_preflight_upload
+        if: always() && !cancelled() && env.PANELREPLY_SAFARI_PROVISIONING_REQUIRED == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-native-safari-provisioning-preflight-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/panelreply-safari-provisioning/safari-provisioning-preflight.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Provision the exact offered Safari runtime once
+        id: safari_provisioning_install
+        if: always() && !cancelled() && env.PANELREPLY_SAFARI_PROVISIONING_REQUIRED == 'true'
+        # Failure must reach the existing runner so it records six NOT_RUN
+        # methods and fails the required gate. No stock-runtime fallback.
+        continue-on-error: true
+        timeout-minutes: 16
+        env:
+          PANELREPLY_PROVISIONING_ARTIFACT_ID: ${{ steps.safari_provisioning_preflight_upload.outputs.artifact-id }}
+          PANELREPLY_PROVISIONING_ARTIFACT_DIGEST: ${{ steps.safari_provisioning_preflight_upload.outputs.artifact-digest }}
+          PANELREPLY_PROVISIONING_UPLOAD_OUTCOME: ${{ steps.safari_provisioning_preflight_upload.outcome }}
+        run: >-
+          python tests/safari_provisioning.py --install
+          --output-dir "${{ runner.temp }}/panelreply-safari-provisioning"
+      - name: Preserve declared Safari provisioning outcome
+        if: always() && env.PANELREPLY_SAFARI_PROVISIONING_REQUIRED == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-native-safari-provisioning-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/panelreply-safari-provisioning/safari-provisioning-result.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Exercise the installed Safari with six product journeys
+        if: always() && !cancelled() && (env.PANELREPLY_SAFARI_PROVISIONING_REQUIRED == 'true' || success())
         # The standard image already enables Safari automation. No sudo,
         # preference/TCC changes, simulator, alternate driver or browser retry.
         env:
           TMPDIR: ${{ runner.temp }}
           PANELREPLY_CAPTURE_DIR: ${{ runner.temp }}/panelreply-native-safari-previews
-        run: python tests/release_safari_runner.py --output-dir "${{ runner.temp }}/panelreply-native-safari-evidence"
+          PANELREPLY_PROVISIONING_ARTIFACT_ID: ${{ steps.safari_provisioning_preflight_upload.outputs.artifact-id }}
+          PANELREPLY_PROVISIONING_ARTIFACT_DIGEST: ${{ steps.safari_provisioning_preflight_upload.outputs.artifact-digest }}
+          PANELREPLY_PROVISIONING_UPLOAD_OUTCOME: ${{ steps.safari_provisioning_preflight_upload.outcome }}
+        run: >-
+          python tests/release_safari_runner.py
+          --output-dir "${{ runner.temp }}/panelreply-native-safari-evidence"
+          --provisioning-receipt "${{ runner.temp }}/panelreply-safari-provisioning/safari-provisioning-result.json"
       - name: Preserve actual Safari results and unexecuted cases
         id: native_safari_baseline
         if: always()
@@ -663,7 +734,8 @@ jobs:
         # Original sessions and both baseline uploads finish first. This pass
         # cannot run after an attempted update, and cannot change the gate.
         if: >-
-          always() && !cancelled() && steps.safari_update_experiment.outcome == 'skipped' &&
+          always() && !cancelled() && env.PANELREPLY_SAFARI_PROVISIONING_REQUIRED != 'true' &&
+          steps.safari_update_experiment.outcome == 'skipped' &&
           steps.native_safari_baseline.outcome == 'success' &&
           steps.native_safari_baseline_previews.outcome == 'success'
         continue-on-error: true

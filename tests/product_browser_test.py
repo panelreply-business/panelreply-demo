@@ -15,6 +15,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect
 from panel_browser_test import PanelWorkspaceBrowserTests, FIXTURES
+from selected_login_observer import observe_login_route, observe_selected_login
 from workspace_browser_test import PrivateWorkspaceBrowserTests, FIXTURE_PASSWORD, ROOT
 
 
@@ -47,8 +48,9 @@ class SelectedProductHarness:
         expect(self.page).to_have_title("Sign in · " + self.product_label)
 
     def route(self, route):
-        self.app_requests.append(route.request.url.split("?", 1)[0])
-        super().route(route)
+        with observe_login_route(self, route):
+            self.app_requests.append(route.request.url.split("?", 1)[0])
+            super().route(route)
 
     def tearDown(self):
         super().tearDown()
@@ -58,6 +60,7 @@ class SelectedProductHarness:
                       if any(url.startswith(self.origin + prefix) for prefix in forbidden)]
         self.assertEqual(unexpected, [], "The selected UI requested another product's API")
 
+    @observe_selected_login
     def login(self, username=None, keyboard=False):
         self.page.goto(self.origin + "/login")
         self.page.get_by_label("Username", exact=True).fill(username or self.username)

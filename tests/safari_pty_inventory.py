@@ -30,7 +30,7 @@ PROCESS_SECONDS = 2
 TERM_SECONDS = 1
 KILL_SECONDS = 1
 MAX_BYTES = 64 * 1024
-MAX_PROCESS_LINES = 512
+MAX_PROCESS_LINES = 2048
 MAX_PROCESS_LINE_BYTES = 2048
 MAX_REPORT_BYTES = 4 * 1024 * 1024
 RESULT_NAME = "safari-pty-inventory.json"
@@ -54,7 +54,10 @@ def _eof(fd, master, error, platform):
     return master is not None and fd == master and platform.startswith("linux") and error.errno == errno.EIO
 
 
-def _capture(argv, seconds, *, stdout_pty=False):
+def _capture(argv, seconds, *, stdout_pty=False, max_bytes=None, term_seconds=None, kill_seconds=None):
+    max_bytes = MAX_BYTES if max_bytes is None else max_bytes
+    term_seconds = TERM_SECONDS if term_seconds is None else term_seconds
+    kill_seconds = KILL_SECONDS if kill_seconds is None else kill_seconds
     record = {"status": "INCONCLUSIVE", "argv": list(argv), "returnCode": None,
         "startedAt": datetime.now(timezone.utc).isoformat(),
         "captureComplete": False, "stdoutBytes": 0, "stderrBytes": 0,
@@ -89,7 +92,7 @@ def _capture(argv, seconds, *, stdout_pty=False):
                 for key, _ in selector.select(min(remaining, 0.1)):
                     end = "EMPTY_READ"
                     try:
-                        chunk = os.read(key.fd, min(4096, MAX_BYTES + 1 - sum(map(len, output))))
+                        chunk = os.read(key.fd, min(4096, max_bytes + 1 - sum(map(len, output))))
                     except OSError as error:
                         if not _eof(key.fd, master, error, sys.platform):
                             raise
@@ -101,7 +104,7 @@ def _capture(argv, seconds, *, stdout_pty=False):
                         continue
                     if record[prefix + "FirstByteMs"] is None:
                         record[prefix + "FirstByteMs"] = round((time.monotonic() - started) * 1000, 3)
-                    capacity = MAX_BYTES - sum(map(len, output))
+                    capacity = max_bytes - sum(map(len, output))
                     output[key.data].extend(chunk[:capacity])
                     if len(chunk) > capacity:
                         record["byteLimitExceeded"] = True
@@ -130,13 +133,13 @@ def _capture(argv, seconds, *, stdout_pty=False):
                     record.update({"forcedStop": True, "stopAction": "TERM"})
                     child.terminate()
                     try:
-                        child.wait(timeout=TERM_SECONDS)
+                        child.wait(timeout=term_seconds)
                     except subprocess.TimeoutExpired:
                         record["stopAction"] = "KILL"
                         child.kill()
-                        child.wait(timeout=KILL_SECONDS)
+                        child.wait(timeout=kill_seconds)
                 else:
-                    child.wait(timeout=KILL_SECONDS)
+                    child.wait(timeout=kill_seconds)
                 record["cleanup"] = "OWNED_PROCESS_REAPED"
             except (OSError, subprocess.TimeoutExpired):
                 record["cleanup"] = "UNCONFIRMED"
@@ -191,7 +194,11 @@ def _process_counts(stdout, stderr):
 
 def observe_processes():
     command, stdout, stderr = _capture(PROCESS_ARGV, PROCESS_SECONDS)
-    result = {"status": "INCONCLUSIVE", "command": command, "reportedNameMatches": None}
+    # Count retained LF-delimited output before validation, including a final
+    # fragment. Incomplete capture does not establish the full process count.
+    captured_lines = stdout.count(b"\n") + int(bool(stdout) and not stdout.endswith(b"\n"))
+    result = {"status": "INCONCLUSIVE", "command": command, "reportedNameMatches": None,
+              "capturedPhysicalLines": captured_lines}
     try:
         require(command["status"] == "COMPLETED", "PROCESS_COMMAND_UNCONFIRMED")
         result.update(_process_counts(stdout, stderr))
