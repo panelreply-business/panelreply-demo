@@ -66,7 +66,8 @@ def _capture(argv, seconds, *, stdout_pty=False, max_bytes=None, term_seconds=No
         "stdoutTransport": "PTY" if stdout_pty else "PIPE", "stdin": "DEVNULL", "stderrTransport": "PIPE",
         "controllingTerminalConfigured": False, "inputForwarding": False,
         "byteLimitExceeded": False,
-        "forcedStop": False, "stopAction": "NONE", "cleanup": "NOT_STARTED", "descriptors": "NOT_OPENED"}
+        "forcedStop": False, "stopAction": "NONE", "cleanup": "NOT_STARTED", "descriptors": "NOT_OPENED",
+        "cleanupEscalation": None, "cleanupFailure": None}
     started = time.monotonic()
     deadline = started + seconds
     child, master, slave, reason = None, None, None, None
@@ -127,22 +128,31 @@ def _capture(argv, seconds, *, stdout_pty=False, max_bytes=None, term_seconds=No
         reason = "OBSERVER_FAILED"
     finally:
         if child is not None:
+            cleanup_stage = "POLL"
             try:
                 record["ownedChildRunningAtCleanup"] = child.poll() is None
                 if record["ownedChildRunningAtCleanup"]:
                     record.update({"forcedStop": True, "stopAction": "TERM"})
+                    cleanup_stage = "TERM"
                     child.terminate()
                     try:
+                        cleanup_stage = "TERM_WAIT"
                         child.wait(timeout=term_seconds)
                     except subprocess.TimeoutExpired:
+                        record["cleanupEscalation"] = {"stage": "TERM_WAIT", "class": "TIMEOUT"}
                         record["stopAction"] = "KILL"
+                        cleanup_stage = "KILL"
                         child.kill()
+                        cleanup_stage = "KILL_WAIT"
                         child.wait(timeout=kill_seconds)
                 else:
+                    cleanup_stage = "REAP_EXITED"
                     child.wait(timeout=kill_seconds)
                 record["cleanup"] = "OWNED_PROCESS_REAPED"
-            except (OSError, subprocess.TimeoutExpired):
+            except (OSError, subprocess.TimeoutExpired) as error:
                 record["cleanup"] = "UNCONFIRMED"
+                record["cleanupFailure"] = {"stage": cleanup_stage,
+                    "class": "TIMEOUT" if isinstance(error, subprocess.TimeoutExpired) else "OS_ERROR"}
                 reason = reason or "COMMAND_CLEANUP_UNCONFIRMED"
         closed = True
         for descriptor in (master, slave):

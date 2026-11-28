@@ -19,7 +19,9 @@ MAX_ELAPSED_MS = 60000
 _EVENTS = frozenset({"observation_started", "request", "route_enter",
                      "route_return", "route_raised", "response_headers",
                      "request_finished", "request_failed",
-                     "main_frame_navigation", "observation_ended"})
+                     "main_frame_navigation", "observation_ended",
+                     "submit_action_enter", "submit_action_return", "submit_action_raised",
+                     "url_assertion_enter", "url_assertion_return", "url_assertion_raised"})
 _TARGETS = frozenset({"login_document", "login_post", "workspace_document"})
 _REASONS = frozenset({"observer_error", "invalid_configuration", "clock_unavailable",
                       "clock_order", "elapsed_limit", "event_limit", "request_limit",
@@ -251,6 +253,41 @@ def observe_selected_login(method):
             except Exception:
                 pass
     return observed
+
+
+def _mark_boundary(test, event):
+    observer = None
+    try:
+        observer = getattr(test, "_selected_login_observer", None)
+        if observer is not None:
+            observer.emit(event)
+    except Exception:
+        try:
+            if observer is not None:
+                observer.flag("observer_error")
+        except Exception:
+            pass
+
+
+@contextmanager
+def observe_login_boundary(test, boundary):
+    """Mark Python API call boundaries, without timing the native operation."""
+    labels = {
+        "submit_action": ("submit_action_enter", "submit_action_return", "submit_action_raised"),
+        "url_assertion": ("url_assertion_enter", "url_assertion_return", "url_assertion_raised"),
+    }
+    events = labels.get(boundary) if type(boundary) is str else None
+    if events is not None:
+        _mark_boundary(test, events[0])
+    try:
+        yield
+    except BaseException:
+        if events is not None:
+            _mark_boundary(test, events[2])
+        raise
+    else:
+        if events is not None:
+            _mark_boundary(test, events[1])
 
 
 @contextmanager

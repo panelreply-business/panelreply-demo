@@ -1,0 +1,156 @@
+{
+  "format": "panelreply-run113-native-safari-verification-v1",
+  "recordedAt": "2026-11-28T20:09:27.320647+00:00",
+  "runId": 46184574972,
+  "jobId": 141101478071,
+  "jobConclusion": "failure",
+  "addedProductTestCredit": 0,
+  "countedAsProductEvidence": false,
+  "source": {
+    "publishedCommit": "4281ee4df413ab27ab4e47705a4e1f2cc5bb674d",
+    "testedMergeCommit": "3b090892727c33c38ca42a12f3f907dcfff3be0b",
+    "gitTreeHash": "e9634a6459c05aae7e106681006f63a9567e061a",
+    "sourceTreeSha256": "f4ea9257a1cbb40e2fdea17a582bcfb963f3c6f65a01a9cefc34cb5f098fe6a5",
+    "manifestFiles": 221,
+    "allManifestEntriesVerifiedAgainstPublishedCommit": true,
+    "requiredReportSourceClean": true,
+    "requiredReportSourceStable": true,
+    "diagnosticSourceSummaryMatches": true,
+    "provisioningSourceUnchangedRecorded": false,
+    "provisioningSourceFlagLimit": "The missing preflight file makes the combined final source/preflight check throw and set sourceUnchanged false. This flag does not identify a dirty checkout. Both required reports independently record clean, unchanged matching source."
+  },
+  "artifacts": {
+    "native": {
+      "id": 15279381601,
+      "name": "release-native-safari-macos-15-intel-attempt-1",
+      "filename": "run113-safari.zip",
+      "bytes": 24821,
+      "sha256": "af448eee0580f41e5253ec5847dccd17b046ac059d657e5007f009987310b97b",
+      "apiDigestVerified": true,
+      "entries": {
+        "callback-safari.json": {
+          "bytes": 36022,
+          "sha256": "37c051befb053606dd7842ff1c876aa42c5b6e699f98cdf47a3277c66dc4f1d9"
+        },
+        "spreadsheet-manual-safari.json": {
+          "bytes": 36081,
+          "sha256": "185d589d7c14b1b7a30145be8ee0aaeec8c7f1fcfc354536d9fc2102724d281f"
+        }
+      }
+    },
+    "provisioning": {
+      "id": 15279232255,
+      "name": "diagnostic-native-safari-provisioning-attempt-1",
+      "filename": "run113-safari-provisioning.zip",
+      "bytes": 827,
+      "sha256": "bf4ed6fc23795430e105b261b5e088552765acbce5912f63d4cca8c71d71771d",
+      "apiDigestVerified": true,
+      "entries": {
+        "safari-provisioning-result.json": {
+          "bytes": 1217,
+          "sha256": "b8aadfa8532efd41f13c6222b2374314bcccf49dc80ce636c8ad5dd4d726453a"
+        }
+      }
+    },
+    "preflight": "NOT_CREATED",
+    "previews": "NOT_CREATED"
+  },
+  "harness": {
+    "run": 97,
+    "pass": 96,
+    "fail": 1,
+    "seconds": 8.392,
+    "failedControl": "test_explicit_transport_cap_preserves_bytes_bound_and_owned_child_cleanup (safari_provisioning_test.SafariProvisioningTests.test_explicit_transport_cap_preserves_bytes_bound_and_owned_child_cleanup)",
+    "assertion": "cleanup UNCONFIRMED instead of OWNED_PROCESS_REAPED",
+    "syntheticChildOnly": true,
+    "explicitByteCap": 257,
+    "byteCapAssertionsPassed": true,
+    "termSeconds": 0.05,
+    "killReapSeconds": 0.5,
+    "ownedChildStillRunningWarning": true,
+    "cleanupTimeoutVersusOSErrorEstablished": false,
+    "harnessOnlyModeFalseObserved": true
+  },
+  "provisioning": {
+    "oneShotEventAdmitted": true,
+    "preflightPreparation": "SKIPPED_AFTER_HARNESS_FAILURE",
+    "preflightUpload": "NO_FILE_AND_NO_RECEIPT",
+    "installerHelperInvocations": 1,
+    "installerHelperExitCode": 1,
+    "installerAttempts": 0,
+    "installerStatus": "NOT_RUN",
+    "phase": "PRECHECK",
+    "status": "INCONCLUSIVE",
+    "reason": "PROVISIONING_UNAVAILABLE",
+    "nativeMethodsAuthorized": false,
+    "runtimeObserved": false,
+    "dedicatedFixtureObservation": false,
+    "softwareupdateInstallerExecuted": false,
+    "cancellationEstablished": false,
+    "rollbackEstablished": false
+  },
+  "originalSix": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+      "status": "NOT_RUN"
+    }
+  ],
+  "productTotals": {
+    "PASS": 0,
+    "FAIL": 0,
+    "ERROR": 0,
+    "NOT_RUN": 6
+  },
+  "requiredGate": "FAILED_BLOCKED",
+  "nativeSessionsStarted": 0,
+  "reportedPlatform": {
+    "os": "Darwin",
+    "release": "24.6.0",
+    "architecture": "x86_64",
+    "python": "3.12.10",
+    "node": "v24.19.0",
+    "selenium": "4.54.0"
+  },
+  "oldInstallerAndPtySteps": "SKIPPED",
+  "threeModeAndStrictProbeAttachments": "NOT_RUN",
+  "optionalStepBookkeeping": "API conclusions for continue-on-error steps may be success. Raw preflight upload logs report no file and installer helper exits 1. These conclusions do not establish upload or installation success.",
+  "timeline": {
+    "harnessFailed": "2026-11-28T20:06:20.6411170Z",
+    "preflightUploadMissing": "2026-11-28T20:06:20.9648440Z",
+    "installerHelperInvoked": "2026-11-28T20:06:20.9824240Z",
+    "provisioningRecordUploaded": "2026-11-28T20:06:23.1161170Z",
+    "requiredRunnerInvoked": "2026-11-28T20:06:23.1347180Z",
+    "requiredResultsUploaded": "2026-11-28T20:06:25.2722280Z"
+  },
+  "jobLog": {
+    "path": "run113-native-safari-job.log",
+    "sha256": "0ae5377a77daf0a6a7cb015f4978aaa7f90fd4cd97e9f8b04590b1e2e7124526",
+    "kind": "saved decoded tool transcript"
+  },
+  "independentReview": {
+    "status": "COMPLETE_NO_DISCREPANCY",
+    "reviewer": "/root/recovery_browser_check/native_selection_review",
+    "scope": "Both API artifact digests and ZIP sizes, all 221 published blob hashes and both canonical manifests, 97 harness starts/96 ok/1 failure, exact precheck/no-installer state, six NOT_RUN records, unavailable native session, missing preflight/screenshots and continue-on-error distinctions. Read-only review with no source edit or native command."
+  },
+  "remainingUnknown": "Why the owned synthetic Python child could not be reaped inside the test cleanup bounds. No native provisioning or file-grant repair observation was reached."
+}

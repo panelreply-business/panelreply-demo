@@ -10,8 +10,9 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import time
+from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 import safari_pty_inventory as observer
 from safari_update_experiment_test import SOURCE, baseline_reports, ci_env, identity, write_baseline
@@ -29,7 +30,82 @@ def completed_command(argv, *, stdout_pty=False):
             "cleanup": "OWNED_PROCESS_REAPED", "stdoutTransport": "PTY" if stdout_pty else "PIPE"}
 
 
+def capture_cleanup_double(*, waits, poll=None, poll_error=None, terminate_error=None, kill_error=None):
+    """Reach the actual cleanup branch after a byte overflow without a process."""
+    child = Mock()
+    child.poll.return_value = poll
+    child.poll.side_effect = poll_error
+    child.terminate.side_effect = terminate_error
+    child.kill.side_effect = kill_error
+    child.wait.side_effect = waits
+    selector = Mock()
+    selector.get_map.return_value = {123: object()}
+    selector.select.return_value = [(SimpleNamespace(fd=123, data=0), 1)]
+    with patch.object(observer.subprocess, "Popen", return_value=child), \
+            patch.object(observer.selectors, "DefaultSelector", return_value=contextlib.nullcontext(selector)), \
+            patch.object(observer.os, "read", return_value=b"x" * 258):
+        record, stdout, stderr = observer._capture(["synthetic-cleanup-control"], 1,
+            max_bytes=257, term_seconds=0.037, kill_seconds=0.061)
+    return record, stdout, stderr, child
+
+
 class SafariPtyInventoryTests(unittest.TestCase):
+    def test_custom_cleanup_bounds_forward_in_order_and_term_timeout_only_records_escalation(self):
+        timeout = subprocess.TimeoutExpired(["SECRET_COMMAND"], 0.037, output=b"SECRET_OUTPUT")
+        cases = [
+            (None, [0], [call.poll(), call.terminate(), call.wait(timeout=0.037)], None),
+            (None, [timeout, 0], [call.poll(), call.terminate(), call.wait(timeout=0.037),
+                call.kill(), call.wait(timeout=0.061)], {"stage": "TERM_WAIT", "class": "TIMEOUT"}),
+            (0, [0], [call.poll(), call.wait(timeout=0.061)], None),
+        ]
+        for poll, waits, expected_calls, escalation in cases:
+            with self.subTest(poll=poll, escalated=escalation is not None):
+                record, stdout, stderr, child = capture_cleanup_double(waits=waits, poll=poll)
+                self.assertEqual([item for item in child.mock_calls if item[0] in {"poll", "terminate", "wait", "kill"}], expected_calls)
+                self.assertEqual(record["status"], "INCONCLUSIVE")
+                self.assertEqual(record["reason"], "COMMAND_BYTE_LIMIT")
+                self.assertEqual(len(stdout) + len(stderr), 257)
+                self.assertFalse(record["captureComplete"])
+                self.assertEqual(record["cleanup"], "OWNED_PROCESS_REAPED")
+                self.assertEqual(record["cleanupEscalation"], escalation)
+                self.assertIsNone(record["cleanupFailure"])
+                self.assertEqual(record["descriptors"], "CLOSED")
+                child.stdout.close.assert_called_once_with()
+                child.stderr.close.assert_called_once_with()
+                self.assertNotIn("SECRET", json.dumps(record))
+
+    def test_cleanup_failure_retains_fixed_stage_class_and_primary_capture_reason(self):
+        timeout = subprocess.TimeoutExpired(["SECRET_COMMAND"], 0.037, output=b"SECRET_OUTPUT")
+        final_timeout = subprocess.TimeoutExpired(["SECRET_COMMAND"], 0.061, stderr=b"SECRET_STDERR")
+        error = OSError("SECRET_ERROR_PATH")
+        before_kill = [call.poll(), call.terminate(), call.wait(timeout=0.037)]
+        after_kill = before_kill + [call.kill()]
+        cases = [
+            ({"waits": [], "poll_error": error}, "POLL", "OS_ERROR", [call.poll()], False),
+            ({"waits": [], "terminate_error": error}, "TERM", "OS_ERROR", [call.poll(), call.terminate()], False),
+            ({"waits": [error]}, "TERM_WAIT", "OS_ERROR", before_kill, False),
+            ({"waits": [timeout], "kill_error": error}, "KILL", "OS_ERROR", after_kill, True),
+            ({"waits": [timeout, final_timeout]}, "KILL_WAIT", "TIMEOUT", after_kill + [call.wait(timeout=0.061)], True),
+            ({"waits": [timeout, error]}, "KILL_WAIT", "OS_ERROR", after_kill + [call.wait(timeout=0.061)], True),
+            ({"waits": [final_timeout], "poll": 0}, "REAP_EXITED", "TIMEOUT", [call.poll(), call.wait(timeout=0.061)], False),
+            ({"waits": [error], "poll": 0}, "REAP_EXITED", "OS_ERROR", [call.poll(), call.wait(timeout=0.061)], False),
+        ]
+        for kwargs, stage, category, expected_calls, escalated in cases:
+            with self.subTest(stage=stage, category=category):
+                record, stdout, stderr, child = capture_cleanup_double(**kwargs)
+                self.assertEqual([item for item in child.mock_calls if item[0] in {"poll", "terminate", "wait", "kill"}], expected_calls)
+                self.assertEqual(record["status"], "INCONCLUSIVE")
+                self.assertEqual(record["reason"], "COMMAND_BYTE_LIMIT")
+                self.assertEqual(len(stdout) + len(stderr), 257)
+                self.assertFalse(record["captureComplete"])
+                self.assertEqual(record["cleanup"], "UNCONFIRMED")
+                self.assertEqual(record["cleanupFailure"], {"stage": stage, "class": category})
+                self.assertEqual(record["cleanupEscalation"], {"stage": "TERM_WAIT", "class": "TIMEOUT"} if escalated else None)
+                self.assertEqual(record["descriptors"], "CLOSED")
+                child.stdout.close.assert_called_once_with()
+                child.stderr.close.assert_called_once_with()
+                self.assertNotIn("SECRET", json.dumps(record))
+
     def test_real_pty_child_has_closed_input_separate_stderr_and_no_controlling_terminal(self):
         code = """import json, os
 try:

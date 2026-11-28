@@ -15,7 +15,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect
 from panel_browser_test import PanelWorkspaceBrowserTests, FIXTURES
-from selected_login_observer import observe_login_route, observe_selected_login
+from selected_login_observer import observe_login_boundary, observe_login_route, observe_selected_login
 from workspace_browser_test import PrivateWorkspaceBrowserTests, FIXTURE_PASSWORD, ROOT
 
 
@@ -66,11 +66,13 @@ class SelectedProductHarness:
         self.page.get_by_label("Username", exact=True).fill(username or self.username)
         password = self.page.get_by_label("Password", exact=True)
         password.fill(FIXTURE_PASSWORD)
-        if keyboard:
-            password.press("Enter")
-        else:
-            self.page.get_by_role("button", name="Sign in", exact=True).click()
-        expect(self.page).to_have_url(self.origin + self.home_path)
+        with observe_login_boundary(self, "submit_action"):
+            if keyboard:
+                password.press("Enter")
+            else:
+                self.page.get_by_role("button", name="Sign in", exact=True).click()
+        with observe_login_boundary(self, "url_assertion"):
+            expect(self.page).to_have_url(self.origin + self.home_path)
         expect(self.page.locator("body")).to_have_attribute("data-product-id", self.product_id)
         if self.product_id == "callback":
             expect(self.page.locator("#nav-inbox")).to_be_visible()

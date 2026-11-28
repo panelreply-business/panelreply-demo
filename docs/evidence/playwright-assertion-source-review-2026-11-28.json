@@ -1,0 +1,33 @@
+{
+  "format": "panelreply-playwright-assertion-source-review-v1",
+  "recordedAt": "2026-11-28T20:21:23.024987+00:00",
+  "scope": "Source-only inspection. No browser, assertion RPC, server login or new native case ran.",
+  "packageVersion": "1.62.0",
+  "upstreamTag": "v1.62.0",
+  "upstreamCommit": "3b7c24c3e67dc84f7b0eddd0c5fd2ca685705021",
+  "tagApi": "https://api.github.com/repos/microsoft/playwright-python/git/ref/tags/v1.62.0",
+  "sourceUrl": "https://github.com/microsoft/playwright-python/blob/3b7c24c3e67dc84f7b0eddd0c5fd2ca685705021/playwright/_impl/_assertions.py",
+  "sourceBytes": 36149,
+  "sourceSha256": "c8063d4bb88121be4d73359b768b6737a439a4276ecd7cc992d8012a0c85b07e",
+  "installedPackageBytesMatchPinnedUpstream": true,
+  "sourceLocations": [
+    {
+      "function": "AssertionsBase._expect_impl",
+      "startLine": 87,
+      "endLine": 133
+    },
+    {
+      "function": "PageAssertions.to_have_url",
+      "startLine": 187,
+      "endLine": 204
+    }
+  ],
+  "findings": [
+    "AssertionsBase._expect_impl supplies 5000 milliseconds when no assertion timeout is configured.",
+    "It awaits _call_expect, then formats the exception from the returned result received value, ariaSnapshot and log.",
+    "Formatting that exception does not take a new page snapshot.",
+    "The recorded exception and passive event callbacks do not contain a native assertion-result or snapshot timestamp. Python API entry/return/raised markers can bound the Python call but cannot identify native timer start, polling or snapshot generation."
+  ],
+  "limits": "Do not reinterpret observed workspace navigation as a passing URL assertion. Preserve the Run 113 FAIL and its returned /login accessibility snapshot. No server admission, authentication duration or production repair is established.",
+  "inspectionEnvironment": "Local Python runtime. This is not a file digest collected from the native CI host."
+}

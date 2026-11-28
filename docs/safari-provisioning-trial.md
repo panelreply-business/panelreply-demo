@@ -1,5 +1,21 @@
 # One Safari provisioning trial before native sessions
 
+## November 28, 2026 Run 113 and the cleanup-control correction
+
+[Run 113](https://github.com/panelreply-business/panelreply-demo/actions/runs/46184574972) admitted the transition from `7d497820` to `4281ee4`, but its native harness recorded 96 passes and one failure among 97 controls. The new synthetic Python-child byte-cap control passed its 257-byte limit assertions and then reported cleanup UNCONFIRMED. Its log included a subprocess-still-running ResourceWarning. That control supplied a 0.05-second TERM wait and a 0.5-second KILL/reap wait. The evidence does not identify whether the terminal cleanup failure was a timeout or an OSError, or establish a kernel cause.
+
+Preflight preparation was skipped after the harness failure. Its upload found no file. The provisioning helper ran only PRECHECK, with installerAttempts 0 and installer NOT_RUN. Both required product reports remained BLOCKED with three NOT_RUN records each. No native session started and no installed runtime identity was observed. Both archives and all 221 source-manifest entries were verified against published head `4281ee4df413ab27ab4e47705a4e1f2cc5bb674d`. The saved verification receipt has SHA-256 `db9862398318e1578dd3edf5d955c06551e05e80b6d5e39cc95ae6cbcc5cdc30`. This failure remains part of the history.
+
+The correction keeps the real byte-cap control's 1-second capture limit, 257-byte cap and every capture, reaping and descriptor assertion. It now uses the actual installer's existing cleanup constants, 5 seconds for TERM and 1 second for KILL/reaping. Deterministic doubles separately verify custom short-bound forwarding, expected TERM timeout escalation, successful reaping and terminal timeout/OSError handling without depending on wall-clock scheduling.
+
+The capture helper adds only fixed cleanup stage/class metadata. Expected TERM-wait timeout escalation is separate from terminal cleanup failure. The failing API stage and TIMEOUT/OS_ERROR category appear in the real control's assertion message if it fails again. The original capture reason and all signal, wait, deadline and success decisions remain unchanged. This is a harness-contract correction and evidence improvement, not a proven production cleanup repair.
+
+Final source and preflight-file observations are now independent. An unavailable observation remains null. A missing preflight file cannot relabel a successful source comparison as mutation. Confirmed provisioning still requires both observations to be exactly true.
+
+After verifying zero installer attempts in Run 113, this changed-source trial renews only the next own-PR8 transition from published `4281ee4`, attempt 1. It does not rerun Run 113 or authorize a repeated attempt. Native acceptance remains pending.
+
+## Trial scope
+
 This candidate changes the order for one admitted CI run. It prepares the exact offered Safari update on a fresh hosted worker before this job starts any native Safari session. Confirmed provisioning permits the same six required product methods once. Any unconfirmed outcome leaves all six NOT_RUN and fails the required gate. The installer contributes zero product credit.
 
 The existing platform policy does not pin Safari 26.6. This is still a one-shot trial, not a durable provisioning policy. A later source-reviewed change would be needed after native acceptance. Later branch updates and reruns do not automatically repeat this installation.
@@ -16,7 +32,7 @@ The fresh-worker order avoids opening Safari through our native harness before t
 
 ## Exact admission and evidence order
 
-Only the next own-repository PR 8 synchronize event from `7d4978206535ff81531ee0a1ce2d171caa2afa29`, on attempt 1, can enter the trial. Admission also requires the open, unmerged `feature/interactive-dual-product-site` pull request into `main`, matching own-repository identities, matching event head/after SHA, the PR merge ref and the hosted Intel macOS environment. The registered workflow already accepts this event. No new dispatch route, token permission or main-branch change is needed.
+Only the next own-repository PR 8 synchronize event from `4281ee4df413ab27ab4e47705a4e1f2cc5bb674d`, on attempt 1, can enter the trial. Admission also requires the open, unmerged `feature/interactive-dual-product-site` pull request into `main`, matching own-repository identities, matching event head/after SHA, the PR merge ref and the hosted Intel macOS environment. The registered workflow already accepts this event. No new dispatch route, token permission or main-branch change is needed.
 
 1. Read clean source, fixture, installed app/driver/host identity and ordinary update inventory. No native session starts.
 2. Persist and upload the preflight JSON. Require the upload's successful outcome, artifact ID and SHA-256 digest before installation.

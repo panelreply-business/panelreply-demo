@@ -20,7 +20,7 @@ import safari_update_experiment as historic
 import safari_update_inventory as inventory
 
 
-PRIOR_HEAD = "7d4978206535ff81531ee0a1ce2d171caa2afa29"
+PRIOR_HEAD = "4281ee4df413ab27ab4e47705a4e1f2cc5bb674d"
 REQUIRED_ENV = "PANELREPLY_SAFARI_PROVISIONING_REQUIRED"
 PREPARE_NAME = "safari-provisioning-preflight.json"
 RESULT_NAME = "safari-provisioning-result.json"
@@ -253,7 +253,8 @@ def install(output, *, installer=run_installer):
     result = {"format": FORMAT, "status": "INCONCLUSIVE", "productTestCredit": 0, "countedAsProductEvidence": False,
         "target": historic.TARGET_LABEL, "phase": "PRECHECK", "installerAttempts": 0,
         "installer": {"status": "NOT_RUN", "installationOutcome": "UNKNOWN", "argv": list(historic.INSTALL_ARGV)},
-        "nativeMethodsAuthorized": False, "cancellationEstablished": False, "rollbackEstablished": False}
+        "nativeMethodsAuthorized": False, "cancellationEstablished": False, "rollbackEstablished": False,
+        "sourceUnchanged": None, "preflightFileUnchanged": None}
     source, preflight = None, None
     try:
         require(not (output / RESULT_NAME).exists(), "ATTEMPT_ALREADY_RECORDED")
@@ -290,9 +291,13 @@ def install(output, *, installer=run_installer):
         if source is not None:
             try:
                 result["sourceUnchanged"] = historic._source_matches(_source(), source)
-                result["preflightFileUnchanged"] = result.get("preflightFileSha256") == historic._file_hash(output / PREPARE_NAME)
             except Exception:
-                result["sourceUnchanged"] = False
+                result["sourceUnchanged"] = None
+        if result.get("preflightFileSha256") is not None:
+            try:
+                result["preflightFileUnchanged"] = result["preflightFileSha256"] == historic._file_hash(output / PREPARE_NAME)
+            except Exception:
+                result["preflightFileUnchanged"] = None
     try:
         require("reason" not in result and result["installer"].get("installationOutcome") == "COMMAND_REPORTED_SUCCESS",
                 "INSTALL_OUTCOME_UNCONFIRMED")

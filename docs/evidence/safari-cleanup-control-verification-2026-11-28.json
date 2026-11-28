@@ -1,0 +1,152 @@
+{
+  "format": "panelreply-safari-cleanup-control-local-verification-v1",
+  "recordedAt": "2026-11-28",
+  "status": "LOCAL_CONTROLS_PASS_NATIVE_ACCEPTANCE_PENDING",
+  "baseCommit": "4281ee4df413ab27ab4e47705a4e1f2cc5bb674d",
+  "branch": "continuation/safari-cleanup-control-2026-11-28",
+  "productTestCredit": 0,
+  "countedAsProductEvidence": false,
+  "nativeSafariExecutedLocally": false,
+  "appleInstallerExecutedLocally": false,
+  "files": {
+    ".github/workflows/demo-tests.yml": "e7a293bbe89179bb9ff6bdda9094d8712ac9a43cd35bef1fb583ebf75f6862e2",
+    "docs/safari-provisioning-trial.md": "cd3175279f91c546ffc24be581ea011a8577d870c51146335ed8c3469a86263e",
+    "tests/safari_pty_inventory.py": "34feadfacce1fafec077e3c901f6c650beb23fb7d16331bc8565b306fa743816",
+    "tests/safari_provisioning.py": "a2fcf4dfca6d5d854cfde9fc03f6e5e009a5b448ea48e93f436858b831d06142",
+    "tests/safari_pty_inventory_test.py": "22aa1d8300ad8391309318823d54f7333bb4129960fdea0308ab5d8aa1328467",
+    "tests/safari_provisioning_test.py": "459bca7ff257732835604865d0c64ff10e990f4699b06f3588a290b371a86ca1"
+  },
+  "harness": {
+    "returnCode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "safari_runner_test.py",
+      "-v"
+    ],
+    "workflowHarnessEnvironment": {
+      "PANELREPLY_SAFARI_PROVISIONING_REQUIRED": "false"
+    },
+    "resolvedFromTrialJobFlag": true,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "testCount": 99,
+    "harnessSeconds": 5.066,
+    "wallSeconds": 5.44,
+    "filesUnchangedDuringHarness": true
+  },
+  "harnessLog": {
+    "path": "docs/evidence/safari-harness99-cleanup-control-2026-11-28.log",
+    "sha256": "7c311dfe1b3490fd92df67a669e1f62c7f308c62877e246c58696e3a1d9b13b6"
+  },
+  "focusedControls": {
+    "cleanup": {
+      "run": 3,
+      "pass": 3,
+      "seconds": 0.4,
+      "scope": "Two new deterministic controls and the existing forced-kill/cleanup failure control"
+    },
+    "provisioning": {
+      "run": 16,
+      "pass": 16,
+      "seconds": 0.106
+    }
+  },
+  "staticValidation": {
+    "compiledPythonFiles": 4,
+    "gitDiffCheck": "PASS",
+    "yamlParser": "PyYAML 6.0.3",
+    "ownedChildPollSignalWaitCallAstsUnchanged": true,
+    "runInstallerFunctionAstUnchanged": true,
+    "workflowOnlyExactPriorHeadLiteralChanged": true,
+    "harnessOnlyModeOverride": "false"
+  },
+  "protectedFilesByteIdenticalToBase": {
+    "tests/release_safari_runner.py": "69d4d3eddcfa6fb8aee5fff05fbc2bac556a15595215640eb34f29d3bdc156c2",
+    "tests/safari_product_browser_test.py": "0b99e73dcc0f3db2bdf2a42e440f589ff96e79d94d3a3f9fe39b35fe5d04333c",
+    "tests/safari_update_experiment.py": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7",
+    "tests/safari_update_inventory.py": "6ae2b68ce7e5901e83d9b69ad10731897e1b4c0a5bba310231925da37fefcdca",
+    "tests/safari_native_file_probe.py": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc",
+    "tests/safari_strict_file_probe.py": "763013650e2b6ee3dada764b9590745fded05ced664f62415fa232079b92867c",
+    "docs/test-milestones.json": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216",
+    "scripts/test-evidence.cjs": "760e48c53578bb028a3b0909b6b50931ac3b0a05590d3bf3dd044437ec3ff387"
+  },
+  "independentReview": {
+    "reviewer": "/root/recovery_browser_check/native_selection_review",
+    "status": "ACCEPTED_NO_BLOCKER",
+    "scope": "All six changed source/docs files, read-only source review. No reviewer test or native execution."
+  },
+  "run113": {
+    "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46184574972",
+    "nativeReceiptSha256": "db9862398318e1578dd3edf5d955c06551e05e80b6d5e39cc95ae6cbcc5cdc30",
+    "harness": {
+      "run": 97,
+      "pass": 96,
+      "fail": 1
+    },
+    "failure": "Synthetic byte-cap child cleanup UNCONFIRMED, with still-running ResourceWarning",
+    "lowerCleanupCause": "UNKNOWN",
+    "installerAttempts": 0,
+    "productNotRun": 6,
+    "failurePreserved": true
+  },
+  "correction": {
+    "realByteCapControl": {
+      "captureSeconds": 1,
+      "maxBytes": 257,
+      "termSeconds": 5,
+      "killReapSeconds": 1,
+      "usesExistingInstallerConstants": true,
+      "allCaptureAndCleanupAssertionsPreserved": true,
+      "fixedCleanupFieldsIncludedInAssertionMessage": true
+    },
+    "deterministicCleanupControls": {
+      "termSeconds": 0.037,
+      "killReapSeconds": 0.061,
+      "exerciseActualCleanupBranch": true,
+      "verifyOrderedCalls": true,
+      "cases": [
+        "TERM wait success",
+        "TERM timeout then KILL reap success",
+        "Already-exited child reap",
+        "POLL OSError",
+        "TERM OSError",
+        "TERM_WAIT OSError",
+        "KILL OSError",
+        "KILL_WAIT TimeoutExpired",
+        "KILL_WAIT OSError",
+        "REAP_EXITED TimeoutExpired",
+        "REAP_EXITED OSError"
+      ]
+    },
+    "metadata": {
+      "cleanupEscalation": "null or fixed TERM_WAIT/TIMEOUT",
+      "cleanupFailure": "null or fixed stage and TIMEOUT/OS_ERROR",
+      "rawExceptionDataRecorded": false,
+      "primaryCaptureReasonUnchanged": true,
+      "sourceAndPreflightObservationsIndependent": true,
+      "unavailableObservations": null,
+      "confirmationStillRequiresBothExactlyTrue": true
+    },
+    "productionCleanupActionsDeadlinesAndSuccessCriteriaUnchanged": true,
+    "productionCleanupRepairProven": false
+  },
+  "renewedAdmission": {
+    "event": "pull_request",
+    "action": "synchronize",
+    "repository": "panelreply-business/panelreply-demo",
+    "pullRequest": 8,
+    "before": "4281ee4df413ab27ab4e47705a4e1f2cc5bb674d",
+    "runAttempt": 1,
+    "allOtherAdmissionChecksUnchanged": true,
+    "installerAttemptsAllowed": 1,
+    "isUnchangedRerun": false
+  },
+  "pending": "A newly published, admitted CI run must establish actual native control/provisioning/product results. No success or kernel-cause claim follows from this local harness."
+}

@@ -155,21 +155,26 @@ class SafariProvisioningTests(unittest.TestCase):
     def test_explicit_transport_cap_preserves_bytes_bound_and_owned_child_cleanup(self):
         command, stdout, stderr = provision.transport._capture(
             [sys.executable, "-c", "import os,time; os.write(1,b'x'*4096); time.sleep(5)"],
-            1, stdout_pty=True, max_bytes=257, term_seconds=0.05, kill_seconds=0.5)
+            1, stdout_pty=True, max_bytes=257,
+            term_seconds=provision.TERM_SECONDS, kill_seconds=provision.KILL_SECONDS)
+        cleanup_observation = {key: command.get(key) for key in
+            ("cleanup", "cleanupEscalation", "cleanupFailure", "descriptors", "stopAction")}
         self.assertEqual(command["status"], "INCONCLUSIVE")
         self.assertEqual(command["reason"], "COMMAND_BYTE_LIMIT")
         self.assertEqual(len(stdout) + len(stderr), 257)
         self.assertTrue(command["byteLimitExceeded"])
         self.assertFalse(command["captureComplete"])
-        self.assertEqual(command["cleanup"], "OWNED_PROCESS_REAPED")
-        self.assertEqual(command["descriptors"], "CLOSED")
+        self.assertEqual(command["cleanup"], "OWNED_PROCESS_REAPED", cleanup_observation)
+        self.assertEqual(command["descriptors"], "CLOSED", cleanup_observation)
 
     def test_missing_upload_changed_fixture_or_expired_budget_prevents_installer(self):
-        for changed in ("upload", "fixture", "budget", "identity"):
+        for changed in ("preflight", "upload", "fixture", "budget", "identity"):
             with self.subTest(changed=changed), TemporaryDirectory() as folder, harness(Path(folder)):
                 output = Path(folder) / "diagnostic"
                 self.assertEqual(provision.prepare(output)["status"], "PREPARED")
-                if changed == "upload":
+                if changed == "preflight":
+                    (output / provision.PREPARE_NAME).unlink()
+                elif changed == "upload":
                     os.environ["PANELREPLY_PROVISIONING_ARTIFACT_DIGEST"] = ""
                 elif changed == "fixture":
                     provision.historic._fixture.return_value["metadata"]["inode"] = "3"
@@ -181,6 +186,10 @@ class SafariProvisioningTests(unittest.TestCase):
                     result = provision.install(output, installer=installer)
                 self.assertEqual(result["status"], "INCONCLUSIVE")
                 self.assertEqual(result["installerAttempts"], 0)
+                self.assertFalse(result["nativeMethodsAuthorized"])
+                if changed == "preflight":
+                    self.assertTrue(result["sourceUnchanged"])
+                    self.assertIsNone(result["preflightFileUnchanged"])
                 installer.assert_not_called()
 
     def test_confirmed_install_binds_source_fixture_host_upload_and_two_target_observations(self):
@@ -228,7 +237,7 @@ class SafariProvisioningTests(unittest.TestCase):
                 self.assertNotIn("SECRET", json.dumps(result))
 
     def test_runtime_os_or_fixture_change_after_completion_remains_unconfirmed(self):
-        for changed in ("os", "unstable", "fixture"):
+        for changed in ("os", "unstable", "fixture", "source-observation", "preflight-observation"):
             with self.subTest(changed=changed), TemporaryDirectory() as folder, harness(Path(folder)):
                 output = Path(folder) / "diagnostic"
                 provision.prepare(output)
@@ -241,12 +250,23 @@ class SafariProvisioningTests(unittest.TestCase):
                 def installer():
                     if changed == "fixture":
                         provision.historic._fixture.return_value["metadata"]["inode"] = "9"
+                    elif changed == "source-observation":
+                        provision.runner.source_evidence.side_effect = OSError("SECRET_SOURCE")
+                    elif changed == "preflight-observation":
+                        (output / provision.PREPARE_NAME).unlink()
                     return completed_install()
 
                 with patch.object(provision, "_identity", side_effect=[identity(), after, confirmed]):
                     result = provision.install(output, installer=installer)
                 self.assertEqual(result["status"], "INCONCLUSIVE")
                 self.assertFalse(result["nativeMethodsAuthorized"])
+                if changed == "source-observation":
+                    self.assertIsNone(result["sourceUnchanged"])
+                    self.assertTrue(result["preflightFileUnchanged"])
+                elif changed == "preflight-observation":
+                    self.assertTrue(result["sourceUnchanged"])
+                    self.assertIsNone(result["preflightFileUnchanged"])
+                self.assertNotIn("SECRET", json.dumps(result))
 
     def test_repeated_install_refuses_to_erase_or_repeat_the_previous_attempt(self):
         with TemporaryDirectory() as folder, harness(Path(folder)):

@@ -571,7 +571,7 @@ jobs:
           github.event.pull_request.base.ref == 'main' &&
           github.event.pull_request.state == 'open' && github.event.pull_request.merged == false &&
           github.ref == 'refs/pull/8/merge' &&
-          github.event.before == '7d4978206535ff81531ee0a1ce2d171caa2afa29' &&
+          github.event.before == '4281ee4df413ab27ab4e47705a4e1f2cc5bb674d' &&
           github.event.after == github.event.pull_request.head.sha }}
     steps:
       - name: Record the optional update experiment budget

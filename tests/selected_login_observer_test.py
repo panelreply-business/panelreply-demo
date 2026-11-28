@@ -320,6 +320,76 @@ class SelectedLoginObserverTests(unittest.TestCase):
         self.assertTrue({"event_read_failed", "request_event_missing"}.issubset(record["incompleteReasons"]))
         self.assert_private_record(record)
 
+    def test_python_boundary_markers_preserve_body_order_and_return(self):
+        trace, record, page = timeline()
+        test = test_object(page)
+        test._selected_login_observer = trace
+        actions = []
+        with observer.observe_login_boundary(test, "submit_action"):
+            actions.append("original submit")
+            trace.emit("request", "login_post")
+        with observer.observe_login_boundary(test, "url_assertion"):
+            actions.append("original URL assertion")
+            trace.emit("response_headers", "login_post", 200)
+        trace.close()
+        self.assertEqual(actions, ["original submit", "original URL assertion"])
+        self.assertEqual([row["event"] for row in record["events"]], [
+            "observation_started", "submit_action_enter", "request", "submit_action_return",
+            "url_assertion_enter", "response_headers", "url_assertion_return", "observation_ended"])
+        self.assert_private_record(record)
+
+        trace, record, page = timeline()
+        test = test_object(page)
+        test._selected_login_observer = trace
+        original_return = object()
+
+        def original_call():
+            with observer.observe_login_boundary(test, "submit_action"):
+                return original_return
+
+        self.assertIs(original_call(), original_return)
+        trace.close()
+        self.assertEqual([row["event"] for row in record["events"]], [
+            "observation_started", "submit_action_enter", "submit_action_return", "observation_ended"])
+        self.assert_private_record(record)
+
+    def test_python_boundary_failure_keeps_exception_and_ignores_observer_faults(self):
+        for boundary in ("submit_action", "url_assertion"):
+            for broken_observer in (False, True):
+                trace, record, page = timeline()
+                test = test_object(page)
+                test._selected_login_observer = trace
+                original = AssertionError("original action or assertion error")
+                calls = []
+                if broken_observer:
+                    trace.emit = mock.Mock(side_effect=RuntimeError(SECRET))
+                with self.assertRaises(AssertionError) as raised:
+                    with observer.observe_login_boundary(test, boundary):
+                        calls.append("original call")
+                        raise original
+                self.assertIs(raised.exception, original)
+                self.assertEqual(calls, ["original call"])
+                if broken_observer:
+                    self.assertIn("observer_error", record["incompleteReasons"])
+                    trace.emit = lambda *args, **kwargs: None
+                else:
+                    self.assertEqual([row["event"] for row in record["events"]], [
+                        "observation_started", boundary + "_enter", boundary + "_raised"])
+                trace.close()
+                self.assert_private_record(record)
+
+        trace, record, page = timeline()
+        test = test_object(page)
+        test._selected_login_observer = trace
+        calls = []
+        for value in (SECRET, [SECRET], None):
+            with observer.observe_login_boundary(test, value):
+                calls.append("original call")
+        trace.close()
+        self.assertEqual(calls, ["original call"] * 3)
+        self.assertEqual([row["event"] for row in record["events"]], ["observation_started", "observation_ended"])
+        self.assert_private_record(record)
+
     def test_exact_login_helper_actions_assertions_and_default_deadline_are_unchanged(self):
         source = ast.parse(Path(__file__).with_name("product_browser_test.py").read_text())
         selected = next(c for c in source.body if isinstance(c, ast.ClassDef) and c.name == "SelectedProductHarness")
@@ -354,6 +424,7 @@ class SelectedLoginObserverTests(unittest.TestCase):
             return Locator("expectation")
 
         namespace = {"observe_selected_login": observer.observe_selected_login,
+                     "observe_login_boundary": observer.observe_login_boundary,
                      "expect": expect, "FIXTURE_PASSWORD": SECRET}
         module = ast.fix_missing_locations(ast.Module(body=[login], type_ignores=[]))
         exec(compile(module, "product_browser_test.py:SelectedProductHarness.login", "exec"), namespace)
