@@ -91,7 +91,7 @@ function client(script, options = {}) {
     if (state.holdReads && requestPath !== '/api/session') return new Promise(() => {});
     let status = 200, data;
     if (requestPath === '/api/session') data = { user: { id: `user-${state.actor}`, username: `owner-${state.actor}`, businessId: `business-${state.actor}` }, csrfToken: `csrf-${state.actor}`, ...(options.productId ? { product: { id: options.productId } } : {}) };
-    else if (requestPath === '/api/profile') data = { business: { id: `business-${state.actor}`, name: `Business ${state.actor}` }, version: 1, facts: {} };
+    else if (requestPath === '/api/profile') data = { business: { id: `business-${state.actor}`, name: `Business ${state.actor}` }, version: 1, facts: Object.fromEntries(['services', 'pricing', 'estimates', 'hours', 'serviceArea', 'contact', 'qualifications', 'emergencyAvailability', 'permits', 'warranty', 'financing'].map(key => [key, { answer: '', verified: false }])) };
     else if (requestPath === '/api/panel-ocr') data = { available: false, engine: 'tesseract', version: null, language: 'eng', reason: 'engine_unavailable' };
     else if (method !== 'GET' && state.mutationError) { status = 409; data = { error: state.mutationError }; }
     else if (requestPath === '/api/panel-projects') data = { projects: state.actor === 'A' ? [{ ...savedProject, rowCount: 0, unreviewedCount: 0 }] : [] };

@@ -1451,3 +1451,99 @@ test('panel source retains an ambiguous HTTP 429 result through a later refusal 
   assert.equal(new Set(writes.map(call => call.body)).size, 1);
   assert.equal(page.element('source-list').children.length, 1);
 });
+
+const profileReceiptKeys = ['services', 'pricing', 'estimates', 'hours', 'serviceArea', 'contact', 'qualifications', 'emergencyAvailability', 'permits', 'warranty', 'financing'];
+function profileReceipt(version = 2) {
+  return { business: { id: 'business-A', name: 'Updated Electrical' }, version,
+    facts: Object.fromEntries(profileReceiptKeys.map(key => [key, key === 'services' ? { answer: 'Panel installation', verified: true } : { answer: '', verified: false }])) };
+}
+async function profileReceiptPage() {
+  const page = client('app.js', { productId: 'callback' });
+  await settle();
+  await page.element('nav-profile').emit('click');
+  page.element('business-name').value = '  Updated Electrical  ';
+  page.element('fact-services').value = '  Panel installation  ';
+  page.element('approve-services').checked = true;
+  await page.element('profile-form').emit('input');
+  return page;
+}
+for (const [label, corrupt] of [
+  ['old revision', receipt => { receipt.version = 1; }],
+  ['unexpected later revision', receipt => { receipt.version = 3; }],
+  ['foreign business', receipt => { receipt.business.id = 'business-B'; }],
+  ['missing facts', receipt => { delete receipt.facts.hours; }],
+  ['altered approval', receipt => { receipt.facts.services.verified = false; }],
+  ['altered answer', receipt => { receipt.facts.services.answer = 'Other work'; }],
+  ['altered business name', receipt => { receipt.business.name = 'Other business'; }],
+  ['unsupported fact', receipt => { receipt.facts.unknown = { answer: '', verified: false }; }]
+]) {
+  test('intake profile save refuses ' + label + ' without clearing the draft', async () => {
+    const page = await profileReceiptPage();
+    const receipt = profileReceipt();
+    corrupt(receipt);
+    page.state.respond = (path, request) => path === '/api/profile' && request.method === 'PATCH' ? panelReply(200, receipt) : undefined;
+    await page.element('profile-form').emit('submit');
+    assert.equal(page.element('business-name').value, '  Updated Electrical  ');
+    assert.equal(page.element('fact-services').value, '  Panel installation  ');
+    assert.equal(page.element('approve-services').checked, true);
+    assert.equal(page.element('profile-dirty').hidden, false);
+    assert.equal(page.element('profile-status').textContent, '');
+    assert.equal(page.element('profile-conflict').hidden, false);
+    assert.equal(page.element('save-profile').disabled, true);
+  });
+}
+test('intake profile save confirms exact normalized facts and next revision', async () => {
+  const page = await profileReceiptPage();
+  page.state.respond = (path, request) => path === '/api/profile' && request.method === 'PATCH' ? panelReply(200, profileReceipt()) : undefined;
+  await page.element('profile-form').emit('submit');
+  assert.equal(page.element('business-name').value, 'Updated Electrical');
+  assert.equal(page.element('fact-services').value, 'Panel installation');
+  assert.equal(page.element('approve-services').checked, true);
+  assert.equal(page.element('profile-version').textContent, 'Revision 2');
+  assert.equal(page.element('profile-dirty').hidden, true);
+  assert.match(page.element('profile-status').textContent, /Business profile saved/);
+});
+for (const status of [408, 429, 500]) {
+  test('intake profile uncertain HTTP ' + status + ' requires validated explicit reload', async () => {
+    const page = await profileReceiptPage();
+    let read = profileReceipt();
+    delete read.facts.hours;
+    page.state.respond = (path, request) => path !== '/api/profile' ? undefined : request.method === 'PATCH'
+      ? panelReply(status, { error: { code: 'synthetic', message: 'Uncertain write' } }) : panelReply(200, read);
+    await page.element('profile-form').emit('submit');
+    assert.equal(page.element('profile-conflict').hidden, false);
+    assert.equal(page.element('save-profile').disabled, true);
+    await page.element('nav-inbox').emit('click');
+    assert.equal(page.element('profile-view').hidden, false);
+    await page.element('reload-profile').emit('click');
+    assert.match(page.element('guard-title').textContent, /current saved business profile/);
+    await page.element('keep-editing').emit('click');
+    assert.equal(page.element('business-name').value, '  Updated Electrical  ');
+    await page.element('reload-profile').emit('click');
+    await page.element('discard-changes').emit('click');
+    assert.equal(page.element('business-name').value, '  Updated Electrical  ');
+    assert.equal(page.element('approve-services').checked, true);
+    assert.equal(page.element('profile-conflict').hidden, false);
+    read = profileReceipt();
+    await page.element('reload-profile').emit('click');
+    await page.element('discard-changes').emit('click');
+    assert.equal(page.element('business-name').value, 'Updated Electrical');
+    assert.equal(page.element('profile-conflict').hidden, true);
+    assert.equal(page.element('profile-dirty').hidden, true);
+    assert.match(page.element('profile-status').textContent, /Previous save outcome not established/);
+    assert.equal(page.calls.filter(call => call.path === '/api/profile' && call.method === 'PATCH').length, 1);
+  });
+}
+test('intake profile definitive validation refusal retains an editable draft', async () => {
+  const page = await profileReceiptPage();
+  page.state.respond = (path, request) => path === '/api/profile' && request.method === 'PATCH'
+    ? panelReply(400, { error: { code: 'invalid_input', message: 'Check this field' } }) : undefined;
+  await page.element('profile-form').emit('submit');
+  assert.equal(page.element('business-name').value, '  Updated Electrical  ');
+  assert.equal(page.element('profile-conflict').hidden, true);
+  assert.equal(page.element('save-profile').disabled, false);
+  assert.equal(page.element('profile-fields').disabled, false);
+  page.state.respond = (path, request) => path === '/api/profile' && request.method === 'PATCH' ? panelReply(200, profileReceipt()) : undefined;
+  await page.element('profile-form').emit('submit');
+  assert.match(page.element('profile-status').textContent, /Business profile saved/);
+});

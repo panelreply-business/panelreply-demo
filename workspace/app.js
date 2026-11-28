@@ -27,6 +27,7 @@
   let leadSaving = false;
   let pendingLeadSave = null;
   let pendingLeadReview = null;
+  let pendingProfileReview = null;
   let leadLoading = false;
   let profileSaving = false;
   let profileLoading = false;
@@ -72,6 +73,7 @@
     selected = null;
     pendingLeadSave = null;
     pendingLeadReview = null;
+    pendingProfileReview = null;
     pendingNavigation = null;
     profile = null;
     leadBaseline = '';
@@ -132,7 +134,7 @@
   }
   function leadDirty() { return Boolean(selected && leadBaseline && JSON.stringify(leadDraft()) !== leadBaseline); }
   function profileDirty() { return Boolean(profile && profileBaseline && JSON.stringify(profileDraft()) !== profileBaseline); }
-  function hasDirty() { return Boolean(pendingLeadSave) || leadDirty() || profileDirty() || schedule.isDirty(); }
+  function hasDirty() { return Boolean(pendingLeadSave) || profileConflict || leadDirty() || profileDirty() || schedule.isDirty(); }
   function updateDirty() {
     const deleting = deletion.isOpen();
     const taskLocked = schedule.isBusy() || schedule.isPending();
@@ -150,9 +152,11 @@
     if (saveButton.textContent !== saveLabel) saveButton.textContent = saveLabel;
     $('lead-uncertain').hidden = expired || !pendingLeadSave?.uncertain || leadConflict;
     $('reload-uncertain-lead').disabled = expired || !pendingLeadSave?.uncertain || leadSaving || leadLoading || refreshingRequests;
-    $('save-profile').disabled = !profile || profileSaving || profileLoading || profileConflict || deleting || requestPending;
+    $('save-profile').disabled = expired || !profile || profileSaving || profileLoading || profileConflict || deleting || requestPending;
+    $('profile-fields').disabled = expired || !profile || profileSaving || profileLoading || profileConflict;
+    $('reload-profile').disabled = expired || !profileConflict || profileSaving || profileLoading || requestPending || taskLocked;
     $('export-records').disabled = !user || expired || loading || leadSaving || profileSaving || exportBusy || deleting || taskLocked || requestPending;
-    schedule.setLocked(deleting || expired || !user || leadSaving || leadLoading || refreshingRequests || profileSaving || exportBusy || requestPending || leadDirty() || profileDirty() || leadConflict);
+    schedule.setLocked(deleting || expired || !user || leadSaving || leadLoading || refreshingRequests || profileSaving || exportBusy || requestPending || leadDirty() || profileDirty() || profileConflict || profileLoading || leadConflict);
   }
 
   async function exportRecords() {
@@ -203,11 +207,15 @@
         : 'The request save is unconfirmed. Use Retry save before leaving this draft.');
       return;
     }
+    if (profileConflict) {
+      showAppError('The business profile save is unconfirmed. Use Reload saved version before leaving this draft.');
+      return;
+    }
     if (schedule.isPending()) {
       showAppError('Confirm the pending task save with Retry task save before leaving this request.');
       return;
     }
-    if (leadSaving || profileSaving || deletion.isOpen() || schedule.isBusy()) {
+    if (leadSaving || profileSaving || profileLoading || deletion.isOpen() || schedule.isBusy()) {
       showAppError('A save is still in progress. Wait for its result before leaving this view.');
       return;
     }
@@ -445,7 +453,42 @@
     $('approved-count').textContent = `${approved} of ${FACTS.length}`;
   }
 
+  function exactProfileKeys(value, keys) {
+    return Boolean(value && typeof value === 'object' && !Array.isArray(value)
+      && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)));
+  }
+
+  function validProfileText(value, limit, required = false) {
+    return typeof value === 'string' && value.length <= limit && value.isWellFormed()
+      && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value) && (!required || Boolean(value.trim()));
+  }
+
+  function validProfileRecord(value) {
+    return exactProfileKeys(value, ['business', 'version', 'facts'])
+      && exactProfileKeys(value.business, ['id', 'name'])
+      && typeof user?.businessId === 'string' && value.business.id === user.businessId
+      && validProfileText(value.business.name, 100, true) && value.business.name === value.business.name.trim()
+      && Number.isSafeInteger(value.version) && value.version >= 1
+      && exactProfileKeys(value.facts, FACTS.map(([key]) => key))
+      && FACTS.every(([key]) => {
+        const fact = value.facts[key];
+        return exactProfileKeys(fact, ['answer', 'verified']) && typeof fact.verified === 'boolean'
+          && validProfileText(fact.answer, 1000, fact.verified) && fact.answer === fact.answer.trim();
+      });
+  }
+
+  function savedProfileMatches(value, payload) {
+    return validProfileRecord(value) && value.version === payload.version + 1
+      && validProfileText(payload.businessName, 100, true) && value.business.name === payload.businessName.trim()
+      && FACTS.every(([key]) => {
+        const input = payload.facts[key], fact = value.facts[key];
+        return typeof input.verified === 'boolean' && validProfileText(input.answer, 1000, input.verified)
+          && fact.answer === input.answer.trim() && fact.verified === input.verified;
+      });
+  }
+
   function renderProfile(value, savedMessage = '') {
+    if (!validProfileRecord(value)) throw new Error('The saved business profile was incomplete. Your edits are still here.');
     profile = value;
     profileConflict = false;
     $('business-name').value = value.business.name;
@@ -576,6 +619,7 @@
   function closeNavigationGuard() {
     pendingNavigation = null;
     pendingLeadReview = null;
+    pendingProfileReview = null;
     $('navigation-guard').hidden = true;
     $('guard-title').textContent = 'You have unsaved changes';
     $('guard-description').textContent = 'Keep editing, or discard these changes before leaving this view.';
@@ -614,7 +658,7 @@
 
   async function saveLead(event) {
     event.preventDefault();
-    if (!selected || expired || leadSaving || leadLoading || refreshingRequests || leadConflict || deletion.isOpen() || schedule.isBusy() || schedule.isPending() || schedule.isDirty()
+    if (!selected || expired || leadSaving || leadLoading || refreshingRequests || leadConflict || profileSaving || profileLoading || profileConflict || deletion.isOpen() || schedule.isBusy() || schedule.isPending() || schedule.isDirty()
       || (!pendingLeadSave && !$('lead-form').reportValidity())) return;
     leadSaving = true;
     const command = pendingLeadSave || { id: selected.id, createdAt: selected.createdAt, updatedAt: selected.updatedAt,
@@ -662,26 +706,28 @@
   async function saveProfile(event) {
     event.preventDefault();
     updateApprovals();
-    if (!profile || profileSaving || profileLoading || profileConflict || pendingLeadSave || !$('profile-form').reportValidity()) return;
+    if (expired || !user || !profile || profileSaving || profileLoading || profileConflict || pendingLeadSave || leadSaving || leadLoading || deletion.isOpen() || schedule.isBusy() || schedule.isPending() || !$('profile-form').reportValidity()) return;
     profileSaving = true;
-    const payload = { version: profile.version, ...profileDraft() };
+    const previous = profile;
+    const payload = { version: previous.version, ...profileDraft() };
     showError('profile-error', '');
     $('profile-status').textContent = 'Saving business profile…';
     $('profile-fields').disabled = true;
     updateDirty();
     try {
       const data = await api('/api/profile', { method: 'PATCH', body: payload });
-      if (expired) return;
-      if (!data?.business || !data.facts) throw new Error('The save response was incomplete. Reload the saved version before making another change.');
+      if (expired || profile !== previous) return;
+      if (!savedProfileMatches(data, payload)) throw new Error('The save response did not confirm the submitted business profile.');
       renderProfile(data, 'Business profile saved. Approved answers are ready in the customer preview.');
     } catch (cause) {
       if (expired) return;
       $('profile-status').textContent = '';
-      showError('profile-error', cause.message || 'Could not save the profile. Your edits are still here.');
-      if (cause.status === 409 && cause.code === 'version_conflict') {
+      const uncertain = !cause.status || cause.status < 400 || cause.status >= 500 || cause.status === 408 || cause.status === 429;
+      if (uncertain || (cause.status === 409 && cause.code === 'version_conflict')) {
         profileConflict = true;
         $('profile-conflict').hidden = false;
-      }
+        showError('profile-error', 'The saved business profile could not be confirmed. Your draft is still here. Use Reload saved version before making another save.');
+      } else showError('profile-error', cause.message || 'Could not save the profile. Your edits are still here.');
       markInvalid(cause, $('profile-form'), { businessName: 'business-name' });
     } finally {
       profileSaving = false;
@@ -719,15 +765,29 @@
     }
   }
 
-  async function loadProfile() {
-    if (profileLoading) return;
+  function reviewProfileReload() {
+    if (expired || !profile || !profileConflict || profileSaving || profileLoading || pendingLeadSave || schedule.isBusy() || schedule.isPending()) return;
+    closeNavigationGuard();
+    pendingProfileReview = profile;
+    $('guard-title').textContent = 'Load the current saved business profile?';
+    $('guard-description').textContent = 'This discards your profile draft only after a complete current profile is confirmed. Your previous save may have completed.';
+    $('navigation-guard').hidden = false;
+    $('keep-editing').focus();
+    $('navigation-guard').scrollIntoView({ block: 'nearest' });
+  }
+
+  async function loadProfile(previous) {
+    if (expired || profileLoading || !profileConflict || previous !== profile) return;
     profileLoading = true;
     $('profile-fields').disabled = true;
     updateDirty();
     showError('profile-error', '');
     try {
       const data = await api('/api/profile');
-      if (!expired) renderProfile(data);
+      if (expired || profile !== previous) return;
+      if (!validProfileRecord(data) || data.version < previous.version) throw new Error('The saved business profile could not be confirmed. Your draft is still here. Try Reload saved version again.');
+      // A GET establishes the current record, not which writer or command produced it.
+      renderProfile(data, 'Saved profile loaded. Previous save outcome not established.');
     } catch (cause) { if (!expired) showError('profile-error', cause.message); }
     finally {
       profileLoading = false;
@@ -757,8 +817,8 @@
       const results = await Promise.allSettled([api('/api/profile'), api('/api/leads')]);
       if (expired) return;
       const messages = [];
-      if (results[0].status === 'fulfilled') { renderProfile(results[0].value); if (window.location.hash === '#settings') setView('profile'); }
-      else messages.push(`Business profile: ${results[0].reason.message}`);
+      if (results[0].status === 'fulfilled' && validProfileRecord(results[0].value)) { renderProfile(results[0].value); if (window.location.hash === '#settings') setView('profile'); }
+      else messages.push(`Business profile: ${results[0].status === 'rejected' ? results[0].reason.message : 'The saved profile could not be confirmed. Please try again.'}`);
       if (results[1].status === 'fulfilled' && Array.isArray(results[1].value.leads)) {
         leads = results[1].value.leads;
         renderList();
@@ -798,7 +858,13 @@
   }));
   $('keep-editing').addEventListener('click', closeNavigationGuard);
   $('discard-changes').addEventListener('click', () => {
-    if (leadSaving || leadLoading || schedule.isBusy() || schedule.isPending()) return;
+    if (leadSaving || leadLoading || profileSaving || profileLoading || schedule.isBusy() || schedule.isPending()) return;
+    if (pendingProfileReview) {
+      const previous = pendingProfileReview;
+      closeNavigationGuard();
+      return loadProfile(previous);
+    }
+    if (profileConflict) return;
     if (pendingLeadSave) {
       if (pendingLeadReview !== pendingLeadSave) return;
       const command = pendingLeadSave;
@@ -828,7 +894,7 @@
   $('profile-form').addEventListener('change', () => { $('profile-status').textContent = ''; updateApprovals(); updateDirty(); });
   $('reload-lead').addEventListener('click', reviewLeadReload);
   $('reload-uncertain-lead').addEventListener('click', reviewLeadReload);
-  $('reload-profile').addEventListener('click', () => guarded(loadProfile));
+  $('reload-profile').addEventListener('click', reviewProfileReload);
   window.addEventListener('beforeunload', event => { if (!expired && (hasDirty() || leadSaving || profileSaving || deletion.isPending() || schedule.isPending() || schedule.isBusy())) { event.preventDefault(); event.returnValue = ''; } });
   window.addEventListener('focus', () => { if (csrfToken && !expired) api('/api/session').catch(() => {}); });
   bootstrap();
