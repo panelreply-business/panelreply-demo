@@ -1,0 +1,56 @@
+{
+  "format": "panelreply-static-focus-candidate-review-v1",
+  "recordedAt": "2026-11-28T17:54:49.898523+00:00",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-static-focus",
+  "branch": "continuation/static-focus-2026-11-28",
+  "commit": "0031d603ffe842ea4e6f774502a106df12f49c1e",
+  "parent": "bc666b9d38011ddb013012e30e81a7df09046e81",
+  "gitTreeHash": "17ee5a33de8cd65a6ea154185d2caab926b0f233",
+  "sourceManifestSha256": "91cbb5281e0a517ae30c6f5eca45f36629ec714a752b3c20fad1e872832ed876",
+  "sourceManifestEntries": 212,
+  "cleanWorktree": true,
+  "changedSourceFiles": [
+    "index.html"
+  ],
+  "change": "Remove root scroll-behavior:smooth declaration and regenerate matching stylesheet CSP digest.",
+  "diffVerified": {
+    "singleCssDeclarationRemoval": true,
+    "allRemainingHtmlIdenticalExceptRequiredStyleCspHash": true,
+    "inlineScriptByteIdentical": true,
+    "browserTestByteIdentical": true,
+    "nodeTestsByteIdentical": true,
+    "sourceScriptByteIdentical": true
+  },
+  "validation": {
+    "existingDemoNodeSuite": {
+      "command": "node --test tests/demo.test.cjs",
+      "pass": 56,
+      "fail": 0,
+      "skip": 0,
+      "newTests": 0,
+      "log": "static-focus-demo-node.log",
+      "sha256": "5c0bff4d939fa3caae0aa33378fffa51927b574c49c7d7cb9d4b8b5f92ea37ba"
+    },
+    "buildAndCspCheck": {
+      "command": "node scripts/build-demo.cjs --check",
+      "result": "PASS"
+    },
+    "diffCheck": "PASS",
+    "localBrowserAttempt": {
+      "phase": "baseline before source edit",
+      "command": "PANELREPLY_BROWSER=chromium PANELREPLY_CHROMIUM_EXECUTABLE=/usr/bin/chromium python3 -m unittest browser_test.DemoBrowserTests.test_keyboard_access_to_every_control -v",
+      "casesRun": 0,
+      "setupErrors": 1,
+      "result": "BLOCKED_FOR_LOCAL_BROWSER_VERIFICATION",
+      "reason": "System Chromium launcher refers to missing /usr/lib/chromium/chromium binary.",
+      "log": "static-focus-baseline-chromium.log",
+      "sha256": "17fe9eeb525a76bcc077ea8a6787c1f3d9eb92a999d7f39ccca8da84fa8ab9cf"
+    },
+    "nativeMacWebkitRepairVerification": "PENDING_ORDINARY_CI"
+  },
+  "causalEvidenceReceipt": "run109-static-pointer-independent-verification.json",
+  "causalEvidenceSha256": "eb3b5a9aa9e0c3b4341f6cc43b3a4beb3c3534ccc7e0e8a89b90dfc30c6022d7",
+  "primarySpecification": "https://www.w3.org/TR/css-overflow-3/#scroll-behavior",
+  "releaseCredit": 0,
+  "scope": "Local reversible implementation with existing checks. No native Mac pass claimed. No browser/test input, assertion, deadline, retry, privilege or security policy changed. No push."
+}

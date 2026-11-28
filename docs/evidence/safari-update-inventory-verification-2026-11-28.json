@@ -1,0 +1,96 @@
+{
+  "format": "panelreply-safari-update-inventory-local-verification-v1",
+  "scope": "Linux harness and static checks only. No native Safari or softwareupdate inventory was executed.",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-update-eligibility",
+  "baseCommit": "bc666b9d38011ddb013012e30e81a7df09046e81",
+  "commit": "e81f3dc6625d0b8732b308676870631d685c6c04",
+  "tree": "289637cf1a72e804a32ef32de0951db116d2d3cf",
+  "worktreeClean": true,
+  "runtime": {
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "checks": {
+    "focused": {
+      "count": 7,
+      "seconds": 0.446,
+      "status": "PASS"
+    },
+    "fullHarness": {
+      "count": 55,
+      "seconds": 3.483,
+      "status": "PASS"
+    },
+    "compile": "PASS",
+    "diffCheck": "PASS"
+  },
+  "files": {
+    "tests/release_safari_runner.py": {
+      "sha256": "eddf22493a071d1f0b6acae9826efa5b19437c9093622cff84b1c292ef4bac9c",
+      "bytes": 26371
+    },
+    "tests/safari_runner_test.py": {
+      "sha256": "c2add4c14cd64ff6c7bcc499fcf8d1ed8ea547600e89e76d3efaa6636fa383f8",
+      "bytes": 129738
+    },
+    "tests/safari_update_inventory.py": {
+      "sha256": "6ae2b68ce7e5901e83d9b69ad10731897e1b4c0a5bba310231925da37fefcdca",
+      "bytes": 14215
+    }
+  },
+  "logs": {
+    "/workspace/scratch/295f657b2ab3/safari-update-inventory-focused-2026-11-28.log": {
+      "sha256": "f185023621330b797477b770ef20927009872fae87bc8bf50d23a26790b41452",
+      "bytes": 1583
+    },
+    "/workspace/scratch/295f657b2ab3/safari-harness55-update-inventory-2026-11-28.log": {
+      "sha256": "a985277856904b3595cc19476112d3eab7a744250cfda8cabedf599df5c77508",
+      "bytes": 11787
+    }
+  },
+  "independentReview": {
+    "agent": "/root/recovery_browser_check/native_selection_review",
+    "scope": "Source and test review only",
+    "result": "No blocker after physical-line bounds correction and controls",
+    "ranTests": false,
+    "changedFiles": false
+  },
+  "commandBoundary": {
+    "argv": [
+      "/usr/sbin/softwareupdate",
+      "--list"
+    ],
+    "commandSeconds": 30,
+    "cleanupSeconds": 1,
+    "combinedBytes": 65536,
+    "physicalLines": 128,
+    "lineBytes": 2048,
+    "records": 32,
+    "safariRecords": 4,
+    "ordinaryUserOnly": true
+  },
+  "evidenceBoundary": "New metadata follows successful persistence and confirmed cleanup of both prior probes. Collector and append errors preserve the original six outcomes, exit decision, callback bytes and prior spreadsheet metadata.",
+  "primarySourceChecks": [
+    {
+      "url": "https://www.apple.com/server/docs/Command_Line.pdf",
+      "supports": "Historical Apple list command and distinct installation command, not current output grammar"
+    },
+    {
+      "url": "https://developer.apple.com/documentation/xcode/installing-the-command-line-tools.md",
+      "supports": "Current Apple command reference and compatible package inventory, not a machine-readable schema"
+    },
+    {
+      "url": "https://developer.apple.com/forums/thread/823762",
+      "supports": "A reporter observed Label/Title/Version/Size/Recommended output. This is not an Apple schema guarantee"
+    }
+  ],
+  "limitations": [
+    "Native eligibility on the exact Intel macOS15.7.9 host remains unobserved until CI.",
+    "Unknown, failed, partial, unsupported or resource-limited output stays inconclusive.",
+    "An absent Action remains NOT_REPORTED. No inference about restart/authentication requirements.",
+    "A listed candidate does not prove installation success or a native upload fix.",
+    "No install, download, privilege, preference, OS, TCC, security or product-gate change is included."
+  ],
+  "priorProbeAndProductFilesUnchangedFromBase": true
+}

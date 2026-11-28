@@ -30,6 +30,7 @@ from release_platform_runner import EvidenceResult, source_evidence, command
 from safari_product_browser_test import IMAGE, SafariCallbackBrowserTests, SafariSpreadsheetBrowserTests
 from safari_native_file_probe import run_native_file_probe
 from safari_strict_file_probe import run_strict_file_probe
+from safari_update_inventory import observe_safari_update_inventory, safe_installation_identity
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -314,6 +315,43 @@ def attach_uncounted_strict_file_probe(output, spreadsheet):
     return append_uncounted_diagnostic(output, spreadsheet, "nativeStrictFileComparison", diagnostic)
 
 
+def attach_uncounted_update_inventory(output, spreadsheet):
+    """Inventory follows successful persistence and cleanup of both probes."""
+    diagnostic = {"format": "panelreply-native-safari-update-inventory-v1", "status": "NOT_ATTEMPTED"}
+    try:
+        prior = spreadsheet["uncountedDiagnostics"]
+        probe, strict = (prior[name] for name in ("nativeFileReadProbe", "nativeStrictFileComparison"))
+        original = spreadsheet["platform"]["nativeSafari"]
+        expected = safe_installation_identity(original["after"])
+        identities = [original, probe["nativeIdentity"], *(item["nativeIdentity"] for item in strict["sessions"])]
+        if spreadsheet["infrastructureErrors"] or spreadsheet["sourceChangedDuringRun"] \
+                or len(spreadsheet["tests"]) != 3 or any(item["status"] not in {"PASS", "FAIL", "ERROR"} for item in spreadsheet["tests"]):
+            diagnostic["reason"] = "ORIGINAL_EVIDENCE_UNCONFIRMED"
+        elif probe["status"] != "OBSERVED" or strict["status"] != "OBSERVED" \
+                or strict["comparison"]["status"] != "COMPARABLE" \
+                or len(probe["modes"]) != 3 or len(strict["sessions"]) != 2:
+            diagnostic["reason"] = "PRECEDING_PROBES_INCOMPLETE"
+        elif probe["session"]["cleanup"]["status"] != "CLOSED" \
+                or any(mode["cleanup"]["status"] != "REMOVED" for mode in probe["modes"]) \
+                or any(item["session"]["cleanup"]["status"] != "CLOSED" or item["input"]["cleanup"]["status"] != "REMOVED"
+                       for item in strict["sessions"]):
+            diagnostic["reason"] = "PRECEDING_CLEANUP_UNCONFIRMED"
+        elif any(identity["state"] != "OBSERVED" or identity["stable"] is not True \
+                 or safe_installation_identity(identity["before"]) != expected \
+                 or safe_installation_identity(identity["after"]) != expected for identity in identities):
+            diagnostic["reason"] = "PRECEDING_IDENTITY_UNCONFIRMED"
+    except Exception:
+        diagnostic["reason"] = "PRECEDING_EVIDENCE_UNAVAILABLE"
+    if "reason" not in diagnostic:
+        try:
+            diagnostic = observe_safari_update_inventory(installation_evidence, expected)
+            if not isinstance(diagnostic, dict) or len(json.dumps(diagnostic, allow_nan=False).encode("utf-8")) > 32 * 1024:
+                raise ValueError()
+        except Exception:
+            diagnostic = {"format": "panelreply-native-safari-update-inventory-v1", "status": "INCONCLUSIVE", "reason": "DIAGNOSTIC_FAILED"}
+    return append_uncounted_diagnostic(output, spreadsheet, "nativeSafariUpdateInventory", diagnostic)
+
+
 def append_uncounted_diagnostic(output, spreadsheet, name, diagnostic):
     diagnostic = {**diagnostic, "productTestCredit": 0, "countedAsProductEvidence": False}
     # Only this separate metadata field differs from the already-written
@@ -419,7 +457,9 @@ def main():
     try:
         diagnostic_report = attach_uncounted_file_probe(output, reports, native, source_changed, infrastructure)
         if diagnostic_report is not None:
-            attach_uncounted_strict_file_probe(output, diagnostic_report)
+            strict_report = attach_uncounted_strict_file_probe(output, diagnostic_report)
+            if strict_report is not None:
+                attach_uncounted_update_inventory(output, strict_report)
     except Exception:
         # No diagnostic exception, including output failure, can change any
         # finalized product artifact or the exit decision computed above.

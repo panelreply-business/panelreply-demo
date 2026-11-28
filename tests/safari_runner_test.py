@@ -28,6 +28,7 @@ import safari_fixture_observer as fixture_observer
 import safari_log_observer as log_observer
 import safari_native_file_probe as native_file_probe
 import safari_strict_file_probe as strict_file_probe
+import safari_update_inventory as update_inventory
 from safari_product_browser_test import select_keyboard_plan, UPLOAD_READ_DIAGNOSTIC, \
     UPLOAD_EVENT_DIAGNOSTIC_BEGIN, UPLOAD_EVENT_DIAGNOSTIC_END
 
@@ -1248,10 +1249,14 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
                     self.assertTrue(all(mode["read"]["timeout"]["status"] == "DRIVER_SCRIPT_LIMIT" for mode in report["modes"]))
 
     def original_run_with_probe(self, probe_result=None, probe_error=None, failed_upload=True,
-                                strict_result=None, strict_error=None, strict_append_error=False, return_reports=False):
+                                strict_result=None, strict_error=None, strict_append_error=False, return_reports=False,
+                                native_identity=None, inventory_result=None, inventory_error=None,
+                                inventory_append_error=False, inventory_expected_calls=0):
         native = runner.NativeSafari()
         native.evidence.update({"state": "OBSERVED", "stable": True, "session": {"browserVersion": "synthetic"},
                                 "sessionSha256": "d" * 64})
+        if native_identity is not None:
+            native.evidence.update({"before": copy.deepcopy(native_identity), "after": copy.deepcopy(native_identity)})
         original_identity = copy.deepcopy(native.evidence)
         original_results = []
         for index, tests in enumerate(runner.collect().values()):
@@ -1277,6 +1282,7 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
 
         with TemporaryDirectory() as directory:
             output = Path(directory)
+            before_inventory = None
 
             def probe(factory, filename):
                 self.assertEqual(order, ["source-before", "start", "suite-0", "suite-1", "identity", "close", "source-after"])
@@ -1303,6 +1309,22 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
                     raise strict_error
                 return strict_result
 
+            def inventory(reader, expected_identity):
+                nonlocal before_inventory
+                self.assertEqual(order, ["source-before", "start", "suite-0", "suite-1", "identity", "close", "source-after"])
+                self.assertIs(reader, runner.installation_evidence)
+                self.assertEqual(expected_identity, update_inventory.safe_installation_identity(native_identity))
+                before_inventory = (output / "spreadsheet-manual-safari.json").read_bytes()
+                saved = json.loads(before_inventory)
+                prior = saved.pop("uncountedDiagnostics")
+                self.assertEqual(saved, json.loads(before["spreadsheet-manual-safari"]))
+                self.assertEqual(prior, {
+                    "nativeFileReadProbe": {**probe_result, "productTestCredit": 0, "countedAsProductEvidence": False},
+                    "nativeStrictFileComparison": {**strict_result, "productTestCredit": 0, "countedAsProductEvidence": False}})
+                if inventory_error:
+                    raise inventory_error
+                return inventory_result
+
             original_replace = runner.os.replace
             replacements = 0
 
@@ -1311,6 +1333,8 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
                 replacements += 1
                 if strict_append_error and replacements == 2:
                     raise PermissionError("SECRET_STRICT_APPEND_PATH")
+                if inventory_append_error and replacements == 3:
+                    raise PermissionError("SECRET_INVENTORY_APPEND_PATH")
                 return original_replace(source, target)
 
             with patch.object(runner, "NativeSafari", return_value=native), \
@@ -1322,12 +1346,16 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
                     patch.object(runner.unittest.TextTestRunner, "run", side_effect=run_suite), \
                     patch.object(runner, "run_native_file_probe", side_effect=probe) as diagnostic, \
                     patch.object(runner, "run_strict_file_probe", side_effect=strict_probe), \
+                    patch.object(runner, "observe_safari_update_inventory", side_effect=inventory) as inventory_observer, \
                     patch.object(runner.os, "replace", side_effect=replace), \
                     patch("sys.argv", ["runner", "--output-dir", directory]), contextlib.redirect_stdout(io.StringIO()):
                 exit_code = runner.main()
             reports = {name: json.loads((output / (name + ".json")).read_text()) for name in runner.SUITES}
             self.assertEqual(exit_code, 1 if failed_upload else 0)
             self.assertEqual(diagnostic.call_count, int(failed_upload))
+            self.assertEqual(inventory_observer.call_count, inventory_expected_calls)
+            if inventory_append_error and before_inventory is not None:
+                self.assertEqual((output / "spreadsheet-manual-safari.json").read_bytes(), before_inventory)
             self.assertEqual(native.evidence, original_identity)
             self.assertEqual(reports["callback-safari"]["status"], "PASS")
             self.assertEqual(reports["callback-safari"]["totals"]["PASS"], 3)
@@ -1387,7 +1415,9 @@ class SafariSeparateFileProbeTests(unittest.TestCase):
                 format: 'panelreply-native-file-probe-v1', status: 'OBSERVED', productTestCredit: 0,
                 modes: ['enabled', 'disabled-before-read', 'read-start-then-disable'].map(mode => ({mode, read: {status: 'RESOLVED'}}))},
                 nativeStrictFileComparison: {status:'OBSERVED',productTestCredit:0,
-                    sessions:[false,true].map(requested=>({requested,read:{status:'RESOLVED'}}))}}};
+                    sessions:[false,true].map(requested=>({requested,read:{status:'RESOLVED'}}))},
+                nativeSafariUpdateInventory: {status:'OBSERVED',productTestCredit:0,
+                    inventory:{candidates:[{title:'Safari',version:'27.2'}]}}}};
             const after = validateReport(augmented, 'existing native report with uncounted diagnostic');
             assert.deepEqual(after.tests, before.tests);
             assert.equal(after.complete, before.complete);
@@ -1581,6 +1611,235 @@ class SafariStrictFileProbeTests(unittest.TestCase):
                     self.assertFalse(observed["countedAsProductEvidence"])
                     self.assertEqual(observed["status"], "INCONCLUSIVE" if failure == "helper" else "OBSERVED")
                     self.assertNotIn("SECRET_", json.dumps(observed))
+
+
+class SafariUpdateInventoryTests(unittest.TestCase):
+    HEADER = b"Software Update Tool\n\nFinding available software\n"
+    LIST = HEADER + b"Software Update found the following new or updated software:\n"
+    SAFARI = (b"* Label: Safari27.2SequoiaAuto-27.2\n"
+              b"    Title: Safari, Version: 27.2, Size: 225311KiB, Recommended: YES,\n")
+    OTHER = (b"* Label: macOS Sequoia 15.8.3-24G930\n"
+             b"    Title: macOS Sequoia 15.8.3, Version: 15.8.3, Size: 2000339KiB, Recommended: YES, Action: restart,\n")
+
+    def identity(self):
+        return {"browser": {"bundleIdentifier": "com.apple.Safari", "version": "26.6", "build": "20624.4.5.18.1",
+                            "infoPlistSha256": "a" * 64, "executableSha256": "b" * 64, "path": "/SECRET_BROWSER_PATH"},
+                "driver": {"version": "Included with Safari 26.6 (20624.4.5.18.1)", "sha256": "c" * 64, "path": "/SECRET_DRIVER_PATH"},
+                "host": {"osVersion": "15.7.9", "osBuild": "24G830", "architecture": "x86_64", "private": "SECRET_HOST"}}
+
+    def capture(self, data=None, *, stderr=b"", before=None, after=None, failure=None):
+        expected = self.identity()
+        before = copy.deepcopy(expected) if before is None else before
+        after = copy.deepcopy(before) if after is None else after
+        reader = Mock(side_effect=[before, after])
+        order = []
+        reader.side_effect = lambda: (order.append("identity") or (before if len(order) == 1 else after))
+        if data is None:
+            data = self.LIST + self.SAFARI
+
+        def command(record):
+            order.append("command")
+            if failure:
+                raise failure
+            record.update({"status": "COMPLETED", "returnCode": 0, "captureComplete": True,
+                           "stdoutBytes": len(data), "stderrBytes": len(stderr), "cleanup": "REAPED"})
+            return data, stderr
+
+        with patch.object(update_inventory.sys, "platform", "darwin"), patch.object(update_inventory.os, "geteuid", return_value=501), \
+                patch.object(update_inventory, "_bounded_inventory", side_effect=command) as capture:
+            result = update_inventory.observe_safari_update_inventory(reader, expected)
+        self.assertNotIn("SECRET_", json.dumps(result))
+        return result, reader, capture, order
+
+    def test_inventory_parser_keeps_only_safari_fields_and_does_not_infer_missing_actions(self):
+        result, reader, capture, order = self.capture(self.LIST + self.SAFARI + self.OTHER)
+        self.assertEqual(order, ["identity", "command", "identity"])
+        self.assertEqual((reader.call_count, capture.call_count), (2, 1))
+        self.assertEqual(result["status"], "OBSERVED")
+        self.assertEqual(result["inventory"], {"status": "PARSED", "records": 2, "nonSafariRecords": 1,
+            "statement": "SAFARI_CANDIDATES_REPORTED", "candidates": [{"identifier": "Safari27.2SequoiaAuto-27.2",
+            "title": "Safari", "version": "27.2", "recommended": "YES", "actionRequirement": "NOT_REPORTED"}]})
+        self.assertTrue(result["installation"]["stable"])
+        self.assertTrue(result["installation"]["matchesOriginal"])
+        self.assertEqual(result["productTestCredit"], 0)
+        restarted = self.SAFARI.replace(b"Recommended: YES,", b"Recommended: NO, Action: restart,")
+        record = update_inventory._parse_inventory(self.LIST + restarted, b"")["candidates"][0]
+        self.assertEqual((record["recommended"], record["actionRequirement"]), ("NO", "RESTART_REPORTED"))
+        self.assertEqual(update_inventory._parse_inventory(self.LIST + self.OTHER, b"")["statement"], "NO_SAFARI_CANDIDATE_REPORTED")
+        empty = update_inventory._parse_inventory(self.HEADER, b"No new software available.\n")
+        self.assertEqual((empty["statement"], empty["candidates"]), ("CLI_REPORTED_NO_UPDATES", []))
+
+    def test_partial_unknown_stderr_and_conflicting_inventory_never_become_empty_success(self):
+        cases = [(self.HEADER, b"SECRET_ACCESS_DENIED\n"), (self.LIST + self.SAFARI, b"SECRET_UNKNOWN_DIAGNOSTIC\n"),
+                 (self.LIST + self.SAFARI[:-1], b""), (self.LIST + b"* Label: Safari27.2SequoiaAuto-27.2\n", b""),
+                 (self.LIST + self.SAFARI + b"No new software available.\n", b""),
+                 (self.LIST + self.SAFARI + self.SAFARI, b""),
+                 (self.LIST + self.SAFARI.replace(b"Recommended: YES,", b"Recommended: YES, Action: SECRET_ACTION,"), b""),
+                 (self.LIST + self.SAFARI.replace(b"Safari27.2SequoiaAuto-27.2", b"/SECRET_PATH/Safari"), b""),
+                 (self.LIST + self.SAFARI.replace(b"Title: Safari,", b"Title: Safari SECRET_TITLE,"), b""),
+                 (self.LIST + self.SAFARI.replace(b"Version: 27.2", b"Version: SECRET_VERSION"), b""),
+                 (self.HEADER + b"\xff\n", b""), (self.HEADER + b"No new software available.\r", b""),
+                 (self.HEADER + b"No new software available.\nFinding available software\n", b"")]
+        for stdout, stderr in cases:
+            with self.subTest(size=len(stdout)):
+                result, _, _, _ = self.capture(stdout, stderr=stderr)
+                self.assertEqual(result["status"], "INCONCLUSIVE")
+                self.assertEqual(result["inventory"], {"status": "INCONCLUSIVE", "statement": None, "candidates": []})
+
+    def test_inventory_parser_bounds_total_lines_records_and_candidate_count(self):
+        cases = [("MAX_OUTPUT_BYTES", 64, self.LIST + self.SAFARI, "COMMAND_BYTE_LIMIT"),
+                 ("MAX_LINE_BYTES", 20, self.LIST + self.SAFARI, "OUTPUT_LINE_LIMIT"),
+                 ("MAX_LINE_BYTES", 2048, self.LIST + self.SAFARI + b" " * 2049 + b"\n", "OUTPUT_LINE_LIMIT"),
+                 ("MAX_LINES", 3, self.LIST + self.SAFARI, "OUTPUT_LINE_LIMIT"),
+                 ("MAX_LINES", 128, self.LIST + self.SAFARI + b"\n" * 129, "OUTPUT_LINE_LIMIT"),
+                 ("MAX_RECORDS", 1, self.LIST + self.SAFARI + self.OTHER, "OUTPUT_RECORD_LIMIT"),
+                 ("MAX_SAFARI_RECORDS", 1, self.LIST + self.SAFARI + self.SAFARI.replace(b"27.2", b"27.3"), "OUTPUT_RECORD_LIMIT")]
+        for key, limit, data, reason in cases:
+            with self.subTest(limit=key), patch.object(update_inventory, key, limit):
+                with self.assertRaisesRegex(update_inventory.InventoryUnavailable, reason):
+                    update_inventory._parse_inventory(data, b"")
+
+    def test_inventory_requires_ordinary_user_same_host_and_stable_installation(self):
+        for platform, uid in (("linux", 501), ("darwin", 0)):
+            with self.subTest(platform=platform, uid=uid), patch.object(update_inventory.sys, "platform", platform), \
+                    patch.object(update_inventory.os, "geteuid", return_value=uid), \
+                    patch.object(update_inventory, "_bounded_inventory") as command:
+                reader = Mock()
+                result = update_inventory.observe_safari_update_inventory(reader, self.identity())
+                self.assertEqual(result["status"], "INCONCLUSIVE")
+                reader.assert_not_called()
+                command.assert_not_called()
+        for part, key, value in (("browser", "executableSha256", "f" * 64), ("host", "osVersion", "15.8.3"),
+                                 ("host", "osVersion", "26.6"), ("host", "architecture", "arm64")):
+            with self.subTest(part=part, key=key):
+                before = self.identity()
+                before[part][key] = value
+                result, _, command, _ = self.capture(before=before)
+                self.assertEqual(result["status"], "INCONCLUSIVE")
+                command.assert_not_called()
+        for after in (None, "SECRET_IDENTITY", {**self.identity(), "host": {"osVersion": "15.8.3", "osBuild": "24G930", "architecture": "x86_64"}}):
+            with self.subTest(after=type(after).__name__):
+                actual = {"invalid": "SECRET_IDENTITY"} if after is None else after
+                result, reader, command, _ = self.capture(after=actual)
+                self.assertEqual(result["status"], "INCONCLUSIVE")
+                self.assertEqual(result["inventory"]["candidates"], [])
+                self.assertEqual((reader.call_count, command.call_count), (2, 1))
+        for failure in (update_inventory.InventoryUnavailable("COMMAND_TIME_LIMIT"),
+                        update_inventory.InventoryUnavailable("SECRET_REASON"), RuntimeError("SECRET_COMMAND_ERROR")):
+            result, reader, _, _ = self.capture(failure=failure)
+            self.assertEqual(result["status"], "INCONCLUSIVE")
+            self.assertEqual(reader.call_count, 2)
+            self.assertIsNone(result["inventory"]["statement"])
+
+    def test_inventory_command_uses_only_readonly_argv_and_reaps_bounded_pipe_children(self):
+        # Substitute short Python children at the subprocess boundary. No
+        # softwareupdate, native browser, server or network operation runs.
+        real_popen, children = subprocess.Popen, []
+        script = ""
+        cleanup_error = False
+
+        def start(argv, **kwargs):
+            self.assertEqual(argv, ["/usr/sbin/softwareupdate", "--list"])
+            self.assertIs(kwargs["shell"], False)
+            self.assertEqual(kwargs["stdin"], subprocess.DEVNULL)
+            self.assertEqual((kwargs["env"]["LC_ALL"], kwargs["env"]["LANG"]), ("C", "C"))
+            child = real_popen([sys.executable, "-c", script], **kwargs)
+            if cleanup_error:
+                real_wait, wait_calls = child.wait, 0
+                def wait(*args, **kw):
+                    nonlocal wait_calls
+                    wait_calls += 1
+                    if wait_calls == 2:
+                        raise OSError("SECRET_CLEANUP_FAILURE")
+                    return real_wait(*args, **kw)
+                child.wait = wait
+            children.append(child)
+            return child
+
+        scripts = [("import os; os.write(1,b'x'*100000)", "COMMAND_BYTE_LIMIT"),
+                   ("import os; os.write(2,b'x'*100000)", "COMMAND_BYTE_LIMIT"),
+                   ("import os; os.write(1,b'x'*600); os.write(2,b'x'*600)", "COMMAND_BYTE_LIMIT"),
+                   ("import time; time.sleep(10)", "COMMAND_TIME_LIMIT"),
+                   ("import sys; sys.stderr.write('SECRET_PERMISSION'); sys.exit(1)", "COMMAND_FAILED")]
+        with patch.object(update_inventory.subprocess, "Popen", side_effect=start), \
+                patch.object(update_inventory, "MAX_OUTPUT_BYTES", 1024), patch.object(update_inventory, "COMMAND_SECONDS", 0.3):
+            for script, reason in scripts:
+                with self.subTest(reason=reason):
+                    record = update_inventory._command_record()
+                    with self.assertRaisesRegex(update_inventory.InventoryUnavailable, reason):
+                        update_inventory._bounded_inventory(record)
+                    self.assertEqual((record["status"], record["cleanup"]), ("INCONCLUSIVE", "REAPED"))
+                    self.assertLessEqual(record["stdoutBytes"] + record["stderrBytes"], 1024)
+                    self.assertNotIn("SECRET_", json.dumps(record))
+            script = "import os; os.write(1,b'listed\\n'); os.write(2,b'progress\\n')"
+            record = update_inventory._command_record()
+            self.assertEqual(update_inventory._bounded_inventory(record), (b"listed\n", b"progress\n"))
+            self.assertEqual((record["status"], record["returnCode"], record["captureComplete"], record["cleanup"]), ("COMPLETED", 0, True, "REAPED"))
+            cleanup_error = True
+            record = update_inventory._command_record()
+            with self.assertRaisesRegex(update_inventory.InventoryUnavailable, "COMMAND_CLEANUP_UNCONFIRMED"):
+                update_inventory._bounded_inventory(record)
+            self.assertEqual((record["status"], record["cleanup"]), ("INCONCLUSIVE", "UNCONFIRMED"))
+        self.assertTrue(all(child.poll() is not None and child.stdout.closed and child.stderr.closed for child in children))
+        for error in (PermissionError("SECRET_PATH"), FileNotFoundError("SECRET_PATH")):
+            with patch.object(update_inventory.subprocess, "Popen", side_effect=error):
+                record = update_inventory._command_record()
+                with self.assertRaisesRegex(update_inventory.InventoryUnavailable, "COMMAND_NOT_ACCESSIBLE"):
+                    update_inventory._bounded_inventory(record)
+                self.assertNotIn("SECRET_", json.dumps(record))
+
+    def prior_probes(self):
+        identity = update_inventory.safe_installation_identity(self.identity())
+        observed = {"state": "OBSERVED", "stable": True, "before": identity, "after": identity}
+        probe = {"status": "OBSERVED", "nativeIdentity": copy.deepcopy(observed),
+                 "session": {"cleanup": {"status": "CLOSED"}},
+                 "modes": [{"cleanup": {"status": "REMOVED"}} for _ in range(3)]}
+        strict = {"status": "OBSERVED", "comparison": {"status": "COMPARABLE"},
+                  "sessions": [{"nativeIdentity": copy.deepcopy(observed), "session": {"cleanup": {"status": "CLOSED"}},
+                                "input": {"cleanup": {"status": "REMOVED"}}} for _ in range(2)]}
+        return probe, strict
+
+    def test_inventory_capture_and_append_failures_preserve_six_outcomes_and_both_prior_artifacts(self):
+        probe, strict = self.prior_probes()
+        fixture = SafariSeparateFileProbeTests()
+        for failure in (None, "helper", "append", "strict-append"):
+            with self.subTest(failure=failure):
+                reports = fixture.original_run_with_probe(probe_result=probe, strict_result=strict,
+                    native_identity=self.identity(), inventory_result={"status": "OBSERVED", "productTestCredit": 99, "inventory": {"candidates": []}},
+                    inventory_error=RuntimeError("SECRET_INVENTORY_FAILURE") if failure == "helper" else None,
+                    inventory_append_error=failure == "append", strict_append_error=failure == "strict-append",
+                    inventory_expected_calls=0 if failure == "strict-append" else 1, return_reports=True)
+                metadata = reports["spreadsheet-manual-safari"]["uncountedDiagnostics"]
+                self.assertEqual(metadata["nativeFileReadProbe"], {**probe, "productTestCredit": 0, "countedAsProductEvidence": False})
+                if failure != "strict-append":
+                    self.assertEqual(metadata["nativeStrictFileComparison"], {**strict, "productTestCredit": 0, "countedAsProductEvidence": False})
+                if failure in ("append", "strict-append"):
+                    self.assertNotIn("nativeSafariUpdateInventory", metadata)
+                else:
+                    inventory = metadata["nativeSafariUpdateInventory"]
+                    self.assertEqual(inventory["status"], "INCONCLUSIVE" if failure == "helper" else "OBSERVED")
+                    self.assertEqual(inventory["productTestCredit"], 0)
+                    self.assertFalse(inventory["countedAsProductEvidence"])
+                    self.assertNotIn("SECRET_", json.dumps(inventory))
+
+    def test_inventory_waits_for_confirmed_probe_cleanup_and_matching_prior_identity(self):
+        for failure in ("three-cleanup", "strict-cleanup", "input-cleanup", "identity", "comparison"):
+            with self.subTest(failure=failure):
+                probe, strict = self.prior_probes()
+                if failure == "three-cleanup":
+                    probe["modes"][0]["cleanup"]["status"] = "UNAVAILABLE"
+                elif failure == "strict-cleanup":
+                    strict["sessions"][0]["session"]["cleanup"]["status"] = "UNAVAILABLE"
+                elif failure == "input-cleanup":
+                    strict["sessions"][1]["input"]["cleanup"]["status"] = "UNAVAILABLE"
+                elif failure == "identity":
+                    strict["sessions"][1]["nativeIdentity"]["after"]["browser"]["executableSha256"] = "f" * 64
+                else:
+                    strict["comparison"]["status"] = "INCONCLUSIVE"
+                reports = SafariSeparateFileProbeTests().original_run_with_probe(probe_result=probe, strict_result=strict,
+                    native_identity=self.identity(), return_reports=True)
+                observed = reports["spreadsheet-manual-safari"]["uncountedDiagnostics"]["nativeSafariUpdateInventory"]
+                self.assertEqual(observed["status"], "NOT_ATTEMPTED")
 
 
 if __name__ == "__main__":
