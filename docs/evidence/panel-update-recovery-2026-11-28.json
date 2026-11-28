@@ -1,0 +1,118 @@
+{
+  "scope": "Bounded explicit read recovery of an uncertain PATCH to a known saved spreadsheet project. Unknown create and upload identity recovery remains open.",
+  "baselineCommit": "ce469d35319484bad06de22c6af3c75eefc4f956",
+  "newNodeCases": 5,
+  "baseline": {
+    "PASS": 2,
+    "FAIL": 3
+  },
+  "affectedClientSuite": {
+    "PASS": 73,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "sourceManifest": "71e1208ac759b84c37c5c0e38b0c6c7a7303a533098074f36b1eb4baae314141",
+  "files": {
+    "workspace/panels.js": "7c5a360d174f164f023f5d8e232b2559b1ad41497af078f6b094ef0953cf3a91",
+    "workspace/panels.html": "35bf53bc3d638b5daa6b14ec8ea8f43ceeb731143293f5772ee7ce1db56bea6d",
+    "tests/platform-client-state.test.cjs": "25161f4760c043a9555e167ee33eba0f974dc615fa1a116be1b2ffa227e6ebbc",
+    "tests/product_browser_test.py": "0b11362822b9bddd7211a2951b948c7edd6f4c8571f0ac5fc613b9bed850849b"
+  },
+  "node": {
+    "format": "panelreply-node-evidence-v1",
+    "startedAt": "2026-11-28T15:23:16.768Z",
+    "completedAt": "2026-11-28T15:24:03.451Z",
+    "sourceCommit": "ce469d35319484bad06de22c6af3c75eefc4f956",
+    "gitTreeHash": "e98f3570a6afef4e625d46326249181f3ff02d71",
+    "dirty": true,
+    "sourceTreeSha256": "71e1208ac759b84c37c5c0e38b0c6c7a7303a533098074f36b1eb4baae314141",
+    "sourceTreeSha256After": "71e1208ac759b84c37c5c0e38b0c6c7a7303a533098074f36b1eb4baae314141",
+    "sourceChanged": false,
+    "platform": {
+      "os": "linux",
+      "osRelease": "6.18.57",
+      "architecture": "x86_64",
+      "node": "v24.22.3",
+      "platformKey": "linux/x86_64/node24"
+    },
+    "suite": "node-all",
+    "totals": {
+      "passed": 9337,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "cancelled": 0,
+      "harnessPassed": 191
+    },
+    "summarySuccess": true,
+    "infrastructureErrors": [],
+    "productPassing": null,
+    "harnessPassed": null
+  },
+  "rawNodeArtifact": {
+    "path": "panel-update-recovery-node-2026-11-28.json.gz.base64",
+    "uncompressedSha256": "0445835699087fae13c57d92e0776a94329839aacd5e3efec897371b9f006829",
+    "uncompressedBytes": 5610501
+  },
+  "browser": {
+    "scope": "One new fixed-spreadsheet browser regression for explicit recovery of an uncertain known-project PATCH",
+    "test": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_uncertain_update_requires_validated_explicit_reload",
+    "file": "tests/product_browser_test.py",
+    "status": "BLOCKED",
+    "testsExecuted": 0,
+    "setupErrors": 1,
+    "productCredit": 0,
+    "command": "PANELREPLY_CHROMIUM_EXECUTABLE=/usr/bin/chromium PYTHONPATH=tests python -m unittest product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_uncertain_update_requires_validated_explicit_reload -v",
+    "environment": {
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "node": "v24.22.3",
+      "python": "3.12",
+      "requestedBrowser": "chromium",
+      "requestedChannel": "explicit-executable",
+      "executable": "/usr/bin/chromium",
+      "browserLaunched": false,
+      "browserVersion": null,
+      "bundledPlaywrightBrowsersAvailable": false
+    },
+    "failure": {
+      "phase": "setUpClass",
+      "exception": "playwright._impl._errors.TargetClosedError",
+      "reason": "/usr/bin/chromium is a wrapper whose target binary /usr/lib/chromium/chromium is missing",
+      "stderr": "/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "browserProcessExitCode": 127,
+      "unittestExitCode": 5
+    },
+    "staticChecks": {
+      "pythonCompilation": "PASS",
+      "gitDiffWhitespace": "PASS"
+    },
+    "assertedJourneyPendingExecution": [
+      "Start from a real saved project at revision 2 in the fixed spreadsheet program",
+      "HTTP 500 update followed by GET readback and HTTP 403 retry preserves exact draft and frozen request body",
+      "Cancelling explicit recovery issues no GET or PATCH and keeps edits",
+      "Foreign-project and older-revision GET receipts preserve draft, revision and pending state",
+      "Confirmed valid GET restores saved project, unlocks controls and states previous save outcome is not established",
+      "Recovery never issues an additional PATCH and underlying saved project remains unchanged",
+      "Inherited harness rejects external requests, live-provider requests and cross-product routes"
+    ],
+    "next": "Execute this test through ordinary public-repository CI on the final changed source. No local browser or platform pass is claimed."
+  },
+  "review": {
+    "independentSourceReview": "PASS, no blocking issue found",
+    "rootSourceReview": "PASS",
+    "generatedDemoAndCsp": "PASS",
+    "gitDiffWhitespace": "PASS"
+  },
+  "releaseCredit": 0,
+  "releaseDecision": {
+    "callback": "NO-GO",
+    "spreadsheet": "NO-GO"
+  },
+  "limitations": [
+    "Local working-tree evidence, not clean committed portfolio credit",
+    "Browser case implemented but local browser launch blocked before test execution",
+    "Exact committed CI required for final candidate",
+    "Pending create and upload operations retain their keys and still need dedicated recovery design",
+    "No live provider, customer data, deployment, main merge, contact or spending"
+  ]
+}

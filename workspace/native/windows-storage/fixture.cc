@@ -318,7 +318,23 @@ void createFixture(const std::wstring& path, const std::wstring& policy, bool di
   SECURITY_ATTRIBUTES security{sizeof(SECURITY_ATTRIBUTES), raw, FALSE};
   if (directory) {
     require(CreateDirectoryW(path.c_str(), &security), "Could not create exclusive directory fixture");
-    Handle handle = openMetadata(path);
+    Handle handle = policy == L"unprotected"
+        ? openExactFixture(path, READ_CONTROL | FILE_READ_ATTRIBUTES | WRITE_DAC)
+        : openMetadata(path);
+    if (policy == L"unprotected") {
+      // Omitting SDDL P did not produce an unprotected directory on the native
+      // runner. Set inheritance explicitly on this new disposable object only.
+      // A null DACL would grant everyone access, so retain the supplied ACL.
+      BOOL present = FALSE, defaulted = FALSE;
+      PACL dacl = nullptr;
+      require(GetSecurityDescriptorDacl(raw, &present, &dacl, &defaulted), "Could not inspect unprotected fixture descriptor");
+      if (!present || !dacl || !IsValidAcl(dacl) || dacl->AceCount == 0)
+        throw Error("The unprotected fixture requires an explicit nonempty DACL", ERROR_INVALID_DATA);
+      const DWORD error = SetSecurityInfo(handle.value, SE_FILE_OBJECT,
+          DACL_SECURITY_INFORMATION | UNPROTECTED_DACL_SECURITY_INFORMATION,
+          nullptr, nullptr, dacl, nullptr);
+      if (error != ERROR_SUCCESS) throw Error("Could not enable disposable directory inheritance", error);
+    }
     const std::string metadata = information(handle.value);
     std::cout << "{\"created\":true,\"metadata\":" << metadata << "}\n";
   } else {

@@ -17,6 +17,7 @@
   let baseline = '';
   let conflict = false;
   let pendingNavigation = null;
+  let pendingProjectReview = null;
   let pendingSave = null;
   let pendingUpload = null;
   let selectedFile = null;
@@ -46,6 +47,7 @@
     projects = [];
     pendingSave = null;
     pendingUpload = null;
+    closeNavigationGuard();
     savingSource = false;
     clearSourceSelection();
     $('source-status').textContent = '';
@@ -87,6 +89,12 @@
   function draft() { return { name: $('project-name').value, notes: $('project-notes').value, rows: rows.map(row => ({ ...row })) }; }
   function dirty() { return Boolean(project && baseline && JSON.stringify(draft()) !== baseline); }
   function unresolved() { return Boolean(pendingSave || pendingUpload); }
+  function recoverableSave() {
+    // An existing project's PATCH has a known readback identity. A create or
+    // image upload still needs its original idempotency receipt, so a project
+    // GET must never silently discard either command or invent its outcome.
+    return pendingSave?.uncertain && pendingSave.method === 'PATCH' && pendingSave.projectId === project?.id && project?.id && !pendingUpload ? pendingSave : null;
+  }
   function updateControls() {
     const locked = busy || !ready || expired || unresolved() || deletion.isOpen();
     $('new-project').disabled = locked;
@@ -100,6 +108,8 @@
     $('reload-project').disabled = locked || !project?.id;
     $('retry-project-save').disabled = busy || !ready || !pendingSave;
     $('project-retry').hidden = !pendingSave;
+    $('project-uncertain').hidden = !recoverableSave();
+    $('reload-uncertain-project').disabled = busy || !ready || expired || deletion.isOpen() || !recoverableSave();
     $('project-conflict').hidden = !conflict;
     $('project-dirty').hidden = !dirty();
     const saved = Boolean(project?.id);
@@ -132,6 +142,43 @@
     pendingNavigation = action;
     $('panel-navigation-guard').hidden = false;
     $('panel-keep-editing').focus();
+  }
+  function closeNavigationGuard() {
+    pendingNavigation = null;
+    pendingProjectReview = null;
+    $('panel-navigation-guard').hidden = true;
+    $('panel-guard-title').textContent = 'You have unsaved changes';
+    $('panel-guard-description').textContent = 'Keep editing, or discard the draft before continuing.';
+    $('panel-discard').textContent = 'Discard changes';
+  }
+  function reviewProjectReload() {
+    const operation = recoverableSave();
+    if (!operation || busy || !ready || expired || deletion.isOpen()) return;
+    pendingNavigation = null;
+    pendingProjectReview = operation;
+    $('panel-guard-title').textContent = 'Load the current saved project?';
+    $('panel-guard-description').textContent = 'This discards your draft and stops retrying it. Your previous save may have completed. Your draft stays here until the saved project details are confirmed.';
+    $('panel-discard').textContent = 'Load saved version';
+    $('panel-navigation-guard').hidden = false;
+    $('panel-keep-editing').focus();
+  }
+  async function reloadReviewedProject(operation) {
+    if (recoverableSave() !== operation || busy || !ready || expired || deletion.isOpen()) return;
+    const original = project;
+    busy = true; updateControls(); error('project-error', '');
+    try {
+      const result = await api(`/api/panel-projects/${encodeURIComponent(operation.projectId)}`);
+      if (expired || pendingSave !== operation || project !== original) return;
+      validateProjectResponse(result?.project, { expectedId: operation.projectId });
+      if (result.project.createdAt !== original.createdAt || result.project.version < operation.body.version
+        || Date.parse(result.project.updatedAt) < Date.parse(original.updatedAt)) invalidProjectResponse();
+      // The owner explicitly chose a current record, not a confirmation that
+      // this pending PATCH succeeded or that a particular writer produced it.
+      setProject(result.project, 'Saved version loaded. Previous save outcome not established.', { expectedId: operation.projectId });
+      refreshSummary(result.project);
+    } catch (cause) {
+      if (!expired) error('project-error', cause.message || 'The saved project could not be loaded. Your draft is still here.');
+    } finally { busy = false; if (!expired) updateControls(); }
   }
   function renderList() {
     $('project-list').replaceChildren();
@@ -296,6 +343,7 @@
     $('project-notes').value = value.notes;
     baseline = JSON.stringify(draft());
     conflict = false; pendingSave = null; pendingUpload = null; ocrResult = null;
+    closeNavigationGuard();
     createKey = crypto.randomUUID();
     $('project-empty').hidden = true; $('project-content').hidden = false;
     $('project-saved-meta').textContent = value.id ? `Saved ${date(value.updatedAt)}` : 'New project · Not saved';
@@ -632,9 +680,17 @@
   $('export-project').addEventListener('click', () => exportProject('csv'));
   $('export-project-xlsx').addEventListener('click', () => exportProject('xlsx'));
   $('reload-project').addEventListener('click', () => guarded(() => openProject(project.id)));
+  $('reload-uncertain-project').addEventListener('click', reviewProjectReload);
   $('retry-panel-load').addEventListener('click', () => guarded(bootstrap));
-  $('panel-keep-editing').addEventListener('click', () => { pendingNavigation = null; $('panel-navigation-guard').hidden = true; });
-  $('panel-discard').addEventListener('click', () => { const action = pendingNavigation; pendingNavigation = null; $('panel-navigation-guard').hidden = true; if (project) setProject(project, '', { emptyDraft: project.id === null }); if (action) action(); });
+  $('panel-keep-editing').addEventListener('click', closeNavigationGuard);
+  $('panel-discard').addEventListener('click', async () => {
+    const review = pendingProjectReview, action = pendingNavigation;
+    closeNavigationGuard();
+    if (review) return reloadReviewedProject(review);
+    if (!action || busy || unresolved() || deletion.isOpen()) return;
+    if (project) setProject(project, '', { emptyDraft: project.id === null });
+    action();
+  });
   for (const link of document.querySelectorAll('a[href]:not(.skip-link)')) link.addEventListener('click', event => {
     const target = new URL(link.href, location.href);
     if (target.pathname === location.pathname && target.search === location.search) return;

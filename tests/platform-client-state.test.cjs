@@ -65,6 +65,185 @@ test('saved-project version conflict retains the draft and requires reload befor
   assert.equal(page.element('reload-project').disabled, false);
 });
 
+test('panel uncertain update offers a reviewed reload after permanent refusal without losing its draft on a bad read', async () => {
+  const page = client('panels.js', { project: true, productId: 'spreadsheet' });
+  await settle();
+  page.element('project-notes').value = 'Keep this correction until the saved version is validated';
+  let writes = 0, reads = 0, releaseRead;
+  const current = { ...savedProject, version: 3, notes: 'Later saved correction' };
+  page.state.respond = (url, request) => {
+    if (url !== '/api/panel-projects/' + PROJECT_ID) return;
+    if (request.method === 'PATCH') {
+      if (++writes === 1) throw new Error('Synthetic unknown update outcome');
+      return panelReply(403, { error: { code: 'forbidden', message: 'Synthetic permanent refusal' } });
+    }
+    if (++reads === 1) return panelReply(200, { project: savedProject });
+    if (reads === 2) return new Promise(resolve => { releaseRead = () => resolve(panelReply(200, { project: { ...current, id: LEAD_ID } })); });
+    if (reads === 3) return panelReply(503, { error: { code: 'unavailable', message: 'Synthetic saved-version read unavailable' } });
+    return panelReply(200, { project: current });
+  };
+  await page.element('project-form').emit('submit');
+  await page.element('retry-project-save').emit('click');
+  assertPanelSaveLocked(page);
+  assert.equal(page.element('project-uncertain').hidden, false);
+  assert.equal(page.element('reload-uncertain-project').disabled, false);
+  await page.element('reload-uncertain-project').emit('click');
+  assert.equal(page.element('panel-navigation-guard').hidden, false);
+  assert.match(page.element('panel-guard-description').textContent, /previous save may have completed/);
+  await page.element('panel-keep-editing').emit('click');
+  assert.equal(reads, 1, 'Cancelling the reviewed reload makes no request');
+  assertPanelSaveLocked(page);
+  await page.element('reload-uncertain-project').emit('click');
+  const loading = page.element('panel-discard').emit('click');
+  await settle();
+  assert.equal(page.element('project-notes').value, 'Keep this correction until the saved version is validated');
+  assert.equal(page.element('reload-uncertain-project').disabled, true);
+  await page.element('reload-uncertain-project').emit('click');
+  assert.equal(page.element('panel-navigation-guard').hidden, true);
+  assert.equal(reads, 2);
+  releaseRead();
+  await loading;
+  assertPanelSaveLocked(page);
+  assert.equal(page.element('project-notes').value, 'Keep this correction until the saved version is validated');
+  assert.equal(page.element('project-version').textContent, 'Version 1');
+  assert.match(page.element('project-error').textContent, /incomplete or invalid/);
+  await page.element('reload-uncertain-project').emit('click');
+  await page.element('panel-discard').emit('click');
+  assertPanelSaveLocked(page);
+  assert.equal(page.element('project-notes').value, 'Keep this correction until the saved version is validated');
+  assert.match(page.element('project-error').textContent, /read unavailable/);
+  await page.element('reload-uncertain-project').emit('click');
+  await page.element('panel-discard').emit('click');
+  assert.equal(page.element('project-notes').value, current.notes);
+  assert.equal(page.element('project-version').textContent, 'Version 3');
+  assert.equal(page.element('project-name').disabled, false);
+  assert.equal(page.element('project-retry').hidden, true);
+  assert.equal(page.element('project-uncertain').hidden, true);
+  assert.equal(page.element('project-dirty').hidden, true);
+  assert.match(page.element('project-save-status').textContent, /Saved version loaded.*Previous save outcome not established/);
+  assert.doesNotMatch(page.element('project-save-status').textContent, /Project saved|Corrections are included/);
+  const updates = page.calls.filter(call => call.method === 'PATCH');
+  assert.equal(updates.length, 2);
+  assert.deepEqual(updates[1], updates[0]);
+});
+
+test('panel reviewed reload rejects stale revisions and changed record history before replacing pending corrections', async () => {
+  const initial = { ...savedProject, version: 4, updatedAt: '2026-11-20T00:00:00.000Z' };
+  const page = client('panels.js', { project: true, productId: 'spreadsheet', respond: (url, request) =>
+    url === '/api/panel-projects/' + PROJECT_ID && request.method !== 'PATCH' ? panelReply(200, { project: initial }) : undefined });
+  await settle();
+  page.element('project-notes').value = 'Retain the original correction';
+  let current = initial;
+  page.state.respond = (url, request) => {
+    if (url !== '/api/panel-projects/' + PROJECT_ID) return;
+    if (request.method === 'PATCH') return panelReply(503, { error: { code: 'unavailable', message: 'Synthetic unknown save' } });
+    return panelReply(200, { project: current });
+  };
+  await page.element('project-form').emit('submit');
+  for (const invalid of [
+    { ...initial, version: 3 },
+    { ...initial, createdAt: '2026-11-18T00:00:00.000Z' },
+    { ...initial, version: 5, updatedAt: TIME },
+    { ...initial, rows: null },
+    { ...initial, id: LEAD_ID },
+  ]) {
+    current = invalid;
+    assert.equal(page.element('reload-uncertain-project').disabled, false);
+    await page.element('reload-uncertain-project').emit('click');
+    await page.element('panel-discard').emit('click');
+    assert.equal(page.element('project-notes').value, 'Retain the original correction');
+    assert.equal(page.element('project-version').textContent, 'Version 4');
+    assertPanelSaveLocked(page);
+    assert.match(page.element('project-error').textContent, /incomplete or invalid/);
+  }
+  current = initial;
+  await page.element('reload-uncertain-project').emit('click');
+  await page.element('panel-discard').emit('click');
+  assert.equal(page.element('project-notes').value, initial.notes);
+  assert.equal(page.element('project-version').textContent, 'Version 4');
+  assert.equal(page.element('project-name').disabled, false);
+  assert.equal(page.calls.filter(call => call.method === 'PATCH').length, 1);
+});
+
+test('panel uncertain upload keeps its frozen image identity when saved-project recovery is unavailable', async () => {
+  const page = client('panels.js', { project: true, productId: 'spreadsheet' });
+  await settle();
+  await selectSyntheticSource(page);
+  let writes = 0;
+  page.state.respond = (url, request) => {
+    if (url !== '/api/panel-projects/' + PROJECT_ID + '/sources' || request.method !== 'POST') return;
+    if (++writes === 1) throw new Error('Synthetic lost source receipt');
+    return panelReply(403, { error: { code: 'forbidden', message: 'Synthetic permanent refusal' } });
+  };
+  await page.element('upload-source').emit('click');
+  await page.element('upload-source').emit('click');
+  assertPanelSaveLocked(page, { upload: true });
+  const readCount = page.calls.filter(call => call.method === 'GET').length;
+  await page.element('reload-uncertain-project').emit('click');
+  await page.element('reload-project').emit('click');
+  assertPanelSaveLocked(page, { upload: true });
+  assert.equal(page.calls.filter(call => call.method === 'GET').length, readCount);
+  assert.equal(page.element('source-list').children.length, 0);
+  await page.element('upload-source').emit('click');
+  const uploads = page.calls.filter(call => call.path.endsWith('/sources') && call.method === 'POST');
+  assert.equal(uploads.length, 3);
+  assert.ok(uploads[0].headers['Idempotency-Key']);
+  assert.equal(new Set(uploads.map(call => call.headers['Idempotency-Key'])).size, 1);
+  assert.equal(new Set(uploads.map(call => call.body)).size, 1);
+  assert.equal(page.element('project-version').textContent, 'Version 1');
+  assert.match(page.element('source-status').textContent, /unconfirmed/);
+  assert.equal(page.element('source-selection').hidden, false);
+});
+
+test('panel unknown create cannot use reviewed reload to abandon its original identity key', async () => {
+  const page = client('panels.js', { productId: 'spreadsheet' });
+  await settle();
+  await page.element('new-project').emit('click');
+  page.element('project-name').value = 'Unknown created project';
+  let attempts = 0;
+  page.state.respond = (url, request) => url === '/api/panel-projects' && request.method === 'POST'
+    ? panelReply(++attempts === 1 ? 500 : 403, { error: { code: 'unconfirmed', message: 'Synthetic unconfirmed create' } }) : undefined;
+  await page.element('project-form').emit('submit');
+  await page.element('retry-project-save').emit('click');
+  await page.element('reload-uncertain-project').emit('click');
+  await page.element('reload-project').emit('click');
+  await page.element('retry-project-save').emit('click');
+  assertPanelSaveLocked(page);
+  const creates = page.calls.filter(call => call.path === '/api/panel-projects' && call.method === 'POST');
+  assert.equal(creates.length, 3);
+  assert.equal(new Set(creates.map(call => call.headers['Idempotency-Key'])).size, 1);
+  assert.equal(new Set(creates.map(call => call.body)).size, 1);
+  assert.equal(page.calls.some(call => /\/api\/panel-projects\/.+/.test(call.path)), false);
+});
+
+test('panel reviewed reload cannot restore private project data after session expiry', async () => {
+  const page = client('panels.js', { project: true, productId: 'spreadsheet' });
+  await settle();
+  page.element('project-notes').value = 'Private correction';
+  let releaseRead, expired = false;
+  page.state.respond = (url, request) => {
+    if (url === '/api/session' && expired) return panelReply(401, {});
+    if (url !== '/api/panel-projects/' + PROJECT_ID) return;
+    if (request.method === 'PATCH') throw new Error('Synthetic unknown update');
+    return new Promise(resolve => { releaseRead = () => resolve(panelReply(200, { project: { ...savedProject, notes: 'Private saved data', version: 2 } })); });
+  };
+  await page.element('project-form').emit('submit');
+  assert.equal(page.element('reload-uncertain-project').disabled, false);
+  await page.element('reload-uncertain-project').emit('click');
+  const loading = page.element('panel-discard').emit('click');
+  await settle();
+  expired = true;
+  for (const handler of page.events.get('focus')) handler();
+  await settle();
+  assert.deepEqual(page.redirects, ['/login']);
+  releaseRead();
+  await loading;
+  assert.equal(page.element('project-notes').value, '');
+  assert.equal(page.element('project-content').hidden, true);
+  assert.equal(page.element('project-list').children.length, 0);
+  assert.equal(page.element('source-list').children.length, 0);
+});
+
 function panelReply(status, data) {
   return { status, ok: status >= 200 && status < 300, json: async () => structuredClone(data), headers: new Map() };
 }

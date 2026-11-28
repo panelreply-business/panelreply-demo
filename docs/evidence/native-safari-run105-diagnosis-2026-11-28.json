@@ -1,0 +1,322 @@
+{
+  "scope": "Read-only review of exact Run105 native Safari artifact. No product/test source changed.",
+  "artifactId": 15268591114,
+  "archiveSha256": "57d748468c96dc806b9cc2010f4ad42a6cb951df5bda0878f51f0012698f4c07",
+  "sourceCommit": "6ed5e4dccaf3426961ef00f7f68a03104514db55",
+  "sourceTreeSha256": "2205b7778ffb02bf626706cb5f8abd51e335f64bcc50a9ebee08b047cfc1e212",
+  "nativeSafari": {
+    "browser": [
+      {
+        "engine": "webkit",
+        "channel": "safari",
+        "version": "26.6"
+      }
+    ],
+    "host": {
+      "osVersion": "15.7.9",
+      "osBuild": "24G830",
+      "architecture": "x86_64"
+    },
+    "stable": true
+  },
+  "totals": {
+    "PASS": 1,
+    "FAIL": 0,
+    "ERROR": 2,
+    "NOT_RUN": 0,
+    "SKIP": 0,
+    "RUNNING": 0
+  },
+  "failures": [
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "ERROR",
+      "expectedBytes": 26973,
+      "expectedSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+      "hostBefore": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "stableIdentityAndMetadata": true,
+        "matchesMetadataBytes": true,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "descriptorClosed": true
+      },
+      "hostAfter": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "stableIdentityAndMetadata": true,
+        "matchesMetadataBytes": true,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "descriptorClosed": true
+      },
+      "hostMetadata": {
+        "kind": "regular",
+        "mode": "0o644",
+        "uid": 501,
+        "gid": 20,
+        "device": "16777220",
+        "inode": "12888341121",
+        "links": 1,
+        "bytes": 26973,
+        "modifiedNs": "1795878131682717577",
+        "changedNs": "1795878131682717577",
+        "flags": 0
+      },
+      "events": [
+        {
+          "message": "",
+          "trusted": true,
+          "type": "input",
+          "targetId": "panel-image"
+        },
+        {
+          "message": "",
+          "trusted": true,
+          "type": "change",
+          "targetId": "panel-image"
+        },
+        {
+          "message": "",
+          "trusted": true,
+          "type": "click",
+          "targetId": "upload-source"
+        }
+      ],
+      "policyEvents": [],
+      "policyOverflow": false,
+      "originalExceptionCaptured": false,
+      "afterFailureRead": {
+        "format": "panelreply-after-failure-file-read-v1",
+        "originalActionsRepeated": false,
+        "status": "OBSERVED",
+        "originalExceptionCaptured": false,
+        "context": {
+          "cryptoType": "object",
+          "randomUUIDType": "function",
+          "fileReaderType": "function",
+          "isSecureContext": true,
+          "btoaType": "function"
+        },
+        "file": {
+          "size": 26973,
+          "lastModified": 1795878131000,
+          "arrayBufferType": "function",
+          "name": "complete.png",
+          "type": "image/png"
+        },
+        "reads": {
+          "arrayBufferAndBase64": {
+            "status": "ERROR",
+            "stage": "arrayBuffer",
+            "error": {
+              "name": "NotReadableError",
+              "message": "The I/O read operation failed.",
+              "code": 0
+            }
+          },
+          "fileReader": {
+            "status": "ERROR",
+            "progressOverflow": false,
+            "error": {
+              "name": "NotReadableError",
+              "message": "The I/O read operation failed.",
+              "code": 0
+            },
+            "progress": []
+          }
+        }
+      },
+      "finalState": {
+        "#source-status": {
+          "text": "",
+          "disabled": false,
+          "files": null
+        },
+        "#source-error": {
+          "text": "The image could not be read. Choose the file again.",
+          "disabled": false,
+          "files": null
+        },
+        "#upload-source": {
+          "text": "Save image",
+          "disabled": true,
+          "files": null
+        },
+        "#panel-image": {
+          "text": "",
+          "disabled": false,
+          "files": []
+        }
+      },
+      "savedProject": {
+        "id": "260f1132-1ede-4204-859d-ecb4bf70a975",
+        "version": 1,
+        "rows": [
+          {
+            "partNumber": "000123",
+            "manufacturer": "SAMPLE COMPONENTS",
+            "description": "Synthetic Safari component",
+            "quantity": 1,
+            "reviewStatus": "unreviewed",
+            "notes": "",
+            "sourceImageId": null
+          }
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "ERROR",
+      "expectedBytes": 26973,
+      "expectedSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+      "hostBefore": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "stableIdentityAndMetadata": true,
+        "matchesMetadataBytes": true,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "descriptorClosed": true
+      },
+      "hostAfter": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "stableIdentityAndMetadata": true,
+        "matchesMetadataBytes": true,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "descriptorClosed": true
+      },
+      "hostMetadata": {
+        "kind": "regular",
+        "mode": "0o644",
+        "uid": 501,
+        "gid": 20,
+        "device": "16777220",
+        "inode": "12888341121",
+        "links": 1,
+        "bytes": 26973,
+        "modifiedNs": "1795878131682717577",
+        "changedNs": "1795878131682717577",
+        "flags": 0
+      },
+      "events": [
+        {
+          "message": "",
+          "trusted": true,
+          "type": "input",
+          "targetId": "panel-image"
+        },
+        {
+          "message": "",
+          "trusted": true,
+          "type": "change",
+          "targetId": "panel-image"
+        },
+        {
+          "message": "",
+          "trusted": true,
+          "type": "click",
+          "targetId": "upload-source"
+        }
+      ],
+      "policyEvents": [],
+      "policyOverflow": false,
+      "originalExceptionCaptured": false,
+      "afterFailureRead": {
+        "format": "panelreply-after-failure-file-read-v1",
+        "originalActionsRepeated": false,
+        "status": "OBSERVED",
+        "originalExceptionCaptured": false,
+        "context": {
+          "cryptoType": "object",
+          "randomUUIDType": "function",
+          "fileReaderType": "function",
+          "isSecureContext": true,
+          "btoaType": "function"
+        },
+        "file": {
+          "size": 26973,
+          "lastModified": 1795878131000,
+          "arrayBufferType": "function",
+          "name": "complete.png",
+          "type": "image/png"
+        },
+        "reads": {
+          "arrayBufferAndBase64": {
+            "status": "ERROR",
+            "stage": "arrayBuffer",
+            "error": {
+              "name": "NotReadableError",
+              "message": "The I/O read operation failed.",
+              "code": 0
+            }
+          },
+          "fileReader": {
+            "status": "ERROR",
+            "progressOverflow": false,
+            "error": {
+              "name": "NotReadableError",
+              "message": "The I/O read operation failed.",
+              "code": 0
+            },
+            "progress": []
+          }
+        }
+      },
+      "finalState": {
+        "#source-status": {
+          "text": "",
+          "disabled": false,
+          "files": null
+        },
+        "#source-error": {
+          "text": "The image could not be read. Choose the file again.",
+          "disabled": false,
+          "files": null
+        },
+        "#upload-source": {
+          "text": "Save image",
+          "disabled": true,
+          "files": null
+        },
+        "#panel-image": {
+          "text": "",
+          "disabled": false,
+          "files": []
+        }
+      },
+      "savedProject": {
+        "id": "dfc8407b-efd2-48b2-84bd-fe412fa1a0ae",
+        "version": 1,
+        "rows": [
+          {
+            "partNumber": "000123",
+            "manufacturer": "SAMPLE COMPONENTS",
+            "description": "Synthetic Safari component",
+            "quantity": 1,
+            "reviewStatus": "unreviewed",
+            "notes": "",
+            "sourceImageId": null
+          }
+        ],
+        "sources": []
+      }
+    }
+  ],
+  "conclusion": "File read stage fails before any source persistence. The original exception is swallowed by the product; later read diagnostics cannot establish original exception or OS/WebKit cause.",
+  "nextDiagnostic": [
+    "Capture bounded original file-read stage and error name/code before product cleanup while preserving rejection and all original assertions.",
+    "Collect bounded native Safari/WebContent/Networking diagnostic logs for the owned fixture path and original failure interval only. Leave unavailable logs explicitly unavailable.",
+    "If native logs do not identify the boundary, run a separate zero-credit same-host characterization with a fresh native file selection and read-only byte count under the unchanged application policy; preserve original product failure."
+  ],
+  "unprovenHypotheses": [
+    "No evidence establishes CSP, POSIX permission, sandbox-extension, snapshot timing or memory as the cause.",
+    "Whole-second JavaScript lastModified differs from host nanoseconds, but current WebKit FileStream compares whole seconds, so truncation alone does not justify changing fixture times. Exact installed-source equivalence is not established.",
+    "WebKit bug319985 is not a demonstrated match: its page arrayBuffer succeeds and network serialization fails; PanelReply read fails before POST."
+  ],
+  "primarySources": [
+    "https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/FileStream.cpp",
+    "https://github.com/WebKit/WebKit/blob/main/Source/WebCore/fileapi/FileReaderLoader.cpp",
+    "https://bugs.webkit.org/show_bug.cgi?id=319985"
+  ]
+}

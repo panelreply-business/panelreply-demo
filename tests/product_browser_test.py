@@ -828,6 +828,106 @@ class SpreadsheetProductBrowserTests(SelectedProductHarness, PanelWorkspaceBrows
         PanelWorkspaceBrowserTests.behavior_malformed_project_success_preserves_draft_and_reconciles_without_duplicate_writes(self)
         self.assert_product_navigation()
 
+    def test_spreadsheet_uncertain_update_requires_validated_explicit_reload(self):
+        self.login()
+        saved = self.create_panel(name="Synthetic recovery panel")
+        saved = self.api("PATCH", "/api/panel-projects/" + saved["id"],
+                         self.project_body(saved, notes="Retained saved notes"))["project"]
+        self.open_panels(saved["id"])
+        endpoint = self.origin + "/api/panel-projects/" + saved["id"]
+        commands = []
+        reads = []
+        read_mode = {"value": "current"}
+        self.allow_http_error(500)
+        self.allow_http_error(403)
+
+        def interrupt_update(route):
+            if route.request.method == "PATCH":
+                commands.append(route.request.post_data)
+                status = 500 if len(commands) == 1 else 403
+                message = "Synthetic uncertain update" if status == 500 else "Synthetic retry refusal"
+                route.fulfill(status=status, content_type="application/json", body=json.dumps({
+                    "error": {"code": "synthetic_update_failure", "message": message}}))
+            elif route.request.method == "GET":
+                reads.append(read_mode["value"])
+                response = route.fetch(max_redirects=0)
+                self.assertEqual(response.status, 200)
+                delivered = response.json()
+                if read_mode["value"] == "foreign":
+                    delivered["project"]["id"] = str(uuid.uuid4())
+                elif read_mode["value"] == "stale":
+                    delivered["project"]["version"] = saved["version"] - 1
+                route.fulfill(response=response, json=delivered)
+            else:
+                route.continue_()
+
+        self.page.route(endpoint, interrupt_update)
+        draft_notes = " Keep these unsaved corrections\nthrough refused retries. "
+        notes = self.page.locator("#project-notes")
+        part_number = self.page.get_by_label("Part number row 1", exact=True)
+        notes.fill(draft_notes)
+        part_number.fill("RECOVERY-DRAFT-1")
+        self.save_panel_ui(500)
+        expect(self.page.locator("#project-retry")).to_be_visible()
+        expect(self.page.locator("#reload-uncertain-project")).to_be_enabled()
+        self.page.locator("#retry-project-save").click()
+        expect(self.page.locator("#project-error")).to_contain_text("Synthetic retry refusal")
+        expect(notes).to_have_value(draft_notes)
+        expect(part_number).to_have_value("RECOVERY-DRAFT-1")
+        expect(notes).to_be_disabled()
+        expect(self.page.locator("#reload-project")).to_be_disabled()
+        expect(self.page.locator("#project-save-status")).to_be_empty()
+        self.assertEqual(len(commands), 2)
+        self.assertEqual(commands[0], commands[1])
+        self.assertEqual(reads, ["current"])
+
+        self.page.locator("#reload-uncertain-project").click()
+        expect(self.page.locator("#panel-navigation-guard")).to_be_visible()
+        expect(self.page.locator("#panel-guard-description")).to_contain_text("previous save may have completed")
+        expect(self.page.locator("#panel-keep-editing")).to_be_focused()
+        self.page.locator("#panel-keep-editing").click()
+        expect(self.page.locator("#panel-navigation-guard")).to_be_hidden()
+        expect(notes).to_have_value(draft_notes)
+        expect(part_number).to_have_value("RECOVERY-DRAFT-1")
+        expect(self.page.locator("#project-retry")).to_be_visible()
+        self.assertEqual(reads, ["current"], "Cancelling recovery must not issue a read or another write")
+
+        for invalid in ("foreign", "stale"):
+            with self.subTest(reload=invalid):
+                read_mode["value"] = invalid
+                self.page.locator("#reload-uncertain-project").click()
+                with self.page.expect_response(lambda response:
+                        response.url == endpoint and response.request.method == "GET"):
+                    self.page.locator("#panel-discard").click()
+                expect(self.page.locator("#project-error")).to_contain_text("incomplete or invalid")
+                expect(notes).to_have_value(draft_notes)
+                expect(part_number).to_have_value("RECOVERY-DRAFT-1")
+                expect(notes).to_be_disabled()
+                expect(self.page.locator("#project-version")).to_have_text("Version " + str(saved["version"]))
+                expect(self.page.locator("#project-save-status")).to_be_empty()
+                expect(self.page.locator("#project-retry")).to_be_visible()
+                expect(self.page.locator("#reload-uncertain-project")).to_be_enabled()
+                self.assertEqual(len(commands), 2)
+
+        read_mode["value"] = "current"
+        self.page.locator("#reload-uncertain-project").click()
+        with self.page.expect_response(lambda response:
+                response.url == endpoint and response.request.method == "GET"):
+            self.page.locator("#panel-discard").click()
+        expect(self.page.locator("#project-save-status")).to_have_text(
+            "Saved version loaded. Previous save outcome not established.")
+        expect(notes).to_have_value(saved["notes"])
+        expect(part_number).to_have_value(saved["rows"][0]["partNumber"])
+        expect(notes).to_be_enabled()
+        expect(self.page.locator("#project-retry")).to_be_hidden()
+        expect(self.page.locator("#project-uncertain")).to_be_hidden()
+        expect(self.page.locator("#project-dirty")).to_be_hidden()
+        expect(self.page.locator("#export-project")).to_be_enabled()
+        self.assertEqual(len(commands), 2, "Explicit recovery must not issue another PATCH")
+        self.assertEqual(reads, ["current", "foreign", "stale", "current"])
+        self.assertEqual(self.saved_panel(saved["id"]), saved)
+        self.assert_product_navigation()
+
     def test_spreadsheet_inconsistent_source_receipt_retries_original_image_once(self):
         PanelWorkspaceBrowserTests.behavior_inconsistent_source_success_retries_original_image_without_duplicate_records(self)
         self.assert_product_navigation()

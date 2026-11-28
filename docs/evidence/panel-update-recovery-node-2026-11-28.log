@@ -1,0 +1,14 @@
+PanelReply Callback listening at http://127.0.0.1:42941. Assistant mode: deterministic. Booking is disabled.
+
+PanelReply Spreadsheets listening at http://127.0.0.1:38927. Assistant mode: disabled. Booking is disabled.
+
+PanelReply internal integration harness listening at http://127.0.0.1:39869. Assistant mode: synthetic. Booking is disabled.
+
+tests 9337
+suites 0
+pass 9337
+fail 0
+cancelled 0
+skipped 0
+todo 0
+duration_ms 46531.816217
