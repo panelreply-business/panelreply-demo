@@ -1,5 +1,19 @@
 # Spreadsheet release acceptance
 
+## November 29, 2026 UTC — Run 120 completed, Safari upload errors remain
+
+[Run 120](https://github.com/panelreply-business/panelreply-demo/actions/runs/46204204319) completed with 39 of 41 jobs successful. Installed Safari and the aggregate gate remain failed. The same two original spreadsheet uploads retain ERROR after File.arrayBuffer rejects with NotReadableError. The failed-test emails remain unresolved. [Completed source, evidence and limits](RUN120_CHECKPOINT_2026_11_29.md).
+
+The published head is `a373f22d0506262e314b7dc44a809827be982b17`, actual tested merge `c1cfb26b1bad4f93f5464e903f152bfcb29959d3`, full tree `a1650c3154c0411eca4b873778610c6dac3bdf3c`, and 232-path executable manifest `776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6`. The 51-file nonforce push matched the reviewed tree. PR8 remains open/draft and main unchanged.
+
+Independent and root recounts agree on 32,439 product PASS and two ERROR across 9,440 distinct cases, including 7,467 generated. Exclude 529 harness passes and 7,153 duplicate observations. Callback has 14,164 PASS, spreadsheet 15,933 PASS/two ERROR and shared scope 2,342 PASS counted once. Requirements remain 55 automated PASS, one FAIL and seven manual NOT_TESTED. Every execution identity, outcome and observation count matches Run 119.
+
+The Mac runner passed all 119 required and 46 isolated controls. New metadata records three validated file records and zero exact REG records in the existing descriptor-range capture. Later access/path/device/inode comparisons were not reached. Trace content stays unread, session/framing remain unestablished, and no native-service exit attestation is added. Transport remains INCONCLUSIVE with SERVER_STATE_UNCONFIRMED.
+
+ARM passes all ten original reports with 7,407 product PASS and 112 excluded harness PASS. Its separate 113,704-byte diagnostic records all 1,502 ordinary events and confirms close outcomes separately. It adds zero product credit and explains no historical stall. Selected Mac Firefox spreadsheet passes 12 original methods; WebKit callback passes 18. Windows retains 15 original component passes, SQLite acceptance remains unestablished, Ubuntu 26 retains six native OCR passes, and Ubuntu 24 remains blocked with zero native cases.
+
+Both products remain NO-GO. The active target stays 10,000 and full-goal achievement remains false. No source repair for the Safari file-read failure is established. December 7 remediation and the existing daily continuation schedule remain in force. Preserve original tests, timeouts, gates, notification behavior and owner boundaries. These completed-run records can accompany the next justified source change without a documentation-only CI rerun.
+
 ## November 28, 2026 — Run 119 completed, loopback repair verified on Mac
 
 [Run 119](https://github.com/panelreply-business/panelreply-demo/actions/runs/46200721216) completed with 39 of 41 jobs successful. Installed Safari and the aggregate gate failed. The only unresolved automated requirement is the native Safari spreadsheet program. Four original Safari journeys passed and two uploads retained ERROR after NotReadableError. The failed-test emails remain unresolved. [Completed evidence and source](RUN119_CHECKPOINT_2026_11_28.md).

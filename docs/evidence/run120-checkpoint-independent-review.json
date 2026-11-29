@@ -1,0 +1,219 @@
+{
+  "format": "panelreply-run120-checkpoint-independent-review-v1",
+  "recordedAt": "2026-11-29T00:21:30.351307+00:00",
+  "status": "ACCEPTED",
+  "scope": "Read-only documentation and saved-evidence consistency review. No tests, native or browser actions, source edits, CI reruns, publication, or new external lookups. Only this scratch receipt was written.",
+  "runId": 46204204319,
+  "source": {
+    "publishedHead": "a373f22d0506262e314b7dc44a809827be982b17",
+    "testedMerge": "c1cfb26b1bad4f93f5464e903f152bfcb29959d3",
+    "tree": "a1650c3154c0411eca4b873778610c6dac3bdf3c",
+    "manifest": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+    "executableFiles": 232,
+    "currentExecutableBytesUnchanged": true,
+    "publishedManifestBlobsVerified": 51
+  },
+  "reviewedDocuments": [
+    {
+      "path": "panelreply-current/docs/AUTONOMOUS_CONTINUATION.md",
+      "bytes": 124360,
+      "sha256": "8c7dcca638f121a8af080adf94611bf0746c0d3dae4f608ab1f738ecb022353f",
+      "oldHistoryExact": true
+    },
+    {
+      "path": "panelreply-current/docs/CALLBACK_RELEASE_ACCEPTANCE.md",
+      "bytes": 129736,
+      "sha256": "28824ba2210188c57ff0e24d42b91d226f81dcd46dfbe2560292e38500fa51ec",
+      "oldHistoryExact": true
+    },
+    {
+      "path": "panelreply-current/docs/DEVELOPMENT_PROGRESS.md",
+      "bytes": 185848,
+      "sha256": "a8339bffdfc6c09810331c75e49a453f157d9fd4d6ed385460b2d0b3523f3c2f",
+      "oldHistoryExact": true
+    },
+    {
+      "path": "panelreply-current/docs/PRELAUNCH_DEFECTS.md",
+      "bytes": 162419,
+      "sha256": "b2f6260a606f8cfea47b22fca0cded9e545eb8a644087effe45772f7d0b7caac",
+      "oldHistoryExact": true
+    },
+    {
+      "path": "panelreply-current/docs/RELEASE_ACCEPTANCE.md",
+      "bytes": 139576,
+      "sha256": "111190f74590b622ab5a60ca617bdf179143e4bb525e1479da5675aa4b31a3b4",
+      "oldHistoryExact": true
+    },
+    {
+      "path": "panelreply-current/docs/SPREADSHEET_RELEASE_ACCEPTANCE.md",
+      "bytes": 134450,
+      "sha256": "413a3129351ba63bf517a7b77c55cfad7923fa92bef9bc6bf6955f57ef57b58b",
+      "oldHistoryExact": true
+    },
+    {
+      "path": "panelreply-current/docs/TEST_MILESTONES.md",
+      "bytes": 114471,
+      "sha256": "a777871e9f7d0219269b38da673029719598fa9bb0f9831d527e56e41c27704f",
+      "oldHistoryExact": true
+    },
+    {
+      "path": "panelreply-current/docs/RUN120_CHECKPOINT_2026_11_29.md",
+      "bytes": 11229,
+      "sha256": "e8b04ef846f08506026589b2cb2aa553ebfcd055bb738eacabb196d3e482dadf"
+    }
+  ],
+  "history": {
+    "sevenPriorDocumentsByteExactAfterRemovingNewSection": true,
+    "newSectionBytes": 2725,
+    "newSectionSha256": "9d0fa56ca45416c87e2e00fd0c62d1eb15416947d656b434e0cba6f6f977ce37",
+    "sevenSectionsIdentical": true
+  },
+  "copiedEvidence": {
+    "count": 16,
+    "allJsonParse": true,
+    "allCopyListSizesAndHashesMatch": true,
+    "allSavedOriginalBytesMatch": true,
+    "copyList": {
+      "path": "run120-artifacts/root-checkpoint-evidence-copies.json",
+      "bytes": 2913,
+      "sha256": "81bebc5cd8ce1d13dd451f619ee704490a3eda8729cb9662e16269cbc6278ca8"
+    },
+    "savedOrigins": [
+      {
+        "path": "docs/evidence/diagnostic-followup-publication-manifest.json",
+        "savedOriginal": "run119-artifacts/diagnostic-followup-publication-manifest.json"
+      },
+      {
+        "path": "docs/evidence/diagnostic-followup-publication-receipt.json",
+        "savedOriginal": "run119-artifacts/diagnostic-followup-publication-receipt.json"
+      },
+      {
+        "path": "docs/evidence/safari-repair-source-assessment-2026-11-28.json",
+        "savedOriginal": "run119-artifacts/safari-repair-source-assessment-2026-11-28.json"
+      },
+      {
+        "path": "docs/evidence/safari-release-notes-source-check-2026-11-29.json",
+        "savedOriginal": "run120-artifacts/safari-release-notes-source-check-2026-11-29.json"
+      },
+      {
+        "path": "docs/evidence/run120-final-api-metadata.json",
+        "savedOriginal": "run120-artifacts/run120-final-api-metadata.json"
+      },
+      {
+        "path": "docs/evidence/run120-completed-independent-verification.json",
+        "savedOriginal": "run120-artifacts/run120-completed-independent-verification.json"
+      },
+      {
+        "path": "docs/evidence/run120-root-aggregate-recount.json",
+        "savedOriginal": "run120-artifacts/run120-root-aggregate-recount.json"
+      },
+      {
+        "path": "docs/evidence/run120-safari-verification.json",
+        "savedOriginal": "run120-artifacts/run120-safari-verification.json"
+      },
+      {
+        "path": "docs/evidence/run120-safari-focused-independent-review.json",
+        "savedOriginal": "run120-artifacts/run120-safari-focused-independent-review.json"
+      },
+      {
+        "path": "docs/evidence/run120-spreadsheet-manual-firefox-verification.json",
+        "savedOriginal": "run120-artifacts/run120-spreadsheet-manual-firefox-verification.json"
+      },
+      {
+        "path": "docs/evidence/run120-callback-webkit-verification.json",
+        "savedOriginal": "run120-artifacts/run120-callback-webkit-verification.json"
+      },
+      {
+        "path": "docs/evidence/run120-apple-silicon-verification.json",
+        "savedOriginal": "run120-artifacts/run120-apple-silicon-verification.json"
+      },
+      {
+        "path": "docs/evidence/run120-arm-stage-independent-review.json",
+        "savedOriginal": "run120-artifacts/run120-arm-stage-independent-review.json"
+      },
+      {
+        "path": "docs/evidence/run120-windows-independent-verification.json",
+        "savedOriginal": "run120-artifacts/run120-windows-independent-verification.json"
+      },
+      {
+        "path": "docs/evidence/run120-windows-sqlite-independent-verification.json",
+        "savedOriginal": "run120-artifacts/run120-windows-sqlite-independent-verification.json"
+      },
+      {
+        "path": "docs/evidence/run120-ocr-independent-verification.json",
+        "savedOriginal": "run120-artifacts/run120-ocr-independent-verification.json"
+      }
+    ]
+  },
+  "accounting": {
+    "jobs": {
+      "success": 39,
+      "failure": 2
+    },
+    "artifacts": 54,
+    "releaseArchives": 36,
+    "reports": 47,
+    "platformKeys": 29,
+    "product": {
+      "PASS": 32439,
+      "ERROR": 2
+    },
+    "distinct": 9440,
+    "generated": 7467,
+    "notMarkedGenerated": 1973,
+    "passingEveryObservedPlatform": 9438,
+    "unresolved": 2,
+    "harnessPassExcluded": 529,
+    "observations": 40123,
+    "uniqueRows": 32970,
+    "duplicatesExcluded": 7153,
+    "scopes": {
+      "callback": {
+        "PASS": 14164
+      },
+      "spreadsheet": {
+        "PASS": 15933,
+        "ERROR": 2
+      },
+      "shared": {
+        "PASS": 2342
+      }
+    },
+    "requirements": {
+      "automatedPASS": 55,
+      "automatedFAIL": 1,
+      "manualNOT_TESTED": 7
+    },
+    "run119IdentityOutcomeObservationCountsUnchanged": true,
+    "activeTarget": 10000,
+    "fullGoalAchieved": false,
+    "rootRecountSha256": "49962ba93c7b303ae33662f45ce447230d8376b7acb3e2e255b5c06fe25173b7"
+  },
+  "wordingChecks": {
+    "safari": "Original four PASS and two TimeoutException ERROR remain distinct from observed File.arrayBuffer NotReadableError/code 0. Required 119 controls in 8.775 seconds and isolated 46 controls in 0.588 seconds match native receipts. Three validated records and zero exact REG records concern FD 0\u2013255 only. Later access/path/device/inode stages were not reached. No trace content, session/framing, selection command, writer, logger lifetime or native-service exit claim is added. INCONCLUSIVE and SERVER_STATE_UNCONFIRMED remain.",
+    "arm": "Ten reports provide 7,407 product PASS and 112 excluded harness PASS. The 113,704-byte stream contains 1,504 lines with 1,502 events, 92 result cases and 42 Intake methods. Terminal records and separately observed one file/six directory closes remain distinct. PREPARED=1 does not change the helper runnerOutputParse NOT_OBSERVED. Zero added product credit and no prior-stall repair claim.",
+    "selectedMac": "Firefox has 12 original PASS with 13 observations, 299 events and 52 cache snapshots. WebKit has 18 original PASS with 18 observations, 414 events and 72 cache snapshots. CAPTURED includes unavailable fields. Clock domains remain separate. Historical login cause remains unresolved.",
+    "windowsAndOcr": "Windows has 15 component PASS. SQLite has eight scenarios and 72 phases. Its 20 strict owner rejections and 18 accepted inspections remain observations, acceptance NOT_ESTABLISHED and zero product credit. Both OCR hosts have 17 kernel controls PASS. Ubuntu 26 has six native PASS and 15 strict ABSENT observations. Ubuntu 24 remains BLOCKED with zero native cases, unconfirmed cause and confirmedExternalBlocker=false.",
+    "sourceAssessment": "New prose matches the saved read-only source assessment and release-note lookup. The Run 112 owned-fixture Networking/file-read-data denial remains distinct from unknown exact grant stage. Pinned upstream source is not mapped to installed binaries. No demonstrated application/harness repair or new provisioning authorization is claimed.",
+    "releaseAndContinuation": "Both products remain NO-GO. December 7 priority and existing owner boundaries remain. No all-green/source-repair claim, notification suppression, main/deploy/provider change, or documentation-only CI rerun is proposed."
+  },
+  "links": {
+    "relativeLinksInEightWholeDocuments": 1222,
+    "relativeLinksInNewText": 24,
+    "allTargetsExist": true,
+    "externalLinksNotRefetched": true
+  },
+  "privacyPatternMatches": {
+    "privateKey": 0,
+    "githubToken": 0,
+    "apiSecret": 0,
+    "signedUrlParameter": 0
+  },
+  "workingTreeScope": {
+    "changedFiles": 24,
+    "onlySevenLeadingDocsOneNewCheckpointAndSixteenJsonCopies": true,
+    "sourceOrWorkflowChanges": 0
+  },
+  "materialCorrectionsRequested": [],
+  "newProductTestCredit": 0
+}

@@ -1,0 +1,41 @@
+{
+  "format": "panelreply-diagnostic-followup-publication-receipt-v1",
+  "recordedAt": "2026-11-29T00:00:26.510976+00:00",
+  "repository": "panelreply-business/panelreply-demo",
+  "branch": "feature/interactive-dual-product-site",
+  "publishedHead": "a373f22d0506262e314b7dc44a809827be982b17",
+  "publishedTree": "a1650c3154c0411eca4b873778610c6dac3bdf3c",
+  "sourceTreeSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+  "sourceFileCount": 232,
+  "parent": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "reviewedLocalCommit": "7124f801c0368fdf4575ac992d164ad9c206f59f",
+  "reviewedLocalTree": "a1650c3154c0411eca4b873778610c6dac3bdf3c",
+  "fullTreeExact": true,
+  "publishedFileCount": 51,
+  "publishedBytes": 2129475,
+  "remoteBlobHashesVerified": 51,
+  "nonforceExpectedHeadUpdate": true,
+  "freshPostpushChecks": {
+    "developmentHead": "a373f22d0506262e314b7dc44a809827be982b17",
+    "prHead": "a373f22d0506262e314b7dc44a809827be982b17",
+    "prDraft": true,
+    "prState": "open",
+    "main": "c6152b38ae2e3a824e6a81199aa0d757d47a19ae",
+    "allVerified": true
+  },
+  "actualRunsObserved": [
+    {
+      "id": 46204204319,
+      "number": 120,
+      "status": "queued",
+      "conclusion": null,
+      "head": "a373f22d0506262e314b7dc44a809827be982b17",
+      "attempt": 1
+    }
+  ],
+  "publicationToolResultCorrection": {
+    "initialCreateCommitValidation": "Tool returns sha only, so expecting tree/parents stopped before any ref update. First unreferenced commit object was not persisted.",
+    "recovery": "A commit SHA was durably saved, then an independent GET verified exact tree and sole expected parent before the sole ref update. No extra CI run was triggered."
+  },
+  "forcedPushMergeDeploymentOrNotificationChanges": false
+}
