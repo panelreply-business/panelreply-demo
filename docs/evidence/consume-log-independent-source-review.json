@@ -1,0 +1,111 @@
+{
+  "format": "panelreply-native-consume-log-independent-source-review-v1",
+  "recordedAt": "2026-11-28T21:46:28.628407+00:00",
+  "reviewer": "recovery_browser_check",
+  "status": "ACCEPTED_SOURCE_SCOPE",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-consume-log",
+  "baseCommit": "48c8a415d8ac9d8de7c5e5de31e9f4d863dd5c99",
+  "candidateFiles": [
+    {
+      "path": "tests/safari_log_observer.py",
+      "bytes": 18289,
+      "sha256": "49ad71737e601c7713cda6e43043229624ea413ee96d7b69d69ccf60f88f1b6c"
+    },
+    {
+      "path": "tests/safari_runner_test.py",
+      "bytes": 134862,
+      "sha256": "4b59669827c444a3e08489cc7d0a24c2337d11fbff9df44999263d3356961265"
+    }
+  ],
+  "primarySource": {
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/a46cac825f122ffd3b19b27e6f8ab79515c74142/Source/WebKit/WebProcess/WebPage/WebPage.cpp",
+    "readFirsthandByReviewer": true,
+    "line": 6932,
+    "surroundingFunction": "WebPage::extendSandboxForFilesFromOpenPanel",
+    "observedStatement": "WebPage::extendSandboxForFileFromOpenPanel(): Could not consume a sandbox extension",
+    "condition": "SandboxExtension::consumePermanently(handles) returns false"
+  },
+  "protectedSources": [
+    {
+      "path": "tests/safari_product_browser_test.py",
+      "byteEqualToBase": true,
+      "sha256": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9"
+    },
+    {
+      "path": "tests/release_safari_runner.py",
+      "byteEqualToBase": true,
+      "sha256": "69d4d3eddcfa6fb8aee5fff05fbc2bac556a15595215640eb34f29d3bdc156c2"
+    },
+    {
+      "path": "tests/safari_file_transport_probe.py",
+      "byteEqualToBase": true,
+      "sha256": "b8a85fe058ced274d4855e771ea137b8131090393fbaad01ea594f55945b54c3"
+    },
+    {
+      "path": "tests/safari_file_transport_server.py",
+      "byteEqualToBase": true,
+      "sha256": "b37ae733dc8912d1e97b1d6c9e4644a5643e64b062138d1aa95ddd0df5400aa7"
+    },
+    {
+      "path": "tests/safari_file_transport_test.py",
+      "byteEqualToBase": true,
+      "sha256": "c9d0014001bf102c9c44641fc2ddada13270aae933a07620e6fdc9157cea9710"
+    },
+    {
+      "path": "tests/safari_update_experiment.py",
+      "byteEqualToBase": true,
+      "sha256": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7"
+    },
+    {
+      "path": "tests/safari_provisioning.py",
+      "byteEqualToBase": true,
+      "sha256": "d2053e8cb94348660325c55b83507a7a35e15633bc59d6eeb0cd583502f180bc"
+    },
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "byteEqualToBase": true,
+      "sha256": "18670c2ff71851e868f7a1a5ae13d43e4a5fd3df514f1843718e7476e56f7466"
+    },
+    {
+      "path": "scripts/aggregate-test-evidence.cjs",
+      "byteEqualToBase": true,
+      "sha256": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992"
+    },
+    {
+      "path": "docs/test-milestones.json",
+      "byteEqualToBase": true,
+      "sha256": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216"
+    }
+  ],
+  "acceptedProperties": [
+    "Only exact full-message equality from com.apple.WebKit.WebContent adds SANDBOX_EXTENSION_CONSUME_FAILURE.",
+    "One exact process/message OR clause is added to the existing bounded log predicate. Existing command flags and timing are preserved.",
+    "The source statement has no path. The saved event has ownedFixtureMatch=false and cannot identify the fixture.",
+    "Output retains only existing classification, process, timestamp and ownedFixtureMatch fields. Raw message, handle, path and payload are absent.",
+    "Existing capture and parser function ASTs are unchanged. Byte, event, interval, schema and cleanup bounds are unchanged.",
+    "Existing harness AST is unchanged after removing only the two new test methods. No previous assertion or control is changed.",
+    "Two additive controls cover exact positive, every other allowed process, nearby messages, path suffix, privacy, exact interval boundaries, unknown schema and incomplete captures.",
+    "All original six actions, outcomes and accounting remain unchanged. No additional native operation is introduced."
+  ],
+  "newControls": [
+    "test_open_panel_consume_failure_requires_exact_message_and_webcontent_without_fixture_attribution",
+    "test_open_panel_consume_failure_keeps_exact_interval_and_unknown_capture_inconclusive"
+  ],
+  "expectedCombinedControlCount": 119,
+  "existingControlCount": 117,
+  "combinedControlExecution": "PENDING_AUTHOR_SINGLE_RUN",
+  "limitations": [
+    "Source-only observer correction. The statement has not been observed in Run116.",
+    "An interval-matched extension-consumption message does not prove the failing handle belongs to the fixture or identify the lower cause.",
+    "The upstream code does not establish the exact WebKit revision shipped in Safari26.6 or27.2.",
+    "Run116 remains four original PASS and two source-upload ERROR. The body diagnostic remains INCONCLUSIVE.",
+    "The bare-kernel process-path inconsistency is unchanged and was not demonstrated in the current native samples."
+  ],
+  "scope": {
+    "testsExecutedByReviewer": false,
+    "nativeBrowserExecutedByReviewer": false,
+    "installerExecutedByReviewer": false,
+    "candidateSourceEditedByReviewer": false,
+    "productCreditAdded": 0
+  }
+}

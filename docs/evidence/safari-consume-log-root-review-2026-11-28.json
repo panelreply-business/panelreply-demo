@@ -1,0 +1,42 @@
+{
+  "format": "panelreply-safari-consume-log-root-review-v1",
+  "recordedAt": "2026-11-28T21:48:51.511945+00:00",
+  "baseCommit": "48c8a415d8ac9d8de7c5e5de31e9f4d863dd5c99",
+  "authorCommit": "ddf2ac3f532f041ac9301d0b5868283f6c977a46",
+  "rootIntegratedCommit": "5074dc8da57a780cdd58afc562cc75866283dee6",
+  "sourceFiles": {
+    "tests/safari_log_observer.py": "49ad71737e601c7713cda6e43043229624ea413ee96d7b69d69ccf60f88f1b6c",
+    "tests/safari_runner_test.py": "4b59669827c444a3e08489cc7d0a24c2337d11fbff9df44999263d3356961265"
+  },
+  "authorReceiptSha256": "5451eba225de0b99e6d870aff25cb545ee33948e2ec664fd2f4d20e8d3e46a6a",
+  "independentReceiptSha256": "253c10aa5febeac4b0dfab8f044edb0a116c8a2c0c7275cf737445a6d3459acb",
+  "controlLogSha256": "ae7d4644f130dcd9f57df0bfe4ea3b5b2445453c1c2213175bb1ab7c7c0974cc",
+  "controlLogBytes": 25214,
+  "allOriginal117ControlIdsAppearExactlyOnce": true,
+  "twoDistinctNewControlIds": [
+    "__main__.SafariNativeLogObservationTests.test_open_panel_consume_failure_keeps_exact_interval_and_unknown_capture_inconclusive",
+    "__main__.SafariNativeLogObservationTests.test_open_panel_consume_failure_requires_exact_message_and_webcontent_without_fixture_attribution"
+  ],
+  "combinedControlsPass": 119,
+  "harnessAstUnchangedAfterRemovingOnlyTwoNewMethods": true,
+  "helperAstUnchangedAfterRemovingOnlyDocumentedConstantClassifierAndPredicateAddition": true,
+  "protectedFilesUnchanged": 10,
+  "originalProductModuleWorkflowRunnerAndAccountingByteUnchanged": true,
+  "rootTestsExecuted": 0,
+  "nativeExecutions": 0,
+  "installerExecutions": 0,
+  "productCreditAdded": 0,
+  "limitations": [
+    "No native consume-failure message has yet been observed.",
+    "The fixed message contains no path and cannot establish which fixture or handle failed.",
+    "Upstream source is not a shipped-version mapping.",
+    "Run116 original four PASS/two ERROR and transport INCONCLUSIVE are preserved."
+  ],
+  "diffCheck": {
+    "exitCode": 2,
+    "soleFinding": "docs/evidence/run116-final-api-metadata.json:6589: new blank line at EOF.",
+    "disposition": "Preserve exact independently verified API metadata bytes and its bound SHA-256. The sole finding is one trailing empty line in that raw evidence JSON, not source whitespace or malformed JSON.",
+    "rawEvidenceSha256": "a1f38e3ea21a458dee1c6822a0f5f356b4bc97d4c383976e67224ed7bcc86728",
+    "otherFindings": 0
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "artifactApiBindings": [
+    {
+      "bytes": 28813,
+      "id": 15283512918,
+      "name": "release-native-safari-macos-15-intel-attempt-1",
+      "sha256": "6b3eb4787a6055e59d964e4a2d95889384ed9ee3a9cc3e484cf1f9ff31dc0121"
+    },
+    {
+      "bytes": 839,
+      "id": 15283238440,
+      "name": "diagnostic-native-safari-pty-inventory-attempt-1",
+      "sha256": "2c9dd265de6c7b717d166ac8480272a958f9d657fbf6a3bc79831fc4ce40340a"
+    }
+  ],
+  "controls": {
+    "combined": {
+      "ERROR": 1,
+      "FAIL": 1,
+      "PASS": 32,
+      "actualExitCode": 1,
+      "apiConclusion": "success",
+      "continueOnErrorExplainsConclusion": true,
+      "durationSeconds": 5.006,
+      "failures": [
+        {
+          "id": "SafariFileTransportTests.test_empty_raw_body_and_duplicate_request_cannot_establish_file_delivery",
+          "line": 173,
+          "observation": "Duplicate-request getresponse raised ConnectionResetError errno54.",
+          "status": "ERROR"
+        },
+        {
+          "id": "SafariFileTransportTests.test_server_closes_partial_connection_and_unstarted_thread_without_masking_failure",
+          "line": 262,
+          "observation": "sink.close returned UNCONFIRMED at the unchanged CLOSED assertion.",
+          "status": "FAIL"
+        }
+      ],
+      "newTrace": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 19
+      },
+      "oldTransport": {
+        "ERROR": 1,
+        "FAIL": 1,
+        "PASS": 13
+      },
+      "uniqueMethods": 34
+    },
+    "exactPublishedMethodSetsVerified": true,
+    "productTestCredit": 0,
+    "required": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 119,
+      "durationSeconds": 9.669,
+      "uniqueMethods": 119
+    }
+  },
+  "downstream": {
+    "installerSteps": "SKIPPED",
+    "originalUncountedDiagnostics": {
+      "nativeFileReadProbe": {
+        "countedAsProductEvidence": false,
+        "format": "panelreply-native-file-probe-v1",
+        "productTestCredit": 0,
+        "reason": "ORIGINAL_INFRASTRUCTURE_ERROR",
+        "status": "NOT_ATTEMPTED"
+      },
+      "nativeSafariUpdateInventory": {
+        "countedAsProductEvidence": false,
+        "format": "panelreply-native-safari-update-inventory-v1",
+        "productTestCredit": 0,
+        "reason": "PRECEDING_EVIDENCE_UNAVAILABLE",
+        "status": "NOT_ATTEMPTED"
+      },
+      "nativeStrictFileComparison": {
+        "countedAsProductEvidence": false,
+        "format": "panelreply-native-strict-file-probe-v1",
+        "productTestCredit": 0,
+        "reason": "PRECEDING_PROBE_NOT_ATTEMPTED",
+        "status": "NOT_ATTEMPTED"
+      }
+    },
+    "previewUpload": {
+      "apiConclusion": "success",
+      "artifactPresent": false,
+      "logReportsNoFiles": true
+    },
+    "pty": {
+      "actualStepExitCode": 1,
+      "phase": "PRECHECK",
+      "previewReceiptIdAndDigestMissing": true,
+      "processSnapshot": "NOT_RUN",
+      "reason": "BASELINE_UPLOAD_UNCONFIRMED",
+      "softwareupdateList": "NOT_RUN",
+      "status": "INCONCLUSIVE"
+    },
+    "traceCapture": "NOT_RUN",
+    "traceMetadataPresent": false,
+    "transportArtifactPresent": false,
+    "transportStep": "SKIPPED"
+  },
+  "format": "panelreply-run118-native-independent-verification-v1",
+  "inputNameResolution": "The common tested-merge filename contains the full API record. The earlier supplied dc0eca digest belongs to the now-qualified safari-tested-merge reduced record. Both were verified and agree with metadata.mergeApi.",
+  "inputs": {
+    "run118-expected-source.json": {
+      "bytes": 33577,
+      "sha256": "33a3302f68e705a6cab10a59e042835cd1a8df8a887d8e9f1e439df48e124b90"
+    },
+    "run118-native-safari-job.log": {
+      "bytes": 74292,
+      "sha256": "5d57261c615359aa9ce9588cbba2b2362a3394c2002dab38ce3a538fa0791ecd"
+    },
+    "run118-safari-api-metadata.json": {
+      "bytes": 30354,
+      "sha256": "a95f03d15015333e28b4f868a75826d0facaf8341a1c52b1beb41572f4bbd8c6"
+    },
+    "run118-safari-pty.zip": {
+      "bytes": 839,
+      "sha256": "2c9dd265de6c7b717d166ac8480272a958f9d657fbf6a3bc79831fc4ce40340a"
+    },
+    "run118-safari-tested-merge.json": {
+      "bytes": 621,
+      "sha256": "dc0eca2787eb75c645fe93f4a957f03a29b875cc8deb8bf2d9f300f88cbd67b7"
+    },
+    "run118-safari.zip": {
+      "bytes": 28813,
+      "sha256": "6b3eb4787a6055e59d964e4a2d95889384ed9ee3a9cc3e484cf1f9ff31dc0121"
+    },
+    "run118-tested-merge.json": {
+      "bytes": 2967,
+      "sha256": "f37c271679103d4bbb33a540ddc8df0e6967c9e72d0a4957eb8a36d51c8dee2f"
+    }
+  },
+  "limits": [
+    "The startup timeout and later loopback control failures are distinct observations. No common cause is established.",
+    "The six original methods and the planned native transport/trace session did not execute. Passing controls add zero product credit.",
+    "No native session identity or actual trace ownership/limit result can be inferred from installation identity or source defaults."
+  ],
+  "nativeSession": {
+    "defaultLogging": {
+      "actualServiceArgvObserved": false,
+      "constructorDefaultFalse": true,
+      "mainDoesNotOptIn": true,
+      "sourceDefaultIsNotAnArgvObservation": true
+    },
+    "exceptionClass": "ReadTimeoutError",
+    "failureStage": "NEW_SESSION",
+    "installation": {
+      "browser": {
+        "build": "20624.4.5.18.1",
+        "bundleIdentifier": "com.apple.Safari",
+        "executablePath": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688",
+        "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+        "path": "/Applications/Safari.app",
+        "version": "26.6"
+      },
+      "driver": {
+        "path": "/usr/bin/safaridriver",
+        "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c",
+        "version": "Included with Safari 26.6 (20624.4.5.18.1)"
+      },
+      "host": {
+        "architecture": "x86_64",
+        "osBuild": "24G830",
+        "osVersion": "15.7.9"
+      }
+    },
+    "installationBeforeAfterEqual": true,
+    "oneRunnerInvocation": true,
+    "readTimeoutSeconds": 25,
+    "requestedCapabilities": {
+      "browserName": "safari",
+      "browserVersion": "26.6",
+      "pageLoadStrategy": "normal",
+      "platformName": "mac"
+    },
+    "runtime": {
+      "architecture": "x86_64",
+      "node": "v24.19.0",
+      "os": "Darwin",
+      "python": "3.12.10",
+      "selenium": "4.54.0"
+    },
+    "sessionIdentityObserved": false,
+    "sharedFailureRepresentedInBothSuites": true,
+    "state": "UNAVAILABLE"
+  },
+  "originalSuites": [
+    {
+      "memberSha256": "563c60e8dd48d072d7c5867965e00adec61108bfe356381a9dd717ac6878bba9",
+      "methods": [
+        {
+          "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+          "status": "NOT_RUN"
+        }
+      ],
+      "status": "BLOCKED",
+      "suite": "callback-safari",
+      "totals": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "NOT_RUN": 3,
+        "PASS": 0,
+        "RUNNING": 0,
+        "SKIP": 0
+      }
+    },
+    {
+      "memberSha256": "f7d3557204ab345bbaba0d7229905c649e342475214f7bb74f691644f38d7672",
+      "methods": [
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+          "status": "NOT_RUN"
+        }
+      ],
+      "status": "BLOCKED",
+      "suite": "spreadsheet-manual-safari",
+      "totals": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "NOT_RUN": 3,
+        "PASS": 0,
+        "RUNNING": 0,
+        "SKIP": 0
+      }
+    }
+  ],
+  "productTotals": {
+    "ERROR": 0,
+    "FAIL": 0,
+    "NOT_RUN": 6,
+    "PASS": 0
+  },
+  "recordedAt": "2026-11-28T22:33:10.533284+00:00",
+  "reviewer": "/root/recovery_browser_check/native_selection_review",
+  "reviewerActions": {
+    "apiRequests": 0,
+    "downloads": 0,
+    "installerAttempts": 0,
+    "nativeExecutions": 0,
+    "receiptWritten": true,
+    "repositoryEdits": 0,
+    "testExecutions": 0
+  },
+  "run": {
+    "attempt": 1,
+    "id": 46196504724,
+    "nativeJobConclusion": "failure",
+    "nativeJobId": 141138785339,
+    "number": 118,
+    "savedRunObjectIsEarlierQueuedSnapshot": true
+  },
+  "source": {
+    "actualTestedMerge": "6f534abde2198ed3d974bc2e0a41cc34841fc47c",
+    "allPublishedGitBlobHashesVerified": true,
+    "bothReportsCleanAndUnchanged": true,
+    "fileBindings": {
+      ".github/workflows/demo-tests.yml": {
+        "bytes": 48704,
+        "equalsReviewedFile": false,
+        "sha256": "c18033f18a2b79007d5f03867f35ffc72c6d84b34df750348997ae5e5b553d0a"
+      },
+      "docs/safari-driver-trace-metadata.md": {
+        "bytes": 8882,
+        "equalsReviewedFile": true,
+        "sha256": "55c9d3170fd957d64a9964746759115f3a39119a71097ee3c9574f13ced94915"
+      },
+      "tests/release_safari_runner.py": {
+        "bytes": 27912,
+        "equalsReviewedFile": true,
+        "sha256": "6741ca7f700dbf2e4e71ddb1e70094d6007f213d822ed57bedaa105b72cc0d09"
+      },
+      "tests/safari_driver_trace.py": {
+        "bytes": 23522,
+        "equalsReviewedFile": true,
+        "sha256": "f9d11011c21701364b9b4486d4266eeffc5f97e4e425f080716ebcd1641ef726"
+      },
+      "tests/safari_driver_trace_transport_test.py": {
+        "bytes": 26170,
+        "equalsReviewedFile": true,
+        "sha256": "5571777f84c564213f1663cf8d96d4af0201da3c57e3c197d644d972243d9e70"
+      },
+      "tests/safari_file_transport_probe.py": {
+        "bytes": 32329,
+        "equalsReviewedFile": true,
+        "sha256": "56c7611ca4ed04c5969fbc61d7e0b3ebcb6e91666daf312194cb5134e9180182"
+      }
+    },
+    "fullAndReducedMergeRecordsAgree": true,
+    "gitTreeHash": "4e2c428c6e71afbdb64e8c8bcf6c02bf9216710a",
+    "manifestEntries": 230,
+    "nativeSafariWorkflowSectionEqualsReviewed": true,
+    "oldTransportControlsAndOriginalProductBytesEqualPriorBase": true,
+    "publishedHead": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+    "savedMergeApiVerified": true,
+    "sourceTreeSha256": "5c15a45c50890f50818080a87cf14f4e5868c8b8ef9c5ea64b8e7ce972355dea",
+    "workflowDifferencesOutsideScope": "Windows SQLite additions"
+  },
+  "status": "VERIFIED_BLOCKED_NATIVE_AND_SKIPPED_TRACE",
+  "traceAssessment": {
+    "actualCleanupAndReadLimits": "UNOBSERVED",
+    "actualFileAssociation": "UNOBSERVED",
+    "ownSessionCorrelation": "UNESTABLISHED",
+    "passingSyntheticControlsEstablishNativeFormat": false,
+    "rawNativeTraceExported": false,
+    "recordFraming": "UNESTABLISHED",
+    "selectionCommandConclusion": null
+  }
+}

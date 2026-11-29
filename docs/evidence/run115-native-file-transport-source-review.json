@@ -1,0 +1,257 @@
+{
+  "format": "panelreply-native-file-transport-source-review-v1",
+  "recordedAt": "2026-11-28",
+  "scope": "Read-only source review after Run 115. No diagnostic implementation or execution.",
+  "run115Receipt": {
+    "path": "run115-safari-verification.json",
+    "sha256": "5d6e7d2089aad222fc9764accbbc9e3964cf3f80ce84fcbe780120fe6ea627d4"
+  },
+  "repository": {
+    "publishedCommit": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+    "tree": "5f96bd7fa4b442e8c66bbe8090d9e8910e886b4b",
+    "manifest": "7ad315a82a568cce2db4a3bab3cb307b2f47945f7cc717eb0a53681677106ea3"
+  },
+  "priorNativeCoverage": [
+    {
+      "path": "tests/safari_product_browser_test.py",
+      "symbols": [
+        "UPLOAD_EVENT_DIAGNOSTIC_BEGIN",
+        "UPLOAD_READ_DIAGNOSTIC",
+        "upload_source"
+      ],
+      "observed": "Original product File.arrayBuffer call. Failed-upload observer subsequently tries arrayBuffer/base64 and FileReader. No native File request-body probe."
+    },
+    {
+      "path": "tests/safari_native_file_probe.py",
+      "symbols": [
+        "PROBE_READ_SCRIPT",
+        "MODES"
+      ],
+      "observed": "Three fresh selections on about:blank, varying input disabled timing around one arrayBuffer call per selection."
+    },
+    {
+      "path": "tests/safari_strict_file_probe.py",
+      "symbols": [
+        "_run_input",
+        "_run_session",
+        "_comparison"
+      ],
+      "observed": "Separate false/true strictFileInteractability sessions reuse the arrayBuffer probe on the same below-fold layout. No HTTP request body."
+    },
+    {
+      "path": "workspace/panels.js",
+      "symbols": [
+        "fileBase64",
+        "api"
+      ],
+      "observed": "Product awaits file.arrayBuffer and base64 encoding before the JSON source-upload request. A request-body success would not by itself implement or preserve this existing frozen request/retry contract."
+    }
+  ],
+  "coverageConclusion": {
+    "nativeFormDataBodyObserved": false,
+    "nativeRawFileBodyObserved": false,
+    "nativeFileStreamObserved": false,
+    "nativeObjectURLFetchObserved": false,
+    "qualification": "No such comparison exists in the current source-bound native suite or diagnostic helper paths reviewed. Prior source-only stream/object-URL assessment did not execute them."
+  },
+  "upstreamRevision": "862e1827a0d4bac1c761e9d44abd96fc11062f8f",
+  "shippedRevisionEstablished": false,
+  "primarySources": [
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebCore/fileapi/Blob.cpp",
+      "symbols": [
+        "Blob::arrayBuffer",
+        "Blob::stream"
+      ],
+      "finding": "Both entry points use FileReaderLoader."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebCore/fileapi/FileReaderLoader.cpp",
+      "symbols": [
+        "FileReaderLoader::start"
+      ],
+      "finding": "Registers a temporary public blob URL and loads a GET through the request layer."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebKit/NetworkProcess/NetworkDataTaskBlob.cpp",
+      "symbols": [
+        "NetworkDataTaskBlob::NetworkDataTaskBlob"
+      ],
+      "finding": "Blob GET uses BlobResourceHandleBase and prepares registered file references."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebCore/platform/network/BlobResourceHandleBase.cpp",
+      "symbols": [
+        "BlobResourceHandleBase::getSizeForNext",
+        "BlobResourceHandleBase::readFileAsync"
+      ],
+      "finding": "The asynchronous blob path checks expected file metadata and reads through AsyncFileStream."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebCore/Modules/fetch/FetchBody.cpp",
+      "symbols": [
+        "FetchBody::extract",
+        "FetchBody::bodyAsFormData"
+      ],
+      "finding": "A File/Blob request body is carried as a blob reference in FormData. A DOM FormData body is encoded as multipart FormData, without a page arrayBuffer conversion."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebCore/platform/network/FormData.cpp",
+      "symbols": [
+        "FormData::appendMultiPartFileValue",
+        "FormData::resolveBlobReferences"
+      ],
+      "finding": "This revision appends a nonempty File as its registered blob URL. Resolution produces underlying file ranges."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebKit/NetworkProcess/NetworkConnectionToWebProcess.cpp",
+      "symbols": [
+        "NetworkConnectionToWebProcess::resolveBlobReferences"
+      ],
+      "finding": "HTTP-body blob references are resolved using the session registry, with their file references retained."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebKit/NetworkProcess/NetworkResourceLoader.cpp",
+      "symbols": [
+        "NetworkResourceLoader::consumeSandboxExtensions"
+      ],
+      "finding": "The HTTP load prepares the retained file references for access."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebCore/platform/network/cf/FormDataStreamCFNet.mm",
+      "symbols": [
+        "advanceCurrentStream",
+        "openNextStream",
+        "createHTTPBodyCFReadStream"
+      ],
+      "finding": "HTTP-body file elements use CFReadStreamCreateWithFile and CFReadStreamOpen after the expected-modification check, a different reader path from the blob GET AsyncFileStream."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebKit/Shared/BlobDataFileReferenceWithSandboxExtension.cpp",
+      "symbols": [
+        "BlobDataFileReferenceWithSandboxExtension::prepareForFileAccess",
+        "BlobDataFileReferenceWithSandboxExtension::revokeFileAccess"
+      ],
+      "finding": "Registered file references consume/revoke their existing sandbox extension. A different request body is not proof of a different file grant."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebKit/Platform/IPC/FormDataReference.cpp",
+      "symbols": [
+        "IPC::FormDataReference::FormDataReference",
+        "IPC::FormDataReference::sandboxExtensionHandles"
+      ],
+      "finding": "Explicit file-path elements have their own sandbox extension encoding and consumption checks. Failure can discard the body."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/commit/e5dc53df76ec55fcdfab141d33a57b9bf1ca3b24",
+      "symbols": [
+        "FormData::appendMultiPartFileValue"
+      ],
+      "finding": "A first-party upstream change prefers nonempty File blob references over direct paths for multipart serialization. Its stated IndexedDB/service-worker/iOS scenario differs from this native selected-file failure. It supports comparing request-body routes, not a claim that Run 115 has that bug or shipped fix."
+    }
+  ],
+  "sourceInference": "A direct native File HTTP-body comparison exercises a different consumer/serialization path from arrayBuffer, FileReader and File.stream. Shared file references and extension preparation mean failure is still possible and no independent grant or workaround is established.",
+  "run115FixtureAndGrantEvidence": {
+    "runtime": {
+      "safari": "27.2",
+      "build": "20625.2.8.18.4",
+      "osVersion": "15.7.9",
+      "osBuild": "24G830",
+      "architecture": "x86_64"
+    },
+    "fixture": {
+      "relativePath": "tests/fixtures/panels/complete.png",
+      "bytes": 26973,
+      "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "device": "16777220",
+      "inode": "12888343787",
+      "metadataStableFromPreflightThroughBothOriginalUploads": true
+    },
+    "originalRead": {
+      "attemptedCalls": 2,
+      "callsPerOriginalUpload": 1,
+      "result": "REJECTED",
+      "error": "NotReadableError",
+      "code": 0,
+      "trustedInputChangeAndClick": true,
+      "hostReadsMatchedFixtureBeforeAndAfter": true,
+      "savedSources": 0
+    },
+    "nativeLogs": {
+      "bothStatus": "UNAVAILABLE",
+      "bothReason": "UNSUPPORTED_EVENT_SCHEMA",
+      "retainedInIntervalEvents": 0,
+      "absenceOfDenialEstablished": false
+    },
+    "limit": "This records the same read failure on the confirmed 27.2 runtime. It does not re-establish the prior 26.6 Networking process denial on 27.2 or identify the cause of the 27.2 failure."
+  },
+  "proposal": {
+    "status": "FOR_ROOT_REVIEW_ONLY",
+    "runtime": "Use the worker's existing installed Safari, with exact before/after/session identity. No provisioning activation. A later stock-26.6 observation would not be a 27.2 result.",
+    "placement": "Only after all original six outcomes, existing diagnostics, source observations, cleanup and release uploads are finalized. Record separately outside release-* with zero product credit.",
+    "session": "One isolated native session, fresh identical same-origin pages and fresh native selections of the same unchanged fixture for each mode. No input or permission policy variation.",
+    "modes": [
+      "ARRAY_BUFFER_CONTROL: one read on the selected File",
+      "RAW_FILE_BODY: one POST with the selected File as body",
+      "MULTIPART_FILE_BODY: one POST with FormData containing the selected File"
+    ],
+    "endpoint": "Fixture-owned 127.0.0.1 server, ephemeral port, same-origin fixed paths. It accepts the browser-sent body and returns only bounded fixed classifications/count/hash metadata. It never serves fixture bytes or uses application APIs.",
+    "boundsForReview": {
+      "javascriptOperationMs": 4000,
+      "webdriverScriptSeconds": 5,
+      "serverReadSeconds": 5,
+      "combinedRequestBytes": 65536,
+      "multipartParts": 1,
+      "postsPerBodyMode": 1
+    },
+    "comparisonRequirements": [
+      "Native identity and source/fixture metadata stay stable",
+      "Trusted native input/change events and one selected expected File",
+      "No raw body or file content persisted or returned",
+      "Server-observed payload byte count and SHA-256 must match the 26,973-byte fixture",
+      "Multipart counts refer to the single file payload rather than framing bytes",
+      "Actual request count retained so duplicate/partial/empty bodies cannot become success",
+      "Timeout, missing, malformed, drift and cleanup uncertainty remain inconclusive"
+    ],
+    "excludedActions": [
+      "New File or Blob construction",
+      "File slicing, copying or path relocation",
+      "Host byte injection into JavaScript",
+      "Production fallback or upload API changes",
+      "Retried original product actions",
+      "Additional installer or OS/security/preference changes"
+    ],
+    "interpretation": [
+      {
+        "observation": "ArrayBuffer fails and an HTTP body has exact server-observed file bytes/hash",
+        "supports": "The selected native fixture is usable through that HTTP-body path on the recorded runtime/context.",
+        "doesNotEstablish": "A fixed original product flow, a grant bypass, durable runtime acceptance, or preserved JSON/base64 idempotent retries."
+      },
+      {
+        "observation": "All three paths fail or body capture is incomplete",
+        "supports": "No viable alternate path was shown in this comparison.",
+        "doesNotEstablish": "The exact OS, sandbox, driver or WebKit cause."
+      },
+      {
+        "observation": "All paths work",
+        "supports": "The isolated page/session differs from the failing product context.",
+        "doesNotEstablish": "The original failure cause or a product pass."
+      },
+      {
+        "observation": "Raw File and multipart differ",
+        "supports": "The HTTP-body serialization routes differ on this runtime/context.",
+        "doesNotEstablish": "A permission change or a production repair."
+      }
+    ]
+  },
+  "actionsThisReview": {
+    "sourceEdits": 0,
+    "nativeSessions": 0,
+    "installerAttempts": 0,
+    "reruns": 0,
+    "publication": 0
+  }
+}

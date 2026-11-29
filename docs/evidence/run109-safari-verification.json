@@ -1,0 +1,1199 @@
+{
+  "format": "panelreply-run109-native-safari-verification-v1",
+  "recordedAt": "2026-11-28T17:46:37.045955+00:00",
+  "runId": 46171806777,
+  "jobId": 141061671178,
+  "artifactId": 15274066462,
+  "archivePath": "/workspace/scratch/295f657b2ab3/run109-artifacts/run109-safari.zip",
+  "archiveSha256": "9f31944e19b07915e652cd99e1af2798aba2d4ac6d13727edd73f4ec6801232d",
+  "archiveDigestVerified": true,
+  "archiveEntries": [
+    {
+      "name": "callback-safari.json",
+      "bytes": 92472,
+      "sha256": "13592eddb4f537d38e1a460429c376de212157837734f8a5a608d6d48f3ad71d"
+    },
+    {
+      "name": "spreadsheet-manual-safari.json",
+      "bytes": 169262,
+      "sha256": "2ea2d1d477037f326294c0940e9d61e03ee374e9bd748316690006526275d9e6"
+    }
+  ],
+  "expectedPublishedCommit": "bc666b9d38011ddb013012e30e81a7df09046e81",
+  "expectedPublishedTree": "fb17bc8b926fb052cce3d552aa05a98e7d247a58",
+  "sourceCommit": "11795284c626bc3d1a35d72139eabd9697202bb7",
+  "gitTreeHash": "fb17bc8b926fb052cce3d552aa05a98e7d247a58",
+  "sourceTreeSha256": "5b7f60b89013669129c9bc362886a79e13f56c348a98d1340f920c8603869668",
+  "sourceAgreementAcrossReports": true,
+  "allManifestPathsMatchPublishedCommit": true,
+  "allManifestContentHashesMatchPublishedCommit": true,
+  "manifestFileCount": 212,
+  "reportChecks": {
+    "callback-safari.json": {
+      "sourceCommit": "11795284c626bc3d1a35d72139eabd9697202bb7",
+      "gitTreeHash": "fb17bc8b926fb052cce3d552aa05a98e7d247a58",
+      "sourceTreeSha256": "5b7f60b89013669129c9bc362886a79e13f56c348a98d1340f920c8603869668",
+      "manifestHashVerified": true,
+      "expectedTreeMatches": true,
+      "sourceStable": true,
+      "dirty": false,
+      "workingTreeStatus": [],
+      "totals": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0,
+        "SKIP": 0,
+        "RUNNING": 0
+      },
+      "infrastructureErrors": [],
+      "originalMethods": [
+        {
+          "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+          "status": "PASS",
+          "nativeSessionSha256": "6a80ea9142e42634abf374bb38b97ae21cf94dd927c97ee107c58cd0473aa515"
+        },
+        {
+          "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+          "status": "PASS",
+          "nativeSessionSha256": "6a80ea9142e42634abf374bb38b97ae21cf94dd927c97ee107c58cd0473aa515"
+        },
+        {
+          "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+          "status": "PASS",
+          "nativeSessionSha256": "6a80ea9142e42634abf374bb38b97ae21cf94dd927c97ee107c58cd0473aa515"
+        }
+      ]
+    },
+    "spreadsheet-manual-safari.json": {
+      "sourceCommit": "11795284c626bc3d1a35d72139eabd9697202bb7",
+      "gitTreeHash": "fb17bc8b926fb052cce3d552aa05a98e7d247a58",
+      "sourceTreeSha256": "5b7f60b89013669129c9bc362886a79e13f56c348a98d1340f920c8603869668",
+      "manifestHashVerified": true,
+      "expectedTreeMatches": true,
+      "sourceStable": true,
+      "dirty": false,
+      "workingTreeStatus": [],
+      "totals": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 2,
+        "NOT_RUN": 0,
+        "SKIP": 0,
+        "RUNNING": 0
+      },
+      "infrastructureErrors": [],
+      "originalMethods": [
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "status": "ERROR",
+          "nativeSessionSha256": "6a80ea9142e42634abf374bb38b97ae21cf94dd927c97ee107c58cd0473aa515"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "status": "ERROR",
+          "nativeSessionSha256": "6a80ea9142e42634abf374bb38b97ae21cf94dd927c97ee107c58cd0473aa515"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+          "status": "PASS",
+          "nativeSessionSha256": "6a80ea9142e42634abf374bb38b97ae21cf94dd927c97ee107c58cd0473aa515"
+        }
+      ]
+    }
+  },
+  "platform": {
+    "os": "Darwin",
+    "release": "24.6.0",
+    "architecture": "x86_64",
+    "python": "3.12.10",
+    "node": "v24.19.0",
+    "selenium": "4.54.0",
+    "observedBrowsers": [
+      {
+        "engine": "webkit",
+        "channel": "safari",
+        "version": "26.6"
+      }
+    ]
+  },
+  "originalNativeIdentity": {
+    "format": "apple-safaridriver-v1",
+    "state": "OBSERVED",
+    "before": {
+      "driver": {
+        "path": "/usr/bin/safaridriver",
+        "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+      },
+      "browser": {
+        "path": "/Applications/Safari.app",
+        "bundleIdentifier": "com.apple.Safari",
+        "version": "26.6",
+        "build": "20624.4.5.18.1",
+        "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+        "executablePath": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+      },
+      "host": {
+        "osVersion": "15.7.9",
+        "osBuild": "24G830",
+        "architecture": "x86_64"
+      }
+    },
+    "after": {
+      "driver": {
+        "path": "/usr/bin/safaridriver",
+        "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+      },
+      "browser": {
+        "path": "/Applications/Safari.app",
+        "bundleIdentifier": "com.apple.Safari",
+        "version": "26.6",
+        "build": "20624.4.5.18.1",
+        "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+        "executablePath": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+      },
+      "host": {
+        "osVersion": "15.7.9",
+        "osBuild": "24G830",
+        "architecture": "x86_64"
+      }
+    },
+    "stable": true,
+    "session": {
+      "browserName": "Safari",
+      "browserVersion": "26.6",
+      "platformName": "macOS",
+      "safari:platformVersion": "15.7.9",
+      "safari:platformBuildVersion": "24G830",
+      "safari:useSimulator": false
+    },
+    "sessionSha256": "6a80ea9142e42634abf374bb38b97ae21cf94dd927c97ee107c58cd0473aa515",
+    "requestedCapabilities": {
+      "browserName": "safari",
+      "platformName": "mac",
+      "pageLoadStrategy": "normal",
+      "browserVersion": "26.6"
+    },
+    "unavailableSessionCapabilities": []
+  },
+  "identityChecks": {
+    "original": {
+      "state": "OBSERVED",
+      "stable": true,
+      "beforeAfterEqual": true,
+      "installationMatchesOriginal": true,
+      "before": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      },
+      "after": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      }
+    },
+    "threeMode": {
+      "state": "OBSERVED",
+      "stable": true,
+      "beforeAfterEqual": true,
+      "installationMatchesOriginal": true,
+      "before": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      },
+      "after": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      }
+    },
+    "strictFalse": {
+      "state": "OBSERVED",
+      "stable": true,
+      "beforeAfterEqual": true,
+      "installationMatchesOriginal": true,
+      "before": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      },
+      "after": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      }
+    },
+    "strictTrue": {
+      "state": "OBSERVED",
+      "stable": true,
+      "beforeAfterEqual": true,
+      "installationMatchesOriginal": true,
+      "before": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      },
+      "after": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      }
+    }
+  },
+  "originalUploads": [
+    {
+      "test": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "ERROR",
+      "nativeSessionSha256": "6a80ea9142e42634abf374bb38b97ae21cf94dd927c97ee107c58cd0473aa515",
+      "events": [
+        {
+          "message": "",
+          "trusted": true,
+          "type": "input",
+          "targetId": "panel-image"
+        },
+        {
+          "message": "",
+          "trusted": true,
+          "type": "change",
+          "targetId": "panel-image"
+        },
+        {
+          "message": "",
+          "trusted": true,
+          "type": "click",
+          "targetId": "upload-source"
+        }
+      ],
+      "originalRead": {
+        "maximumCalls": 4,
+        "calls": [
+          {
+            "status": "REJECTED",
+            "selectedFileReceiver": true,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "argumentCount": 0
+          }
+        ],
+        "originalExceptionCaptured": true,
+        "fileContentRecorded": false,
+        "additionalReadsStarted": 0,
+        "errorMessagesRecorded": false,
+        "scope": "original product File.arrayBuffer call",
+        "exceptionFields": [
+          "name",
+          "code"
+        ],
+        "format": "panelreply-original-file-read-v1",
+        "overflow": false,
+        "cleanup": "RESTORED",
+        "status": "INSTALLED"
+      },
+      "expectedBytes": 26973,
+      "expectedSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+      "hostBefore": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "hostAfter": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "hostMetadataUnchanged": true,
+      "sourceCount": 0,
+      "nativeLogs": {
+        "format": "panelreply-native-upload-log-v1",
+        "status": "UNAVAILABLE",
+        "events": [],
+        "scope": "original failed synthetic upload interval",
+        "rawMessagesRecorded": false,
+        "pathsRecorded": false,
+        "credentialsRecorded": false,
+        "captureComplete": true,
+        "limits": {
+          "intervalSeconds": 60,
+          "commandSeconds": 8,
+          "stopSeconds": 1,
+          "combinedBytes": 262144,
+          "eventBytes": 16384,
+          "scannedEvents": 128,
+          "recordedEvents": 16,
+          "schemaSamples": 4
+        },
+        "intervalStart": "2026-11-28T17:43:01.247653+00:00",
+        "intervalEnd": "2026-11-28T17:43:11.516745+00:00",
+        "queryRounding": "enclosing seconds; records filtered to exact interval",
+        "eventsTruncated": false,
+        "schemaObservation": {
+          "format": "panelreply-native-log-schema-v1",
+          "incomplete": true,
+          "recordsScanned": 2,
+          "eventRecords": 1,
+          "objectsWithoutEventMessage": 1,
+          "unknownRecords": 1,
+          "outsideIntervalRecords": 1,
+          "maximumSamples": 4,
+          "samples": [
+            {
+              "reason": "OBJECT_WITHOUT_EVENT_MESSAGE",
+              "lineIndex": 2,
+              "jsonType": "OBJECT",
+              "fields": {
+                "eventMessage": "MISSING",
+                "timestamp": "MISSING",
+                "processImagePath": "MISSING",
+                "eventType": "MISSING",
+                "messageType": "MISSING",
+                "processID": "MISSING",
+                "subsystem": "MISSING"
+              },
+              "timestampShape": {
+                "separator": "MISSING_OR_OTHER",
+                "fractionDigits": null,
+                "timezone": "MISSING_OR_OTHER"
+              },
+              "processPathShape": "MISSING_OR_OTHER"
+            }
+          ],
+          "samplesTruncated": false
+        },
+        "reason": "UNSUPPORTED_EVENT_SCHEMA"
+      },
+      "matchingEventMillisecondsFromIntervalStart": []
+    },
+    {
+      "test": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "ERROR",
+      "nativeSessionSha256": "6a80ea9142e42634abf374bb38b97ae21cf94dd927c97ee107c58cd0473aa515",
+      "events": [
+        {
+          "message": "",
+          "trusted": true,
+          "type": "input",
+          "targetId": "panel-image"
+        },
+        {
+          "message": "",
+          "trusted": true,
+          "type": "change",
+          "targetId": "panel-image"
+        },
+        {
+          "message": "",
+          "trusted": true,
+          "type": "click",
+          "targetId": "upload-source"
+        }
+      ],
+      "originalRead": {
+        "maximumCalls": 4,
+        "calls": [
+          {
+            "status": "REJECTED",
+            "selectedFileReceiver": true,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "argumentCount": 0
+          }
+        ],
+        "originalExceptionCaptured": true,
+        "fileContentRecorded": false,
+        "additionalReadsStarted": 0,
+        "errorMessagesRecorded": false,
+        "scope": "original product File.arrayBuffer call",
+        "exceptionFields": [
+          "name",
+          "code"
+        ],
+        "format": "panelreply-original-file-read-v1",
+        "overflow": false,
+        "cleanup": "RESTORED",
+        "status": "INSTALLED"
+      },
+      "expectedBytes": 26973,
+      "expectedSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+      "hostBefore": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "hostAfter": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "hostMetadataUnchanged": true,
+      "sourceCount": 0,
+      "nativeLogs": {
+        "format": "panelreply-native-upload-log-v1",
+        "status": "UNAVAILABLE",
+        "events": [],
+        "scope": "original failed synthetic upload interval",
+        "rawMessagesRecorded": false,
+        "pathsRecorded": false,
+        "credentialsRecorded": false,
+        "captureComplete": true,
+        "limits": {
+          "intervalSeconds": 60,
+          "commandSeconds": 8,
+          "stopSeconds": 1,
+          "combinedBytes": 262144,
+          "eventBytes": 16384,
+          "scannedEvents": 128,
+          "recordedEvents": 16,
+          "schemaSamples": 4
+        },
+        "intervalStart": "2026-11-28T17:43:22.667342+00:00",
+        "intervalEnd": "2026-11-28T17:43:32.893639+00:00",
+        "queryRounding": "enclosing seconds; records filtered to exact interval",
+        "eventsTruncated": false,
+        "schemaObservation": {
+          "format": "panelreply-native-log-schema-v1",
+          "incomplete": true,
+          "recordsScanned": 6,
+          "eventRecords": 5,
+          "objectsWithoutEventMessage": 1,
+          "unknownRecords": 1,
+          "outsideIntervalRecords": 5,
+          "maximumSamples": 4,
+          "samples": [
+            {
+              "reason": "OBJECT_WITHOUT_EVENT_MESSAGE",
+              "lineIndex": 6,
+              "jsonType": "OBJECT",
+              "fields": {
+                "eventMessage": "MISSING",
+                "timestamp": "MISSING",
+                "processImagePath": "MISSING",
+                "eventType": "MISSING",
+                "messageType": "MISSING",
+                "processID": "MISSING",
+                "subsystem": "MISSING"
+              },
+              "timestampShape": {
+                "separator": "MISSING_OR_OTHER",
+                "fractionDigits": null,
+                "timezone": "MISSING_OR_OTHER"
+              },
+              "processPathShape": "MISSING_OR_OTHER"
+            }
+          ],
+          "samplesTruncated": false
+        },
+        "reason": "UNSUPPORTED_EVENT_SCHEMA"
+      },
+      "matchingEventMillisecondsFromIntervalStart": []
+    }
+  ],
+  "threeModeProbe": {
+    "format": "panelreply-native-file-probe-v1",
+    "status": "OBSERVED",
+    "scope": "separate about:blank native selection diagnostic",
+    "productTestCredit": 0,
+    "fileContentRecorded": false,
+    "errorMessagesRecorded": false,
+    "pathsRecorded": false,
+    "limits": {
+      "modes": 3,
+      "readsPerMode": 1,
+      "readMilliseconds": 4000,
+      "scriptSeconds": 5,
+      "pageLoadSeconds": 5,
+      "eventRecordsPerMode": 8,
+      "fixtureBytes": 2097152
+    },
+    "fixture": {
+      "before": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "after": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "stable": true
+    },
+    "nativeIdentity": {
+      "state": "OBSERVED",
+      "before": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      },
+      "after": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      },
+      "stable": true,
+      "session": {
+        "browserName": "Safari",
+        "browserVersion": "26.6",
+        "platformName": "macOS",
+        "safari:platformVersion": "15.7.9",
+        "safari:platformBuildVersion": "24G830",
+        "safari:useSimulator": false
+      }
+    },
+    "session": {
+      "start": {
+        "status": "STARTED"
+      },
+      "configuration": {
+        "status": "CONFIGURED"
+      },
+      "identity": {
+        "status": "OBSERVED"
+      },
+      "cleanup": {
+        "status": "CLOSED"
+      }
+    },
+    "modes": [
+      {
+        "mode": "enabled",
+        "setup": {
+          "status": "PREPARED",
+          "disabledAtSelection": false
+        },
+        "selection": {
+          "status": "OBSERVED",
+          "fileCount": 1,
+          "bytes": 26973,
+          "inputEvents": 1,
+          "changeEvents": 1,
+          "trustedInputEvents": 1,
+          "trustedChangeEvents": 1,
+          "untrustedEvents": 0,
+          "eventOverflow": false,
+          "matchesFixtureBytes": true
+        },
+        "read": {
+          "status": "REJECTED",
+          "calls": 1,
+          "disabledAtStart": false,
+          "disabledImmediatelyAfterCall": false,
+          "disabledAfterModeAction": false,
+          "bytesRead": null,
+          "matchesSelectedBytes": null,
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "timeout": {
+            "status": "NOT_OCCURRED",
+            "milliseconds": 4000
+          }
+        },
+        "cleanup": {
+          "status": "REMOVED"
+        }
+      },
+      {
+        "mode": "disabled-before-read",
+        "setup": {
+          "status": "PREPARED",
+          "disabledAtSelection": false
+        },
+        "selection": {
+          "status": "OBSERVED",
+          "fileCount": 1,
+          "bytes": 26973,
+          "inputEvents": 1,
+          "changeEvents": 1,
+          "trustedInputEvents": 1,
+          "trustedChangeEvents": 1,
+          "untrustedEvents": 0,
+          "eventOverflow": false,
+          "matchesFixtureBytes": true
+        },
+        "read": {
+          "status": "REJECTED",
+          "calls": 1,
+          "disabledAtStart": true,
+          "disabledImmediatelyAfterCall": true,
+          "disabledAfterModeAction": true,
+          "bytesRead": null,
+          "matchesSelectedBytes": null,
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "timeout": {
+            "status": "NOT_OCCURRED",
+            "milliseconds": 4000
+          }
+        },
+        "cleanup": {
+          "status": "REMOVED"
+        }
+      },
+      {
+        "mode": "read-start-then-disable",
+        "setup": {
+          "status": "PREPARED",
+          "disabledAtSelection": false
+        },
+        "selection": {
+          "status": "OBSERVED",
+          "fileCount": 1,
+          "bytes": 26973,
+          "inputEvents": 1,
+          "changeEvents": 1,
+          "trustedInputEvents": 1,
+          "trustedChangeEvents": 1,
+          "untrustedEvents": 0,
+          "eventOverflow": false,
+          "matchesFixtureBytes": true
+        },
+        "read": {
+          "status": "REJECTED",
+          "calls": 1,
+          "disabledAtStart": false,
+          "disabledImmediatelyAfterCall": false,
+          "disabledAfterModeAction": true,
+          "bytesRead": null,
+          "matchesSelectedBytes": null,
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "timeout": {
+            "status": "NOT_OCCURRED",
+            "milliseconds": 4000
+          }
+        },
+        "cleanup": {
+          "status": "REMOVED"
+        }
+      }
+    ],
+    "limitations": [
+      "No product test or release credit.",
+      "A separate about:blank session differs from the product origin, layout, input position and session.",
+      "All modes resolving cannot isolate product input disabling or establish product success.",
+      "A failed read does not identify its OS or browser cause."
+    ],
+    "observedModes": 3,
+    "countedAsProductEvidence": false
+  },
+  "strictFileComparison": {
+    "format": "panelreply-native-strict-file-probe-v1",
+    "status": "OBSERVED",
+    "productTestCredit": 0,
+    "scope": "separate sequential about:blank sessions with explicit false and true capabilities",
+    "fileContentRecorded": false,
+    "errorMessagesRecorded": false,
+    "pathsRecorded": false,
+    "limits": {
+      "sessions": 2,
+      "readsPerSession": 1,
+      "readMilliseconds": 4000,
+      "scriptSeconds": 5,
+      "pageLoadSeconds": 5,
+      "eventRecordsPerSession": 8,
+      "fixtureBytes": 2097152,
+      "geometryMagnitude": 100000
+    },
+    "fixture": {
+      "before": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "after": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "stable": true
+    },
+    "sessions": [
+      {
+        "requestedStrictFileInteractability": false,
+        "capability": {
+          "name": "strictFileInteractability",
+          "requested": false,
+          "requestConfirmed": true,
+          "returned": false,
+          "returnedType": "BOOLEAN",
+          "status": "ACCEPTED"
+        },
+        "session": {
+          "start": {
+            "status": "STARTED"
+          },
+          "configuration": {
+            "status": "CONFIGURED"
+          },
+          "identity": {
+            "status": "OBSERVED"
+          },
+          "cleanup": {
+            "status": "CLOSED"
+          }
+        },
+        "nativeIdentity": {
+          "state": "OBSERVED",
+          "before": {
+            "browser": {
+              "bundleIdentifier": "com.apple.Safari",
+              "version": "26.6",
+              "build": "20624.4.5.18.1",
+              "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+              "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+            },
+            "driver": {
+              "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+              "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+            },
+            "host": {
+              "osVersion": "15.7.9",
+              "osBuild": "24G830",
+              "architecture": "x86_64"
+            }
+          },
+          "after": {
+            "browser": {
+              "bundleIdentifier": "com.apple.Safari",
+              "version": "26.6",
+              "build": "20624.4.5.18.1",
+              "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+              "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+            },
+            "driver": {
+              "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+              "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+            },
+            "host": {
+              "osVersion": "15.7.9",
+              "osBuild": "24G830",
+              "architecture": "x86_64"
+            }
+          },
+          "stable": true,
+          "session": {
+            "browserName": "Safari",
+            "browserVersion": "26.6",
+            "platformName": "macOS",
+            "safari:platformVersion": "15.7.9",
+            "safari:platformBuildVersion": "24G830",
+            "safari:useSimulator": false
+          }
+        },
+        "sessionSha256": "2196a3e30ac707732d1c8b46acb4d5b9cd5fb93f90fc17a59483b27c80e0a24e",
+        "input": {
+          "setup": {
+            "status": "PREPARED",
+            "disabledAtSelection": false
+          },
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": false,
+            "disabledImmediatelyAfterCall": false,
+            "disabledAfterModeAction": false,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          },
+          "beforeSelection": {
+            "status": "OBSERVED",
+            "disabled": false,
+            "focused": false,
+            "belowFold": true,
+            "inViewport": false,
+            "inputTop": 1084,
+            "inputBottom": 1116,
+            "inputHeight": 32,
+            "viewportHeight": 948,
+            "scrollY": 0
+          },
+          "afterSelection": {
+            "status": "OBSERVED",
+            "disabled": false,
+            "focused": false,
+            "belowFold": true,
+            "inViewport": false,
+            "inputTop": 1084,
+            "inputBottom": 1116,
+            "inputHeight": 32,
+            "viewportHeight": 948,
+            "scrollY": 0
+          }
+        }
+      },
+      {
+        "requestedStrictFileInteractability": true,
+        "capability": {
+          "name": "strictFileInteractability",
+          "requested": true,
+          "requestConfirmed": true,
+          "returned": true,
+          "returnedType": "BOOLEAN",
+          "status": "ACCEPTED"
+        },
+        "session": {
+          "start": {
+            "status": "STARTED"
+          },
+          "configuration": {
+            "status": "CONFIGURED"
+          },
+          "identity": {
+            "status": "OBSERVED"
+          },
+          "cleanup": {
+            "status": "CLOSED"
+          }
+        },
+        "nativeIdentity": {
+          "state": "OBSERVED",
+          "before": {
+            "browser": {
+              "bundleIdentifier": "com.apple.Safari",
+              "version": "26.6",
+              "build": "20624.4.5.18.1",
+              "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+              "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+            },
+            "driver": {
+              "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+              "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+            },
+            "host": {
+              "osVersion": "15.7.9",
+              "osBuild": "24G830",
+              "architecture": "x86_64"
+            }
+          },
+          "after": {
+            "browser": {
+              "bundleIdentifier": "com.apple.Safari",
+              "version": "26.6",
+              "build": "20624.4.5.18.1",
+              "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+              "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+            },
+            "driver": {
+              "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+              "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+            },
+            "host": {
+              "osVersion": "15.7.9",
+              "osBuild": "24G830",
+              "architecture": "x86_64"
+            }
+          },
+          "stable": true,
+          "session": {
+            "browserName": "Safari",
+            "browserVersion": "26.6",
+            "platformName": "macOS",
+            "safari:platformVersion": "15.7.9",
+            "safari:platformBuildVersion": "24G830",
+            "safari:useSimulator": false
+          }
+        },
+        "sessionSha256": "536244b399475ae864564bed51e7df933584a25b633665d2a6411dcb3f31ca80",
+        "input": {
+          "setup": {
+            "status": "PREPARED",
+            "disabledAtSelection": false
+          },
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": false,
+            "disabledImmediatelyAfterCall": false,
+            "disabledAfterModeAction": false,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          },
+          "beforeSelection": {
+            "status": "OBSERVED",
+            "disabled": false,
+            "focused": false,
+            "belowFold": true,
+            "inViewport": false,
+            "inputTop": 1084,
+            "inputBottom": 1116,
+            "inputHeight": 32,
+            "viewportHeight": 948,
+            "scrollY": 0
+          },
+          "afterSelection": {
+            "status": "OBSERVED",
+            "disabled": false,
+            "focused": true,
+            "belowFold": false,
+            "inViewport": true,
+            "inputTop": 908,
+            "inputBottom": 940,
+            "inputHeight": 32,
+            "viewportHeight": 948,
+            "scrollY": 176
+          }
+        }
+      }
+    ],
+    "limitations": [
+      "No product test or release credit.",
+      "The capability controls interaction checks, not OS permissions or sandbox grants.",
+      "The identical synthetic layout differs from the product origin, layout and session.",
+      "A differing read outcome does not alone identify a SafariDriver or OS defect."
+    ],
+    "comparison": {
+      "status": "COMPARABLE",
+      "outcome": "BOTH_FAILED",
+      "sameNativeIdentity": true,
+      "separateNativeSessions": true,
+      "strictInteractionObserved": true
+    },
+    "countedAsProductEvidence": false
+  },
+  "productCredit": {
+    "callback": {
+      "PASS": 3,
+      "FAIL": 0,
+      "ERROR": 0,
+      "NOT_RUN": 0,
+      "SKIP": 0,
+      "RUNNING": 0
+    },
+    "spreadsheet": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 2,
+      "NOT_RUN": 0,
+      "SKIP": 0,
+      "RUNNING": 0
+    },
+    "threeMode": 0,
+    "strictPair": 0
+  },
+  "strictComparisonPrerequisitesIndependentlyChecked": true,
+  "nativeHarness": {
+    "tests": 48,
+    "seconds": 4.194,
+    "result": "OK",
+    "source": "GitHub job 141061671178 log",
+    "excerptPath": "/workspace/scratch/295f657b2ab3/run109-artifacts/run109-native-harness-result-excerpt.log",
+    "excerptSha256": "e478819e36172f530d4a23f0f3b1fd6a51af885c3afe26a09e13e9e723b40d6f"
+  },
+  "independentReview": {
+    "agent": "/root/recovery_browser_check/native_selection_review",
+    "scope": "ZIP digest, original outcomes, native identities, strict prerequisites, reads and log schema",
+    "conclusion": "No disagreement with the recorded observations. No edits, downloads or test reruns."
+  },
+  "interpretation": {
+    "observed": "Exact false and true capability settings were accepted. True caused native scroll/focus. Both enabled-input reads rejected NotReadableError code 0 on the same stable fixture and installation.",
+    "productResult": "Original callback 3 PASS, spreadsheet 1 PASS and 2 ERROR. Both diagnostics have zero product credit.",
+    "logResult": "Both captures completed but remain UNAVAILABLE/UNSUPPORTED_EVENT_SCHEMA. Their supported event records all fell outside the exact original intervals. No denied process or operation is retained in Run 109.",
+    "remainingUnknown": [
+      "Which native file-selection grant or browser/OS step causes the unreadable File.",
+      "The exact denied process and operation. Run 108 established Safari/WebKit-family owned-fixture denials, but Run 109 adds no retained matching denial.",
+      "The final object without event fields is not established to be harmless metadata."
+    ],
+    "supportedDecision": "Do not adopt strict mode, alter product geometry, or change a product gate from these results. Strict interaction alone did not restore reads in this controlled pair.",
+    "nextScope": "Continue the native file-access investigation or prepare a minimal vendor reproduction. A supported runtime comparison would be a separate experiment and needs its own exact runtime evidence. No update is performed or claimed to fix the failure."
+  }
+}

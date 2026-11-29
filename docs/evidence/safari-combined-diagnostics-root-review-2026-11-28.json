@@ -1,0 +1,130 @@
+{
+  "format": "panelreply-combined-safari-diagnostic-root-integration-review-v1",
+  "recordedAt": "2026-11-28T21:29:01.537267+00:00",
+  "baseCommit": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+  "integratedCandidateHead": "2a2742c641c84259e038981bf28a80662546e609",
+  "transportAuthorCommit": "dfa9d71ebef5428e61055b3152f2579c863351c5",
+  "transportSourceReviewSha256": "e271784960eedce4706a5c2577a0ea01166665429a83456d01cfe18b909bf190",
+  "transportCandidateFiles": [
+    {
+      "path": "tests/safari_file_transport_server.py",
+      "bytes": 15592,
+      "sha256": "b37ae733dc8912d1e97b1d6c9e4644a5643e64b062138d1aa95ddd0df5400aa7"
+    },
+    {
+      "path": "tests/safari_file_transport_probe.py",
+      "bytes": 30836,
+      "sha256": "b8a85fe058ced274d4855e771ea137b8131090393fbaad01ea594f55945b54c3"
+    },
+    {
+      "path": "tests/safari_file_transport_test.py",
+      "bytes": 35694,
+      "sha256": "c9d0014001bf102c9c44641fc2ddada13270aae933a07620e6fdc9157cea9710"
+    },
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "bytes": 46293,
+      "sha256": "18670c2ff71851e868f7a1a5ae13d43e4a5fd3df514f1843718e7476e56f7466"
+    },
+    {
+      "path": "docs/safari-file-transport-diagnostic.md",
+      "bytes": 8705,
+      "sha256": "d70cf2293ff8d62555f71e474f069c00da56030c614fb551640d539e7a7485ce"
+    }
+  ],
+  "usernameAuthorCommit": "4c2f5421edb7ef73f1a54b833071891142d5b7a5",
+  "usernameReviewedCandidateFiles": {
+    "tests/safari_username_observer.py": "6bc36b81d019f11d397906144220ea72cc332a23f24f71fe4becd437afcf7299",
+    "tests/safari_username_observer_test.py": "64e037728f36a926389da8d59a640458f617af8e99df817dcb52a20f584263c3",
+    "tests/safari_product_browser_test.py": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+    "tests/safari_runner_test.py": "a00cc6cc4f7cb597eeee20714b78696e41759a17ef5fdcf3121a1a18fe416f3e"
+  },
+  "usernameIntegratedFiles": {
+    "tests/safari_username_observer.py": "4d34a4bcbdd77756763d1e457d166bbc1a1ecb27d00fe556e8905074a555f19c",
+    "tests/safari_username_observer_test.py": "64e037728f36a926389da8d59a640458f617af8e99df817dcb52a20f584263c3",
+    "tests/safari_product_browser_test.py": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+    "tests/safari_runner_test.py": "a00cc6cc4f7cb597eeee20714b78696e41759a17ef5fdcf3121a1a18fe416f3e"
+  },
+  "usernameWhitespaceNormalization": {
+    "path": "tests/safari_username_observer.py",
+    "beforeSha256": "6bc36b81d019f11d397906144220ea72cc332a23f24f71fe4becd437afcf7299",
+    "afterSha256": "4d34a4bcbdd77756763d1e457d166bbc1a1ecb27d00fe556e8905074a555f19c",
+    "change": "Remove exactly one trailing empty line. Python AST unchanged. No controls rerun."
+  },
+  "usernameExistingRootReviewSha256": "e1de4ca9d833c6e4e8d223cf594dfbd5358170905522397dd88380d90e99de46",
+  "protectedSourceFilesUnchanged": [
+    {
+      "path": "tests/release_safari_runner.py",
+      "sha256": "69d4d3eddcfa6fb8aee5fff05fbc2bac556a15595215640eb34f29d3bdc156c2",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_update_experiment.py",
+      "sha256": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_provisioning.py",
+      "sha256": "d2053e8cb94348660325c55b83507a7a35e15633bc59d6eeb0cd583502f180bc",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_provisioning_output.py",
+      "sha256": "bd7a590b0113dfbf9c591ba12b8837419df444f2893e92a24af0449386db35c3",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_pty_inventory.py",
+      "sha256": "34feadfacce1fafec077e3c901f6c650beb23fb7d16331bc8565b306fa743816",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_native_file_probe.py",
+      "sha256": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_strict_file_probe.py",
+      "sha256": "763013650e2b6ee3dada764b9590745fded05ced664f62415fa232079b92867c",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_update_inventory.py",
+      "sha256": "6ae2b68ce7e5901e83d9b69ad10731897e1b4c0a5bba310231925da37fefcdca",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "scripts/aggregate-test-evidence.cjs",
+      "sha256": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "scripts/test-evidence.cjs",
+      "sha256": "760e48c53578bb028a3b0909b6b50931ac3b0a05590d3bf3dd044437ec3ff387",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/release-evidence.test.cjs",
+      "sha256": "8a1ecdcfcee5cdd1e26aa0acdf755c15848e948b1e7ba006e6e23e934a7f982d",
+      "byteEqualToBase": true
+    }
+  ],
+  "workflowEqualAfterRemovingOnlyThreeNewStepsAndUploadId": true,
+  "transportCommittedLogEqualsReviewedLogMinusOneTrailingNewline": true,
+  "controls": {
+    "originalSafariHarness": 107,
+    "usernameAdditions": 10,
+    "combinedSafariHarnessPass": 117,
+    "separateTransportControlsPass": 15,
+    "newRootTestExecutions": 0,
+    "nativeExecutions": 0,
+    "installerExecutions": 0
+  },
+  "productTestCredit": 0,
+  "diffCheck": "PASS after documented whitespace-only normalization",
+  "limitations": [
+    "The native diagnostics have not run on the combined source.",
+    "The observer changes timing and supplies evidence, not repair credit.",
+    "Run 115 outcomes and historical login failure causes remain unchanged."
+  ]
+}

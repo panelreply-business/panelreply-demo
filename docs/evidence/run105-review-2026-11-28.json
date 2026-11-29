@@ -1,0 +1,5106 @@
+{
+  "schema": "panelreply-ci-review-v1",
+  "reviewDate": "2026-11-28",
+  "timezone": "America/Detroit",
+  "scope": "Review of completed GitHub CI logs plus hash-verified aggregate and Windows component ZIPs. Independently recounted the published deduplicated execution ledger and verified unique case/platform keys, per-product scopes, generated cases and exclusions. Not independent reconstruction from every raw input archive or a new test execution.",
+  "source": {
+    "headCommit": "ce469d35319484bad06de22c6af3c75eefc4f956",
+    "prMergeCommit": "6ed5e4dccaf3426961ef00f7f68a03104514db55",
+    "gitTreeHash": "e98f3570a6afef4e625d46326249181f3ff02d71",
+    "parents": [
+      "c6152b38ae2e3a824e6a81199aa0d757d47a19ae",
+      "ce469d35319484bad06de22c6af3c75eefc4f956"
+    ],
+    "sourceCommit": "6ed5e4dccaf3426961ef00f7f68a03104514db55",
+    "sourceTreeSha256": "2205b7778ffb02bf626706cb5f8abd51e335f64bcc50a9ebee08b047cfc1e212",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "run": {
+    "id": 46157703256,
+    "number": 105,
+    "attempt": 1,
+    "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256",
+    "status": "completed",
+    "conclusion": "failure",
+    "startedAt": "2026-11-28T15:02:03Z",
+    "completedAt": "2026-11-28T15:13:25Z"
+  },
+  "aggregate": {
+    "format": "panelreply-aggregate-evidence-v1",
+    "source": {
+      "sourceCommit": "6ed5e4dccaf3426961ef00f7f68a03104514db55",
+      "gitTreeHash": "e98f3570a6afef4e625d46326249181f3ff02d71",
+      "sourceTreeSha256": "2205b7778ffb02bf626706cb5f8abd51e335f64bcc50a9ebee08b047cfc1e212",
+      "dirty": false,
+      "cleanCommittedEvidence": true
+    },
+    "product": {
+      "total": 32404,
+      "PASS": 32402,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 0,
+      "ERROR": 2
+    },
+    "harness": {
+      "total": 527,
+      "PASS": 527,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 0,
+      "ERROR": 0
+    },
+    "distinctCases": {
+      "total": 9426,
+      "generated": 7467,
+      "notMarkedGenerated": 1959,
+      "passingOnEveryObservedPlatform": 9424,
+      "withAnyPass": 9424,
+      "withUnresolvedOutcome": 2
+    },
+    "productScopes": {
+      "callback": {
+        "executions": {
+          "total": 14164,
+          "PASS": 14164,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 3519,
+          "generated": 2389,
+          "passingOnEveryObservedPlatform": 3519,
+          "withUnresolvedOutcome": 0
+        }
+      },
+      "spreadsheet": {
+        "executions": {
+          "total": 15898,
+          "PASS": 15896,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 2
+        },
+        "distinctCases": {
+          "total": 4206,
+          "generated": 3782,
+          "passingOnEveryObservedPlatform": 4204,
+          "withUnresolvedOutcome": 2
+        }
+      },
+      "shared": {
+        "executions": {
+          "total": 2342,
+          "PASS": 2342,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 1701,
+          "generated": 1296,
+          "passingOnEveryObservedPlatform": 1701,
+          "withUnresolvedOutcome": 0
+        },
+        "availableTo": [
+          "callback",
+          "spreadsheet"
+        ],
+        "counting": "Counted once in portfolio totals, not added to either app-specific bucket."
+      }
+    },
+    "duplicateObservationsExcluded": 7148,
+    "matrix": [
+      {
+        "platformKey": "browser/darwin/arm64/chromium/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/darwin/arm64/chromium/bundled/desktop"
+        },
+        "product": {
+          "total": 121,
+          "PASS": 121,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback",
+          "portable",
+          "spreadsheet-manual"
+        ],
+        "deploymentModes": [
+          "callback",
+          "spreadsheet",
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "151.0.7922.34"
+        ]
+      },
+      {
+        "platformKey": "browser/darwin/arm64/firefox/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/darwin/arm64/firefox/bundled/desktop"
+        },
+        "product": {
+          "total": 121,
+          "PASS": 121,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback",
+          "portable",
+          "spreadsheet-manual"
+        ],
+        "deploymentModes": [
+          "callback",
+          "spreadsheet",
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "153.0"
+        ]
+      },
+      {
+        "platformKey": "browser/darwin/arm64/webkit/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/darwin/arm64/webkit/bundled/desktop"
+        },
+        "product": {
+          "total": 121,
+          "PASS": 121,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback",
+          "portable",
+          "spreadsheet-manual"
+        ],
+        "deploymentModes": [
+          "callback",
+          "spreadsheet",
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "26.5"
+        ]
+      },
+      {
+        "platformKey": "browser/darwin/x86_64/chromium/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/darwin/x86_64/chromium/bundled/desktop"
+        },
+        "product": {
+          "total": 121,
+          "PASS": 121,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback",
+          "portable",
+          "spreadsheet-manual"
+        ],
+        "deploymentModes": [
+          "callback",
+          "spreadsheet",
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.19.0"
+        ],
+        "browserVersions": [
+          "151.0.7922.34"
+        ]
+      },
+      {
+        "platformKey": "browser/darwin/x86_64/firefox/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/darwin/x86_64/firefox/bundled/desktop"
+        },
+        "product": {
+          "total": 121,
+          "PASS": 121,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback",
+          "portable",
+          "spreadsheet-manual"
+        ],
+        "deploymentModes": [
+          "callback",
+          "spreadsheet",
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.19.0"
+        ],
+        "browserVersions": [
+          "153.0"
+        ]
+      },
+      {
+        "platformKey": "browser/darwin/x86_64/webkit/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/darwin/x86_64/webkit/bundled/desktop"
+        },
+        "product": {
+          "total": 121,
+          "PASS": 121,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback",
+          "portable",
+          "spreadsheet-manual"
+        ],
+        "deploymentModes": [
+          "callback",
+          "spreadsheet",
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.19.0"
+        ],
+        "browserVersions": [
+          "26.5"
+        ]
+      },
+      {
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "safari",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/darwin/x86_64/webkit/safari/desktop"
+        },
+        "product": {
+          "total": 6,
+          "PASS": 4,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 2
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback-safari",
+          "spreadsheet-manual-safari"
+        ],
+        "deploymentModes": [
+          "callback",
+          "spreadsheet"
+        ],
+        "nodeVersions": [
+          "v24.19.0"
+        ],
+        "browserVersions": [
+          "26.6"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/chromium/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/linux/x86_64/chromium/bundled/desktop"
+        },
+        "product": {
+          "total": 225,
+          "PASS": 225,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "baseline",
+          "callback",
+          "spreadsheet"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined",
+          "spreadsheet"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "151.0.7922.34"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/chromium/bundled/phone_landscape",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "phone_landscape",
+          "emulated": true,
+          "key": "browser/linux/x86_64/chromium/bundled/phone_landscape"
+        },
+        "product": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback-mobile",
+          "mobile"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "151.0.7922.34"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/chromium/bundled/phone_portrait",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "phone_portrait",
+          "emulated": true,
+          "key": "browser/linux/x86_64/chromium/bundled/phone_portrait"
+        },
+        "product": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback-mobile",
+          "mobile"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "151.0.7922.34"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/chromium/bundled/tablet_landscape",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "tablet_landscape",
+          "emulated": true,
+          "key": "browser/linux/x86_64/chromium/bundled/tablet_landscape"
+        },
+        "product": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback-mobile",
+          "mobile"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "151.0.7922.34"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/chromium/bundled/tablet_portrait",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "tablet_portrait",
+          "emulated": true,
+          "key": "browser/linux/x86_64/chromium/bundled/tablet_portrait"
+        },
+        "product": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback-mobile",
+          "mobile"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "151.0.7922.34"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/chromium/chrome/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "chrome",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/linux/x86_64/chromium/chrome/desktop"
+        },
+        "product": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "portable"
+        ],
+        "deploymentModes": [
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "158.0.8127.88"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/chromium/msedge/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "msedge",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/linux/x86_64/chromium/msedge/desktop"
+        },
+        "product": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "portable"
+        ],
+        "deploymentModes": [
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "158.0.4370.45"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/firefox/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/linux/x86_64/firefox/bundled/desktop"
+        },
+        "product": {
+          "total": 225,
+          "PASS": 225,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback",
+          "portable-extra",
+          "private",
+          "spreadsheet"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined",
+          "spreadsheet",
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "153.0"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/webkit/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/linux/x86_64/webkit/bundled/desktop"
+        },
+        "product": {
+          "total": 225,
+          "PASS": 225,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback",
+          "portable-extra",
+          "private",
+          "spreadsheet"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined",
+          "spreadsheet",
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "26.5"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/webkit/bundled/phone_landscape",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "phone_landscape",
+          "emulated": true,
+          "key": "browser/linux/x86_64/webkit/bundled/phone_landscape"
+        },
+        "product": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback-mobile",
+          "mobile"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "26.5"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/webkit/bundled/phone_portrait",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "phone_portrait",
+          "emulated": true,
+          "key": "browser/linux/x86_64/webkit/bundled/phone_portrait"
+        },
+        "product": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback-mobile",
+          "mobile"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "26.5"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/webkit/bundled/tablet_landscape",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "tablet_landscape",
+          "emulated": true,
+          "key": "browser/linux/x86_64/webkit/bundled/tablet_landscape"
+        },
+        "product": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback-mobile",
+          "mobile"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "26.5"
+        ]
+      },
+      {
+        "platformKey": "browser/linux/x86_64/webkit/bundled/tablet_portrait",
+        "platform": {
+          "kind": "browser",
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "tablet_portrait",
+          "emulated": true,
+          "key": "browser/linux/x86_64/webkit/bundled/tablet_portrait"
+        },
+        "product": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "callback-mobile",
+          "mobile"
+        ],
+        "deploymentModes": [
+          "callback",
+          "combined"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "26.5"
+        ]
+      },
+      {
+        "platformKey": "browser/windows/x86_64/chromium/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "windows",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/windows/x86_64/chromium/bundled/desktop"
+        },
+        "product": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "portable"
+        ],
+        "deploymentModes": [
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "151.0.7922.34"
+        ]
+      },
+      {
+        "platformKey": "browser/windows/x86_64/chromium/chrome/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "windows",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "chrome",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/windows/x86_64/chromium/chrome/desktop"
+        },
+        "product": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "portable"
+        ],
+        "deploymentModes": [
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "158.0.8127.89"
+        ]
+      },
+      {
+        "platformKey": "browser/windows/x86_64/chromium/msedge/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "windows",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "msedge",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/windows/x86_64/chromium/msedge/desktop"
+        },
+        "product": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "portable"
+        ],
+        "deploymentModes": [
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "158.0.4370.45"
+        ]
+      },
+      {
+        "platformKey": "browser/windows/x86_64/firefox/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "windows",
+          "architecture": "x86_64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/windows/x86_64/firefox/bundled/desktop"
+        },
+        "product": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "portable"
+        ],
+        "deploymentModes": [
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "153.0"
+        ]
+      },
+      {
+        "platformKey": "browser/windows/x86_64/webkit/bundled/desktop",
+        "platform": {
+          "kind": "browser",
+          "os": "windows",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "emulated": false,
+          "key": "browser/windows/x86_64/webkit/bundled/desktop"
+        },
+        "product": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 0,
+          "PASS": 0,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "portable"
+        ],
+        "deploymentModes": [
+          "static-demo"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": [
+          "26.5"
+        ]
+      },
+      {
+        "platformKey": "node/darwin/arm64/node24",
+        "platform": {
+          "kind": "node",
+          "os": "darwin",
+          "architecture": "arm64",
+          "nodeMajor": 24,
+          "profile": "desktop",
+          "emulated": false,
+          "key": "node/darwin/arm64/node24"
+        },
+        "product": {
+          "total": 7036,
+          "PASS": 7036,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 112,
+          "PASS": 112,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "node-portable"
+        ],
+        "deploymentModes": [
+          "unspecified"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": []
+      },
+      {
+        "platformKey": "node/darwin/x86_64/node24",
+        "platform": {
+          "kind": "node",
+          "os": "darwin",
+          "architecture": "x86_64",
+          "nodeMajor": 24,
+          "profile": "desktop",
+          "emulated": false,
+          "key": "node/darwin/x86_64/node24"
+        },
+        "product": {
+          "total": 7036,
+          "PASS": 7036,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 112,
+          "PASS": 112,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "node-portable"
+        ],
+        "deploymentModes": [
+          "unspecified"
+        ],
+        "nodeVersions": [
+          "v24.19.0"
+        ],
+        "browserVersions": []
+      },
+      {
+        "platformKey": "node/linux/x86_64/node24",
+        "platform": {
+          "kind": "node",
+          "os": "linux",
+          "architecture": "x86_64",
+          "nodeMajor": 24,
+          "profile": "desktop",
+          "emulated": false,
+          "key": "node/linux/x86_64/node24"
+        },
+        "product": {
+          "total": 9141,
+          "PASS": 9141,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 191,
+          "PASS": 191,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "node-all",
+          "node-portable"
+        ],
+        "deploymentModes": [
+          "unspecified"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": []
+      },
+      {
+        "platformKey": "node/windows/x86_64/node24",
+        "platform": {
+          "kind": "node",
+          "os": "windows",
+          "architecture": "x86_64",
+          "nodeMajor": 24,
+          "profile": "desktop",
+          "emulated": false,
+          "key": "node/windows/x86_64/node24"
+        },
+        "product": {
+          "total": 7036,
+          "PASS": 7036,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "harness": {
+          "total": 112,
+          "PASS": 112,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "suites": [
+          "node-portable"
+        ],
+        "deploymentModes": [
+          "unspecified"
+        ],
+        "nodeVersions": [
+          "v24.22.3"
+        ],
+        "browserVersions": []
+      }
+    ],
+    "requiredPlatforms": [
+      {
+        "id": "node-linux",
+        "kind": "node",
+        "match": {
+          "os": "linux",
+          "suite": "node-all"
+        },
+        "minimumCases": 8863,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 9141,
+          "PASS": 9141,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 9141,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "node-windows",
+        "kind": "node",
+        "match": {
+          "os": "windows",
+          "suite": "node-portable"
+        },
+        "minimumCases": 6938,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 7036,
+          "PASS": 7036,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 7036,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "node-darwin",
+        "kind": "node",
+        "match": {
+          "os": "darwin",
+          "suite": "node-portable",
+          "architecture": "x86_64"
+        },
+        "minimumCases": 6938,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 7036,
+          "PASS": 7036,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 7036,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-linux-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 197,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 225,
+          "PASS": 225,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 225,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-linux-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 197,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 225,
+          "PASS": 225,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 225,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-linux-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 197,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 225,
+          "PASS": 225,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 225,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-windows-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "windows",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-windows-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "windows",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-windows-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "windows",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "architecture": "x86_64"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 121,
+          "PASS": 121,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 121,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "architecture": "x86_64"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 121,
+          "PASS": 121,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 121,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "architecture": "x86_64"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 121,
+          "PASS": 121,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 121,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-linux-chrome",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "browserChannel": "chrome",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-linux-msedge",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "browserChannel": "msedge",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-windows-chrome",
+        "kind": "browser",
+        "match": {
+          "os": "windows",
+          "browserEngine": "chromium",
+          "browserChannel": "chrome",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-windows-msedge",
+        "kind": "browser",
+        "match": {
+          "os": "windows",
+          "browserEngine": "chromium",
+          "browserChannel": "msedge",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-pixel-7-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "profile": "phone_portrait"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-pixel-7-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "profile": "phone_landscape"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-galaxy-tab-s4-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "profile": "tablet_portrait"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-galaxy-tab-s4-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "profile": "tablet_landscape"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-iphone-13-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "profile": "phone_portrait"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-iphone-13-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "profile": "phone_landscape"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-ipad-pro-11-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "profile": "tablet_portrait"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-ipad-pro-11-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "profile": "tablet_landscape"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-chromium-phone-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "phone_portrait",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-chromium-phone-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "phone_landscape",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-chromium-tablet-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "tablet_portrait",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-chromium-tablet-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "tablet_landscape",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-webkit-phone-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "phone_portrait",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-webkit-phone-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "phone_landscape",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-webkit-tablet-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "tablet_portrait",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-webkit-tablet-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "tablet_landscape",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "actual-macos-safari",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "physical-iphone-safari",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "physical-ipad-safari",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "physical-android-chrome",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "windows-private-product-workflows",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "macos-private-product-workflows",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "callback-program-linux-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-linux-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-linux-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-program-linux-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet"
+        },
+        "minimumCases": 9,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 10,
+          "PASS": 10,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 10,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-program-linux-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet"
+        },
+        "minimumCases": 9,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 10,
+          "PASS": 10,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 10,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-program-linux-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet"
+        },
+        "minimumCases": 9,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 10,
+          "PASS": 10,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 10,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "apple-silicon-macos",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "callback-program-darwin-intel-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-intel-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 11,
+          "PASS": 11,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 11,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-intel-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-intel-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 11,
+          "PASS": 11,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 11,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-intel-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-intel-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 11,
+          "PASS": 11,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 11,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-arm64-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-arm64-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 11,
+          "PASS": 11,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 11,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-arm64-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-arm64-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 11,
+          "PASS": 11,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 11,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-arm64-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-arm64-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 11,
+          "PASS": 11,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 11,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "node-darwin-arm64",
+        "kind": "node",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "suite": "node-portable"
+        },
+        "minimumCases": 6938,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 7036,
+          "PASS": 7036,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 7036,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-arm64-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "portable"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-arm64-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "portable"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-arm64-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "portable"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-x86_64-safari",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "safari",
+          "profile": "desktop",
+          "suite": "callback-safari",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-program-darwin-x86_64-safari",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "safari",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual-safari",
+          "deploymentMode": "spreadsheet"
+        },
+        "minimumCases": 3,
+        "status": "FAIL",
+        "complete": false,
+        "counts": {
+          "total": 3,
+          "PASS": 1,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 2
+        },
+        "passingExecutions": 1,
+        "reason": "Coverage, cleanliness, skipped work, infrastructure or other outcomes remain unresolved."
+      }
+    ],
+    "milestones": {
+      "scope": "portfolio",
+      "initialTarget": 10000,
+      "earlyTarget": 20000,
+      "activeTarget": 10000,
+      "deadline": "2026-12-31T00:00:00-05:00",
+      "releaseDate": "2026-12-31",
+      "timezone": "America/Detroit",
+      "recordedFirstGoalAchievedAt": null,
+      "numericTargetReached": true,
+      "initialNumericTargetReached": true,
+      "earlyNumericTargetReached": true,
+      "platformCoverageComplete": false,
+      "cleanCommittedEvidence": true,
+      "allObservedChecksPassed": false,
+      "initialGoalAchieved": false,
+      "fullGoalAchieved": false,
+      "earlyTargetEligible": false,
+      "suggestedTarget": 10000,
+      "policyChanged": false
+    },
+    "releaseDecision": "NOT_DETERMINED_BY_TEST_COUNT"
+  },
+  "jobs": {
+    "total": 41,
+    "inspected": 41,
+    "inventory": [
+      {
+        "id": 141017887299,
+        "name": "Portable release contracts (windows-2022)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887299",
+        "completedAt": "2026-11-28T15:02:35Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887515,
+        "name": "Windows private storage component",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887515",
+        "completedAt": "2026-11-28T15:03:07Z",
+        "failedSteps": [
+          "Record every component case, including unexecuted cases after build failure"
+        ]
+      },
+      {
+        "id": 141017887619,
+        "name": "Restricted OCR host compatibility (ubuntu-26.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887619",
+        "completedAt": "2026-11-28T15:02:48Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887623,
+        "name": "Emulated private workflows (chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887623",
+        "completedAt": "2026-11-28T15:03:58Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887638,
+        "name": "Synthetic OCR measurements",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887638",
+        "completedAt": "2026-11-28T15:04:23Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887639,
+        "name": "Restricted OCR worker verification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887639",
+        "completedAt": "2026-11-28T15:02:53Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887640,
+        "name": "Portable release contracts (macos-15-intel)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887640",
+        "completedAt": "2026-11-28T15:02:43Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887644,
+        "name": "Static client (windows-2022, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887644",
+        "completedAt": "2026-11-28T15:04:06Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887647,
+        "name": "Synthetic concurrent HTTP workload",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887647",
+        "completedAt": "2026-11-28T15:02:32Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887652,
+        "name": "Installed Safari fixed product workflows",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887652",
+        "completedAt": "2026-11-28T15:04:13Z",
+        "failedSteps": [
+          "Exercise the installed Safari with six product journeys"
+        ]
+      },
+      {
+        "id": 141017887653,
+        "name": "Static client (windows-2022, chrome)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887653",
+        "completedAt": "2026-11-28T15:03:53Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887665,
+        "name": "Emulated private workflows (webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887665",
+        "completedAt": "2026-11-28T15:05:26Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887670,
+        "name": "Required public suspension",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887670",
+        "completedAt": "2026-11-28T15:02:12Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887682,
+        "name": "Static client (macos-15-intel, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887682",
+        "completedAt": "2026-11-28T15:05:03Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887695,
+        "name": "Private workflows (firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887695",
+        "completedAt": "2026-11-28T15:06:34Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887696,
+        "name": "Portable release contracts (ubuntu-24.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887696",
+        "completedAt": "2026-11-28T15:02:30Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887712,
+        "name": "Private workflows (webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887712",
+        "completedAt": "2026-11-28T15:06:24Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887714,
+        "name": "demo-tests",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887714",
+        "completedAt": "2026-11-28T15:07:12Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887715,
+        "name": "Static client (macos-15-intel, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887715",
+        "completedAt": "2026-11-28T15:05:31Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887784,
+        "name": "Static client (ubuntu-24.04, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887784",
+        "completedAt": "2026-11-28T15:03:45Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887796,
+        "name": "Static client (ubuntu-24.04, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887796",
+        "completedAt": "2026-11-28T15:05:45Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887804,
+        "name": "Static client (windows-2022, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887804",
+        "completedAt": "2026-11-28T15:06:12Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887824,
+        "name": "Static client (windows-2022, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887824",
+        "completedAt": "2026-11-28T15:06:15Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887826,
+        "name": "Apple Silicon contracts and selected products",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887826",
+        "completedAt": "2026-11-28T15:13:11Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887827,
+        "name": "Static client (ubuntu-24.04, msedge)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887827",
+        "completedAt": "2026-11-28T15:04:20Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887843,
+        "name": "Static client (ubuntu-24.04, chrome)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887843",
+        "completedAt": "2026-11-28T15:04:23Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887850,
+        "name": "Selected callback program (macos-15-intel, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887850",
+        "completedAt": "2026-11-28T15:06:01Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887857,
+        "name": "Selected spreadsheet-manual program (macos-15-intel, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887857",
+        "completedAt": "2026-11-28T15:06:38Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887879,
+        "name": "Static client (macos-15-intel, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887879",
+        "completedAt": "2026-11-28T15:07:56Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887913,
+        "name": "Static client (windows-2022, msedge)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887913",
+        "completedAt": "2026-11-28T15:05:49Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017887975,
+        "name": "Selected callback program (ubuntu-24.04, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017887975",
+        "completedAt": "2026-11-28T15:04:42Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017888025,
+        "name": "Selected callback program (macos-15-intel, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017888025",
+        "completedAt": "2026-11-28T15:04:45Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017888027,
+        "name": "Selected spreadsheet program (ubuntu-24.04, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017888027",
+        "completedAt": "2026-11-28T15:05:12Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017888037,
+        "name": "Selected spreadsheet-manual program (macos-15-intel, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017888037",
+        "completedAt": "2026-11-28T15:07:56Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017888046,
+        "name": "Selected callback program (ubuntu-24.04, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017888046",
+        "completedAt": "2026-11-28T15:05:22Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017888049,
+        "name": "Selected spreadsheet program (ubuntu-24.04, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017888049",
+        "completedAt": "2026-11-28T15:03:54Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017888057,
+        "name": "Selected spreadsheet program (ubuntu-24.04, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017888057",
+        "completedAt": "2026-11-28T15:03:54Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017888063,
+        "name": "Selected callback program (ubuntu-24.04, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017888063",
+        "completedAt": "2026-11-28T15:05:27Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017888086,
+        "name": "Selected spreadsheet-manual program (macos-15-intel, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017888086",
+        "completedAt": "2026-11-28T15:08:03Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141017888131,
+        "name": "Selected callback program (macos-15-intel, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141017888131",
+        "completedAt": "2026-11-28T15:08:27Z",
+        "failedSteps": []
+      },
+      {
+        "id": 141020944052,
+        "name": "Account for distinct product and platform tests",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46157703256/job/141020944052",
+        "completedAt": "2026-11-28T15:13:24Z",
+        "failedSteps": [
+          "Report the measured totals and separate release decisions"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "total": 50,
+    "inspected": 50,
+    "inventory": [
+      {
+        "id": 15269260182,
+        "name": "release-apple-silicon-macos-15-attempt-1",
+        "sizeBytes": 463524,
+        "reportedDigest": "sha256:9aaf2ce9888bd48ec5c7ff20d4e319e14f6bdc9d7395aa5263cc31fa45515fc6",
+        "expired": false
+      },
+      {
+        "id": 15269190994,
+        "name": "preview-apple-silicon-macos-15-attempt-1",
+        "sizeBytes": 1214931,
+        "reportedDigest": "sha256:54313501fce22c5fac3e8b17665159b2711ac56ac06935c8801771a1fb3a44cb",
+        "expired": false
+      },
+      {
+        "id": 15269120073,
+        "name": "release-private-linux-webkit-attempt-1",
+        "sizeBytes": 15804,
+        "reportedDigest": "sha256:5fb2a9530324d6821be6e075fcea1543cb9224db42d17d70755243a31480462b",
+        "expired": false
+      },
+      {
+        "id": 15269040113,
+        "name": "release-platform-macos-15-intel-firefox-attempt-1",
+        "sizeBytes": 15181,
+        "reportedDigest": "sha256:1f4e2becedbf0d4e9d7370bf740d72ccd3410dee098a6b546ea41bfab121f35e",
+        "expired": false
+      },
+      {
+        "id": 15269030077,
+        "name": "release-mobile-linux-webkit-attempt-1",
+        "sizeBytes": 12878,
+        "reportedDigest": "sha256:1d5edd85d8dbc2ea7f6de65cd0fc6731b2374c73cb187b10e50505394bbe7de0",
+        "expired": false
+      },
+      {
+        "id": 15269015065,
+        "name": "release-platform-ubuntu-24.04-msedge-attempt-1",
+        "sizeBytes": 15156,
+        "reportedDigest": "sha256:615bad339cf1c33c5f05bf10eaa4b29e65cde518a98a30b82e16559b0724317f",
+        "expired": false
+      },
+      {
+        "id": 15268995258,
+        "name": "preview-selected-ubuntu-24.04-callback-firefox-attempt-1",
+        "sizeBytes": 156963,
+        "reportedDigest": "sha256:d9e852142af422b4c9ba8cc584ca1778b805d155d1bec9501ea1f8495746c679",
+        "expired": false
+      },
+      {
+        "id": 15268945530,
+        "name": "release-platform-windows-2022-chromium-attempt-1",
+        "sizeBytes": 14882,
+        "reportedDigest": "sha256:097c777d2f95412f77562a6a3ed588ebb7ba41bed7a38ee9f313b2e6f78cdbdc",
+        "expired": false
+      },
+      {
+        "id": 15268905186,
+        "name": "release-platform-ubuntu-24.04-firefox-attempt-1",
+        "sizeBytes": 14211,
+        "reportedDigest": "sha256:26b08785bae8b80d868aff4d8899fffa07ff2911b0a5d96ad2201120e51e707b",
+        "expired": false
+      },
+      {
+        "id": 15268855252,
+        "name": "windows-storage-component-evidence-attempt-1",
+        "sizeBytes": 197053,
+        "reportedDigest": "sha256:97f68f32c750d92ed92e22e1716da51e7ead08e55333475185df00b96e8f5445",
+        "expired": false
+      },
+      {
+        "id": 15268845929,
+        "name": "release-selected-macos-15-intel-spreadsheet-manual-chromium-attempt-1",
+        "sizeBytes": 11589,
+        "reportedDigest": "sha256:6b5263838f3dc56a5330f0879ff53fa0787d73773c028ae755b98eab63b81549",
+        "expired": false
+      },
+      {
+        "id": 15268841008,
+        "name": "release-private-linux-firefox-attempt-1",
+        "sizeBytes": 15788,
+        "reportedDigest": "sha256:03f4d02355b3f1bc84c5433d22ed53c599c94720f80e5c4720e4a5fa46236aba",
+        "expired": false
+      },
+      {
+        "id": 15268820950,
+        "name": "preview-selected-macos-15-intel-callback-firefox-attempt-1",
+        "sizeBytes": 144826,
+        "reportedDigest": "sha256:1e7dc04f76e0048a1de2458bc986477ba67883018d0e71eae316aa39531d720e",
+        "expired": false
+      },
+      {
+        "id": 15268815399,
+        "name": "release-node-ubuntu-24.04-attempt-1",
+        "sizeBytes": 349979,
+        "reportedDigest": "sha256:2b25b8fbe49ce28a1e23e6006405d561c18505b4907289d7313abfc80fabe359",
+        "expired": false
+      },
+      {
+        "id": 15268781005,
+        "name": "release-selected-ubuntu-24.04-callback-chromium-attempt-1",
+        "sizeBytes": 11766,
+        "reportedDigest": "sha256:c4532ebff6fbe778778827903251b2bd76e4dad3fa4b17e034a5625cb22aa581",
+        "expired": false
+      },
+      {
+        "id": 15268776357,
+        "name": "release-selected-macos-15-intel-spreadsheet-manual-webkit-attempt-1",
+        "sizeBytes": 11578,
+        "reportedDigest": "sha256:4d91008e3ea334d5a71dab593c74e34ebdd31f07e7891967a1e71e19e7de5fbc",
+        "expired": false
+      },
+      {
+        "id": 15268721563,
+        "name": "preview-selected-macos-15-intel-spreadsheet-manual-chromium-attempt-1",
+        "sizeBytes": 189712,
+        "reportedDigest": "sha256:a31caedb8cb7a9898fe4431fcced97f7e6654444aa40dc45439421193dd3a3b0",
+        "expired": false
+      },
+      {
+        "id": 15268695739,
+        "name": "preview-selected-ubuntu-24.04-spreadsheet-chromium-attempt-1",
+        "sizeBytes": 88085,
+        "reportedDigest": "sha256:68a1c6e205bc29d0282497e336871c5846c760ffa13c8144df87c841a9fd3440",
+        "expired": false
+      },
+      {
+        "id": 15268675730,
+        "name": "release-selected-ubuntu-24.04-spreadsheet-chromium-attempt-1",
+        "sizeBytes": 11459,
+        "reportedDigest": "sha256:1354e1f9637e4e6986997d9c2e732cfcaf680ffa85bd7fac5bc163a299861b57",
+        "expired": false
+      },
+      {
+        "id": 15268635972,
+        "name": "release-platform-macos-15-intel-webkit-attempt-1",
+        "sizeBytes": 15158,
+        "reportedDigest": "sha256:5d5032e9d4cf2d83a9a631fea822f8bd97846f6cf688ed3d1b67f29c1aec1b02",
+        "expired": false
+      },
+      {
+        "id": 15268625878,
+        "name": "release-platform-ubuntu-24.04-chrome-attempt-1",
+        "sizeBytes": 15166,
+        "reportedDigest": "sha256:00938b39564942adc65c97728753524c2e3e24e4c835eb8d698fe22dbb163d80",
+        "expired": false
+      },
+      {
+        "id": 15268592185,
+        "name": "verified-release-test-summary-attempt-1",
+        "sizeBytes": 1364084,
+        "reportedDigest": "sha256:e8cd6fd182471fb5b9a8dd301c243894bedd8f5b0b9ba9e8dbd3fd534fb1e7ac",
+        "expired": false
+      },
+      {
+        "id": 15268591114,
+        "name": "release-native-safari-macos-15-intel-attempt-1",
+        "sizeBytes": 33858,
+        "reportedDigest": "sha256:57d748468c96dc806b9cc2010f4ad42a6cb951df5bda0878f51f0012698f4c07",
+        "expired": false
+      },
+      {
+        "id": 15268586889,
+        "name": "release-callback-mobile-linux-chromium-attempt-1",
+        "sizeBytes": 13354,
+        "reportedDigest": "sha256:5ec79cee82d1ce9ffc8051276f27cdcd55b920cfecd12725c690955b08059a67",
+        "expired": false
+      },
+      {
+        "id": 15268566564,
+        "name": "release-selected-macos-15-intel-spreadsheet-manual-firefox-attempt-1",
+        "sizeBytes": 11579,
+        "reportedDigest": "sha256:9173dff61e45dde61e191f876796295a3fafa808ea583b42d9107f30ae069cc2",
+        "expired": false
+      },
+      {
+        "id": 15268546185,
+        "name": "release-selected-macos-15-intel-callback-webkit-attempt-1",
+        "sizeBytes": 11751,
+        "reportedDigest": "sha256:9e01a1cb6d3163e3c5077a619c89580e1f8eb37c7593c0daadfb07967501e5b1",
+        "expired": false
+      },
+      {
+        "id": 15268541653,
+        "name": "release-selected-macos-15-intel-callback-chromium-attempt-1",
+        "sizeBytes": 11757,
+        "reportedDigest": "sha256:7ffb634fb27197094076965fd9783a00bafa87fcf983dc786d09c05f5840f601",
+        "expired": false
+      },
+      {
+        "id": 15268516638,
+        "name": "preview-selected-macos-15-intel-spreadsheet-manual-firefox-attempt-1",
+        "sizeBytes": 183615,
+        "reportedDigest": "sha256:5bed8454212e3201ed3ba1c5e82ac1d23c0ce85ff69f1fb93292675680a75080",
+        "expired": false
+      },
+      {
+        "id": 15268507444,
+        "name": "release-platform-windows-2022-firefox-attempt-1",
+        "sizeBytes": 14933,
+        "reportedDigest": "sha256:102b4b90492b1dcd1813e9074628d68a3a63105360d91ab725e4b91dd2f56c31",
+        "expired": false
+      },
+      {
+        "id": 15268491669,
+        "name": "release-baseline-linux-attempt-1",
+        "sizeBytes": 431836,
+        "reportedDigest": "sha256:5d8e084b5eaca716ae45d7f9a6dfd0f933693a236b5c8c77e176e53bedeed69f",
+        "expired": false
+      },
+      {
+        "id": 15268487377,
+        "name": "release-callback-mobile-linux-webkit-attempt-1",
+        "sizeBytes": 13393,
+        "reportedDigest": "sha256:e84a48fb9c86e9c6e131248cf7d999b83bba841a005aeeef1e8b9591eb6a2cbc",
+        "expired": false
+      },
+      {
+        "id": 15268441826,
+        "name": "release-platform-macos-15-intel-chromium-attempt-1",
+        "sizeBytes": 15146,
+        "reportedDigest": "sha256:c57e4fb4a895e7f1af062309f31682bd1235542c5c7d66b038bc1ad8b8a13ca4",
+        "expired": false
+      },
+      {
+        "id": 15268386981,
+        "name": "preview-selected-macos-15-intel-callback-chromium-attempt-1",
+        "sizeBytes": 145750,
+        "reportedDigest": "sha256:5131627254f1194bd3cc7182c9307740a1d1fe9bef7c874127ad13b34a18c520",
+        "expired": false
+      },
+      {
+        "id": 15268381557,
+        "name": "preview-native-safari-macos-15-intel-attempt-1",
+        "sizeBytes": 753097,
+        "reportedDigest": "sha256:7f9302e533e0e13f687e9fbc306e58b59885701e92163f3773e832d49bbf56d7",
+        "expired": false
+      },
+      {
+        "id": 15268376444,
+        "name": "release-platform-windows-2022-chrome-attempt-1",
+        "sizeBytes": 14885,
+        "reportedDigest": "sha256:11d088c17c8b8b8603e021e704f0ce8b62d0107da3273b4858cd44f335e7668e",
+        "expired": false
+      },
+      {
+        "id": 15268331693,
+        "name": "release-platform-windows-2022-webkit-attempt-1",
+        "sizeBytes": 14901,
+        "reportedDigest": "sha256:079917ea4451d0a82f8260c0486dba918e48f8b5a6d0a55ef8b46ad39b8b9169",
+        "expired": false
+      },
+      {
+        "id": 15268282961,
+        "name": "preview-selected-ubuntu-24.04-callback-chromium-attempt-1",
+        "sizeBytes": 143471,
+        "reportedDigest": "sha256:6401f74813154ed78253fa6abd7f4cf7d62250ae0ee5fad81c79d3ae3ef43416",
+        "expired": false
+      },
+      {
+        "id": 15268258088,
+        "name": "release-selected-ubuntu-24.04-callback-firefox-attempt-1",
+        "sizeBytes": 11760,
+        "reportedDigest": "sha256:6da1b9ae4e0b6234d02b1948b2454ab783f051a1d9098b8d4cae27ea21ee6b8a",
+        "expired": false
+      },
+      {
+        "id": 15268238264,
+        "name": "release-platform-ubuntu-24.04-webkit-attempt-1",
+        "sizeBytes": 14185,
+        "reportedDigest": "sha256:726a8bc470a41dc891862728d196f8624916c5f88237dd605c9c0e4dc7a93735",
+        "expired": false
+      },
+      {
+        "id": 15268222943,
+        "name": "preview-selected-ubuntu-24.04-spreadsheet-firefox-attempt-1",
+        "sizeBytes": 98111,
+        "reportedDigest": "sha256:15c8e9f2e91a525fe3a711360dbb4760804e5cdbdad8162c3802439c2352dd25",
+        "expired": false
+      },
+      {
+        "id": 15268218207,
+        "name": "release-selected-ubuntu-24.04-callback-webkit-attempt-1",
+        "sizeBytes": 11762,
+        "reportedDigest": "sha256:0c60722921c81cdf4ad4300c5d2308e2e680459ef6f0f393034cb850593e7612",
+        "expired": false
+      },
+      {
+        "id": 15268168048,
+        "name": "release-selected-ubuntu-24.04-spreadsheet-webkit-attempt-1",
+        "sizeBytes": 11451,
+        "reportedDigest": "sha256:aa4f2eb275766a6eac251e266d607c6eb2e944d695445cf834351bbcfb7b959f",
+        "expired": false
+      },
+      {
+        "id": 15268073673,
+        "name": "release-mobile-linux-chromium-attempt-1",
+        "sizeBytes": 12772,
+        "reportedDigest": "sha256:bc4ea118d491e21c004f5358a85c7e6e48d182f06b5eac0f9448acbd22e339fe",
+        "expired": false
+      },
+      {
+        "id": 15268063522,
+        "name": "ocr-isolation-host-ubuntu-24.04-attempt-1",
+        "sizeBytes": 22686,
+        "reportedDigest": "sha256:89a72a0590e3f7b2f6555a6ef96ca3c5fc0cc140c5e0b8ad0214df9ddd1c5514",
+        "expired": false
+      },
+      {
+        "id": 15268063504,
+        "name": "ocr-isolation-host-ubuntu-26.04-attempt-1",
+        "sizeBytes": 24584,
+        "reportedDigest": "sha256:bf9a39d09369207e450c165db79b2521e026e6ad347e85c6862e7cabf05ec7e1",
+        "expired": false
+      },
+      {
+        "id": 15268044348,
+        "name": "release-selected-macos-15-intel-callback-firefox-attempt-1",
+        "sizeBytes": 11758,
+        "reportedDigest": "sha256:5afd96df2f209565106b13a96814a099389107d59b1dcd6d37e84539a98fa40e",
+        "expired": false
+      },
+      {
+        "id": 15267954812,
+        "name": "release-platform-windows-2022-msedge-attempt-1",
+        "sizeBytes": 14914,
+        "reportedDigest": "sha256:1e43b39b18826d75397ad9c9338a62055cbe6da2783c32eddcc4529a8e7a7e9d",
+        "expired": false
+      },
+      {
+        "id": 15267954460,
+        "name": "release-selected-ubuntu-24.04-spreadsheet-firefox-attempt-1",
+        "sizeBytes": 11453,
+        "reportedDigest": "sha256:f911a0eae639e99bf2725ec465e88fa8f6f6c7d35ee61b1a8acc4fe3a8094551",
+        "expired": false
+      },
+      {
+        "id": 15267879467,
+        "name": "release-node-macos-15-intel-attempt-1",
+        "sizeBytes": 352707,
+        "reportedDigest": "sha256:e3c4b83480c945628a55de5c788866d8133ca4a45f4c61efd2f59afa926c8fa2",
+        "expired": false
+      },
+      {
+        "id": 15267854572,
+        "name": "release-node-windows-2022-attempt-1",
+        "sizeBytes": 343558,
+        "reportedDigest": "sha256:0028629c48a4421829b374bfd5edd20920fb56b0941c2f4c597ee628c1a6ed7d",
+        "expired": false
+      }
+    ]
+  },
+  "ocr": {
+    "jobId": 141017887638,
+    "scope": "Frozen synthetic corpus, not representative photographs.",
+    "measurement": {
+      "status": "MEASURED",
+      "accuracyGate": "FAIL",
+      "identityGate": "PASS",
+      "output": "/home/runner/work/_temp/panelreply-ocr-results.json",
+      "overall": {
+        "cases": 310,
+        "exactCases": 289,
+        "errors": 0,
+        "reviewViolations": 0,
+        "fields": {
+          "partNumber": {
+            "known": 219,
+            "exact": 199,
+            "missed": 1,
+            "wrong": 19,
+            "expectedBlank": 91,
+            "preservedBlank": 91,
+            "falsePositive": 0
+          },
+          "manufacturer": {
+            "known": 219,
+            "exact": 217,
+            "missed": 2,
+            "wrong": 0,
+            "expectedBlank": 91,
+            "preservedBlank": 91,
+            "falsePositive": 0
+          },
+          "description": {
+            "known": 229,
+            "exact": 229,
+            "missed": 0,
+            "wrong": 0,
+            "expectedBlank": 81,
+            "preservedBlank": 81,
+            "falsePositive": 0
+          }
+        },
+        "latencyMs": {
+          "median": 234,
+          "p95": 436,
+          "max": 812
+        }
+      },
+      "elapsedMs": 81766
+    }
+  },
+  "platformNotes": {
+    "installedSafari": {
+      "callback": {
+        "PASS": 3,
+        "ERROR": 0
+      },
+      "spreadsheetManual": {
+        "PASS": 1,
+        "ERROR": 2
+      },
+      "scope": "Automated installed Safari journeys, not physical device or manual operating acceptance."
+    },
+    "windowsStorage": {
+      "PASS": 14,
+      "FAIL": 1,
+      "scope": "Native component, separate from portable product count. Failure evidence retained."
+    },
+    "ubuntu24Isolation": {
+      "status": "BLOCKED",
+      "reason": "bwrap loopback RTM_NEWADDR: Operation not permitted",
+      "productCredit": 0
+    },
+    "appleSilicon": {
+      "status": "PASS",
+      "scope": "7,036 portable Node product executions plus Chromium/Firefox/WebKit portable, callback and spreadsheet-manual suites on actual arm64 runner. Separate manual requirements remain open."
+    }
+  },
+  "decisions": {
+    "callback": "NO-GO",
+    "spreadsheet": "NO-GO",
+    "activeTarget": 10000,
+    "fullGoalAchieved": false,
+    "reason": "Safari spreadsheet, manual platform, native storage/isolation, OCR accuracy, representative-data and operating gates remain open. Subsequent executable changes require new source-specific evidence."
+  },
+  "aggregateArtifactVerification": {
+    "artifactId": 15268592185,
+    "zipSha256": "e8cd6fd182471fb5b9a8dd301c243894bedd8f5b0b9ba9e8dbd3fd534fb1e7ac",
+    "member": "panelreply-release-aggregate.json",
+    "memberSha256": "afabf0e216c13b7e36fd9241ce4bd94f3c44c1eaa1cd41b356c54a81e2284fb6",
+    "bytes": 38145062,
+    "valid": true,
+    "policy": {
+      "path": "docs/test-milestones.json",
+      "sha256": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216"
+    },
+    "independentlyRecounted": true,
+    "duplicateCasePlatformKeys": 0,
+    "newCallbackCaseExecutions": [
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile definitive validation refusal retains an editable draft",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile save confirms exact normalized facts and next revision",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile save refuses altered answer without clearing the draft",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile save refuses altered approval without clearing the draft",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile save refuses altered business name without clearing the draft",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile save refuses foreign business without clearing the draft",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile save refuses missing facts without clearing the draft",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile save refuses old revision without clearing the draft",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile save refuses unexpected later revision without clearing the draft",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile save refuses unsupported fact without clearing the draft",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile uncertain HTTP 408 requires validated explicit reload",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile uncertain HTTP 429 requires validated explicit reload",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "tests/platform-client-state.test.cjs::intake profile uncertain HTTP 500 requires validated explicit reload",
+        "observations": [
+          {
+            "platform": "node/darwin/arm64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/darwin/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/linux/x86_64/node24",
+            "status": "PASS"
+          },
+          {
+            "platform": "node/windows/x86_64/node24",
+            "status": "PASS"
+          }
+        ]
+      }
+    ]
+  },
+  "windowsArtifactVerification": {
+    "artifactId": 15268855252,
+    "zipSha256": "97f68f32c750d92ed92e22e1716da51e7ead08e55333475185df00b96e8f5445",
+    "memberSha256": "7160a55599fd7f0c34266d974ea01125e4dfeac00ba278fab094727e38941116",
+    "tests": [
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.private_create_roundtrip",
+        "name": "WNS.private_create_roundtrip",
+        "purpose": "Private creation, independent descriptor inspection and bounded Unicode/binary readback",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 87.3479,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.exclusive_create_preserves_existing",
+        "name": "WNS.exclusive_create_preserves_existing",
+        "purpose": "Exclusive directory and file publication preserves existing identities and bytes",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 50.4252,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.root_security_rejection",
+        "name": "WNS.root_security_rejection",
+        "purpose": "Existing null, empty, inherited or extra-grant DACLs are rejected without repair",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "FAIL",
+        "durationMs": 223.1212,
+        "diagnostic": "The unprotected root fixture must have inheritance enabled before testing rejection.\n\ntrue !== false\n",
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.different_owner_rejection",
+        "name": "WNS.different_owner_rejection",
+        "purpose": "A token-assignable different owner is rejected without changing ownership",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 62.4895,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.child_security_and_hardlink_rejection",
+        "name": "WNS.child_security_and_hardlink_rejection",
+        "purpose": "Unsafe child DACLs and multiple hard links fail before bytes are returned",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 399.8864,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.path_and_argument_boundaries",
+        "name": "WNS.path_and_argument_boundaries",
+        "purpose": "Path aliases, device/stream/traversal names and invalid input fail without creation",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 5.0525,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.held_parent_rename_barriers",
+        "name": "WNS.held_parent_rename_barriers",
+        "purpose": "Each held disposable ancestor resists rename and becomes renameable after close",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 358.1718,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.attribute_only_reparse_countertest",
+        "name": "WNS.attribute_only_reparse_countertest",
+        "purpose": "An actual attribute-only reparse attempt has a working unleased control and retained-lease check",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 62.4805,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.existing_reparse_paths_rejected",
+        "name": "WNS.existing_reparse_paths_rejected",
+        "purpose": "Existing junction roots, intermediate components and children never expose target bytes",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 73.0669,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.concurrent_exclusive_publication",
+        "name": "WNS.concurrent_exclusive_publication",
+        "purpose": "Two real processes publish one complete file through exclusive creation",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 611.7009,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.anonymous_io_denial",
+        "name": "WNS.anonymous_io_denial",
+        "purpose": "An observed anonymous token reads its control but cannot read the private file, then restores identity",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 92.8348,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.concurrent_writer_read_refusal",
+        "name": "WNS.concurrent_writer_read_refusal",
+        "purpose": "An actual held writer prevents protected read until the writer closes",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 28.784,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.lease_receiver_close_and_worker_cleanup",
+        "name": "WNS.lease_receiver_close_and_worker_cleanup",
+        "purpose": "Invalid/closed receivers fail and worker teardown releases retained handles",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 113.219,
+        "testInstrumented": false,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.instrumented_relative_create_race",
+        "name": "WNS.instrumented_relative_create_race",
+        "purpose": "A probe observes the child handle and independent directories after a coordinated reparse mutation",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 252.5569,
+        "testInstrumented": true,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          },
+          {
+            "name": "panelreply_windows_storage_probe.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_probe.node",
+            "bytes": 76800,
+            "sha256": "f84f7aa27c045176be140a57287e77968eb37d1ee2b04633a6a07de2eb8cbe8b",
+            "testInstrumented": true,
+            "projectSha256": "79d0f9b49e9a04e147ab9eaedc096751c6009b4ec07715367e0f9ba1218a6f85"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.instrumented_probe_cleanup_and_isolation",
+        "name": "WNS.instrumented_probe_cleanup_and_isolation",
+        "purpose": "Throwing/closing probe callbacks roll back creation and normal/probe APIs remain separate",
+        "file": "tests/windows-storage.windows.cjs",
+        "kind": "component",
+        "productScope": null,
+        "releaseCredit": false,
+        "platformKey": "windows/x86_64/node24",
+        "status": "PASS",
+        "durationMs": 39.5073,
+        "testInstrumented": true,
+        "artifacts": [
+          {
+            "name": "panelreply_windows_storage.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage.node",
+            "bytes": 73728,
+            "sha256": "07c687615ef10da394afcd238e1c3c8a387a0a54ef3feeb5c7aa697b62225cd7",
+            "testInstrumented": false,
+            "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+          },
+          {
+            "name": "panelreply_windows_storage_probe.node",
+            "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_probe.node",
+            "bytes": 76800,
+            "sha256": "f84f7aa27c045176be140a57287e77968eb37d1ee2b04633a6a07de2eb8cbe8b",
+            "testInstrumented": true,
+            "projectSha256": "79d0f9b49e9a04e147ab9eaedc096751c6009b4ec07715367e0f9ba1218a6f85"
+          }
+        ],
+        "fixtureArtifact": {
+          "name": "panelreply_windows_storage_fixture.exe",
+          "path": "D:\\a\\_temp\\panelreply-windows-storage-build\\build\\Release\\panelreply_windows_storage_fixture.exe",
+          "bytes": 115200,
+          "sha256": "62282cfe49e8da0848d7afc63f5b5322987244922cdfe3034c37ff94338402ee",
+          "testInstrumented": false,
+          "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+        }
+      }
+    ],
+    "totals": {
+      "passed": 14,
+      "failed": 1,
+      "skipped": 0,
+      "cancelled": 0,
+      "notRun": 0,
+      "todo": 0
+    },
+    "nativeRuntimeChanged": false,
+    "sourceChanged": false,
+    "productPassing": 0,
+    "failureInterpretation": "WNS.root_security_rejection fails its unprotected fixture precondition before exercising runtime rejection. It does not show unsafe runtime acceptance. Preserve the gate until the fixture and runtime rejection assertions execute on Windows."
+  }
+}

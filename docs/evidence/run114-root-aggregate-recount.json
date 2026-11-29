@@ -1,0 +1,96 @@
+{
+  "format": "panelreply-root-aggregate-recount-v1",
+  "recordedAt": "2026-11-28T20:37:50.582370+00:00",
+  "runId": 46186391491,
+  "head": "59703284a5eed9bef2ed1014d159e119d57c1d0b",
+  "source": {
+    "sourceCommit": "735099538888c8b1fc56d321b4356f1d483037ac",
+    "gitTreeHash": "96228868ce86fa45b442897b8c48d3c65bfcfd77",
+    "sourceTreeSha256": "9a32181d4a2a333a222f51bcf9cdff3ffb09d7d85cc0cf92694b2297966d44f0",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "artifactZipSha256": "3510537d1161d409882ca5118f3a8e142c5417a9c894e3ea1bc5b34fb77f1b91",
+  "artifactJsonSha256": "31e1eab6f9f367c6002bad555a8ac2859900d8f88d049d15f05b9100bbe9a378",
+  "identity": [
+    "id",
+    "platformKey"
+  ],
+  "uniqueRowsIncludingNotRun": 32970,
+  "productRowsIncludingNotRun": 32441,
+  "product": {
+    "PASS": 32435,
+    "NOT_RUN": 6
+  },
+  "distinctProductCases": 9440,
+  "generatedDistinctProductCases": 7467,
+  "productScopes": {
+    "callback": {
+      "PASS": 14161,
+      "NOT_RUN": 3
+    },
+    "spreadsheet": {
+      "PASS": 15932,
+      "NOT_RUN": 3
+    },
+    "shared": {
+      "PASS": 2342
+    }
+  },
+  "harness": {
+    "PASS": 529
+  },
+  "duplicateObservationsExcluded": 7153,
+  "requirements": {
+    "automated": {
+      "PASS": 54,
+      "BLOCKED": 2
+    },
+    "manual": {
+      "NOT_TESTED": 7
+    }
+  },
+  "unresolvedRequirements": [
+    "callback-program-darwin-x86_64-safari",
+    "spreadsheet-program-darwin-x86_64-safari"
+  ],
+  "unresolvedProductRows": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "productScope": "callback",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "productScope": "callback",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "productScope": "callback",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "productScope": "spreadsheet",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "productScope": "spreadsheet",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "productScope": "spreadsheet",
+      "status": "NOT_RUN"
+    }
+  ],
+  "scope": "Root verified saved ZIP and JSON hashes against final API metadata and independent receipt, unique rows, product/harness counts, scopes, distinct/generated cases, duplicate arithmetic and recorded requirement outcomes. Rows include six NOT_RUN placeholders, not six executions. Independent reviewer separately rematched policy requirements. Not a rebuild from every raw suite archive. No new test execution. Historical login failures are not relabeled by current passes."
+}

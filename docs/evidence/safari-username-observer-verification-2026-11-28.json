@@ -1,0 +1,66 @@
+{
+  "format": "panelreply-safari-username-observer-local-verification-v1",
+  "recordedAt": "2026-11-28T21:17:58.361833+00:00",
+  "baseCommit": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-username-observer",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "tests/safari_runner_test.py"
+  ],
+  "exitCode": 0,
+  "status": "PASS",
+  "testCount": 117,
+  "suiteSeconds": 4.577,
+  "originalControls": 107,
+  "addedControls": 10,
+  "timedOut": false,
+  "log": {
+    "path": "/workspace/scratch/295f657b2ab3/safari-username-harness117-2026-11-28.log",
+    "bytesObserved": 24746,
+    "bytesRetained": 24746,
+    "limitBytes": 131072,
+    "truncated": false,
+    "sha256": "1654ceecd745d7ae3f728d94eb44e0cf4c100f55369810fd656bc952eae74a69"
+  },
+  "sourceHashesBefore": {
+    "tests/safari_username_observer.py": "6bc36b81d019f11d397906144220ea72cc332a23f24f71fe4becd437afcf7299",
+    "tests/safari_username_observer_test.py": "64e037728f36a926389da8d59a640458f617af8e99df817dcb52a20f584263c3",
+    "tests/safari_product_browser_test.py": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+    "tests/safari_runner_test.py": "a00cc6cc4f7cb597eeee20714b78696e41759a17ef5fdcf3121a1a18fe416f3e"
+  },
+  "sourceHashesAfter": {
+    "tests/safari_username_observer.py": "6bc36b81d019f11d397906144220ea72cc332a23f24f71fe4becd437afcf7299",
+    "tests/safari_username_observer_test.py": "64e037728f36a926389da8d59a640458f617af8e99df817dcb52a20f584263c3",
+    "tests/safari_product_browser_test.py": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+    "tests/safari_runner_test.py": "a00cc6cc4f7cb597eeee20714b78696e41759a17ef5fdcf3121a1a18fe416f3e"
+  },
+  "sourceUnchanged": true,
+  "originalHarnessBytesPreservedExceptAdditiveImport": true,
+  "independentReview": "ACCEPTED at these four source hashes",
+  "runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "node": "v24.22.3"
+  },
+  "scope": {
+    "nativeBrowserExecutions": 0,
+    "installerExecutions": 0,
+    "networkObservations": 0,
+    "productTestCredit": 0
+  },
+  "candidateCommit": "4c2f5421edb7ef73f1a54b833071891142d5b7a5",
+  "candidateTree": "21444fac91ad20ea2057479e0662233bc333a45c",
+  "committedSourceHashes": {
+    "tests/safari_username_observer.py": "6bc36b81d019f11d397906144220ea72cc332a23f24f71fe4becd437afcf7299",
+    "tests/safari_username_observer_test.py": "64e037728f36a926389da8d59a640458f617af8e99df817dcb52a20f584263c3",
+    "tests/safari_product_browser_test.py": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+    "tests/safari_runner_test.py": "a00cc6cc4f7cb597eeee20714b78696e41759a17ef5fdcf3121a1a18fe416f3e"
+  },
+  "workingTreeCleanAfterCommit": true,
+  "independentSourceReview": {
+    "path": "/workspace/scratch/295f657b2ab3/run115-artifacts/username-observer-independent-source-review.json",
+    "sha256": "5155d28def7038762d756f464ffe2fafd8f8ae5200e3f03280279016f7100fb3",
+    "status": "ACCEPTED"
+  }
+}

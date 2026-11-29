@@ -1,0 +1,180 @@
+{
+  "format": "panelreply-safari-file-transport-independent-source-review-v1",
+  "recordedAt": "2026-11-28T21:24:06.689781+00:00",
+  "reviewer": "panelreply_recent_audit",
+  "status": "ACCEPTED_SOURCE_SCOPE",
+  "baseCommit": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+  "candidateFiles": [
+    {
+      "path": "tests/safari_file_transport_server.py",
+      "bytes": 15592,
+      "sha256": "b37ae733dc8912d1e97b1d6c9e4644a5643e64b062138d1aa95ddd0df5400aa7"
+    },
+    {
+      "path": "tests/safari_file_transport_probe.py",
+      "bytes": 30836,
+      "sha256": "b8a85fe058ced274d4855e771ea137b8131090393fbaad01ea594f55945b54c3"
+    },
+    {
+      "path": "tests/safari_file_transport_test.py",
+      "bytes": 35694,
+      "sha256": "c9d0014001bf102c9c44641fc2ddada13270aae933a07620e6fdc9157cea9710"
+    },
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "bytes": 46293,
+      "sha256": "18670c2ff71851e868f7a1a5ae13d43e4a5fd3df514f1843718e7476e56f7466"
+    },
+    {
+      "path": "docs/safari-file-transport-diagnostic.md",
+      "bytes": 8705,
+      "sha256": "d70cf2293ff8d62555f71e474f069c00da56030c614fb551640d539e7a7485ce"
+    }
+  ],
+  "protectedSources": [
+    {
+      "path": "tests/safari_product_browser_test.py",
+      "sha256": "0b99e73dcc0f3db2bdf2a42e440f589ff96e79d94d3a3f9fe39b35fe5d04333c",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/release_safari_runner.py",
+      "sha256": "69d4d3eddcfa6fb8aee5fff05fbc2bac556a15595215640eb34f29d3bdc156c2",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_runner_test.py",
+      "sha256": "104d55f609f225f7f51c1ffa5c0e4553159d885787e787c77d2f8e896b49b911",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_update_experiment.py",
+      "sha256": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_provisioning.py",
+      "sha256": "d2053e8cb94348660325c55b83507a7a35e15633bc59d6eeb0cd583502f180bc",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_provisioning_output.py",
+      "sha256": "bd7a590b0113dfbf9c591ba12b8837419df444f2893e92a24af0449386db35c3",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_pty_inventory.py",
+      "sha256": "34feadfacce1fafec077e3c901f6c650beb23fb7d16331bc8565b306fa743816",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_native_file_probe.py",
+      "sha256": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_strict_file_probe.py",
+      "sha256": "763013650e2b6ee3dada764b9590745fded05ced664f62415fa232079b92867c",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/safari_update_inventory.py",
+      "sha256": "6ae2b68ce7e5901e83d9b69ad10731897e1b4c0a5bba310231925da37fefcdca",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "scripts/aggregate-test-evidence.cjs",
+      "sha256": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "scripts/test-evidence.cjs",
+      "sha256": "760e48c53578bb028a3b0909b6b50931ac3b0a05590d3bf3dd044437ec3ff387",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "tests/release-evidence.test.cjs",
+      "sha256": "8a1ecdcfcee5cdd1e26aa0acdf755c15848e948b1e7ba006e6e23e934a7f982d",
+      "byteEqualToBase": true
+    }
+  ],
+  "originalProductMethods": [
+    "SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+    "SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+    "SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+    "SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+    "SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+    "SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials"
+  ],
+  "scope": {
+    "sourceReview": true,
+    "savedControlLogReviewed": true,
+    "testsExecutedByReviewer": false,
+    "nativeBrowserExecutedByReviewer": false,
+    "installerExecutedByReviewer": false,
+    "sourceEditedByReviewer": false,
+    "productTestCredit": 0
+  },
+  "workflow": {
+    "originalJobsAndStepsEqualAfterRemovingThreeAddedStepsAndUploadId": true,
+    "addedSteps": [
+      "Check the isolated native File transport diagnostic controls",
+      "Compare native File reads and loopback request bodies",
+      "Preserve the uncredited native File transport comparison"
+    ],
+    "existingStepChange": "ID added to prior PTY artifact upload only",
+    "controlsAfterBaselineUploads": true,
+    "comparisonRequiresOwnControlsSuccess": true,
+    "provisioningEnabledJobsExcluded": true,
+    "installerAndOldUpdateMustBeSkipped": true,
+    "aggregateDownloadPattern": "release-*",
+    "newArtifactPattern": "diagnostic-native-safari-file-transport-*",
+    "originalProductGateUnchanged": true
+  },
+  "acceptedProperties": [
+    "Original six product method bodies, actions, deadlines, outcomes, runner and required harness are byte-identical to base in this candidate.",
+    "Separate owned native session and three fresh native selections of the existing fixture, with one arrayBuffer call, one raw File POST and one FormData POST.",
+    "No File or Blob construction, file-byte injection, fixture copying, product request, installer, permission or security change.",
+    "Loopback-only sink validates fixed routes, origin, token, framing, bounded actual payload size and hash. It retains no body, request-header, raw URL, path, port, token or raw error text.",
+    "Read resolution and later digest failure are distinguished. Missing resolved metadata is rejected and cannot become a mismatch or read-rejection claim.",
+    "Incomplete body remains inconclusive. Continuation requires settled fetch rejection, removed input, closed owned connection, idle sink and explicit partial-mode release.",
+    "Timeout, unknown completion, lost session, uncertain cleanup, server bound or stopReason prevents an overall OBSERVED result.",
+    "Baseline admission retains original IDs and finalized outcomes, clean stable source, stable native identity, completed cleanup and uploaded-artifact receipts.",
+    "Inconclusive inventory grammar is independent of file access. Attempted command cleanup remains mandatory. The exact persisted PRECHECK with both commands NOT_RUN may establish no owned command attempt.",
+    "Source, baseline bytes, prior PTY bytes, fixture identity and installed runtime are checked again after observation. Original reports are never written.",
+    "Handled-request bound is 12. A further accepted over-limit connection is rejected without being handled. Documentation now uses the matching handled-request label."
+  ],
+  "controls": {
+    "provenance": "Author captured exec-tool output, independently read and hashed without rerun",
+    "logPath": "/workspace/scratch/295f657b2ab3/safari-file-transport-controls15-2026-11-28.log",
+    "logSha256": "760de775cda5cff15291b0fcfddf4503b8f8bde9734704cb7f7fc987581f1e84",
+    "logBytes": 3151,
+    "uniquePassingMethods": 15,
+    "failedMethods": 0,
+    "durationSeconds": 0.358,
+    "testIds": [
+      "__main__.SafariFileTransportTests.test_admission_and_final_evidence_do_not_modify_original_reports_or_repeat",
+      "__main__.SafariFileTransportTests.test_browser_schema_counts_trust_and_server_payload_are_independent",
+      "__main__.SafariFileTransportTests.test_checkpoint_setup_cleanup_and_identity_failures_remain_inconclusive",
+      "__main__.SafariFileTransportTests.test_digest_failure_preserves_resolved_file_read_without_claiming_mismatch",
+      "__main__.SafariFileTransportTests.test_empty_raw_body_and_duplicate_request_cannot_establish_file_delivery",
+      "__main__.SafariFileTransportTests.test_header_body_and_reply_use_remaining_absolute_deadlines",
+      "__main__.SafariFileTransportTests.test_headers_bound_framing_route_origin_token_and_unsupported_transfer",
+      "__main__.SafariFileTransportTests.test_multipart_checks_one_actual_file_payload_and_rejects_unknown_envelopes",
+      "__main__.SafariFileTransportTests.test_next_mode_requires_settled_browser_closed_connection_and_page_cleanup",
+      "__main__.SafariFileTransportTests.test_partial_raw_request_is_preserved_and_requires_settled_continuation",
+      "__main__.SafariFileTransportTests.test_prior_cleanup_allows_unparsed_inventory_but_rejects_unknown_execution",
+      "__main__.SafariFileTransportTests.test_real_loopback_records_server_bytes_and_hash_without_returning_content",
+      "__main__.SafariFileTransportTests.test_separate_output_and_atomic_persistence_failure_preserve_original_bytes",
+      "__main__.SafariFileTransportTests.test_server_closes_partial_connection_and_unstarted_thread_without_masking_failure",
+      "__main__.SafariFileTransportTests.test_three_native_selections_keep_single_operations_and_matching_identity"
+    ],
+    "validationDomain": "Linux controls, exact injected-script digest-failure execution, synthetic loopback requests and native-session doubles"
+  },
+  "limitations": [
+    "Source review and local controls do not establish Safari native read or request-body behavior.",
+    "The next ordinary run may observe the stock Safari runtime. No durable Safari 27.2 provisioning policy is introduced.",
+    "Different origin, input layout, session, timing and file consumer prevent a passing diagnostic from becoming product repair or causal isolation.",
+    "Run 115 remains 32,436 product PASS, three Safari FAIL and two Safari ERROR. Both products remain NO-GO. Historical selected-login failures remain unresolved."
+  ]
+}

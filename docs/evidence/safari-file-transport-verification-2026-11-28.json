@@ -1,0 +1,134 @@
+{
+  "format": "panelreply-safari-file-transport-candidate-verification-v1",
+  "recordedAt": "2026-11-28T21:22:10.410374+00:00",
+  "baseCommit": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-file-transport",
+  "productTestCredit": 0,
+  "nativeBrowserExecuted": false,
+  "installerExecuted": false,
+  "published": false,
+  "runtime": {
+    "system": "Linux",
+    "release": "6.18.57",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "node": "v24.22.3"
+  },
+  "changedFileSha256": {
+    ".github/workflows/demo-tests.yml": "18670c2ff71851e868f7a1a5ae13d43e4a5fd3df514f1843718e7476e56f7466",
+    "tests/safari_file_transport_server.py": "b37ae733dc8912d1e97b1d6c9e4644a5643e64b062138d1aa95ddd0df5400aa7",
+    "tests/safari_file_transport_probe.py": "b8a85fe058ced274d4855e771ea137b8131090393fbaad01ea594f55945b54c3",
+    "tests/safari_file_transport_test.py": "c9d0014001bf102c9c44641fc2ddada13270aae933a07620e6fdc9157cea9710",
+    "docs/safari-file-transport-diagnostic.md": "d70cf2293ff8d62555f71e474f069c00da56030c614fb551640d539e7a7485ce"
+  },
+  "protectedSources": {
+    "tests/safari_product_browser_test.py": {
+      "equalToBase": true,
+      "sha256": "0b99e73dcc0f3db2bdf2a42e440f589ff96e79d94d3a3f9fe39b35fe5d04333c"
+    },
+    "tests/release_safari_runner.py": {
+      "equalToBase": true,
+      "sha256": "69d4d3eddcfa6fb8aee5fff05fbc2bac556a15595215640eb34f29d3bdc156c2"
+    },
+    "tests/safari_runner_test.py": {
+      "equalToBase": true,
+      "sha256": "104d55f609f225f7f51c1ffa5c0e4553159d885787e787c77d2f8e896b49b911"
+    },
+    "tests/safari_update_experiment.py": {
+      "equalToBase": true,
+      "sha256": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7"
+    },
+    "tests/safari_provisioning.py": {
+      "equalToBase": true,
+      "sha256": "d2053e8cb94348660325c55b83507a7a35e15633bc59d6eeb0cd583502f180bc"
+    },
+    "tests/safari_provisioning_output.py": {
+      "equalToBase": true,
+      "sha256": "bd7a590b0113dfbf9c591ba12b8837419df444f2893e92a24af0449386db35c3"
+    },
+    "tests/safari_pty_inventory.py": {
+      "equalToBase": true,
+      "sha256": "34feadfacce1fafec077e3c901f6c650beb23fb7d16331bc8565b306fa743816"
+    },
+    "tests/safari_native_file_probe.py": {
+      "equalToBase": true,
+      "sha256": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc"
+    },
+    "tests/safari_strict_file_probe.py": {
+      "equalToBase": true,
+      "sha256": "763013650e2b6ee3dada764b9590745fded05ced664f62415fa232079b92867c"
+    },
+    "tests/safari_update_inventory.py": {
+      "equalToBase": true,
+      "sha256": "6ae2b68ce7e5901e83d9b69ad10731897e1b4c0a5bba310231925da37fefcdca"
+    },
+    "scripts/aggregate-test-evidence.cjs": {
+      "equalToBase": true,
+      "sha256": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992"
+    },
+    "scripts/test-evidence.cjs": {
+      "equalToBase": true,
+      "sha256": "760e48c53578bb028a3b0909b6b50931ac3b0a05590d3bf3dd044437ec3ff387"
+    },
+    "tests/release-evidence.test.cjs": {
+      "equalToBase": true,
+      "sha256": "8a1ecdcfcee5cdd1e26aa0acdf755c15848e948b1e7ba006e6e23e934a7f982d"
+    }
+  },
+  "checks": {
+    "isolatedControlCommand": "python tests/safari_file_transport_test.py",
+    "controlCount": 15,
+    "controlResult": "PASS",
+    "controlDurationSeconds": 0.358,
+    "controlLog": "/workspace/scratch/295f657b2ab3/safari-file-transport-controls15-2026-11-28.log",
+    "controlLogSha256": "760de775cda5cff15291b0fcfddf4503b8f8bde9734704cb7f7fc987581f1e84",
+    "controlLogKind": "CAPTURED_EXEC_TOOL_OUTPUT_NO_RERUN",
+    "originalRequiredHarness": "BYTE_UNCHANGED_NOT_RERUN",
+    "workflowOriginalJobsAndStepsPreserved": true,
+    "workflowOnlyAddedSteps": 3,
+    "workflowOnlyExistingStepEdit": "id on prior PTY artifact upload",
+    "diagnosticControlsFollowBaselineUploads": true,
+    "diagnosticRequiresOwnControlSuccess": true,
+    "pythonCompile": "PASS",
+    "injectedJavaScriptParse": "PASS",
+    "gitDiffCheck": "PASS",
+    "controlLogRepositoryPath": "docs/evidence/safari-file-transport-controls15-2026-11-28.log",
+    "controlLogRepositorySha256": "e33614818ceb0ed177a0e4acf5b2ac39d6b21e2c250031d3b1c131a8e85572ca",
+    "controlLogRepositoryNormalization": "Removed exactly one final empty line added by the transcript saving wrapper. Captured command output and original independently reviewed log remain unchanged."
+  },
+  "independentSourceReview": {
+    "status": "ACCEPTED_SOURCE_SCOPE",
+    "reviewer": "panelreply_recent_audit",
+    "recordedAt": "2026-11-28T21:24:06.689781+00:00",
+    "receiptPath": "/workspace/scratch/295f657b2ab3/run115-artifacts/transport-diagnostic-independent-source-review.json",
+    "receiptSha256": "e271784960eedce4706a5c2577a0ea01166665429a83456d01cfe18b909bf190",
+    "candidateSha256": {
+      "tests/safari_file_transport_server.py": "b37ae733dc8912d1e97b1d6c9e4644a5643e64b062138d1aa95ddd0df5400aa7",
+      "tests/safari_file_transport_probe.py": "b8a85fe058ced274d4855e771ea137b8131090393fbaad01ea594f55945b54c3",
+      "tests/safari_file_transport_test.py": "c9d0014001bf102c9c44641fc2ddada13270aae933a07620e6fdc9157cea9710",
+      ".github/workflows/demo-tests.yml": "18670c2ff71851e868f7a1a5ae13d43e4a5fd3df514f1843718e7476e56f7466",
+      "docs/safari-file-transport-diagnostic.md": "d70cf2293ff8d62555f71e474f069c00da56030c614fb551640d539e7a7485ce"
+    },
+    "protectedFilesVerified": 13,
+    "savedControlLogVerified": true,
+    "testsExecutedByReviewer": false,
+    "nativeBrowserExecutedByReviewer": false
+  },
+  "scope": [
+    "Separate three-mode native selection comparison after original outcomes, prior diagnostics and uploads.",
+    "One arrayBuffer operation, one native File POST and one FormData POST with fresh selections.",
+    "Actual server payload length and SHA-256 checked without retaining raw data.",
+    "An incomplete request remains inconclusive; continuation requires settled rejected fetch and confirmed cleanup.",
+    "Inventory grammar is not an admission requirement; attempted-command cleanup must be confirmed.",
+    "No product request, original method, installer, runtime change, permission change or retry."
+  ],
+  "limitations": [
+    "These are Linux controls with browser doubles and synthetic loopback requests, not native Safari observations.",
+    "Installed Safari file read and callback typing causes remain unresolved.",
+    "Upstream source distinguishes request-body consumers without mapping the shipped Safari revision or proving a separate file grant."
+  ],
+  "finalizedAt": "2026-11-28T21:24:38.404592+00:00",
+  "rootSourceReview": "ACCEPTED_BEFORE_LOCAL_COMMIT",
+  "finalProseCorrection": "Handled requests label reflects the 12-request handler cap. An over-limit connection can be accepted and rejected.",
+  "verificationRepositoryPath": "docs/evidence/safari-file-transport-verification-2026-11-28.json"
+}

@@ -1,0 +1,251 @@
+{
+  "format": "panelreply-run110-safari-inventory-receipt-v1",
+  "addedProductTestCredit": 0,
+  "countedAsProductEvidence": false,
+  "runId": 46173512581,
+  "jobId": 141066986021,
+  "jobConclusion": "failure",
+  "artifact": {
+    "id": 15274603601,
+    "path": "/workspace/scratch/295f657b2ab3/run110-artifacts/run110-safari.zip",
+    "bytes": 38748,
+    "sha256": "e4047939802bcba43ece6d91d545e7d4a887d806ae5ac96902ffa2a6723579eb",
+    "apiDigestVerified": true
+  },
+  "source": {
+    "publishedCommit": "a84af17af829b3f63622010ba82a0e900d11d2de",
+    "testedCommit": "e38fec042da74c2df2dd02887eadd1c45a243a27",
+    "gitTreeHash": "a95d7c876b2076d2a1d533f1b6668e0dd81e33af",
+    "sourceTreeSha256": "6166381d14ff911509b1ada7550e3111997a70f300b1e66f5537634a8821ba00",
+    "manifestFiles": 213,
+    "allPathsAndContentHashesMatchPublishedCommit": true,
+    "canonicalManifestHashVerified": true,
+    "reportsAgree": true,
+    "clean": true,
+    "stable": true
+  },
+  "productCredit": {
+    "callback": {
+      "PASS": 3,
+      "FAIL": 0,
+      "ERROR": 0,
+      "NOT_RUN": 0,
+      "SKIP": 0,
+      "RUNNING": 0
+    },
+    "spreadsheet": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 2,
+      "NOT_RUN": 0,
+      "SKIP": 0,
+      "RUNNING": 0
+    },
+    "diagnosticCredits": {
+      "nativeFileReadProbe": 0,
+      "nativeStrictFileComparison": 0,
+      "nativeSafariUpdateInventory": 0
+    },
+    "diagnosticsCounted": {
+      "nativeFileReadProbe": false,
+      "nativeStrictFileComparison": false,
+      "nativeSafariUpdateInventory": false
+    }
+  },
+  "sameOriginalOutcomesAsRun109": true,
+  "originalErrors": [
+    "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+    "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr"
+  ],
+  "installedRuntime": {
+    "browser": {
+      "bundleIdentifier": "com.apple.Safari",
+      "version": "26.6",
+      "build": "20624.4.5.18.1",
+      "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+      "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+    },
+    "driver": {
+      "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+      "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+    },
+    "host": {
+      "osVersion": "15.7.9",
+      "osBuild": "24G830",
+      "architecture": "x86_64"
+    }
+  },
+  "allOriginalAndProbeIdentitiesMatch": true,
+  "inventoryIdentity": {
+    "beforeMatchesOriginal": true,
+    "afterMatchesOriginal": true,
+    "stable": true
+  },
+  "priorProbes": {
+    "threeMode": {
+      "status": "OBSERVED",
+      "readResults": [
+        {
+          "mode": "enabled",
+          "status": "REJECTED",
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "calls": 1
+        },
+        {
+          "mode": "disabled-before-read",
+          "status": "REJECTED",
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "calls": 1
+        },
+        {
+          "mode": "read-start-then-disable",
+          "status": "REJECTED",
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "calls": 1
+        }
+      ]
+    },
+    "strictPair": {
+      "comparison": {
+        "status": "COMPARABLE",
+        "outcome": "BOTH_FAILED",
+        "sameNativeIdentity": true,
+        "separateNativeSessions": true,
+        "strictInteractionObserved": true
+      },
+      "checks": {
+        "capabilityAcceptance": [
+          true,
+          true
+        ],
+        "selectionAndRead": [
+          true,
+          true
+        ],
+        "cleanup": [
+          true,
+          true
+        ],
+        "sameInitialGeometry": true,
+        "separateSessionHashes": true,
+        "strictInteractionObserved": true
+      },
+      "capabilities": [
+        {
+          "name": "strictFileInteractability",
+          "requested": false,
+          "requestConfirmed": true,
+          "returned": false,
+          "returnedType": "BOOLEAN",
+          "status": "ACCEPTED"
+        },
+        {
+          "name": "strictFileInteractability",
+          "requested": true,
+          "requestConfirmed": true,
+          "returned": true,
+          "returnedType": "BOOLEAN",
+          "status": "ACCEPTED"
+        }
+      ],
+      "readResults": [
+        {
+          "requested": false,
+          "status": "REJECTED",
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "calls": 1
+        },
+        {
+          "requested": true,
+          "status": "REJECTED",
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "calls": 1
+        }
+      ]
+    }
+  },
+  "inventory": {
+    "status": "OBSERVED",
+    "command": {
+      "argv": [
+        "/usr/sbin/softwareupdate",
+        "--list"
+      ],
+      "status": "COMPLETED",
+      "returnCode": 0,
+      "captureComplete": true,
+      "stdoutBytes": 485,
+      "stderrBytes": 0,
+      "cleanup": "REAPED"
+    },
+    "parsed": {
+      "status": "PARSED",
+      "records": 3,
+      "nonSafariRecords": 2,
+      "statement": "SAFARI_CANDIDATES_REPORTED",
+      "candidates": [
+        {
+          "identifier": "Safari27.2SequoiaAuto-27.2",
+          "title": "Safari",
+          "version": "27.2",
+          "recommended": "YES",
+          "actionRequirement": "NOT_REPORTED"
+        }
+      ]
+    },
+    "limits": {
+      "commandSeconds": 30,
+      "stopSeconds": 1,
+      "combinedBytes": 65536,
+      "lineBytes": 2048,
+      "lines": 128,
+      "records": 32,
+      "safariRecords": 4
+    }
+  },
+  "nativeHarness": {
+    "tests": 55,
+    "seconds": 4.576,
+    "result": "OK",
+    "source": "GitHub job 141066986021 log",
+    "excerptPath": "/workspace/scratch/295f657b2ab3/run110-artifacts/run110-native-harness-result-excerpt.log",
+    "excerptSha256": "3414e2750d68873d45a5f9bcac492b20c3b5fec3177018e114a9eff7f02cff52"
+  },
+  "interpretation": {
+    "established": "The completed list-only command offered Safari27.2SequoiaAuto-27.2 on the exact unchanged Intel macOS 15.7.9 host. All comparison prerequisites and source checks remain recorded.",
+    "notEstablished": [
+      "Whether an attempted installation would succeed.",
+      "Whether restart, authentication or another action would be required. Action was NOT_REPORTED.",
+      "Whether Safari 27.2 would resolve the native read errors or pass any product journey.",
+      "The precise cause of the Safari 26.6 native file-read failure."
+    ],
+    "originalResults": "Callback 3 PASS. Spreadsheet 1 PASS and 2 ERROR. All three diagnostics add zero product credit.",
+    "logLimits": "Both original upload log captures completed but retained no events and remain UNAVAILABLE/UNSUPPORTED_EVENT_SCHEMA. They do not negate Run 108 positive owned-fixture denials.",
+    "decisionBoundary": "Inventory is reviewable evidence for root to choose a next step. No installation, runtime replacement or product-gate change is performed or implied."
+  },
+  "independentReview": {
+    "agent": "/root/recovery_browser_check/native_selection_review",
+    "scope": "ZIP digest, inventory fields and classification, command bounds/cleanup, native identities and prior outcomes",
+    "result": "No disagreement with the recorded observations. Source-only artifact inspection; no edits or installations."
+  },
+  "fullVerificationReceipt": {
+    "path": "/workspace/scratch/295f657b2ab3/run110-artifacts/run110-safari-verification.json",
+    "sha256": "1b3ca6e9876856e5c4fd21003be24a57eb38b9f5c2ca7f791b49b8388fe99b89"
+  },
+  "actionsPerformed": "Downloaded the evidence ZIP and verified/read it. No software update was downloaded or installed and no source, OS, permission or security settings were changed."
+}

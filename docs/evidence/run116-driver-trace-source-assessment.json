@@ -1,0 +1,102 @@
+{
+  "format": "panelreply-driver-protocol-next-observation-assessment-v1",
+  "recordedAt": "2026-11-28T21:40:07Z",
+  "runId": 46191938120,
+  "publishedHead": "48c8a415d8ac9d8de7c5e5de31e9f4d863dd5c99",
+  "sources": [
+    {
+      "name": "seleniumService",
+      "url": "https://github.com/SeleniumHQ/selenium/blob/f37502c8fdb53be1f4d171443249390222ac5b88/py/selenium/webdriver/safari/service.py",
+      "retrieved": true
+    },
+    {
+      "name": "automationSchema",
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebKit/UIProcess/Automation/Automation.json",
+      "retrieved": true
+    },
+    {
+      "name": "iosTempRegression",
+      "url": "https://github.com/WebKit/WebKit/commit/e66a3f3e64dc73619754a681d54a11428e430338",
+      "retrieved": true
+    },
+    {
+      "name": "processLauncher",
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebKit/UIProcess/Launcher/cocoa/ProcessLauncherCocoa.mm",
+      "retrieved": true
+    },
+    {
+      "name": "cocoaFileSystem",
+      "url": "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WTF/wtf/cocoa/FileSystemCocoa.mm",
+      "retrieved": true
+    }
+  ],
+  "observedTransport": {
+    "status": "INCONCLUSIVE",
+    "arrayBuffer": "REJECTED/NotReadableError",
+    "rawFile": "REJECTED/TypeError, declared 26973, zero received bytes, incomplete body",
+    "multipartFile": "REJECTED/TypeError, declared zero, zero received bytes, malformed empty multipart envelope",
+    "productRepairJustified": false
+  },
+  "hypothesisBoundary": "The shipped driver internal file-selection method is unobserved. Primary upstream code has separate legacy chooser and direct setter paths. Selecting one path in source cannot identify the shipped Safari implementation.",
+  "possibleObservation": {
+    "scope": "Only the existing isolated native File transport session after original reports, pending bounded ownership design review",
+    "enabling": "Pinned Selenium 4.54 Safari Service adds --diagnose if SE_DEBUG is nonempty, even when enable_logging is false",
+    "environmentScope": "Explicit SE_DEBUG=1 for that diagnostic step only. No global defaults or HOME changes.",
+    "retain": [
+      "fixed Automation.setFilesToSelectForFileUpload or Automation.setFilesForInputFileUpload method class",
+      "bounded command counts",
+      "exact synthetic fixture filename-list comparison without raw paths",
+      "presence and comparison metadata for optional fileContents without retaining content",
+      "owned-service/session binding and log completeness limits"
+    ],
+    "exclude": [
+      "raw command or script",
+      "raw paths",
+      "file contents",
+      "raw headers or ephemeral tokens",
+      "product-session logs",
+      "unknown files not proven owned"
+    ],
+    "notEstablished": [
+      "driver diagnostics on this host",
+      "actual log format",
+      "exact shipped WebKit revision",
+      "successful sandbox grant",
+      "repair",
+      "causality of current read failure"
+    ]
+  },
+  "rejectedLeads": [
+    {
+      "lead": "Changing multipart upload in application",
+      "reason": "Actual native read and both request-body comparisons failed to deliver fixture bytes."
+    },
+    {
+      "lead": "TMPDIR override inferred from iOS temp-parent bug",
+      "reason": "The retrieved public commit is an iOS-focused change with test-only public patch. Pinned process-launcher TMPDIR forwarding and containerTemporaryDirectory branch are IOS_FAMILY. Cocoa default openTemporaryFile uses confstr. No macOS cause established."
+    },
+    {
+      "lead": "Bare kernel processImagePath suppresses current denial",
+      "reason": "Run116 schema samples do not contain BARE_KERNEL or PROCESS_PATH_FORMAT. Missing-eventMessage objects and outside-interval records cannot establish an in-interval denial."
+    }
+  ],
+  "sourceChanges": 0,
+  "testsRun": 0,
+  "nativeSessionsRunLocally": 0,
+  "securityOrPermissionChanges": 0,
+  "followupSourceGap": {
+    "recordedAt": "2026-11-28T21:46:32.091994+00:00",
+    "primarySource": "https://github.com/WebKit/WebKit/blob/a46cac825f122ffd3b19b27e6f8ab79515c74142/Source/WebKit/WebProcess/WebPage/WebPage.cpp",
+    "function": "WebPage::extendSandboxForFilesFromOpenPanel",
+    "fixedMessage": "WebPage::extendSandboxForFileFromOpenPanel(): Could not consume a sandbox extension",
+    "sourceBehavior": "Calls SandboxExtension::consumePermanently and emits the fixed message on false. This function returns no failure response. Successful selection is not proof of consumed access.",
+    "observedGap": "Run116 log predicate and classifier omit this exact consume-failure variant.",
+    "candidateScope": "Add only this exact WebContent process/message pair to the existing read-only query and classification. Preserve interval, bounds, parser, unknown handling and no raw output. No native action or permission change.",
+    "fixtureAttribution": false,
+    "limitations": [
+      "The fixed message contains no path, so a future match cannot identify the selected fixture or prove this caused its read failure.",
+      "Shipped Safari source equivalence and actual native occurrence remain unobserved.",
+      "The proposed internal-command trace remains separate and unimplemented."
+    ]
+  }
+}

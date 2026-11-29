@@ -1,0 +1,1896 @@
+{
+  "format": "panelreply-selected-login-resource-timing-ci-verification-v1",
+  "recordedAt": "2026-11-28T23:22:06.619019+00:00",
+  "runId": 46200721216,
+  "jobId": 141152065711,
+  "jobConclusion": "success",
+  "source": {
+    "head": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+    "testedMerge": "659f5049b72412b0cc56072b959354581142c3a8",
+    "tree": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+    "manifestSha256": "f213a6ec7970d83fe1e5b098867056fc055ac84ea793e412994d74b086aec31f",
+    "files": 230,
+    "allPublishedBytesVerified": true,
+    "dirty": false,
+    "stable": true
+  },
+  "artifact": {
+    "id": 15285494243,
+    "file": "release-selected-macos-15-intel-callback-webkit-attempt-1.zip",
+    "bytes": 18383,
+    "sha256": "424e25f0503e583be9d13060f7f15aba8dee01b60d9e2e778e49cbcb8da89601",
+    "jsonSha256": "55e76c877653af95c54a84ac4f224e2a77274ac818b50090079c33fefbcdccc8"
+  },
+  "apiMetadataSha256": "57b35c48a8bd80bfba18468dc7099369b33ffa944dd47486d34b3da4f4c16eca",
+  "platform": {
+    "os": "Darwin",
+    "release": "24.6.0",
+    "architecture": "x86_64",
+    "python": "3.12.10",
+    "node": "v24.19.0",
+    "playwright": "1.62.0",
+    "browserEngine": "webkit",
+    "browserChannel": "bundled",
+    "observedBrowsers": [
+      {
+        "engine": "webkit",
+        "channel": "bundled",
+        "version": "26.5",
+        "executableOverride": false,
+        "executablePath": null
+      }
+    ],
+    "emulated": false
+  },
+  "reportStatus": "PASS",
+  "totals": {
+    "passed": 18,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expectedFailures": 0,
+    "unexpectedSuccesses": 0,
+    "notRun": 0,
+    "incomplete": 0
+  },
+  "originalCaseOutcomes": {
+    "PASS": 18
+  },
+  "infrastructureErrors": [],
+  "observationChecks": {
+    "observations": 18,
+    "events": 414,
+    "snapshots": 72,
+    "timingStatuses": {
+      "CAPTURED": 18
+    },
+    "snapshotStatuses": {
+      "CAPTURED": 72
+    },
+    "timelineIncomplete": [],
+    "timingIncomplete": [],
+    "allFieldsAllowlisted": true,
+    "allTimingValuesBounded": true,
+    "allExistingObservationAndEventBoundsPreserved": true,
+    "maxObservationCompactBytes": 2988,
+    "maxCaseObservationCompactBytes": 2988,
+    "maxSubmitCallMs": 304.326,
+    "maxUrlAssertionCallMs": 3371.743
+  },
+  "cases": [
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_approved_business_answers_stay_in_this_program",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 289.505,
+            "url_assertionMs": 3371.743
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 1020.672,
+            "submit_action_return": 1310.177,
+            "url_assertion_enter": 1310.24,
+            "url_assertion_return": 4681.983
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.956,
+                    "responseStart": 1716.517,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.956,
+                    "responseStart": 1716.517,
+                    "responseEnd": 1882.733
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.669,
+                    "responseStart": 50.151,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.669,
+                    "responseStart": 50.151,
+                    "responseEnd": 60.832
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_closed_and_opted_out_tasks_can_be_cancelled_but_not_contacted",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 198.903,
+            "url_assertionMs": 714.434
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 489.884,
+            "submit_action_return": 688.787,
+            "url_assertion_enter": 688.816,
+            "url_assertion_return": 1403.25
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.778,
+                    "responseStart": 403.278,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.778,
+                    "responseStart": 403.278,
+                    "responseEnd": 415.597
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.454,
+                    "responseStart": 4.239,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.454,
+                    "responseStart": 4.239,
+                    "responseEnd": 12.528
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_corrupt_task_receipts_preserve_drafts_until_matching_replays",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 304.326,
+            "url_assertionMs": 587.64
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 268.9,
+            "submit_action_return": 573.226,
+            "url_assertion_enter": 573.267,
+            "url_assertion_return": 1160.907
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.788,
+                    "responseStart": 386.365,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.788,
+                    "responseStart": 386.365,
+                    "responseEnd": 397.214
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.626,
+                    "responseStart": 3.914,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.626,
+                    "responseStart": 3.914,
+                    "responseEnd": 14.909
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_data_survives_fixed_entrypoint_restart",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 92.093,
+            "url_assertionMs": 389.883
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 117.351,
+            "submit_action_return": 209.444,
+            "url_assertion_enter": 209.468,
+            "url_assertion_return": 599.351
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.49,
+                    "responseStart": 209.43,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.49,
+                    "responseStart": 209.43,
+                    "responseEnd": 215.394
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.516,
+                    "responseStart": 2.855,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.516,
+                    "responseStart": 2.855,
+                    "responseEnd": 8.853
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_export_and_request_deletion_include_task_records",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 103.805,
+            "url_assertionMs": 985.574
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 144.323,
+            "submit_action_return": 248.128,
+            "url_assertion_enter": 248.152,
+            "url_assertion_return": 1233.726
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.626,
+                    "responseStart": 512.316,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.626,
+                    "responseStart": 512.316,
+                    "responseEnd": 520.472
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.626,
+                    "responseStart": 6.161,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.626,
+                    "responseStart": 6.161,
+                    "responseEnd": 15.389
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_layout_and_navigation_at_phone_tablet_desktop_widths",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 75.68,
+            "url_assertionMs": 416.451
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 131.916,
+            "submit_action_return": 207.596,
+            "url_assertion_enter": 207.619,
+            "url_assertion_return": 624.07
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.52,
+                    "responseStart": 228.499,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.52,
+                    "responseStart": 228.499,
+                    "responseEnd": 235.379
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.525,
+                    "responseStart": 3.333,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.525,
+                    "responseStart": 3.333,
+                    "responseEnd": 9.639
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_login_navigation_and_server_boundaries",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 27.198,
+            "url_assertionMs": 407.433
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 118.545,
+            "submit_action_return": 145.743,
+            "url_assertion_enter": 145.787,
+            "url_assertion_return": 553.22
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.604,
+                    "responseStart": 213.446,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.604,
+                    "responseStart": 213.446,
+                    "responseEnd": 222.202
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.59,
+                    "responseStart": 2.984,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.59,
+                    "responseStart": 2.984,
+                    "responseEnd": 11.909
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_queue_filters_overdue_completed_and_open_requests",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 88.906,
+            "url_assertionMs": 372.627
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 109.449,
+            "submit_action_return": 198.355,
+            "url_assertion_enter": 198.396,
+            "url_assertion_return": 571.023
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.462,
+                    "responseStart": 203.552,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.462,
+                    "responseStart": 203.552,
+                    "responseEnd": 209.865
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.467,
+                    "responseStart": 2.698,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.467,
+                    "responseStart": 2.698,
+                    "responseEnd": 9.252
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_request_receipts_retain_drafts_and_confirm_current_state",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 86.06,
+            "url_assertionMs": 585.818
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 128.873,
+            "submit_action_return": 214.933,
+            "url_assertion_enter": 214.961,
+            "url_assertion_return": 800.779
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.566,
+                    "responseStart": 233.193,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.566,
+                    "responseStart": 233.193,
+                    "responseEnd": 240.081
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.435,
+                    "responseStart": 3.063,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.435,
+                    "responseStart": 3.063,
+                    "responseEnd": 9.323
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_review_save_and_reopen_without_spreadsheet_requests",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 87.851,
+            "url_assertionMs": 436.602
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 120.91,
+            "submit_action_return": 208.761,
+            "url_assertion_enter": 208.784,
+            "url_assertion_return": 645.386
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.653,
+                    "responseStart": 224.612,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.653,
+                    "responseStart": 224.612,
+                    "responseEnd": 231.413
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.592,
+                    "responseStart": 3.974,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.592,
+                    "responseStart": 3.974,
+                    "responseEnd": 11.011
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_schedule_reschedule_outcome_and_follow_up_persist",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 70.475,
+            "url_assertionMs": 286.278
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 109.229,
+            "submit_action_return": 179.704,
+            "url_assertion_enter": 179.742,
+            "url_assertion_return": 466.02
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.551,
+                    "responseStart": 213.434,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.551,
+                    "responseStart": 213.434,
+                    "responseEnd": 221.218
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.55,
+                    "responseStart": 3.148,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.55,
+                    "responseStart": 3.148,
+                    "responseEnd": 9.551
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_sign_out_revokes_its_named_program_session",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 77.721,
+            "url_assertionMs": 453.459
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 131.61,
+            "submit_action_return": 209.331,
+            "url_assertion_enter": 209.352,
+            "url_assertion_return": 662.811
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.674,
+                    "responseStart": 253.216,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.674,
+                    "responseStart": 253.216,
+                    "responseEnd": 260.386
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.417,
+                    "responseStart": 4.187,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.417,
+                    "responseStart": 4.187,
+                    "responseEnd": 12.419
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_stop_persists_without_another_product_or_live_provider",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 77.088,
+            "url_assertionMs": 445.873
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 126.01,
+            "submit_action_return": 203.098,
+            "url_assertion_enter": 203.117,
+            "url_assertion_return": 648.99
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.42,
+                    "responseStart": 241.871,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.42,
+                    "responseStart": 241.871,
+                    "responseEnd": 248.598
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.568,
+                    "responseStart": 3.372,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.568,
+                    "responseStart": 3.372,
+                    "responseEnd": 10.049
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_task_clock_changes_require_an_exact_occurrence",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 99.913,
+            "url_assertionMs": 492.81
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 140.104,
+            "submit_action_return": 240.017,
+            "url_assertion_enter": 240.05,
+            "url_assertion_return": 732.86
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.593,
+                    "responseStart": 274.099,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.593,
+                    "responseStart": 274.099,
+                    "responseEnd": 281.859
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.491,
+                    "responseStart": 3.978,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.491,
+                    "responseStart": 3.978,
+                    "responseEnd": 11.797
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_task_concurrent_edit_keeps_draft_and_requires_reload",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 88.867,
+            "url_assertionMs": 612.071
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 136.786,
+            "submit_action_return": 225.653,
+            "url_assertion_enter": 225.68,
+            "url_assertion_return": 837.751
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.584,
+                    "responseStart": 350.027,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.584,
+                    "responseStart": 350.027,
+                    "responseEnd": 358.145
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.532,
+                    "responseStart": 3.224,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.532,
+                    "responseStart": 3.224,
+                    "responseEnd": 10.85
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_task_form_preserves_unsaved_edits_and_keyboard_labels",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 74.756,
+            "url_assertionMs": 420.204
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 130.61,
+            "submit_action_return": 205.366,
+            "url_assertion_enter": 205.398,
+            "url_assertion_return": 625.602
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.571,
+                    "responseStart": 231.219,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.571,
+                    "responseStart": 231.219,
+                    "responseEnd": 238.023
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.647,
+                    "responseStart": 3.567,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.647,
+                    "responseStart": 3.567,
+                    "responseEnd": 10.125
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_task_uncertain_save_retries_once_without_duplicate_task",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 68.362,
+            "url_assertionMs": 422.661
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 123.843,
+            "submit_action_return": 192.205,
+            "url_assertion_enter": 192.227,
+            "url_assertion_return": 614.888
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.472,
+                    "responseStart": 220.838,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.472,
+                    "responseStart": 220.838,
+                    "responseEnd": 227.331
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.473,
+                    "responseStart": 3.289,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.473,
+                    "responseStart": 3.289,
+                    "responseEnd": 10.206
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "product_browser_test.CallbackProductBrowserTests.test_callback_uncertain_request_reload_requires_owner_choice_and_valid_current_record",
+      "status": "PASS",
+      "observations": [
+        {
+          "observation": 1,
+          "eventCount": 23,
+          "pythonBoundaryDurations": {
+            "submit_actionMs": 94.987,
+            "url_assertionMs": 403.812
+          },
+          "pythonOffsets": {
+            "submit_action_enter": 118.776,
+            "submit_action_return": 213.763,
+            "url_assertion_enter": 213.934,
+            "url_assertion_return": 617.746
+          },
+          "resourceTiming": {
+            "status": "CAPTURED",
+            "requests": [
+              {
+                "target": "login_post",
+                "requestOrdinal": 2,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.549,
+                    "responseStart": 224.633,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.549,
+                    "responseStart": 224.633,
+                    "responseEnd": 231.804
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              },
+              {
+                "target": "workspace_document",
+                "requestOrdinal": 3,
+                "headers": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.42,
+                    "responseStart": 3.837,
+                    "responseEnd": -1
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                },
+                "finished": {
+                  "status": "CAPTURED",
+                  "valuesMs": {
+                    "domainLookupStart": -1,
+                    "domainLookupEnd": -1,
+                    "connectStart": -1,
+                    "secureConnectionStart": -1,
+                    "connectEnd": -1,
+                    "requestStart": 0.42,
+                    "responseStart": 3.837,
+                    "responseEnd": 10.626
+                  },
+                  "missingFields": [],
+                  "invalidFields": [],
+                  "order": "CONSISTENT"
+                }
+              }
+            ],
+            "omittedRequests": 0,
+            "incomplete": false,
+            "incompleteReasons": []
+          }
+        }
+      ]
+    }
+  ],
+  "protectedPathsByteEqualRun118": [
+    "tests/product_browser_test.py",
+    "tests/release_platform_runner.py",
+    "tests/browser_engine.py",
+    "tests/browser-requirements.txt",
+    "tests/macos_product_browser_test.py",
+    "workspace/login.js",
+    "workspace/auth.cjs",
+    "workspace/api.cjs",
+    ".github/workflows/demo-tests.yml"
+  ],
+  "originalCaseIdsAndOrderPreserved": true,
+  "interpretation": "Cached browser resource timing and Python callback offsets have separate clocks. Compare intervals only. A finished SDK value can contain fallback and does not independently prove first-byte time. Passing cases do not establish a repair for prior intermittent login failures. Observer metadata adds no product credit.",
+  "scope": "Read-only verification of actual CI artifacts. No browser/native/application action, test rerun, source mutation or release-policy change."
+}

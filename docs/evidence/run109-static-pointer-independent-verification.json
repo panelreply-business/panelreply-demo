@@ -1,0 +1,379 @@
+{
+  "format": "panelreply-run109-static-pointer-failure-verification-v1",
+  "verifiedAt": "2026-11-28T17:54:24.573021+00:00",
+  "runId": 46171806777,
+  "jobId": 141061671463,
+  "artifactId": 15274056257,
+  "artifactFile": "run109-static-macos-webkit.zip",
+  "artifactSha256": "602ced1e60d7af5b521c5a820b3e54de0d862eb36c42eedb15c08f211c3ac31b",
+  "reportEntry": "panelreply-release-platform.json",
+  "reportEntrySha256": "a5c88818c3f87f01469c209ddda845f3035730c858e897ebd39c78a628d3424d",
+  "sourceCommit": "11795284c626bc3d1a35d72139eabd9697202bb7",
+  "gitTreeHash": "fb17bc8b926fb052cce3d552aa05a98e7d247a58",
+  "sourceManifestSha256": "5b7f60b89013669129c9bc362886a79e13f56c348a98d1340f920c8603869668",
+  "sourceCleanStable": true,
+  "all212ManifestEntriesMatchIndependentlyVerifiedOcrManifest": true,
+  "totals": {
+    "passed": 91,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "expectedFailures": 0,
+    "unexpectedSuccesses": 0,
+    "notRun": 0,
+    "incomplete": 0
+  },
+  "caseId": "browser_test.DemoBrowserTests.test_keyboard_access_to_every_control",
+  "status": "FAIL",
+  "expectedTitle": "Ready for callback.",
+  "actualTitle": "Save the call.",
+  "passiveTrace": {
+    "initial": {
+      "active": "body",
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        1280,
+        900
+      ],
+      "documentSize": [
+        1280,
+        1841
+      ],
+      "example": [
+        836.92,
+        111.16,
+        220.84,
+        44
+      ],
+      "footer": [
+        1139.89,
+        1765.22,
+        101.72,
+        44
+      ],
+      "handlerPresent": true,
+      "exampleDisabled": false,
+      "formBusy": false,
+      "eventCount": 0,
+      "readyState": "complete",
+      "visibility": "visible",
+      "documentFocused": true,
+      "scrollBehavior": "smooth",
+      "reducedMotion": false
+    },
+    "footerFocus": {
+      "active": "footer-workspace",
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        1280,
+        900
+      ],
+      "documentSize": [
+        1280,
+        1841
+      ],
+      "example": [
+        836.92,
+        111.16,
+        220.84,
+        44
+      ],
+      "footer": [
+        1139.89,
+        1765.22,
+        101.72,
+        44
+      ],
+      "handlerPresent": true,
+      "exampleDisabled": false,
+      "formBusy": false,
+      "eventCount": 0,
+      "readyState": "complete",
+      "visibility": "visible",
+      "documentFocused": true,
+      "scrollBehavior": "smooth",
+      "reducedMotion": false
+    },
+    "focus": [
+      {
+        "type": "focusin",
+        "phase": "capture",
+        "trusted": true,
+        "at": 227,
+        "target": "summary",
+        "active": "summary",
+        "prevented": false
+      },
+      {
+        "type": "focusin",
+        "phase": "capture",
+        "trusted": true,
+        "at": 250,
+        "target": "select#callback",
+        "active": "select#callback",
+        "prevented": false
+      },
+      {
+        "type": "focusin",
+        "phase": "capture",
+        "trusted": true,
+        "at": 284,
+        "target": "summary",
+        "active": "summary",
+        "prevented": false
+      },
+      {
+        "type": "focusin",
+        "phase": "capture",
+        "trusted": true,
+        "at": 302,
+        "target": "summary",
+        "active": "summary",
+        "prevented": false
+      },
+      {
+        "type": "focusin",
+        "phase": "capture",
+        "trusted": true,
+        "at": 329,
+        "target": "footer-workspace",
+        "active": "footer-workspace",
+        "prevented": false
+      },
+      {
+        "type": "focusin",
+        "phase": "capture",
+        "trusted": true,
+        "at": 441,
+        "target": "button#example",
+        "active": "button#example",
+        "prevented": false
+      }
+    ],
+    "events": [
+      {
+        "type": "pointerdown",
+        "phase": "capture",
+        "trusted": true,
+        "at": 438,
+        "target": "button#example",
+        "active": "footer-workspace",
+        "prevented": false,
+        "point": [
+          947,
+          133
+        ],
+        "button": 0,
+        "detail": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "example": [
+          836.92,
+          111.16,
+          220.84,
+          44
+        ],
+        "hit": [
+          "button#example",
+          "div",
+          "div"
+        ]
+      },
+      {
+        "type": "mousedown",
+        "phase": "capture",
+        "trusted": true,
+        "at": 439,
+        "target": "button#example",
+        "active": "footer-workspace",
+        "prevented": false,
+        "point": [
+          947,
+          133
+        ],
+        "button": 0,
+        "detail": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "example": [
+          836.92,
+          111.16,
+          220.84,
+          44
+        ],
+        "hit": [
+          "button#example",
+          "div",
+          "div"
+        ]
+      },
+      {
+        "type": "pointerup",
+        "phase": "capture",
+        "trusted": true,
+        "at": 457,
+        "target": "div",
+        "active": "button#example",
+        "prevented": false,
+        "point": [
+          947,
+          133
+        ],
+        "button": 0,
+        "detail": 1,
+        "scroll": [
+          0,
+          321
+        ],
+        "example": [
+          836.92,
+          -209.84,
+          220.84,
+          44
+        ],
+        "hit": [
+          "div",
+          "dl",
+          "div"
+        ]
+      },
+      {
+        "type": "mouseup",
+        "phase": "capture",
+        "trusted": true,
+        "at": 457,
+        "target": "div",
+        "active": "button#example",
+        "prevented": false,
+        "point": [
+          947,
+          133
+        ],
+        "button": 0,
+        "detail": 1,
+        "scroll": [
+          0,
+          321
+        ],
+        "example": [
+          836.92,
+          -209.84,
+          220.84,
+          44
+        ],
+        "hit": [
+          "div",
+          "dl",
+          "div"
+        ]
+      },
+      {
+        "type": "click",
+        "phase": "capture",
+        "trusted": true,
+        "at": 457,
+        "target": "section",
+        "active": "button#example",
+        "prevented": false,
+        "point": [
+          947,
+          133
+        ],
+        "button": 0,
+        "detail": 1,
+        "scroll": [
+          0,
+          321
+        ],
+        "example": [
+          836.92,
+          -209.84,
+          220.84,
+          44
+        ],
+        "hit": [
+          "div",
+          "dl",
+          "div"
+        ]
+      },
+      {
+        "type": "click",
+        "phase": "bubble",
+        "trusted": true,
+        "at": 457,
+        "target": "section",
+        "active": "button#example",
+        "prevented": false,
+        "eventCount": 0
+      }
+    ],
+    "eventsDropped": 0,
+    "focusDropped": 11,
+    "scrollCount": 6,
+    "final": {
+      "active": "button#example",
+      "scroll": [
+        0,
+        941
+      ],
+      "viewport": [
+        1280,
+        900
+      ],
+      "documentSize": [
+        1280,
+        1841
+      ],
+      "example": [
+        836.92,
+        -829.84,
+        220.84,
+        44
+      ],
+      "footer": [
+        1139.89,
+        824.22,
+        101.72,
+        44
+      ],
+      "handlerPresent": true,
+      "exampleDisabled": false,
+      "formBusy": false,
+      "eventCount": 0,
+      "readyState": "complete",
+      "visibility": "visible",
+      "documentFocused": true,
+      "scrollBehavior": "smooth",
+      "reducedMotion": false
+    }
+  },
+  "observedFailureMechanism": "Trusted pointer down reached the sample button. Document scrolling moved it before pointer up, and the resulting click targeted a section. The sample handler did not run.",
+  "causalInference": "Global smooth document scrolling permits the native footer-focus navigation to continue across the following pointer interaction. The completed trace supports removing that author-requested animation. It is not proof of every browser implementation detail.",
+  "sourceHistory": {
+    "declarationIntroducedIn": "b52105a",
+    "priorDefect": "QA-26-08",
+    "priorRecord": "docs/STATIC_SAMPLE_POINTER_2026_11_23.md",
+    "priorConclusion": "Runtime changes deferred until pointer/focus geometry was observed. Prior unchanged passes did not establish repair.",
+    "explicitAnimatedNavigationRequirementFound": false,
+    "reviewedRequirements": [
+      "docs/DESIGN_SYSTEM.md",
+      "docs/WORKSPACE_REDESIGN.md",
+      "docs/PRODUCT_SEPARATION.md",
+      "docs/CALLBACK_RELEASE_ACCEPTANCE.md",
+      "docs/RELEASE_ACCEPTANCE.md"
+    ]
+  },
+  "primarySpecification": "https://www.w3.org/TR/css-overflow-3/#scroll-behavior",
+  "scope": "Existing failed hosted method retained. This receipt adds no product execution or passing credit."
+}

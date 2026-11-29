@@ -1,0 +1,291 @@
+{
+  "format": "panelreply-run111-native-update-verification-v1",
+  "recordedAt": "2026-11-28T18:56:13.530911+00:00",
+  "addedProductTestCredit": 0,
+  "countedAsProductEvidence": false,
+  "runId": 46176746812,
+  "jobId": 141077065840,
+  "jobConclusion": "failure",
+  "source": {
+    "publishedCommit": "b7f435ed2d42b9f8349aa294c1da7e6eaf9d2380",
+    "testedMergeCommit": "4041b02ade8776eea2b0186514e9165ba49306b1",
+    "gitTreeHash": "3cc86d65556b3e5081becb098ddf68040da4d682",
+    "sourceTreeSha256": "ffaad5834395ca64a8181f18b846ddfd5e6694ade23fa2a11de2df5ce13969e7",
+    "manifestFiles": 215,
+    "allPathsAndContentHashesMatchPublishedCommit": true,
+    "canonicalManifestHashVerified": true,
+    "reportsAgree": true,
+    "clean": true,
+    "stable": true
+  },
+  "baselineOriginalOutcomes": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "status": "PASS",
+      "nativeSessionSha256": "6d959476f326c768bbe36093a4abb0eac41557a4294a1b864be29d41f98fe4c9"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "status": "PASS",
+      "nativeSessionSha256": "6d959476f326c768bbe36093a4abb0eac41557a4294a1b864be29d41f98fe4c9"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "status": "PASS",
+      "nativeSessionSha256": "6d959476f326c768bbe36093a4abb0eac41557a4294a1b864be29d41f98fe4c9"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "ERROR",
+      "nativeSessionSha256": "6d959476f326c768bbe36093a4abb0eac41557a4294a1b864be29d41f98fe4c9"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "ERROR",
+      "nativeSessionSha256": "6d959476f326c768bbe36093a4abb0eac41557a4294a1b864be29d41f98fe4c9"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+      "status": "PASS",
+      "nativeSessionSha256": "6d959476f326c768bbe36093a4abb0eac41557a4294a1b864be29d41f98fe4c9"
+    }
+  ],
+  "artifacts": {
+    "baseline": {
+      "id": 15275742508,
+      "sha256": "6fbea370b38f55828223b578cabc6936eb53421e12bd7a27b57f7dd02e26186b"
+    },
+    "baselinePreviews": {
+      "id": 15276136757,
+      "sha256": "016d0e16283d712292d44e128cfe5f23e73d3ea4baf5260992d23fcb2f3fddf1",
+      "images": 5
+    },
+    "experiment": {
+      "id": 15276303494,
+      "sha256": "d529b89593f54c9c47b617120140fffd012151ca08999518a1e867b0af41bd9a",
+      "entries": {
+        "safari-update-experiment.json": {
+          "bytes": 5409,
+          "sha256": "931e7d217d157cd139e91499ff596eb93e76ba7d7269c062f9d8965fc25d3edf"
+        }
+      }
+    }
+  },
+  "uploadBeforeExperiment": {
+    "baselineJsonUploadCompleted": "2026-11-28T18:42:03Z",
+    "baselinePreviewUploadCompleted": "2026-11-28T18:42:06Z",
+    "experimentStepStarted": "2026-11-28T18:42:06Z",
+    "experimentStepCompleted": "2026-11-28T18:52:08Z",
+    "matchingUploadReceipts": {
+      "baseline": true,
+      "screenshots": true
+    },
+    "interpretation": "Successful upload steps, exact matching artifact receipts and same-worker log timestamps establish both uploads finished before the experiment invocation.",
+    "sameWorkerLogTimestamps": {
+      "baselineJsonUploaded": "2026-11-28T18:42:03.4010250Z",
+      "baselinePreviewsUploaded": "2026-11-28T18:42:06.1059150Z",
+      "experimentInvoked": "2026-11-28T18:42:06.1533910Z"
+    }
+  },
+  "experiment": {
+    "format": "panelreply-safari-update-experiment-v1",
+    "status": "INCONCLUSIVE",
+    "productTestCredit": 0,
+    "countedAsProductEvidence": false,
+    "target": "Safari27.2SequoiaAuto-27.2",
+    "offeredActionRequirement": "NOT_REPORTED",
+    "installer": {
+      "status": "INCONCLUSIVE",
+      "argv": [
+        "/usr/bin/sudo",
+        "-n",
+        "--",
+        "/usr/sbin/softwareupdate",
+        "--install",
+        "Safari27.2SequoiaAuto-27.2"
+      ],
+      "returnCode": null,
+      "captureComplete": false,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "cleanup": "OWNED_PROCESS_REAPED",
+      "forcedStop": true,
+      "cancellationEstablished": false,
+      "rollbackEstablished": false,
+      "reason": "COMMAND_TIME_LIMIT",
+      "outputObservation": {
+        "status": "INCONCLUSIVE",
+        "restartObservation": "UNKNOWN",
+        "targetCompletionReported": false,
+        "completionReported": false,
+        "lines": 0,
+        "rawOutputRecorded": false,
+        "reason": "INSTALL_OUTPUT_INCOMPLETE"
+      },
+      "installationOutcome": "UNKNOWN"
+    },
+    "installerPolicy": {
+      "attemptLimit": 1,
+      "timeLimitSeconds": 600,
+      "outputByteLimit": 262144,
+      "standardPrivilege": "hosted macOS passwordless sudo, noninteractive, selected before the attempt"
+    },
+    "postObservation": {
+      "status": "NOT_RUN",
+      "productTestCredit": 0,
+      "tests": [
+        {
+          "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "limitations": [
+      "Baseline required-gate results remain unchanged.",
+      "A successful command and observed Safari 27.2 do not prove that no restart is needed.",
+      "Timeout or forced cleanup cannot establish cancellation or rollback of update-service work.",
+      "All resulting observations are uncredited and cannot replace the required native gate."
+    ],
+    "baselineUploads": {
+      "admission": {
+        "event": "pull_request",
+        "action": "synchronize",
+        "pullRequest": 8,
+        "before": "a84af17af829b3f63622010ba82a0e900d11d2de",
+        "after": "b7f435ed2d42b9f8349aa294c1da7e6eaf9d2380",
+        "runAttempt": 1
+      },
+      "baseline": {
+        "artifactId": "15275742508",
+        "artifactSha256": "6fbea370b38f55828223b578cabc6936eb53421e12bd7a27b57f7dd02e26186b",
+        "uploadOutcome": "success"
+      },
+      "screenshots": {
+        "artifactId": "15276136757",
+        "artifactSha256": "016d0e16283d712292d44e128cfe5f23e73d3ea4baf5260992d23fcb2f3fddf1",
+        "uploadOutcome": "success"
+      }
+    },
+    "source": {
+      "sourceCommit": "4041b02ade8776eea2b0186514e9165ba49306b1",
+      "gitTreeHash": "3cc86d65556b3e5081becb098ddf68040da4d682",
+      "sourceTreeSha256": "ffaad5834395ca64a8181f18b846ddfd5e6694ade23fa2a11de2df5ce13969e7"
+    },
+    "baselineFileSha256": {
+      "callback-safari": "360eb4496d3d6cab56a836723f18d219846c61ef34be31fdcf7d7d1bf4678534",
+      "spreadsheet-manual-safari": "fe702cf51c7c19da9da1d2b0171075fdf54ae11777c799cfae87fe32e64e2bfe"
+    },
+    "offer": {
+      "identifier": "Safari27.2SequoiaAuto-27.2",
+      "title": "Safari",
+      "version": "27.2",
+      "recommended": "YES",
+      "actionRequirement": "NOT_REPORTED"
+    },
+    "installationBefore": {
+      "browser": {
+        "bundleIdentifier": "com.apple.Safari",
+        "version": "26.6",
+        "build": "20624.4.5.18.1",
+        "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+        "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+      },
+      "driver": {
+        "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+      },
+      "host": {
+        "osVersion": "15.7.9",
+        "osBuild": "24G830",
+        "architecture": "x86_64"
+      }
+    },
+    "fixtureBefore": {
+      "bytes": 26973,
+      "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+      "metadata": {
+        "kind": "regular",
+        "mode": "0o644",
+        "uid": 501,
+        "gid": 20,
+        "device": "16777225",
+        "inode": "12888343230",
+        "links": 1,
+        "bytes": 26973,
+        "modifiedNs": "1795891095878142486",
+        "changedNs": "1795891095878142486",
+        "flags": 0
+      }
+    },
+    "phase": "INSTALL_ATTEMPT_STARTED",
+    "jobBudget": {
+      "firstStepElapsedSeconds": 236.9,
+      "jobLimitSeconds": 1500,
+      "installLimitSeconds": 600,
+      "postLimitSeconds": 360,
+      "additionalReserveSeconds": 240
+    },
+    "reason": "INSTALL_OUTCOME_UNCONFIRMED",
+    "sourceUnchanged": true,
+    "baselineFilesUnchanged": true
+  },
+  "uncreditedPostReports": [],
+  "nativeHarness": {
+    "tests": 67,
+    "seconds": 6.43,
+    "logSha256": "a9ed95c12839fd521fa3d2c4a018b6dd434a39126d2de7a70670fd294a4e1313"
+  },
+  "finalExperimentLogSummaries": [
+    "2026-11-28T18:52:08.1693420Z {\"status\": \"INCONCLUSIVE\", \"reason\": \"INSTALL_OUTCOME_UNCONFIRMED\", \"productTestCredit\": 0}"
+  ],
+  "independentReview": {
+    "agent": "/root/recovery_browser_check/native_selection_review",
+    "status": "COMPLETE_NO_DISCREPANCY",
+    "scope": "All three ZIP digests, baseline manifest and six outcomes, native/fixture identities, artifact receipts, exact command result, six post NOT_RUN cases and final job log."
+  },
+  "observedResult": {
+    "admission": "MATCHED",
+    "preinstallElapsedSeconds": 236.9,
+    "installer": "TIMED_OUT_AT_600_SECONDS_WITH_NO_CAPTURED_OUTPUT",
+    "installationOutcome": "UNKNOWN",
+    "restartRequirement": "UNKNOWN",
+    "cancellationEstablished": false,
+    "rollbackEstablished": false,
+    "afterInstallRuntime": "NOT_OBSERVED",
+    "afterInstallFixtureMetadata": "NOT_OBSERVED",
+    "postProcess": "NOT_LAUNCHED",
+    "postMethodsNotRun": 6,
+    "apiExperimentStepConclusion": "success",
+    "actualExperimentExitCodeFromLog": 1,
+    "bookkeeping": "Optional step continue-on-error produced an API success conclusion. Raw log and artifact establish INCONCLUSIVE and exit 1, not installer success.",
+    "sourceAndBaselineUnchanged": true,
+    "additionalProductCredit": 0
+  },
+  "interpretationLimits": [
+    "The required baseline retains its original six outcomes.",
+    "The experiment and any post methods add zero product credit.",
+    "NOT_REPORTED is not evidence that no restart is required.",
+    "Reaping the owned command process cannot establish update-service cancellation or rollback.",
+    "A completed step alone does not establish installer success or native upload recovery."
+  ]
+}

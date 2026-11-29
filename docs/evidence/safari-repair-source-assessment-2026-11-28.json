@@ -1,0 +1,841 @@
+{
+  "format": "panelreply-safari-repair-source-assessment-v1",
+  "createdAtUtc": "2026-11-28T23:58:37.475915+00:00",
+  "status": "NO_DEMONSTRATED_APPLICATION_OR_HARNESS_REPAIR",
+  "scope": "Read-only source and saved-evidence assessment of the two original native Safari File.arrayBuffer failures. No product credit.",
+  "testedSourceCommit": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "sources": [
+    {
+      "path": "tests/safari_product_browser_test.py",
+      "bytes": 63987,
+      "sha256": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+      "currentByteEqualAtReview": true
+    },
+    {
+      "path": "tests/safari_fixture_observer.py",
+      "bytes": 5472,
+      "sha256": "a0fa8ffd6e6e024534079376a0a775c0117dc0a145d5f3099d92d8fee0cfd3cc",
+      "currentByteEqualAtReview": true
+    },
+    {
+      "path": "tests/release_safari_runner.py",
+      "bytes": 27912,
+      "sha256": "6741ca7f700dbf2e4e71ddb1e70094d6007f213d822ed57bedaa105b72cc0d09",
+      "currentByteEqualAtReview": true
+    },
+    {
+      "path": "tests/safari_native_file_probe.py",
+      "bytes": 21832,
+      "sha256": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc",
+      "currentByteEqualAtReview": true
+    },
+    {
+      "path": "tests/safari_strict_file_probe.py",
+      "bytes": 16322,
+      "sha256": "763013650e2b6ee3dada764b9590745fded05ced664f62415fa232079b92867c",
+      "currentByteEqualAtReview": true
+    },
+    {
+      "path": "tests/safari_file_transport_probe.py",
+      "bytes": 32329,
+      "sha256": "56c7611ca4ed04c5969fbc61d7e0b3ebcb6e91666daf312194cb5134e9180182",
+      "currentByteEqualAtReview": true
+    },
+    {
+      "path": "workspace/panels.js",
+      "bytes": 49114,
+      "sha256": "7c5a360d174f164f023f5d8e232b2559b1ad41497af078f6b094ef0953cf3a91",
+      "currentByteEqualAtReview": true
+    }
+  ],
+  "historicalEvidence": [
+    {
+      "run": 106,
+      "input": {
+        "path": "/workspace/scratch/295f657b2ab3/run106-artifacts/run106-safari.zip",
+        "bytes": 33859,
+        "sha256": "911c27a72b91e6c5a87d495b5b2f12afbd07b54d0f80749a18a1dfba561efc78",
+        "reportMember": "spreadsheet-manual-safari.json",
+        "reportSha256": "dac65df9cbbab4c303c5163dcc9d2fea8777383f6ff768873ee253e9055394b8"
+      },
+      "sourceCommit": "0a00415019b305806a136b7d5e851626e8b7ebae",
+      "gitTreeHash": "e0932777874b86c0f1ff11cc504e63dd2739b9fc",
+      "sourceTreeSha256": "29408fc95deba13f4f56eb9871ddb4e4b317abf2b739aa983582e8aa4e2997ad",
+      "runtime": {
+        "browserVersion": "26.6",
+        "browserBuild": "20624.4.5.18.1",
+        "driverVersion": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        },
+        "installationStable": true
+      },
+      "spreadsheetCases": [
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+          "status": "PASS"
+        }
+      ],
+      "uploads": [
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795882935000,
+          "hostModifiedNs": "1795882935569980485",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": false,
+          "originalCalls": null,
+          "nativeLogs": {
+            "status": null,
+            "reason": null,
+            "events": []
+          }
+        },
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795882935000,
+          "hostModifiedNs": "1795882935569980485",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": false,
+          "originalCalls": null,
+          "nativeLogs": {
+            "status": null,
+            "reason": null,
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "run": 107,
+      "input": {
+        "path": "/workspace/scratch/295f657b2ab3/run107-artifacts/run107-safari.zip",
+        "bytes": 36104,
+        "sha256": "a55908540f5eee0020119a63321bec688cef69ae94195bad8cea7c442ffddf93",
+        "reportMember": "spreadsheet-manual-safari.json",
+        "reportSha256": "5fa23ea7c9855900f2f1f95afd5772608bf8895a398f5288436e6f930008f58a"
+      },
+      "sourceCommit": "6d7b6fd61dd8f19ba65422eb382376d5ffcc49df",
+      "gitTreeHash": "adcb2178ffd54d94c9bc4c7deef9027e79d5e0d9",
+      "sourceTreeSha256": "91d7205d8824c26255c87ccbab4c8464f8a39babb6768fcf8b3fc3228a5128c1",
+      "runtime": {
+        "browserVersion": "26.6",
+        "browserBuild": "20624.4.5.18.1",
+        "driverVersion": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        },
+        "installationStable": true
+      },
+      "spreadsheetCases": [
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+          "status": "PASS"
+        }
+      ],
+      "uploads": [
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795884719000,
+          "hostModifiedNs": "1795884719352732033",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": true,
+          "originalCalls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "nativeLogs": {
+            "status": "UNAVAILABLE",
+            "reason": "COMMAND_TIME_LIMIT",
+            "events": []
+          }
+        },
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795884719000,
+          "hostModifiedNs": "1795884719352732033",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": true,
+          "originalCalls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "nativeLogs": {
+            "status": "UNAVAILABLE",
+            "reason": "UNSUPPORTED_EVENT_SCHEMA",
+            "events": []
+          }
+        }
+      ],
+      "separateProbe": {
+        "status": "OBSERVED",
+        "fixtureStable": true,
+        "installationStable": true,
+        "sessionCleanup": {
+          "status": "CLOSED"
+        },
+        "modes": [
+          {
+            "mode": "enabled",
+            "selection": {
+              "status": "OBSERVED",
+              "fileCount": 1,
+              "bytes": 26973,
+              "inputEvents": 1,
+              "changeEvents": 1,
+              "trustedInputEvents": 1,
+              "trustedChangeEvents": 1,
+              "untrustedEvents": 0,
+              "eventOverflow": false,
+              "matchesFixtureBytes": true
+            },
+            "read": {
+              "status": "REJECTED",
+              "calls": 1,
+              "disabledAtStart": false,
+              "disabledImmediatelyAfterCall": false,
+              "disabledAfterModeAction": false,
+              "bytesRead": null,
+              "matchesSelectedBytes": null,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "timeout": {
+                "status": "NOT_OCCURRED",
+                "milliseconds": 4000
+              }
+            },
+            "cleanup": {
+              "status": "REMOVED"
+            }
+          },
+          {
+            "mode": "disabled-before-read",
+            "selection": {
+              "status": "OBSERVED",
+              "fileCount": 1,
+              "bytes": 26973,
+              "inputEvents": 1,
+              "changeEvents": 1,
+              "trustedInputEvents": 1,
+              "trustedChangeEvents": 1,
+              "untrustedEvents": 0,
+              "eventOverflow": false,
+              "matchesFixtureBytes": true
+            },
+            "read": {
+              "status": "REJECTED",
+              "calls": 1,
+              "disabledAtStart": true,
+              "disabledImmediatelyAfterCall": true,
+              "disabledAfterModeAction": true,
+              "bytesRead": null,
+              "matchesSelectedBytes": null,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "timeout": {
+                "status": "NOT_OCCURRED",
+                "milliseconds": 4000
+              }
+            },
+            "cleanup": {
+              "status": "REMOVED"
+            }
+          },
+          {
+            "mode": "read-start-then-disable",
+            "selection": {
+              "status": "OBSERVED",
+              "fileCount": 1,
+              "bytes": 26973,
+              "inputEvents": 1,
+              "changeEvents": 1,
+              "trustedInputEvents": 1,
+              "trustedChangeEvents": 1,
+              "untrustedEvents": 0,
+              "eventOverflow": false,
+              "matchesFixtureBytes": true
+            },
+            "read": {
+              "status": "REJECTED",
+              "calls": 1,
+              "disabledAtStart": false,
+              "disabledImmediatelyAfterCall": false,
+              "disabledAfterModeAction": true,
+              "bytesRead": null,
+              "matchesSelectedBytes": null,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "timeout": {
+                "status": "NOT_OCCURRED",
+                "milliseconds": 4000
+              }
+            },
+            "cleanup": {
+              "status": "REMOVED"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "run": 108,
+      "input": {
+        "path": "/workspace/scratch/295f657b2ab3/run108-artifacts/run108-safari.zip",
+        "bytes": 36897,
+        "sha256": "aae6287e7eee1aeb6e3b7ca8cba53b7387e7752a88446f3056f5a806c7a59c29",
+        "reportMember": "spreadsheet-manual-safari.json",
+        "reportSha256": "2b7a5b51cb123ac5e7f4cc156b0f9ccaf0416248adda08adffb7a977ab708cc1"
+      },
+      "sourceCommit": "17235a3663e5e5790d91530f4c34ea7905131199",
+      "gitTreeHash": "a53e5e8dcb62ceb667bfb73cfc95a320927c0e6e",
+      "sourceTreeSha256": "8287a8e4b08e01c4a972cf4e694e2ca6f30d904bf3713d81913804dcf1ebcd63",
+      "runtime": {
+        "browserVersion": "26.6",
+        "browserBuild": "20624.4.5.18.1",
+        "driverVersion": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        },
+        "installationStable": true
+      },
+      "spreadsheetCases": [
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+          "status": "PASS"
+        }
+      ],
+      "uploads": [
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795886138000,
+          "hostModifiedNs": "1795886138934132072",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": true,
+          "originalCalls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "nativeLogs": {
+            "status": "UNAVAILABLE",
+            "reason": "UNSUPPORTED_EVENT_SCHEMA",
+            "events": [
+              {
+                "classification": "SANDBOX_FILE_READ_DENIED",
+                "process": "kernel",
+                "timestamp": "2026-11-28T17:17:15.121074+00:00",
+                "ownedFixtureMatch": true
+              }
+            ]
+          }
+        },
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795886138000,
+          "hostModifiedNs": "1795886138934132072",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": true,
+          "originalCalls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "nativeLogs": {
+            "status": "UNAVAILABLE",
+            "reason": "UNSUPPORTED_EVENT_SCHEMA",
+            "events": [
+              {
+                "classification": "SANDBOX_FILE_READ_DENIED",
+                "process": "kernel",
+                "timestamp": "2026-11-28T17:17:34.352390+00:00",
+                "ownedFixtureMatch": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run": 112,
+      "input": {
+        "path": "/workspace/scratch/295f657b2ab3/run112-artifacts/run112-safari.zip",
+        "bytes": 39010,
+        "sha256": "cb354cfba504ef80826befcbd1d997d35b25ac02e2e5a25bb26b8e1484e959ef",
+        "reportMember": "spreadsheet-manual-safari.json",
+        "reportSha256": "d496dfd95f380b01a9990b68d893f754bb018bf5ab4b393bdd21e4819a399687"
+      },
+      "sourceCommit": "e32d026ace04243614bdf2108dc37a9f7b4379c3",
+      "gitTreeHash": "5f0324985c2d3168258505133ebeece2d62fd1e4",
+      "sourceTreeSha256": "3aed7d87bbcef50f9ea4c36e52771f44412d7234a6634215f287386aec464ed0",
+      "runtime": {
+        "browserVersion": "26.6",
+        "browserBuild": "20624.4.5.18.1",
+        "driverVersion": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        },
+        "installationStable": true
+      },
+      "spreadsheetCases": [
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+          "status": "PASS"
+        }
+      ],
+      "uploads": [
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795893781000,
+          "hostModifiedNs": "1795893781826046036",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": true,
+          "originalCalls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "nativeLogs": {
+            "status": "UNAVAILABLE",
+            "reason": "COMMAND_TIME_LIMIT",
+            "events": []
+          }
+        },
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795893781000,
+          "hostModifiedNs": "1795893781826046036",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": true,
+          "originalCalls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "nativeLogs": {
+            "status": "UNAVAILABLE",
+            "reason": "UNSUPPORTED_EVENT_SCHEMA",
+            "events": [
+              {
+                "classification": "SANDBOX_FILE_READ_DENIED",
+                "process": "kernel",
+                "timestamp": "2026-11-28T19:24:54.548902+00:00",
+                "ownedFixtureMatch": true,
+                "deniedProcess": "com.apple.WebKit.Networking",
+                "operation": "file-read-data"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run": 115,
+      "input": {
+        "path": "/workspace/scratch/295f657b2ab3/run115-artifacts/run115-safari.zip",
+        "bytes": 36105,
+        "sha256": "ffa5a227288570d0ae5f6b9d69bbc463aad3f6bd1859ab4cdd6660059cf156d2",
+        "reportMember": "spreadsheet-manual-safari.json",
+        "reportSha256": "79339a095564cc698b130e9438cc38a24fa86141128d065c2e642f5cd33a3632"
+      },
+      "sourceCommit": "6ef9509b1bf27ab86b3d8c7c72dcb81cc4623c3e",
+      "gitTreeHash": "5f96bd7fa4b442e8c66bbe8090d9e8910e886b4b",
+      "sourceTreeSha256": "7ad315a82a568cce2db4a3bab3cb307b2f47945f7cc717eb0a53681677106ea3",
+      "runtime": {
+        "browserVersion": "27.2",
+        "browserBuild": "20625.2.8.18.4",
+        "driverVersion": "Included with Safari 27.2 (20625.2.8.18.4)",
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        },
+        "installationStable": true
+      },
+      "spreadsheetCases": [
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+          "status": "PASS"
+        }
+      ],
+      "uploads": [
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795898989000,
+          "hostModifiedNs": "1795898989275510274",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": true,
+          "originalCalls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "nativeLogs": {
+            "status": "UNAVAILABLE",
+            "reason": "UNSUPPORTED_EVENT_SCHEMA",
+            "events": []
+          }
+        },
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795898989000,
+          "hostModifiedNs": "1795898989275510274",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": true,
+          "originalCalls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "nativeLogs": {
+            "status": "UNAVAILABLE",
+            "reason": "UNSUPPORTED_EVENT_SCHEMA",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "run": 119,
+      "input": {
+        "path": "/workspace/scratch/295f657b2ab3/run119-artifacts/run119-safari.zip",
+        "bytes": 48123,
+        "sha256": "7a211adc15aff599066374075592793cadfee8d5bbccbbe8b0a976a9775841d1",
+        "reportMember": "spreadsheet-manual-safari.json",
+        "reportSha256": "d250ee55853d2603ecb513b761f136080ae1c4829f3c153f60dbaeb32ac62f1d"
+      },
+      "sourceCommit": "659f5049b72412b0cc56072b959354581142c3a8",
+      "gitTreeHash": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+      "sourceTreeSha256": "f213a6ec7970d83fe1e5b098867056fc055ac84ea793e412994d74b086aec31f",
+      "runtime": {
+        "browserVersion": "26.6",
+        "browserBuild": "20624.4.5.18.1",
+        "driverVersion": "Included with Safari 26.6 (20624.4.5.18.1)",
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        },
+        "installationStable": true
+      },
+      "spreadsheetCases": [
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "status": "ERROR"
+        },
+        {
+          "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+          "status": "PASS"
+        }
+      ],
+      "uploads": [
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795907913000,
+          "hostModifiedNs": "1795907913085562922",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": true,
+          "originalCalls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "nativeLogs": {
+            "status": "UNAVAILABLE",
+            "reason": "UNSUPPORTED_EVENT_SCHEMA",
+            "events": []
+          }
+        },
+        {
+          "caseId": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+          "selectedBytes": 26973,
+          "selectedLastModifiedMs": 1795907913000,
+          "hostModifiedNs": "1795907913085562922",
+          "sameWholeSecond": true,
+          "hostBeforeEqualsAfter": true,
+          "hostFileMode": "0o644",
+          "hostFixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "hostReadBytes": 26973,
+          "originalReadWrapperRecorded": true,
+          "originalCalls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "nativeLogs": {
+            "status": "UNAVAILABLE",
+            "reason": "UNSUPPORTED_EVENT_SCHEMA",
+            "events": []
+          }
+        }
+      ],
+      "strictComparisonSummary": {
+        "status": "OBSERVED",
+        "comparison": {
+          "status": "COMPARABLE",
+          "outcome": "BOTH_FAILED",
+          "sameNativeIdentity": true,
+          "separateNativeSessions": true,
+          "strictInteractionObserved": true
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "finding": "The original read observer is not necessary for the failure.",
+      "basis": "Run 106 has both failed uploads with no originalRead wrapper evidence. Runs 107 onward capture exactly one rejected original native call. Run 106 after-failure read errors are not substituted for an unobserved original exception."
+    },
+    {
+      "finding": "Application origin, layout and input disabling are not necessary for the failure.",
+      "basis": "Run 107 uses a separate about:blank native session with three fresh selections. The enabled-throughout mode also rejects NotReadableError/code 0. This does not identify the underlying OS or browser defect."
+    },
+    {
+      "finding": "No ordinary fixture mutation, stale canonical path or host-side lock is demonstrated.",
+      "basis": "Saved observations show the same 26973-byte synthetic PNG and stable metadata before/after. The fixture observer only opens with read-only flags, reads, stats and closes. It performs no writes, flock, chmod or rename. Host readability does not establish browser sandbox authorization."
+    },
+    {
+      "finding": "The selected File is the native selection, not a JavaScript replacement.",
+      "basis": "The product obtains input.files[0]. The helper uses native element.send_keys on the existing canonical absolute fixture path. The app calls that object's arrayBuffer before conversion or source-upload HTTP work."
+    },
+    {
+      "finding": "The application upload encoding or server response cannot explain this captured read rejection.",
+      "basis": "fileBase64 awaits file.arrayBuffer before byte-length validation and base64 conversion. uploadSource only builds and sends its source body after this resolves. The observer captures rejection inside the native read before that boundary."
+    },
+    {
+      "finding": "A subsecond modification-time mismatch is not supported by the reviewed source.",
+      "basis": "In all six checked historical runs, selected File.lastModified agrees with host st_mtime at whole-second precision. Pinned upstream FileStream::getSize compares expected and current modification times after converting both to time_t seconds. This source is not asserted to be the installed Safari revision."
+    },
+    {
+      "finding": "Changing to Safari 27.2 was tested and did not repair the original upload cases.",
+      "basis": "Run 115 confirms Safari and safaridriver 27.2/build 20625.2.8.18.4, unchanged host, and both original reads still rejected with NotReadableError/code 0."
+    },
+    {
+      "finding": "The retained evidence reaches a native file-access denial, but not the exact grant failure.",
+      "basis": "Run 108 retained two fixture-correlated kernel file-read-denial events without target process or operation. Run 112 case 2 additionally retained com.apple.WebKit.Networking/file-read-data for the owned fixture. Those valid events survive the reports' overall unsupported-schema status. They do not identify the shipped internal selection command or grant stage."
+    }
+  ],
+  "primarySourcesReviewed": [
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/a46cac825f122ffd3b19b27e6f8ab79515c74142/Source/WebCore/platform/FileStream.cpp",
+      "gitBlobSha": "f2bc72306eff727ae855ae81d2360e3debc723f2",
+      "functions": [
+        "FileStream::getSize",
+        "FileStream::openForRead"
+      ],
+      "supports": "Whole-second modification comparison and independent file-open failure boundary."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/a46cac825f122ffd3b19b27e6f8ab79515c74142/Source/WebCore/fileapi/File.cpp",
+      "gitBlobSha": "15e24ffad989f10acd930391a16b363f1b7a32ab",
+      "functions": [
+        "File::create",
+        "File::lastModified"
+      ],
+      "supports": "Native File path registration and modification-time metadata are distinct from successfully reading its bytes."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/a46cac825f122ffd3b19b27e6f8ab79515c74142/Source/WTF/wtf/FileSystem.cpp",
+      "gitBlobSha": "3678a5bf0b9d31db6d85aa57e5eb717769b70806",
+      "functions": [
+        "FileSystem::fileModificationTime"
+      ],
+      "supports": "This upstream revision reads the last-write time through filesystem metadata."
+    },
+    {
+      "url": "https://github.com/WebKit/WebKit/commit/f57a3e54829575e8b25869bdb40c86ad8f90124a",
+      "functions": [
+        "WebAutomationSession::setFilesForInputFileUpload"
+      ],
+      "supports": "Upstream direct setter added network-process allow-list admission, read-only sandbox extensions and previously approved file URLs before selecting in the same process. The reported bug terminated a web process. Our saved failures instead preserve a usable session and reject file reads, so this is not an exact symptom or shipped-build match."
+    }
+  ],
+  "nextEvidence": {
+    "existingCandidate": "The already reviewed association counters can distinguish which validated lsof filter rejected the one captured 123-byte record set. They add no file consumer, browser action or weaker read acceptance.",
+    "requiredBeforeCommandClaim": "A proven owned log-file association, then actual bounded framing and own-session correlation. The current LOG_ASSOCIATION_MISSING result leaves the file unread and the shipped internal command unknown.",
+    "usefulDiscriminator": "Determine whether the shipped session uses legacy setFilesToSelectForFileUpload or direct setFilesForInputFileUpload before mapping any upstream grant change to this runtime.",
+    "notARepair": "Counter observations and a route identification would narrow investigation. They would not by themselves establish that a grant was created, consumed or sufficient for the network process, or that original uploads pass.",
+    "noProposedApplicationMutation": true
+  },
+  "limitations": [
+    "No new native or browser execution, CI request, installer, permission change, fixture change, consumer change or test run occurred.",
+    "Only the saved artifact bytes were reread. Historical API digests were not queried again.",
+    "The pinned upstream WebKit source is not mapped to the installed Safari 26.6 or 27.2 binary.",
+    "No source-backed basis was found for replacing the standard native selection, disabling protections, adding a read fallback, changing deadlines or relabeling the two product errors.",
+    "The separate blank-page and strict-capability results constrain necessity only. They do not prove the exact cause."
+  ],
+  "newProductTestCredit": 0
+}

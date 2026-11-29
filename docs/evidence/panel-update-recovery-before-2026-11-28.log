@@ -1,0 +1,58 @@
+✖ panel uncertain update offers a reviewed reload after permanent refusal without losing its draft on a bad read (34.627799ms)
+✖ panel reviewed reload rejects stale revisions and changed record history before replacing pending corrections (5.436859ms)
+✔ panel uncertain upload keeps its frozen image identity when saved-project recovery is unavailable (6.13987ms)
+✔ panel unknown create cannot use reviewed reload to abandon its original identity key (6.32749ms)
+✖ panel reviewed reload cannot restore private project data after session expiry (8.940912ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 195.077937
+
+✖ failing tests:
+
+test at tests/platform-client-state.test.cjs:68:1
+✖ panel uncertain update offers a reviewed reload after permanent refusal without losing its draft on a bad read (34.627799ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /previous save may have completed/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (/workspace/scratch/295f657b2ab3/panel-recovery-baseline/tests/platform-client-state.test.cjs:92:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /previous save may have completed/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/platform-client-state.test.cjs:130:1
+✖ panel reviewed reload rejects stale revisions and changed record history before replacing pending corrections (5.436859ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'Retain the original correction'
+  
+      at TestContext.<anonymous> (/workspace/scratch/295f657b2ab3/panel-recovery-baseline/tests/platform-client-state.test.cjs:154:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Retain the original correction',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/platform-client-state.test.cjs:219:1
+✖ panel reviewed reload cannot restore private project data after session expiry (8.940912ms)
+  TypeError [Error]: releaseRead is not a function
+      at TestContext.<anonymous> (/workspace/scratch/295f657b2ab3/panel-recovery-baseline/tests/platform-client-state.test.cjs:239:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

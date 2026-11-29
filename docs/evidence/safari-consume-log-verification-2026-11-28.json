@@ -1,0 +1,92 @@
+{
+  "format": "panelreply-safari-consume-log-verification-v1",
+  "recordedAt": "2026-11-28T21:46:44.837804+00:00",
+  "baseCommit": "48c8a415d8ac9d8de7c5e5de31e9f4d863dd5c99",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-consume-log",
+  "status": "PASS",
+  "runtime": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "node": "v24.22.3"
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "tests/safari_runner_test.py"
+  ],
+  "exitCode": 0,
+  "testsRun": 119,
+  "unittestSeconds": 4.671,
+  "elapsedSeconds": 4.964273,
+  "successfulVerboseControlLines": 119,
+  "originalControls": 117,
+  "newControls": 2,
+  "combinedRuns": 1,
+  "log": {
+    "filename": "/workspace/scratch/295f657b2ab3/safari-consume-log-harness119-2026-11-28.log",
+    "bytes": 25214,
+    "maximumBytes": 131072,
+    "sha256": "ae7d4644f130dcd9f57df0bfe4ea3b5b2445453c1c2213175bb1ab7c7c0974cc",
+    "truncated": false,
+    "limitReason": null
+  },
+  "sourceBefore": {
+    "tests/safari_log_observer.py": "49ad71737e601c7713cda6e43043229624ea413ee96d7b69d69ccf60f88f1b6c",
+    "tests/safari_runner_test.py": "4b59669827c444a3e08489cc7d0a24c2337d11fbff9df44999263d3356961265"
+  },
+  "sourceAfter": {
+    "tests/safari_log_observer.py": "49ad71737e601c7713cda6e43043229624ea413ee96d7b69d69ccf60f88f1b6c",
+    "tests/safari_runner_test.py": "4b59669827c444a3e08489cc7d0a24c2337d11fbff9df44999263d3356961265"
+  },
+  "sourceUnchangedDuringRun": true,
+  "sourceReview": {
+    "rootAccepted": true,
+    "parentAccepted": true,
+    "helperSha256": "49ad71737e601c7713cda6e43043229624ea413ee96d7b69d69ccf60f88f1b6c",
+    "harnessSha256": "4b59669827c444a3e08489cc7d0a24c2337d11fbff9df44999263d3356961265",
+    "allExistingHarnessAstUnchangedAfterRemovingOnlyTwoNewMethods": true,
+    "captureParserAndOriginalProductActionsUnchanged": true,
+    "diffCheck": "PASS",
+    "independentReceipt": {
+      "filename": "/workspace/scratch/295f657b2ab3/run116-artifacts/consume-log-independent-source-review.json",
+      "bytes": 5269,
+      "sha256": "253c10aa5febeac4b0dfab8f044edb0a116c8a2c0c7275cf737445a6d3459acb",
+      "scope": "Source acceptance only. Completed author harness evidence is recorded in this receipt."
+    }
+  },
+  "primarySource": {
+    "revision": "a46cac825f122ffd3b19b27e6f8ab79515c74142",
+    "url": "https://github.com/WebKit/WebKit/blob/a46cac825f122ffd3b19b27e6f8ab79515c74142/Source/WebKit/WebProcess/WebPage/WebPage.cpp",
+    "blobSha": "1f2fe107d766546391f2bf3796baff0b26763862",
+    "function": "WebPage::extendSandboxForFilesFromOpenPanel",
+    "fixedMessage": "WebPage::extendSandboxForFileFromOpenPanel(): Could not consume a sandbox extension"
+  },
+  "scope": {
+    "exactMessageOnly": true,
+    "process": "com.apple.WebKit.WebContent",
+    "classification": "SANDBOX_EXTENSION_CONSUME_FAILURE",
+    "ownedFixtureAttribution": "This exact source message has no path. Retained events keep ownedFixtureMatch=false.",
+    "originalUploadIntervalUnchanged": true,
+    "captureAndSchemaFailureSemanticsUnchanged": true,
+    "resourceBoundsUnchanged": true
+  },
+  "productTestCredit": 0,
+  "nativeExecutions": 0,
+  "installerExecutions": 0,
+  "publicationPerformed": false,
+  "limitations": [
+    "The upstream source does not identify code shipped in Safari 26.6 or 27.2.",
+    "This change observes a fixed possible failure category. It does not prove a native grant failure occurred or repair file access.",
+    "A matching generic WebContent event cannot by itself identify the owned fixture.",
+    "Original six product actions, assertions and deadlines, workflow and runtime policy are unchanged."
+  ],
+  "committedAt": "2026-11-28T21:47:22.157482+00:00",
+  "commit": "ddf2ac3f532f041ac9301d0b5868283f6c977a46",
+  "gitTreeHash": "b1854e7ad1630d1271f92028bdd544f2d0ff0b0c",
+  "workingTreeCleanAfterCommit": true,
+  "committedSource": {
+    "tests/safari_log_observer.py": "49ad71737e601c7713cda6e43043229624ea413ee96d7b69d69ccf60f88f1b6c",
+    "tests/safari_runner_test.py": "4b59669827c444a3e08489cc7d0a24c2337d11fbff9df44999263d3356961265"
+  }
+}

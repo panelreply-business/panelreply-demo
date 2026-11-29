@@ -1,0 +1,51 @@
+{
+  "format": "panelreply-safari-pty-inventory-root-review-v1",
+  "reviewedCandidate": "289296d1b815454a904712d847bc9e348aa74724",
+  "candidateTree": "5539fe55d68e95a8aebe3ec7e3fd79cb4cf11e6a",
+  "integratedCommitBeforeEvidence": "9abc45293dd96e1b4b8533b11b4cd15b1d3bb8b9",
+  "productTestCredit": 0,
+  "status": "ACCEPTED",
+  "candidateFilesMatchReceipt": true,
+  "receipt": {
+    "file": "safari-pty-inventory-verification-2026-11-28.json",
+    "sha256": "0f1003cc90e0791136dbb2de144450a332d3175df2fd2416bb04225e43a16160"
+  },
+  "localHarness": {
+    "file": "safari-harness80-pty-inventory-2026-11-28.log",
+    "sha256": "dae39116b0cd2f296135bf7c77542e7d722ed173d4dd27bab03276bff8cde0d3",
+    "tests": 80,
+    "PASS": 80,
+    "newDiagnosticControls": 13,
+    "nativeExecution": false,
+    "rootRepeatedHarness": false
+  },
+  "byteIdenticalProtectedPaths": [
+    "tests/release_safari_runner.py",
+    "tests/safari_product_browser_test.py",
+    "tests/safari_update_inventory.py",
+    "tests/safari_update_experiment.py",
+    "tests/safari_update_experiment_test.py",
+    "scripts/aggregate-test-evidence.cjs",
+    "docs/test-milestones.json"
+  ],
+  "review": {
+    "stdoutPtyOnly": true,
+    "stdinDevnull": true,
+    "stderrSeparate": true,
+    "noControllingTerminalOrInputForwarding": true,
+    "fixedReadOnlyCommands": true,
+    "combinedByteAndTimeBounds": true,
+    "boundedOwnedChildAndDescriptorCleanup": true,
+    "linuxMasterEioOnly": true,
+    "incompleteCaptureRemainsInconclusive": true,
+    "baselineUploadsRequired": true,
+    "initialDirtySourcePreventsCommands": true,
+    "sourceAndRuntimeObservedBeforeAndAfter": true,
+    "baselineFilesHashCheckedAfter": true,
+    "separateDiagnosticArtifactAndFormat": true,
+    "noNewInstallerActivation": true
+  },
+  "originalOutcome": "Run 111 four Safari PASS and two ERROR remain unchanged. Its installation outcome remains UNKNOWN.",
+  "nativeTransportStatus": "PENDING_CI",
+  "scope": "Root source and integration review plus digest verification of the single final local harness run. No Apple command, browser, installer or new product test execution."
+}

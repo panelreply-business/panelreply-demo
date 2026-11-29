@@ -1,0 +1,49 @@
+{
+  "format": "panelreply-safari-update-root-review-v1",
+  "recordedAt": "2026-11-28T18:34:20.060103+00:00",
+  "candidateCommit": "376e6b8227ce08f63002fbe87e70269ee14b3a98",
+  "integratedCommit": "d584be7f5b97331187038064f721df57fffd3264",
+  "candidateFilesMatchIntegratedFiles": [
+    ".github/workflows/demo-tests.yml",
+    "docs/safari-update-experiment.md",
+    "tests/safari_runner_test.py",
+    "tests/safari_update_experiment.py",
+    "tests/safari_update_experiment_test.py"
+  ],
+  "originalFilesByteUnchanged": [
+    "tests/release_safari_runner.py",
+    "tests/safari_product_browser_test.py",
+    "tests/safari_native_file_probe.py",
+    "tests/safari_strict_file_probe.py",
+    "tests/safari_update_inventory.py",
+    "scripts/aggregate-test-evidence.cjs"
+  ],
+  "independentReviews": {
+    "native_selection_review": "Accepted final installer/parser/post-observation/interruption boundaries. No source edits or native execution.",
+    "panelreply_recent_audit": "Accepted own-repository PR8/a84/attempt1 admission, baseline upload receipts, budget and aggregate isolation. No source edits or tests."
+  },
+  "rootReview": {
+    "exactInstallerCommandReviewed": true,
+    "historicalAppleInstallByLabelGuideChecked": true,
+    "hostedMacSudoDocumentationChecked": true,
+    "versionedSudoNoninteractiveAndSignalSemanticsChecked": true,
+    "officialSynchronizeSchemaBeforeAfterRequirementsChecked": true,
+    "githubPullRequestMergeRefDocumentationChecked": true,
+    "originalFailedGatePreserved": true,
+    "diagnosticsExcludedFromReleaseArtifactPattern": true,
+    "interruptedInstallerOutcome": "UNKNOWN",
+    "interruptedPostCaseOutcome": "EXECUTION_UNCONFIRMED",
+    "noExtraPrivilegeRetry": true,
+    "noOsOrSecurityPolicyChangeRequested": true
+  },
+  "harness": {
+    "tests": 67,
+    "passed": 67,
+    "failed": 0,
+    "seconds": 3.674,
+    "nativeProductCredit": 0
+  },
+  "installationExecuted": false,
+  "nativeBrowserExecuted": false,
+  "scope": "Reviewed preparation only. Source publication will admit one controlled experiment on the next matching PR synchronization. No native repair is established before its artifacts are verified."
+}

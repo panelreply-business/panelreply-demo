@@ -1,0 +1,80 @@
+{
+  "format": "panelreply-selected-login-observer-verification-v1",
+  "recordedAt": "2026-11-28T19:51:16.713180+00:00",
+  "baseCommit": "7d4978206535ff81531ee0a1ce2d171caa2afa29",
+  "files": [
+    {
+      "path": "tests/product_browser_test.py",
+      "sha256": "1244f319eda7adfdb7469be2954034847581764e0cfd73bedfda0efb64ac2286"
+    },
+    {
+      "path": "tests/selected_login_observer.py",
+      "sha256": "c1baa9f47fd6bfb559d752dbae16cbad516456d394983f10f216f34159234dc5"
+    },
+    {
+      "path": "tests/selected_login_observer_test.py",
+      "sha256": "50eabb7457ba35f6dcd15987e94a91023b37d5caad41a0f7eb1a8ce5a09cf385"
+    }
+  ],
+  "sourceIsolation": {
+    "originalMethodsCompared": 42,
+    "originalTestMethodsCompared": 29,
+    "allOriginalMethodBodiesPreserved": true,
+    "loginOnlyAddsDecorator": true,
+    "routeOnlyWrapsOriginalBody": true,
+    "byteIdenticalPaths": [
+      "workspace/login.js",
+      "workspace/auth.cjs",
+      "workspace/api.cjs",
+      "tests/release_platform_runner.py",
+      "scripts/aggregate-test-evidence.cjs",
+      ".github/workflows/demo-tests.yml"
+    ],
+    "sharedEvidenceRunnerUnchanged": true,
+    "productionAndWorkflowUnchanged": true
+  },
+  "controls": {
+    "command": "python -B -m unittest discover -s tests -p selected_login_observer_test.py -v",
+    "passed": 11,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "exitCode": 0,
+    "log": "docs/evidence/selected-login-observer-controls-2026-11-28.log",
+    "logSha256": "f2a77c2bc66bcdf96ba75036d907eb7d1b8ea02077dd940f55520c00777e9d76",
+    "scope": "Python unit controls with fake event sources. No browser, server login or new native case ran."
+  },
+  "accounting": {
+    "fixtureRun": 112,
+    "fixtureArtifact": 15278160063,
+    "fixtureArchiveSha256": "566ce5ae2e5fa46324f8056e644886769257230eca3862793e37f48833500c38",
+    "fixtureJsonSha256": "ed8840444c8c18c551b52ecfa2c181c7c9f6b16cb667b675df32fc70beb12254",
+    "check": "Existing validateReport and aggregateReports receive the original report and a copy with maximum bounded interactionEvidence. Complete aggregates compare equal.",
+    "fullAggregateUnchanged": true,
+    "originalFailRetained": true,
+    "originalProductExecutions": 12,
+    "originalPassing": 11,
+    "originalFailures": 1,
+    "addedProductCredit": 0,
+    "addedHarnessCredit": 0
+  },
+  "bounds": {
+    "observationsPerCase": 3,
+    "eventsPerObservation": 32,
+    "requestsPerObservation": 16,
+    "elapsedMillisecondsClamp": 60000,
+    "elapsedPrecisionDecimalPlaces": 3,
+    "measurementClampIsNotTimeout": true
+  },
+  "validationLimits": [
+    "No native browser execution on this candidate",
+    "The Run 112 first-login failure remains unresolved",
+    "Callback receipt timing does not measure server admission, password verification, promise parsing or validation",
+    "Route return does not prove that the server received the request",
+    "Unchanged-code retry, production repair, workflow change and publication were not performed"
+  ],
+  "primaryReferences": [
+    "https://playwright.dev/python/docs/api/class-request",
+    "https://playwright.dev/python/docs/api/class-page"
+  ]
+}

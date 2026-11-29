@@ -1,0 +1,491 @@
+{
+  "format": "panelreply-run109-ocr-independent-verification-v1",
+  "verifiedAt": "2026-11-28T17:44:41.078886+00:00",
+  "runId": 46171806777,
+  "runNumber": 109,
+  "headCommit": "bc666b9d38011ddb013012e30e81a7df09046e81",
+  "testedMergeCommit": "11795284c626bc3d1a35d72139eabd9697202bb7",
+  "gitTreeHash": "fb17bc8b926fb052cce3d552aa05a98e7d247a58",
+  "sourceManifestSha256": "5b7f60b89013669129c9bc362886a79e13f56c348a98d1340f920c8603869668",
+  "sourceManifestEntries": 212,
+  "sourceVerification": "Both before/after manifests identical, clean and independently recomputed. Every entry matches published head bytes. Merge commit tree matches head and records head as a parent.",
+  "hosts": [
+    {
+      "ubuntuVersion": "26.04",
+      "jobId": 141061670840,
+      "jobConclusion": "success",
+      "jobUrl": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46171806777/job/141061670840",
+      "artifactId": 15274120430,
+      "artifactFile": "run109-ocr-ubuntu26.zip",
+      "artifactSha256": "9f1b8075a363392f7677843ea4f4f61895848cb025bfed13827f3c0b4441bcb3",
+      "artifactEntry": "panelreply-ocr-isolation-ubuntu-26.04.json",
+      "artifactEntrySha256": "2fbbf5206a04c1d628917a660ad378a7e4b9d2a19e471302de733f65b24db4a4",
+      "jobLogFile": "run109-ocr-ubuntu26-job.log",
+      "jobLogSha256": "a956cacf62f022809d0dd2ab3c09bebfec409aa09a48044ac435f19ffe8bfd93",
+      "sourceCleanStable": true,
+      "all212EntriesMatchPublishedHead": true,
+      "nativeStatus": "PASS",
+      "nativeCases": 6,
+      "nativeFailures": 0,
+      "evidenceErrors": [],
+      "dependencySha256": "a8675cb86862301e3c765e65898f5b6acc5b8902196eed406b94c47995eb2527",
+      "dependencyStable": true,
+      "runnerImage": {
+        "imageOs": {
+          "state": "OBSERVED",
+          "value": "ubuntu26"
+        },
+        "imageVersion": {
+          "state": "OBSERVED",
+          "value": "20261122.9.1"
+        },
+        "provenance": "Two selected runner environment labels. Observed OS and kernel fields remain separate."
+      },
+      "kernel": "7.0.0-1020-azure",
+      "pythonControls": {
+        "command": "/usr/bin/python3 -I -S -B tests/ocr_supervisor_test.py",
+        "modeledChildListFlag": false,
+        "pass": 16,
+        "fail": 0,
+        "skip": 0,
+        "seconds": 0.557,
+        "ownershipUnitControls": 4,
+        "processControls": 12,
+        "testNames": [
+          "SupervisorOwnershipTests.test_cleanup_deadline_or_ownership_error_cannot_report_success",
+          "SupervisorOwnershipTests.test_cleanup_never_signals_a_primary_pid_after_waitpid_reaps_it",
+          "SupervisorOwnershipTests.test_owned_child_list_is_fixed_bounded_and_closes_the_descriptor",
+          "SupervisorOwnershipTests.test_transient_empty_child_list_does_not_establish_process_absence",
+          "SupervisorProcessTests.test_cancel_reaps_owned_children_that_ignore_term_and_change_session",
+          "SupervisorProcessTests.test_command_line_rejects_an_unconfined_command",
+          "SupervisorProcessTests.test_direct_monitor_kill_exposes_zombie_until_the_owner_waits",
+          "SupervisorProcessTests.test_early_cancel_reaps_live_startup_child_without_parent_death_signal",
+          "SupervisorProcessTests.test_isolated_interpreter_ignores_ambient_site_customization",
+          "SupervisorProcessTests.test_native_signal_dispositions_do_not_inherit_python_ignored_signals",
+          "SupervisorProcessTests.test_natural_wrapper_exit_reaps_an_adopted_live_child",
+          "SupervisorProcessTests.test_normal_exit_preserves_binary_input_output_and_exit_code",
+          "SupervisorProcessTests.test_parent_death_requests_cleanup_without_killing_the_reaper",
+          "SupervisorProcessTests.test_parent_identity_mismatch_starts_no_worker",
+          "SupervisorProcessTests.test_seccomp_descriptor_is_forwarded_without_supervisor_descriptors",
+          "SupervisorProcessTests.test_unavailable_owned_child_interface_starts_no_worker"
+        ],
+        "scope": "Normal suite invocation. Twelve process controls use real unprivileged processes and the normal owned-child interface. Four ownership unit controls use internal test doubles by design. Component/harness evidence only."
+      },
+      "releaseCredit": false,
+      "productPassing": 0,
+      "nativeResults": [
+        {
+          "name": "host-only canary unreadable and runtime/root mounts read only",
+          "status": "PASS",
+          "assertionResults": {
+            "processAliveAfterReturn": false,
+            "hostCanaryRead": "DENIED",
+            "writesToRuntimeAndRoot": "DENIED_EROFS"
+          },
+          "processes": [
+            {
+              "role": "supervisor",
+              "pid": 2869,
+              "initialParentPid": 2832,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            },
+            {
+              "role": "wrapper",
+              "pid": 2870,
+              "initialParentPid": 2869,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            },
+            {
+              "role": "native",
+              "pid": 2871,
+              "initialParentPid": 2870,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            }
+          ],
+          "lifecycle": [
+            {
+              "event": "spawn",
+              "atMs": 329.761,
+              "exitCode": null,
+              "signal": null
+            },
+            {
+              "event": "exit",
+              "atMs": 374.832,
+              "exitCode": 0,
+              "signal": null
+            },
+            {
+              "event": "close",
+              "atMs": 374.872,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        {
+          "name": "separate network namespace and IPv4 IPv6 Unix socket creation denied",
+          "status": "PASS",
+          "assertionResults": {
+            "processAliveAfterReturn": false,
+            "networkNamespace": "DIFFERENT",
+            "socketCreation": "DENIED_EPERM",
+            "connectionAttempts": 0
+          },
+          "processes": [
+            {
+              "role": "supervisor",
+              "pid": 2890,
+              "initialParentPid": 2832,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            },
+            {
+              "role": "wrapper",
+              "pid": 2891,
+              "initialParentPid": 2890,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            },
+            {
+              "role": "native",
+              "pid": 2892,
+              "initialParentPid": 2891,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            }
+          ],
+          "lifecycle": [
+            {
+              "event": "spawn",
+              "atMs": 326.997,
+              "exitCode": null,
+              "signal": null
+            },
+            {
+              "event": "exit",
+              "atMs": 371.979,
+              "exitCode": 0,
+              "signal": null
+            },
+            {
+              "event": "close",
+              "atMs": 371.993,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        {
+          "name": "nonroot identity no capabilities no privilege escalation no worker forks and process bounds",
+          "status": "PASS",
+          "assertionResults": {
+            "processAliveAfterReturn": false,
+            "uid": 65534,
+            "gid": 65534,
+            "effectiveCapabilities": 0,
+            "noNewPrivileges": true,
+            "identityChanges": "DENIED",
+            "workerFork": "DENIED",
+            "resourceBounds": "ENFORCED"
+          },
+          "processes": [
+            {
+              "role": "supervisor",
+              "pid": 2911,
+              "initialParentPid": 2832,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            },
+            {
+              "role": "wrapper",
+              "pid": 2912,
+              "initialParentPid": 2911,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            },
+            {
+              "role": "native",
+              "pid": 2913,
+              "initialParentPid": 2912,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            }
+          ],
+          "lifecycle": [
+            {
+              "event": "spawn",
+              "atMs": 327.059,
+              "exitCode": null,
+              "signal": null
+            },
+            {
+              "event": "exit",
+              "atMs": 373.002,
+              "exitCode": 0,
+              "signal": null
+            },
+            {
+              "event": "close",
+              "atMs": 373.029,
+              "exitCode": 0,
+              "signal": null
+            }
+          ]
+        },
+        {
+          "name": "actual image recognition and normalization execute inside the required worker",
+          "status": "PASS",
+          "assertionResults": {
+            "engine": "5.5.0",
+            "reviewedAutomatically": false,
+            "normalizer": {
+              "method": "median3-deskew-small-text-v3",
+              "pillowVersion": "12.1.1",
+              "applied": false,
+              "isolatedNoisePixels": 0,
+              "thresholdPixels": 704,
+              "imagePixels": 704000,
+              "inkBandCount": 3,
+              "medianInkBandHeight": 35,
+              "rescaleFactor": 1,
+              "deskew": {
+                "candidateAngle": 0,
+                "angle": 0,
+                "scoreBefore": 584446,
+                "scoreAfter": 584446,
+                "analysisPixels": 116350,
+                "width": 1600,
+                "height": 440,
+                "reason": "not_needed"
+              }
+            }
+          },
+          "processes": [],
+          "lifecycle": []
+        },
+        {
+          "name": "cancel terminates the wrapper and its actual namespace child",
+          "status": "PASS",
+          "assertionResults": {
+            "supervisorAliveAfterReturn": false,
+            "wrapperAliveAfterReturn": false,
+            "namespaceChildAliveAfterReturn": false
+          },
+          "processes": [
+            {
+              "role": "supervisor",
+              "pid": 2953,
+              "initialParentPid": 2832,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            },
+            {
+              "role": "wrapper",
+              "pid": 2954,
+              "initialParentPid": 2953,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            },
+            {
+              "role": "native",
+              "pid": 2955,
+              "initialParentPid": 2954,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            }
+          ],
+          "lifecycle": [
+            {
+              "event": "spawn",
+              "atMs": 328.669,
+              "exitCode": null,
+              "signal": null
+            },
+            {
+              "event": "exit",
+              "atMs": 363.302,
+              "exitCode": 137,
+              "signal": null
+            },
+            {
+              "event": "close",
+              "atMs": 363.31,
+              "exitCode": 137,
+              "signal": null
+            }
+          ]
+        },
+        {
+          "name": "timeout terminates the wrapper and its actual namespace child",
+          "status": "PASS",
+          "assertionResults": {
+            "supervisorAliveAfterReturn": false,
+            "wrapperAliveAfterReturn": false,
+            "namespaceChildAliveAfterReturn": false
+          },
+          "processes": [
+            {
+              "role": "supervisor",
+              "pid": 2975,
+              "initialParentPid": 2832,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            },
+            {
+              "role": "wrapper",
+              "pid": 2976,
+              "initialParentPid": 2975,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            },
+            {
+              "role": "native",
+              "pid": 2977,
+              "initialParentPid": 2976,
+              "strictSignalZeroResult": "ABSENT",
+              "procAfterReason": "ENOENT"
+            }
+          ],
+          "lifecycle": [
+            {
+              "event": "spawn",
+              "atMs": 324.813,
+              "exitCode": null,
+              "signal": null
+            },
+            {
+              "event": "exit",
+              "atMs": 2175.577,
+              "exitCode": 137,
+              "signal": null
+            },
+            {
+              "event": "close",
+              "atMs": 2175.587,
+              "exitCode": 137,
+              "signal": null
+            }
+          ]
+        }
+      ],
+      "strictAbsenceProbes": 15,
+      "assertionSemantics": "Published probeAlive returns false only for signal-0 ESRCH. Zombie state, metadata and identity comparison cannot convert presence to absence. Distinct supervisor, monitor and namespace IDs asserted for injected native cases. Actual recognition case uses the real engine separately."
+    },
+    {
+      "ubuntuVersion": "24.04",
+      "jobId": 141061671235,
+      "jobConclusion": "success",
+      "jobUrl": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46171806777/job/141061671235",
+      "artifactId": 15274335162,
+      "artifactFile": "run109-ocr-ubuntu24.zip",
+      "artifactSha256": "fa3d5729f569eca8d9e79f3b1a9ce4d4c5a7b0853817b1c2d5151ed0363306b6",
+      "artifactEntry": "panelreply-ocr-isolation-ubuntu-24.04.json",
+      "artifactEntrySha256": "102635669a3e5ccd6c492d89f3f0308d6c568737fca86bb240821008401e7db0",
+      "jobLogFile": "run109-ocr-ubuntu24-job.log",
+      "jobLogSha256": "8adc3530c61733b99e9c3d07086a3138dd7c762272b23b6bf0f6e4f8cd0048a4",
+      "sourceCleanStable": true,
+      "all212EntriesMatchPublishedHead": true,
+      "nativeStatus": "BLOCKED",
+      "nativeCases": 0,
+      "nativeFailures": null,
+      "evidenceErrors": [],
+      "dependencySha256": "becb00df88d8a02281636a079e6a7cdee9ab79e139c6589ecef019351e14651f",
+      "dependencyStable": true,
+      "runnerImage": {
+        "imageOs": {
+          "state": "OBSERVED",
+          "value": "ubuntu24"
+        },
+        "imageVersion": {
+          "state": "OBSERVED",
+          "value": "20261122.23.1"
+        },
+        "provenance": "Two selected runner environment labels. Observed OS and kernel fields remain separate."
+      },
+      "kernel": "7.0.0-1020-azure",
+      "pythonControls": {
+        "command": "/usr/bin/python3 -I -S -B tests/ocr_supervisor_test.py",
+        "modeledChildListFlag": false,
+        "pass": 16,
+        "fail": 0,
+        "skip": 0,
+        "seconds": 0.694,
+        "ownershipUnitControls": 4,
+        "processControls": 12,
+        "testNames": [
+          "SupervisorOwnershipTests.test_cleanup_deadline_or_ownership_error_cannot_report_success",
+          "SupervisorOwnershipTests.test_cleanup_never_signals_a_primary_pid_after_waitpid_reaps_it",
+          "SupervisorOwnershipTests.test_owned_child_list_is_fixed_bounded_and_closes_the_descriptor",
+          "SupervisorOwnershipTests.test_transient_empty_child_list_does_not_establish_process_absence",
+          "SupervisorProcessTests.test_cancel_reaps_owned_children_that_ignore_term_and_change_session",
+          "SupervisorProcessTests.test_command_line_rejects_an_unconfined_command",
+          "SupervisorProcessTests.test_direct_monitor_kill_exposes_zombie_until_the_owner_waits",
+          "SupervisorProcessTests.test_early_cancel_reaps_live_startup_child_without_parent_death_signal",
+          "SupervisorProcessTests.test_isolated_interpreter_ignores_ambient_site_customization",
+          "SupervisorProcessTests.test_native_signal_dispositions_do_not_inherit_python_ignored_signals",
+          "SupervisorProcessTests.test_natural_wrapper_exit_reaps_an_adopted_live_child",
+          "SupervisorProcessTests.test_normal_exit_preserves_binary_input_output_and_exit_code",
+          "SupervisorProcessTests.test_parent_death_requests_cleanup_without_killing_the_reaper",
+          "SupervisorProcessTests.test_parent_identity_mismatch_starts_no_worker",
+          "SupervisorProcessTests.test_seccomp_descriptor_is_forwarded_without_supervisor_descriptors",
+          "SupervisorProcessTests.test_unavailable_owned_child_interface_starts_no_worker"
+        ],
+        "scope": "Normal suite invocation. Twelve process controls use real unprivileged processes and the normal owned-child interface. Four ownership unit controls use internal test doubles by design. Component/harness evidence only."
+      },
+      "releaseCredit": false,
+      "productPassing": 0,
+      "readinessReason": "isolation_unavailable",
+      "diagnostic": {
+        "observedInvocations": 2,
+        "maxRecords": 4,
+        "stderrLimitPerStageBytes": 4096,
+        "records": [
+          {
+            "stage": "isolation_version",
+            "exitCode": 0,
+            "signal": null,
+            "spawnErrorCode": null,
+            "closed": true,
+            "stderrBytesObserved": 0,
+            "stderr": "",
+            "stderrBytesRetained": 0,
+            "stderrTruncated": false
+          },
+          {
+            "stage": "engine_version",
+            "exitCode": 1,
+            "signal": null,
+            "spawnErrorCode": null,
+            "closed": true,
+            "stderrBytesObserved": 61,
+            "stderr": "bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted\n",
+            "stderrBytesRetained": 61,
+            "stderrTruncated": false
+          }
+        ],
+        "classification": {
+          "kind": "worker_startup_cause_unconfirmed",
+          "confirmedExternalBlocker": false,
+          "status": "BLOCKED"
+        },
+        "scope": "Bounded stderr and exit metadata observed from the same required-mode readiness invocation. No extra command, customer input, environment dump, privileged retry or policy change."
+      },
+      "nativeDenyBehavior": "NOT_ESTABLISHED",
+      "limit": "Job success only records the blocked-host outcome. No native case passed on Ubuntu 24. Diagnostic does not confirm which external host policy caused RTM_NEWADDR denial."
+    }
+  ],
+  "scope": "Read-only artifact and source audit. No new runtime executions, host changes or policy changes. Native and supervisor controls are component evidence with zero added product release credit.",
+  "selectedPublishedSourceSha256": {
+    "workspace/ocr-supervisor.py": "20b714c57a9dfd56232960e7f23c1e9e53d0dc84ea963328293be70607349cde",
+    "workspace/ocr.cjs": "19949dc5fcd15c4fa6beb724f44539e440b2dfaa8235a67cc1a163b12358d00b",
+    "workspace/ocr-isolation.cjs": "9ca256135bb5e7eaec69877d21dc571f78e4007db7ca07aa450a0a8cef79ff19",
+    "scripts/test-ocr-isolation.cjs": "b3da6c9fe99e762e7b4f20fd1b3e33aaae77c5a1eb16cf5dbdc227e862fc925a",
+    "scripts/ocr-process-diagnostics.cjs": "1b991cf34222f2cc99360a873ca206d6a86b029d3af20a1a7cd945e4fb11b016",
+    "tests/ocr_supervisor_test.py": "b99333f00961e968f154f40e642b55ad12a67ad84e047a13aaf53f5d8a60951f",
+    ".github/workflows/demo-tests.yml": "d4d9a377ac96b7efde3b6b7629c536fe4d390e19a1548f08b83b211dd3455618"
+  }
+}

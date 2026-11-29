@@ -1,0 +1,17 @@
+{
+  "format": "panelreply-ocr-finalization-independent-source-review-v1",
+  "candidateCommit": "8e4b1baf83782ac4e6fbd10828a19a69b8da16a1",
+  "reviewer": "/root/recovery_browser_check/native_selection_review",
+  "result": "ACCEPTED_WITH_RECORDED_SCOPE",
+  "testsExecuted": 0,
+  "sourceEdits": 0,
+  "findings": [
+    "main() and its finally/owned-child cleanup run before os._exit executes.",
+    "The patch retains _finish_children, ECHILD acceptance, cleanup deadline and descriptor closure.",
+    "Worker output and diagnostic writes use native/raw descriptors, so no Python output buffer depends on interpreter teardown.",
+    "The native child still restores signal dispositions before exec. A child killed by SIGTERM still maps through unchanged wait-status logic to exit143.",
+    "The regression exercises parent-mismatch125 after signal setup, with self-TERM configured only in cyclic interpreter finalization.",
+    "The exact Run110 signal sender remains unobserved."
+  ],
+  "nativeAcceptance": "PENDING"
+}

@@ -1,0 +1,51 @@
+{
+  "recordedAt": "2026-11-28T23:18:45.878174+00:00",
+  "repository": "panelreply-business/panelreply-demo",
+  "branch": "feature/interactive-dual-product-site",
+  "expectedOldHead": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+  "newHead": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "publishedTree": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+  "localReviewedCommit": "55bccc0b9227d760691f546b0b9652d439fdb46e",
+  "fullTreeMatchesReviewedLocalTree": true,
+  "force": false,
+  "verifiedBlobs": 35,
+  "uploadedBytes": 1592714,
+  "executableManifest": "f213a6ec7970d83fe1e5b098867056fc055ac84ea793e412994d74b086aec31f",
+  "executablePaths": 230,
+  "changedExecutablePaths": [
+    "tests/safari_file_transport_server.py",
+    "tests/safari_file_transport_test.py",
+    "tests/selected_login_observer.py",
+    "tests/selected_login_observer_test.py"
+  ],
+  "otherExecutablePathsUnchanged": 226,
+  "freshPostPublicationChecks": {
+    "development": true,
+    "pr": true,
+    "main": true,
+    "tree": true,
+    "parent": true
+  },
+  "postcheckAt": "2026-11-28 23:15:42 UTC",
+  "main": "c6152b38ae2e3a824e6a81199aa0d757d47a19ae",
+  "pr": {
+    "number": 8,
+    "state": "open",
+    "draft": true,
+    "head": "4d8aadb806789444bd11ef961b5bc9ed29ef576a"
+  },
+  "nextRun": {
+    "id": 46200721216,
+    "run_number": 119,
+    "run_attempt": 1,
+    "head_sha": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+    "event": "pull_request",
+    "status": "queued",
+    "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46200721216",
+    "created_at": "2026-11-28T23:15:37Z"
+  },
+  "checkpointSha256": "c3b309bdd7d588a2090abb913ec44737c301f43d70991ed02faf540f76300370",
+  "checkpointReviewSha256": "fbfcb5327270676bfbe46853018a7112fc50d60fe0f75a2b8d228019e3127410",
+  "manifestSha256": "680ca0fd72a27329a5314696850e0276e2c47c7c4522012b3fa3a7aad79fe5a1",
+  "scope": "One expected-head non-force development publication after source and checkpoint review. Actual changed-source CI119 begins validation. No main merge, deployment, service/provider activation, permission change or unchanged-source rerun."
+}

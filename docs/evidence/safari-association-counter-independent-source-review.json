@@ -1,0 +1,82 @@
+{
+  "format": "panelreply-safari-association-counter-independent-source-review-v1",
+  "recordedAt": "2026-11-28T23:44:31.676879+00:00",
+  "verdict": "ACCEPTED_SOURCE_ONLY",
+  "base": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "materialIssues": [],
+  "sourceCheck": {
+    "file": "safari-association-counter-source-check.json",
+    "sha256": "f06219aabc08cdf8e60a50e530697cf0ea36b34b5c1bff5e934502f46a35e820"
+  },
+  "files": {
+    "docs/safari-log-association-counters.md": {
+      "bytes": 7471,
+      "sha256": "035ef8579cd144ab3eaa383d98e7db6415f0199493b6bc900657f01a4cfe6758"
+    },
+    "tests/safari_driver_trace.py": {
+      "bytes": 28187,
+      "sha256": "8b73a0d281866f996bcbd0dafbb9efb3048bd515cc86510abae4b84b3c3d17eb"
+    },
+    "tests/safari_driver_trace_transport_test.py": {
+      "bytes": 39414,
+      "sha256": "e5ca040e7ff711c87d27874fe8b4cca3da321029197ff2f5a87e926070099dcf"
+    }
+  },
+  "preservation": {
+    "helperWholeModuleAstEqualAfterOnlySpecifiedCollectorRemoval": true,
+    "originalParserGuardsContinueAppendReturnAndReasonsPreserved": true,
+    "originalTraceClassSourceExact": true,
+    "originalTraceControls": 19,
+    "originalTransportControls": 21,
+    "additiveCounterControls": [
+      "test_filter_funnel_preserves_missing_unique_and_ambiguous_decisions",
+      "test_identity_rejection_retains_only_an_incomplete_validated_prefix",
+      "test_schema_byte_record_and_descriptor_rejections_do_not_claim_a_complete_scan",
+      "test_counter_update_and_snapshot_faults_preserve_original_return_and_exception",
+      "test_invalid_counter_state_and_unaccepted_collectors_never_export_values_or_completeness",
+      "test_existing_trace_entrypoint_retains_missing_association_and_reads_no_content"
+    ],
+    "tenProtectedFilesByteEqualBase": true
+  },
+  "faultAndCompletenessReview": [
+    "Exact plain-dictionary collector only. Initial exported snapshot is unavailable with null counts and false scanComplete.",
+    "Working counts remain private. Update failures latch failed and cannot later publish completion. Snapshot faults leave the initial unavailable snapshot.",
+    "Final keys, exact integer types, zero-to-256 limits and funnel relationships are checked before the one snapshot replacement.",
+    "scanComplete becomes true only after the original record loop. Original missing or ambiguous association errors remain errors even when counter scanning completes.",
+    "Earlier format, descriptor or identity rejection retains only an incomplete validated prefix.",
+    "Collector observations do not alter the original return object, rejection reason or content-read gate."
+  ],
+  "privacyAndResources": {
+    "fixedCounters": 12,
+    "counterMaximum": 256,
+    "newNativeCommands": 0,
+    "newFileContentReads": 0,
+    "existingLsofInvocationLimit": 1,
+    "existingLsofSeconds": 2,
+    "existingLsofBytes": 65536,
+    "counterFieldsExportRawNamesPathsDescriptorDeviceInodeOutputOrTheirHashes": false
+  },
+  "scope": "Read-only source, design and static AST/hash review. No control, browser, native command or CI execution, download, source edit or publication. Root independently authorized the author\u2019s separate combined control run. Current native upload errors and unestablished log/session association remain unresolved.",
+  "savedControlEvidence": {
+    "reviewedWithoutExecution": true,
+    "file": "safari-association-counter-controls46-2026-11-28.log",
+    "bytes": 9765,
+    "sha256": "6109317f53e7657b9636c5144e13862ddd4236937d87790da01bd14b41675c5e",
+    "uniquePassingControls": 46,
+    "classCounts": {
+      "safari_driver_trace_transport_test.SafariAssociationCounterTests": 6,
+      "safari_driver_trace_transport_test.SafariDriverTraceTests": 19,
+      "safari_file_transport_test.SafariFileTransportTests": 21
+    },
+    "reportedSeconds": 0.379,
+    "summary": "OK",
+    "executionReceipt": "safari-association-counter-execution.json",
+    "executionReceiptSha256": "9504622ec852666a31f37a28ea265a520fa42bd01142a2594dd83308ff6e85b4",
+    "scope": "Saved local synthetic/control output only. No native Mac, product or CI acceptance is inferred.",
+    "allSourceDefinedControlIdsRecordedExactlyOnce": true,
+    "exitCode": 0,
+    "sourceBeforeAfterAndCurrentExecutableHashesEqual": true,
+    "noAuthorBrowserNativeInstallerOrCiActionsRecorded": true
+  },
+  "designVerificationSectionReviewedAfterSavedControlRun": true
+}

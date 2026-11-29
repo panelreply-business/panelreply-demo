@@ -1,0 +1,1039 @@
+{
+  "format": "panelreply-apple-silicon-independent-verification-v1",
+  "recordedAt": "2026-11-29T00:13:34.587774+00:00",
+  "runId": 46204204319,
+  "runNumber": 120,
+  "attempt": 1,
+  "source": {
+    "head": "a373f22d0506262e314b7dc44a809827be982b17",
+    "testedMerge": "c1cfb26b1bad4f93f5464e903f152bfcb29959d3",
+    "tree": "a1650c3154c0411eca4b873778610c6dac3bdf3c",
+    "manifestSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+    "files": 232,
+    "allManifestBytesMatchPublishedHead": true,
+    "protectedProductAndAccountingFilesByteEqualRun119": {
+      "tests/browser_test.py": "7fad1ada328f8adb8030ac3663acc2d9e2d8debee44c1cba84613aa7c9d79488",
+      "tests/ui_browser_test.py": "1695ce5653373e81f52b78ad93d5fe2f65bb5f697be8c75184c1fb4a1208a2a2",
+      "tests/design_browser_test.py": "174f1279dcd853bb3abee0842ed73b4da5b4dc2ae10f57e78f0eef759cb1376f",
+      "tests/product_browser_test.py": "67e394e308b67c7fb974ffb9f56e2cbc245b2c989101097962498d469258c971",
+      "tests/macos_product_browser_test.py": "05dd5e9e30e7141886d96849b3bdfdca060df498277f2f2d8b7f59e9658af50f",
+      "tests/browser_engine.py": "af33fc4c4534b03434fa2b0a415a5169bdb21efe78e4c30927a536b3abddb8a9",
+      "scripts/aggregate-test-evidence.cjs": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992"
+    },
+    "frozenObserverAndIntegrationHashes": {
+      "tests/arm_stage_observer.py": "346f3005ac830cd17dc76abd2bc9ca125a2981c89c5fa28260ccc14a1ed8ce6d",
+      "tests/arm_stage_observer_test.py": "07793e2b7a4306f8011c3d44f4115fb5bd052bf0b4b9d4dd3726972274613e60",
+      "tests/intake_browser_test.py": "8bcc393b64167643a7f6d25f0e2066bfd151f66f0f6544a7c4ede70a920f8ba5",
+      "tests/release_platform_runner.py": "94e7b0cd7ee3559a8deaf5893fbb4eaccb15e9c8ef11b9fa5377e81f07888aa4",
+      ".github/workflows/demo-tests.yml": "ae31be7f56543dfe76a4f3fd044ac9dafa0a943e25f0514bf52e91b9c22608ba"
+    }
+  },
+  "job": {
+    "id": 141163026222,
+    "name": "Apple Silicon contracts and selected products",
+    "conclusion": "success",
+    "startedAt": "2026-11-29T00:00:07Z",
+    "completedAt": "2026-11-29T00:09:06Z",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-node@v4",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Run actions/setup-python@v6",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Require actual Apple Silicon provenance",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Exercise portable Node contracts on arm64",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Install the three browser engines",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Prepare optional ARM WebKit stage capture",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Exercise actual arm64 clients and fixed product entrypoints",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Preserve Apple Silicon source and platform evidence",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Preserve Apple Silicon screenshots for visual review",
+        "conclusion": "success"
+      },
+      {
+        "number": 12,
+        "name": "Preserve uncounted ARM WebKit stage records",
+        "conclusion": "success"
+      },
+      {
+        "number": 22,
+        "name": "Post Run actions/setup-python@v6",
+        "conclusion": "success"
+      },
+      {
+        "number": 23,
+        "name": "Post Run actions/setup-node@v4",
+        "conclusion": "success"
+      },
+      {
+        "number": 24,
+        "name": "Post Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "number": 25,
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15286444300,
+    "name": "release-apple-silicon-macos-15-attempt-1",
+    "file": "run120-apple-silicon.zip",
+    "bytes": 503216,
+    "sha256": "55e9b5de2a4188cf57760be1b4788eebd71f3007881a154e0b918d5df98db38d",
+    "members": [
+      "chromium-callback.json",
+      "chromium-portable.json",
+      "chromium-spreadsheet-manual.json",
+      "firefox-callback.json",
+      "firefox-portable.json",
+      "firefox-spreadsheet-manual.json",
+      "node.json",
+      "webkit-callback.json",
+      "webkit-portable.json",
+      "webkit-spreadsheet-manual.json"
+    ]
+  },
+  "reports": [
+    {
+      "member": "chromium-callback.json",
+      "bytes": 154996,
+      "sha256": "859124949fabf52a1aee8cf702aa1b6909b292fb26a8254ff0628027dc131a69",
+      "suite": "callback",
+      "tests": 18,
+      "outcomes": {
+        "PASS": 18
+      },
+      "productOutcomes": {
+        "PASS": 18
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "7c894d1a3702c73fbbc461a3a19bc390935d9c5054a3d7562a777baca89c382d",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "chromium",
+        "browserChannel": "bundled"
+      },
+      "observedBrowsers": [
+        {
+          "engine": "chromium",
+          "channel": "bundled",
+          "version": "151.0.7922.34",
+          "executableOverride": false,
+          "executablePath": null
+        }
+      ]
+    },
+    {
+      "member": "chromium-portable.json",
+      "bytes": 72740,
+      "sha256": "fe033a6a719ae11ff2cc9937ae36d1a986dae69e6d768bf64269b36225eb153d",
+      "suite": "portable",
+      "tests": 92,
+      "outcomes": {
+        "PASS": 92
+      },
+      "productOutcomes": {
+        "PASS": 92
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "188fc806a0f99c25964925065803798b4b8f9ca10238e4ed5e5124b680c7097a",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "chromium",
+        "browserChannel": "bundled"
+      },
+      "observedBrowsers": [
+        {
+          "engine": "chromium",
+          "channel": "bundled",
+          "version": "151.0.7922.34",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "chromium",
+          "channel": "bundled",
+          "version": "151.0.7922.34",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "chromium",
+          "channel": "bundled",
+          "version": "151.0.7922.34",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "chromium",
+          "channel": "bundled",
+          "version": "151.0.7922.34",
+          "executableOverride": false,
+          "executablePath": null
+        }
+      ]
+    },
+    {
+      "member": "chromium-spreadsheet-manual.json",
+      "bytes": 121694,
+      "sha256": "04704088069a5a246a814f59edb3e30440c21f69386cc567a4a0269a6504b9a0",
+      "suite": "spreadsheet-manual",
+      "tests": 12,
+      "outcomes": {
+        "PASS": 12
+      },
+      "productOutcomes": {
+        "PASS": 12
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "805ff3f7b30307492b4eacbb4d34fc3684c9b5b4ac209a2a5d2fe5d95b775acc",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "chromium",
+        "browserChannel": "bundled"
+      },
+      "observedBrowsers": [
+        {
+          "engine": "chromium",
+          "channel": "bundled",
+          "version": "151.0.7922.34",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "chromium",
+          "channel": "bundled",
+          "version": "151.0.7922.34",
+          "executableOverride": false,
+          "executablePath": null
+        }
+      ]
+    },
+    {
+      "member": "firefox-callback.json",
+      "bytes": 155064,
+      "sha256": "2661696557ce641449a2dcfa8e29e428f5d1f2f20ef1147824908a587323d7f6",
+      "suite": "callback",
+      "tests": 18,
+      "outcomes": {
+        "PASS": 18
+      },
+      "productOutcomes": {
+        "PASS": 18
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "7c894d1a3702c73fbbc461a3a19bc390935d9c5054a3d7562a777baca89c382d",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "firefox",
+        "browserChannel": "bundled"
+      },
+      "observedBrowsers": [
+        {
+          "engine": "firefox",
+          "channel": "bundled",
+          "version": "153.0",
+          "executableOverride": false,
+          "executablePath": null
+        }
+      ]
+    },
+    {
+      "member": "firefox-portable.json",
+      "bytes": 72665,
+      "sha256": "4a83dafad07350352688d4fa20812c1b4ec913cd7d1e46992c42997ea4ec4a4a",
+      "suite": "portable",
+      "tests": 92,
+      "outcomes": {
+        "PASS": 92
+      },
+      "productOutcomes": {
+        "PASS": 92
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "188fc806a0f99c25964925065803798b4b8f9ca10238e4ed5e5124b680c7097a",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "firefox",
+        "browserChannel": "bundled"
+      },
+      "observedBrowsers": [
+        {
+          "engine": "firefox",
+          "channel": "bundled",
+          "version": "153.0",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "firefox",
+          "channel": "bundled",
+          "version": "153.0",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "firefox",
+          "channel": "bundled",
+          "version": "153.0",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "firefox",
+          "channel": "bundled",
+          "version": "153.0",
+          "executableOverride": false,
+          "executablePath": null
+        }
+      ]
+    },
+    {
+      "member": "firefox-spreadsheet-manual.json",
+      "bytes": 121733,
+      "sha256": "bf36ab3c681e640acf282c57a996bdb55a0bfd9caf909721b78e765395b70bf1",
+      "suite": "spreadsheet-manual",
+      "tests": 12,
+      "outcomes": {
+        "PASS": 12
+      },
+      "productOutcomes": {
+        "PASS": 12
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "805ff3f7b30307492b4eacbb4d34fc3684c9b5b4ac209a2a5d2fe5d95b775acc",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "firefox",
+        "browserChannel": "bundled"
+      },
+      "observedBrowsers": [
+        {
+          "engine": "firefox",
+          "channel": "bundled",
+          "version": "153.0",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "firefox",
+          "channel": "bundled",
+          "version": "153.0",
+          "executableOverride": false,
+          "executablePath": null
+        }
+      ]
+    },
+    {
+      "member": "node.json",
+      "bytes": 4433924,
+      "sha256": "0ead0a56c3e1c4da5e05766404b94da1cdda1844155ce4ffb3eefa43014c28df",
+      "suite": "node-portable",
+      "tests": 7153,
+      "outcomes": {
+        "PASS": 7153
+      },
+      "productOutcomes": {
+        "PASS": 7041
+      },
+      "harnessOutcomes": {
+        "PASS": 112
+      },
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "89acd6f58f49d60dadae3da44b8737621382271617a8ea13d02c6105d71f9171",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3"
+      },
+      "observedBrowsers": []
+    },
+    {
+      "member": "webkit-callback.json",
+      "bytes": 155038,
+      "sha256": "3a351653ba07c29ffb61d6c096ad5491ae291ff78f6fbd93a89e57d765263591",
+      "suite": "callback",
+      "tests": 18,
+      "outcomes": {
+        "PASS": 18
+      },
+      "productOutcomes": {
+        "PASS": 18
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "7c894d1a3702c73fbbc461a3a19bc390935d9c5054a3d7562a777baca89c382d",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "webkit",
+        "browserChannel": "bundled"
+      },
+      "observedBrowsers": [
+        {
+          "engine": "webkit",
+          "channel": "bundled",
+          "version": "26.5",
+          "executableOverride": false,
+          "executablePath": null
+        }
+      ]
+    },
+    {
+      "member": "webkit-portable.json",
+      "bytes": 72879,
+      "sha256": "ec960f99df55ab093c5f24bfb7c3c86a46bfeaf1db8ff689ee96be07cad3a8ad",
+      "suite": "portable",
+      "tests": 92,
+      "outcomes": {
+        "PASS": 92
+      },
+      "productOutcomes": {
+        "PASS": 92
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "188fc806a0f99c25964925065803798b4b8f9ca10238e4ed5e5124b680c7097a",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "webkit",
+        "browserChannel": "bundled"
+      },
+      "observedBrowsers": [
+        {
+          "engine": "webkit",
+          "channel": "bundled",
+          "version": "26.5",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "webkit",
+          "channel": "bundled",
+          "version": "26.5",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "webkit",
+          "channel": "bundled",
+          "version": "26.5",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "webkit",
+          "channel": "bundled",
+          "version": "26.5",
+          "executableOverride": false,
+          "executablePath": null
+        }
+      ]
+    },
+    {
+      "member": "webkit-spreadsheet-manual.json",
+      "bytes": 121692,
+      "sha256": "3a7c9ef9e3afbcbca3bb293d553713f0fb441888bbd1d1346f63a0630a54457b",
+      "suite": "spreadsheet-manual",
+      "tests": 12,
+      "outcomes": {
+        "PASS": 12
+      },
+      "productOutcomes": {
+        "PASS": 12
+      },
+      "harnessOutcomes": {},
+      "originalCaseCatalogAndOrderUnchanged": true,
+      "originalCaseIdsSha256": "805ff3f7b30307492b4eacbb4d34fc3684c9b5b4ac209a2a5d2fe5d95b775acc",
+      "nonPassingMethods": [],
+      "infrastructureErrorCount": 0,
+      "stableSourceBeforeAndAfter": true,
+      "platform": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "python": "3.12.10",
+        "playwright": "1.62.0",
+        "browserEngine": "webkit",
+        "browserChannel": "bundled"
+      },
+      "observedBrowsers": [
+        {
+          "engine": "webkit",
+          "channel": "bundled",
+          "version": "26.5",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "webkit",
+          "channel": "bundled",
+          "version": "26.5",
+          "executableOverride": false,
+          "executablePath": null
+        }
+      ]
+    }
+  ],
+  "completedReportRows": {
+    "product": {
+      "PASS": 7407
+    },
+    "harness": {
+      "PASS": 112
+    }
+  },
+  "missingPlannedReports": [],
+  "missingReportAssignedOutcomes": false,
+  "logOnlyProductCredit": 0,
+  "inputs": [
+    {
+      "file": "root-final-api.json",
+      "bytes": 271098,
+      "sha256": "37def854f2642405cb347ebfbe8e37ad48b32556354c77c413365876fabda970"
+    },
+    {
+      "file": "run120-apple-silicon-job.log",
+      "bytes": 125535,
+      "sha256": "73926e72ade48087b9c789f36a6779da7760dfca04325924a921e62607cec976"
+    },
+    {
+      "file": "run120-expected-source.json",
+      "bytes": 34124,
+      "sha256": "b13a18a5492a8eca950e753627788975e0aba7c3d527ef6acf7d60b1be015034"
+    },
+    {
+      "file": "run120-tested-merge-api.json",
+      "bytes": 2967,
+      "sha256": "9c01ca2cd55eb8e2fc47d2365cc72768e57997dc796d91a7d89b23a1f7b62256"
+    },
+    {
+      "file": "run119-apple-silicon.zip",
+      "bytes": 502803,
+      "sha256": "017f19d9411c1291a5ad7a95cea287ef3c3ac062e101c36c59694a4103081829"
+    }
+  ],
+  "verifier": {
+    "file": "verify_run120_arm.py",
+    "sha256": "83c0768337ec46a2b2c9ab27b8aea520741e294d110a3d3802886434c42a48f2"
+  },
+  "scope": "Read-only evidence audit. Counts come from actual completed report rows with their original outcomes. Missing reports and log-only lines receive no status or credit. A passing current run does not establish a cause or repair of the Run 118 stall. No browser, native test, control test, CI rerun, source edit or publication.",
+  "stageObservation": {
+    "productCredit": 0,
+    "distinctCaseCredit": 0,
+    "countsAsReleaseEvidence": false,
+    "optionalStepConclusionsAloneProveAdmission": false,
+    "closeLog": {
+      "prepare": [
+        {
+          "at": "2026-11-29T00:00:43.3099890Z",
+          "record": {
+            "format": "panelreply-arm-stage-observation-v1",
+            "kind": "close-observation",
+            "purpose": "prepare",
+            "fileClose": "NOT_OPENED",
+            "directoryCloses": "CONFIRMED",
+            "fileCloseAttempts": 0,
+            "directoryCloseAttempts": 7,
+            "namedIdentityBeforeClose": "CONFIRMED",
+            "terminalWritten": false,
+            "events": 0,
+            "confirmedBytesWritten": 0,
+            "reason": "NONE",
+            "freshDirectoryCreated": true,
+            "ownershipOutputWrite": "CONFIRMED",
+            "ownershipOutputReason": "NONE",
+            "ownershipOutputAppendAttempts": 1,
+            "ownershipOutputConfirmedBytes": 33,
+            "ownershipOutputClose": "CONFIRMED",
+            "ownershipOutputCloseAttempts": 1,
+            "runnerOutputParse": "NOT_OBSERVED"
+          }
+        }
+      ],
+      "observe": [
+        {
+          "at": "2026-11-29T00:07:59.8391560Z",
+          "record": {
+            "format": "panelreply-arm-stage-observation-v1",
+            "kind": "close-observation",
+            "purpose": "observe",
+            "fileClose": "CONFIRMED",
+            "directoryCloses": "CONFIRMED",
+            "fileCloseAttempts": 1,
+            "directoryCloseAttempts": 6,
+            "namedIdentityBeforeClose": "CONFIRMED",
+            "terminalWritten": true,
+            "events": 1502,
+            "confirmedBytesWritten": 113704,
+            "reason": "NONE"
+          }
+        }
+      ],
+      "issues": [],
+      "evaluatedPreparedFlags": [
+        {
+          "at": "2026-11-29T00:00:43.3241090Z",
+          "value": 1
+        }
+      ]
+    },
+    "workflowOrdering": {
+      "prepFinishedBeforeOriginalBrowserStep": true,
+      "releaseUploadBeforeDiagnosticUpload": true,
+      "previewUploadBeforeDiagnosticUpload": true
+    },
+    "prepConclusion": "success",
+    "diagnosticUploadConclusion": "success",
+    "artifact": {
+      "id": 15286094773,
+      "name": "diagnostic-apple-silicon-webkit-stages-attempt-1",
+      "file": "run120-arm-stages.zip",
+      "bytes": 9191,
+      "sha256": "f34630d5f07fd998e6e8a2c16c6de85ec054564b86d9d890414e15d00e94176c"
+    },
+    "stream": {
+      "bytes": 113704,
+      "sha256": "1c5d06a11bc8aea4a47fa12c43dbc6dc9a05558481e6a0c4e579d38df13c6159",
+      "status": "OBSERVED_COMPLETE",
+      "headerBound": true,
+      "events": 1502,
+      "terminal": {
+        "kind": "terminal",
+        "records": "COMPLETE",
+        "reason": "NONE",
+        "events": 1502,
+        "confirmedBytesBeforeTerminal": 113595
+      },
+      "recordSchema": "CONFIRMED_FOR_COMPLETE_LINES",
+      "boundaryOrder": "CONFIRMED_FOR_RETAINED_PREFIX",
+      "closeOutcomeFromTerminal": "NOT_ATTESTED",
+      "issues": [],
+      "productCredit": 0,
+      "trailingFragmentBytes": 0,
+      "completePhysicalLines": 1504,
+      "stageEdgeCounts": {
+        "browser_close/ENTER": 1,
+        "browser_close/RETURN": 1,
+        "browser_launch/ENTER": 1,
+        "browser_launch/RETURN": 1,
+        "class_setup/ENTER": 1,
+        "class_setup/RETURN": 1,
+        "class_teardown/ENTER": 1,
+        "class_teardown/RETURN": 1,
+        "console_handler/ENTER": 42,
+        "console_handler/RETURN": 42,
+        "context_close/ENTER": 42,
+        "context_close/RETURN": 42,
+        "default_timeout/ENTER": 42,
+        "default_timeout/RETURN": 42,
+        "directory_cleanup/ENTER": 1,
+        "directory_cleanup/RETURN": 1,
+        "goto/ENTER": 42,
+        "goto/RETURN": 42,
+        "method/ENTER": 42,
+        "method/RETURN": 42,
+        "new_context/ENTER": 42,
+        "new_context/RETURN": 42,
+        "new_page/ENTER": 42,
+        "new_page/RETURN": 42,
+        "pageerror_handler/ENTER": 42,
+        "pageerror_handler/RETURN": 42,
+        "playwright_start/ENTER": 1,
+        "playwright_start/RETURN": 1,
+        "playwright_stop/ENTER": 1,
+        "playwright_stop/RETURN": 1,
+        "report_write/ENTER": 1,
+        "report_write/RETURN": 1,
+        "result_start/ENTER": 92,
+        "result_start/RETURN": 92,
+        "result_stop/ENTER": 92,
+        "result_stop/RETURN": 92,
+        "result_update/ENTER": 92,
+        "result_update/RETURN": 92,
+        "route/ENTER": 42,
+        "route/RETURN": 42,
+        "server_close/ENTER": 1,
+        "server_close/RETURN": 1,
+        "server_shutdown/ENTER": 1,
+        "server_shutdown/RETURN": 1,
+        "setup/ENTER": 42,
+        "setup/RETURN": 42,
+        "source_after/ENTER": 1,
+        "source_after/RETURN": 1,
+        "suite_run/ENTER": 1,
+        "suite_run/RETURN": 1,
+        "teardown/ENTER": 42,
+        "teardown/RETURN": 42,
+        "thread_join/ENTER": 1,
+        "thread_join/RETURN": 1
+      },
+      "resultStartOrdinals": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "resultStopOrdinals": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "intakeMethodOrdinals": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "lastObservedEvent": {
+        "v": 1,
+        "seq": 1502,
+        "case": 0,
+        "class": 0,
+        "stage": "report_write",
+        "edge": "RETURN"
+      },
+      "matchesOrdinary1502EventShape": true,
+      "unmatchedBoundaryEntries": [],
+      "validCompletePrefixBytes": 113704
+    },
+    "oldStallCauseEstablished": false,
+    "evaluatedPreparedFlag": 1,
+    "actualOutcomeAndFixedFlagExpression": "TRUE_FROM_EVALUATED_BROWSER_ENVIRONMENT",
+    "prepFixedReceiptConfirmsCreationAppendAndClose": true,
+    "closeReceiptMatchesRetainedFile": true,
+    "ownedCloses": "CONFIRMED",
+    "all92ResultBoundariesObserved": true,
+    "all42IntakeMethodBoundariesObserved": true,
+    "originalWebkitPortableReportAvailable": true,
+    "originalWebkitPortableStatuses": {
+      "PASS": 92
+    }
+  },
+  "stageReader": {
+    "file": "arm_stage_artifact_reader.py",
+    "sha256": "00adae32f50b3711687300b4d025d5affe0b882ae1ae090b51f03f1679867a5a"
+  }
+}

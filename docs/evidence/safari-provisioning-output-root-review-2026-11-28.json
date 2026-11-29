@@ -1,0 +1,50 @@
+{
+  "format": "panelreply-safari-provisioning-output-root-review-v1",
+  "recordedAt": "2026-11-28T20:48:37.035169+00:00",
+  "baseCommit": "59703284a5eed9bef2ed1014d159e119d57c1d0b",
+  "candidateCommit": "5a1a91fc130c15d3349e0035fffd8fc754a361c0",
+  "allNineReviewedFilesByteIdenticalToCandidate": true,
+  "files": {
+    ".github/workflows/demo-tests.yml": "7528744fa12fafac33370c3cf24dd12d9775e74fec6fcf890834f4bdbdc3acce",
+    "docs/evidence/safari-harness107-provisioning-output-2026-11-28.log": "a4f5e46722215814e1f2abd248e9d70837b3362cb1dd54a240ea41dfd1ab3aa3",
+    "docs/evidence/safari-provisioning-output-verification-2026-11-28.json": "d12f6456e6b7604cbc58babf3f4620e3de73336660048c6cf76ffd689198412f",
+    "docs/safari-provisioning-trial.md": "10cb221477d81aa4d0260f3c5fb96e73e3c53a8f826e5fd198722c8703729775",
+    "tests/safari_provisioning.py": "d2053e8cb94348660325c55b83507a7a35e15633bc59d6eeb0cd583502f180bc",
+    "tests/safari_provisioning_output.py": "bd7a590b0113dfbf9c591ba12b8837419df444f2893e92a24af0449386db35c3",
+    "tests/safari_provisioning_output_test.py": "7edbebdb7ffee4cfa547f6dd54b8dcd44be4327c1714442f3e31bd9139a43a34",
+    "tests/safari_provisioning_test.py": "b991200d656a325db603506a30ed3d1b9889985abcd5c78b8315d834bbe31cca",
+    "tests/safari_runner_test.py": "104d55f609f225f7f51c1ffa5c0e4553159d885787e787c77d2f8e896b49b911"
+  },
+  "protectedFilesByteIdenticalToBase": [
+    "tests/release_safari_runner.py",
+    "tests/safari_product_browser_test.py",
+    "tests/safari_update_experiment.py",
+    "tests/safari_update_experiment_test.py",
+    "tests/safari_pty_inventory.py",
+    "tests/safari_pty_inventory_test.py",
+    "tests/safari_update_inventory.py",
+    "tests/safari_native_file_probe.py",
+    "tests/safari_strict_file_probe.py",
+    "docs/test-milestones.json",
+    "scripts/test-evidence.cjs"
+  ],
+  "existingProvisioningAndRunnerTestClassAstsUnchanged": true,
+  "transportCaptureCallAstsUnchanged": true,
+  "workflowOnlyExactPriorHeadLiteralChanged": true,
+  "harnessTests": 107,
+  "harnessPassed": 107,
+  "original99IdsRetainedOnce": true,
+  "rootRepeatedHarness": false,
+  "nativeSafariExecutedLocally": false,
+  "appleInstallerExecutedLocally": false,
+  "independentReview": "Accepted by /root/recovery_browser_check/native_selection_review. No blocker.",
+  "review": [
+    "Root reviewed the entire new parser, eight controls, integration and design, plus the saved combined harness result.",
+    "The historical completion parser remains byte-identical. Original bounds apply before filtering one exact sourced six-line app-quit block before update activity. Unknown/error/partial/restart/contradictory output remains rejected.",
+    "Fixed ordered metadata preserves line indexes, known variants, UNKNOWN markers and captured-stream hash scopes. It cannot reconstruct unknown text or authenticate arbitrary altered receipts.",
+    "All original installer, preflight upload, source, fixture, identity, native product and outcome-accounting checks remain.",
+    "The separate primary transcript is an error example on another runtime. It does not recover or retroactively accept Run114.",
+    "One newly admitted fresh-host trial may establish actual native outcomes. Durable policy remains deferred."
+  ],
+  "productCredit": 0
+}

@@ -1,0 +1,125 @@
+{
+  "format": "panelreply-root-run118-aggregate-recount-v1",
+  "recordedAt": "2026-11-28T23:08:37.756162+00:00",
+  "runId": 46196504724,
+  "runUrl": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46196504724",
+  "publishedHead": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+  "source": {
+    "sourceCommit": "6f534abde2198ed3d974bc2e0a41cc34841fc47c",
+    "gitTreeHash": "4e2c428c6e71afbdb64e8c8bcf6c02bf9216710a",
+    "sourceTreeSha256": "5c15a45c50890f50818080a87cf14f4e5868c8b8ef9c5ea64b8e7ce972355dea",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "manifestFiles": 230,
+  "jobs": {
+    "success": 37,
+    "failure": 3,
+    "cancelled": 1
+  },
+  "inventory": {
+    "artifacts": 51,
+    "releaseArchives": 36,
+    "reports": 44,
+    "platformKeys": 28
+  },
+  "product": {
+    "PASS": 32312,
+    "FAIL": 1,
+    "NOT_RUN": 6
+  },
+  "scopes": {
+    "callback": {
+      "PASS": 14078,
+      "NOT_RUN": 3
+    },
+    "spreadsheet": {
+      "PASS": 15919,
+      "FAIL": 1,
+      "NOT_RUN": 3
+    },
+    "shared": {
+      "PASS": 2315
+    }
+  },
+  "distinctCases": 9440,
+  "generatedCases": 7467,
+  "passingOnEveryObservedPlatform": 9433,
+  "unresolvedCases": 7,
+  "harnessPassExcluded": 529,
+  "observations": 40001,
+  "duplicatesExcluded": 7153,
+  "requirements": [
+    {
+      "kind": "automated",
+      "status": "BLOCKED",
+      "count": 2
+    },
+    {
+      "kind": "automated",
+      "status": "FAIL",
+      "count": 2
+    },
+    {
+      "kind": "automated",
+      "status": "NOT_TESTED",
+      "count": 3
+    },
+    {
+      "kind": "automated",
+      "status": "PASS",
+      "count": 49
+    },
+    {
+      "kind": "manual",
+      "status": "NOT_TESTED",
+      "count": 7
+    }
+  ],
+  "incompleteReports": [
+    {
+      "suite": "callback-safari",
+      "platformKey": null,
+      "infrastructureEventCount": 1
+    },
+    {
+      "suite": "spreadsheet-manual-safari",
+      "platformKey": null,
+      "infrastructureEventCount": 1
+    },
+    {
+      "suite": "spreadsheet-manual",
+      "platformKey": null,
+      "infrastructureEventCount": 0
+    }
+  ],
+  "sharedNativeInfrastructureEventReportedInTwoSuites": true,
+  "originalSafariOutcomesMatchNativeArtifact": true,
+  "originalFirefoxFailureRetained": true,
+  "missingAppleSiliconWebKit": {
+    "executionRows": 122,
+    "scopes": {
+      "callback": 83,
+      "shared": 27,
+      "spreadsheet": 12
+    },
+    "reports": 3,
+    "currentArtifactMembers": 7,
+    "assignedOutcomes": false,
+    "twentyLogOnlySuccessesReceiveNoCredit": true,
+    "priorLedgerKeyComparison": true,
+    "missingKeysSha256": "9c1709e1f6da2537a1597cfa9c0685b96c7d54d23c516fa7cc9f5a18a9a10a64"
+  },
+  "existingLedgerStatusesChanged": 7,
+  "apiMetadataSha256": "fd71e48eb09fdf7deb78a491967b6b8ad46465e92a71241ef0a4442f70e52778",
+  "aggregateZipSha256": "6439b924124f68ada10f6b380659672e4e744ff6ead1cc74c400f0f6b41b6927",
+  "aggregateJsonSha256": "5dd9cb5d1c37410ec111804adfac00fc77eb7920c9b68026c466273af32f8601",
+  "nativeReceiptSha256": "4b734d243e6bf3bbf850b954257c409c9c5c028ba364e34035440c753ac0d5c0",
+  "windowsReceiptSha256": "ba89135fdd4d75ce554bd40257389feda45404aa1828a8dec4945bea74dc2a7f",
+  "armReceiptSha256": "7090ba9d62166187dedb2a5fad2b29c645e666ce286b113e9403f7e16a8c939b",
+  "independentRecountSha256": "0a9f9eec3ac7d18dcde699a186b8618d8b67eaaab50091075867119aca8acfbe",
+  "policySha256Verified": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216",
+  "activeTarget": 10000,
+  "fullGoalAchieved": false,
+  "scope": "Root read-only recount of downloaded aggregate and source/API/ledger bindings. Missing current reports remain missing. No tests, native actions, reruns or source edits. Independent reviewer separately reconstructed report-catalog and requirement matching."
+}

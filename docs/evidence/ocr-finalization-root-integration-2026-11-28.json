@@ -1,0 +1,39 @@
+{
+  "format": "panelreply-ocr-finalization-root-integration-v1",
+  "recordedAt": "2026-11-28T18:18:30.047147+00:00",
+  "sourceCommit": "60446600e1017d59a0cbf46037919199059a351f",
+  "gitTreeHash": "45b4417f15876ade56d7bc1f5079fcb2912f80f4",
+  "sourceTreeSha256": "55afb77e6d5e853f7e5117e892e8243bf56c58ea1086ad7d731d39bae68250d0",
+  "clean": true,
+  "sourceChanged": false,
+  "command": "WORKSPACE_HTTP_TESTS=1 node scripts/run-release-node.cjs --output /workspace/scratch/295f657b2ab3/ocr-finalization-integrated-2026-11-28.json",
+  "files": 58,
+  "totals": {
+    "passed": 9347,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cancelled": 0,
+    "harnessPassed": 193
+  },
+  "productPassing": 9154,
+  "summarySuccess": true,
+  "infrastructureErrors": [],
+  "report": {
+    "path": "/workspace/scratch/295f657b2ab3/ocr-finalization-integrated-2026-11-28.json",
+    "bytes": 5616351,
+    "sha256": "3707e1469213ad7fcaf95dbe2288a36b38b66475d615a44b5625d6d0ffddf373"
+  },
+  "scope": "Linux Node/component/SQLite/API/HTTP validation of the integrated lifecycle candidate. No native OCR, Safari, browser, provider, physical-device or Excel acceptance. Python controls and hosted CI remain separately scoped.",
+  "review": {
+    "allSupervisorCleanupFunctionsUnchanged": true,
+    "exitAfterMainReturnsThroughFinally": true,
+    "rawFileDescriptorOutputNotPythonBuffered": true,
+    "failureClassificationUnchanged": true,
+    "CPython312PrimarySourceChecked": [
+      "https://github.com/python/cpython/blob/v3.12.3/Modules/signalmodule.c",
+      "https://github.com/python/cpython/blob/v3.12.3/Python/pylifecycle.c"
+    ],
+    "exactCiTermSender": "NOT_ESTABLISHED"
+  }
+}

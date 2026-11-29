@@ -1,0 +1,210 @@
+{
+  "format": "panelreply-safari-provisioning-local-verification-v1",
+  "recordedAt": "2026-11-28",
+  "status": "LOCAL_CONTROLS_PASS_NATIVE_PROVISIONING_PENDING",
+  "baseCommit": "7d4978206535ff81531ee0a1ce2d171caa2afa29",
+  "worktreeBranch": "continuation/safari-provisioning-2026-11-28",
+  "productTestCredit": 0,
+  "countedAsProductEvidence": false,
+  "nativeSafariExecutedLocally": false,
+  "appleInstallerExecutedLocally": false,
+  "files": {
+    ".github/workflows/demo-tests.yml": "6229de211a9b27f31bb4dee333b2d2f287b15a0cf3f66587b48b0ea094857bfc",
+    "docs/safari-provisioning-trial.md": "94362729dc18ab62ea022c8a40b5c3e8db0b23f79c830b2f0c910af1545eeeeb",
+    "docs/safari-pty-inventory.md": "2bc3bb348eae84bf097e8473960c29f0ccfc4e5ec4e48883cdfa3068caf54637",
+    "tests/safari_provisioning.py": "a611abef71c3efc87d66c6e76c4a97af100e04b4fbfc70a7dbe099108d95139a",
+    "tests/safari_provisioning_test.py": "ba9d1694897604f75ea7461984f03bd4cf22ff9a962575d16b47ba2a78d96de0",
+    "tests/safari_pty_inventory.py": "00d92d07e8c3d5428c2edef74455beffcd3a2a18606ce1ff348addc84d4315e1",
+    "tests/safari_pty_inventory_test.py": "79d067114f7e49a7d2cf90be228d234b98305e55b44a599085aab9473aade224",
+    "tests/release_safari_runner.py": "69d4d3eddcfa6fb8aee5fff05fbc2bac556a15595215640eb34f29d3bdc156c2",
+    "tests/safari_runner_test.py": "50043484f25f574d125038d6fa23f4e8dbbd34df4f54ed3a3cb65c6a5ec9c336"
+  },
+  "harness": {
+    "returnCode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "safari_runner_test.py",
+      "-v"
+    ],
+    "workflowHarnessEnvironment": {
+      "PANELREPLY_SAFARI_PROVISIONING_REQUIRED": "false"
+    },
+    "resolvedFromTrialJobFlag": true,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "testCount": 97,
+    "harnessSeconds": 4.71,
+    "wallSeconds": 4.939,
+    "filesUnchangedDuringHarness": true
+  },
+  "harnessLog": {
+    "path": "docs/evidence/safari-harness97-provisioning-2026-11-28.log",
+    "sha256": "22544867f4e9d19c74084177b4df89c67ad7bfe293c6c60d99c8ee693a880410"
+  },
+  "focusedControls": {
+    "count": 16,
+    "status": "PASS",
+    "seconds": 0.103,
+    "usesOnlySyntheticChildrenAndDoubles": true
+  },
+  "staticValidation": {
+    "pythonCompiledFiles": 6,
+    "gitDiffCheck": "PASS",
+    "yamlParser": "PyYAML 6.0.3",
+    "workflowJob": "native-safari-products",
+    "host": "macos-15-intel",
+    "jobMinutes": 25,
+    "harnessModeOverrideOnly": "false",
+    "overrideType": "string",
+    "preflightUploadBeforeInstaller": true,
+    "originalMethodsAndSuitesAstUnchanged": true
+  },
+  "protectedFilesByteIdenticalToBase": {
+    "tests/safari_product_browser_test.py": "0b99e73dcc0f3db2bdf2a42e440f589ff96e79d94d3a3f9fe39b35fe5d04333c",
+    "tests/safari_update_experiment.py": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7",
+    "tests/safari_update_inventory.py": "6ae2b68ce7e5901e83d9b69ad10731897e1b4c0a5bba310231925da37fefcdca",
+    "tests/safari_native_file_probe.py": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc",
+    "tests/safari_strict_file_probe.py": "763013650e2b6ee3dada764b9590745fded05ced664f62415fa232079b92867c",
+    "docs/test-milestones.json": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216"
+  },
+  "afterHarnessChanges": [
+    {
+      "path": "docs/safari-provisioning-trial.md",
+      "change": "Added the Apple Safari 27.2 release-note citation and availability limitation. No executable bytes changed.",
+      "testedSha256": "54fb11f89d2f8ed6b6bc430d247dc7a72002803ad2e03e544700ab0b1675970c",
+      "finalSha256": "94362729dc18ab62ea022c8a40b5c3e8db0b23f79c830b2f0c910af1545eeeeb"
+    }
+  ],
+  "independentReview": {
+    "reviewer": "/root/recovery_browser_check/native_selection_review",
+    "status": "ACCEPTED_NO_BLOCKER",
+    "scope": "All nine candidate files and the three final persistence/receipt/custom-bound controls. Source review only, no edits or native execution.",
+    "rootReview": "Accepted for integration after final receipt, with final 97-control result."
+  },
+  "admission": {
+    "repository": "panelreply-business/panelreply-demo",
+    "pullRequest": 8,
+    "event": "pull_request",
+    "action": "synchronize",
+    "before": "7d4978206535ff81531ee0a1ce2d171caa2afa29",
+    "runAttempt": 1,
+    "freshHostedIntelWorkerBeforeNativeSessions": true,
+    "exactOffer": "Safari27.2SequoiaAuto-27.2",
+    "sourceManifestFileCountHardcoded": false
+  },
+  "installer": {
+    "argv": [
+      "/usr/bin/sudo",
+      "-n",
+      "--",
+      "/usr/sbin/softwareupdate",
+      "--install",
+      "Safari27.2SequoiaAuto-27.2"
+    ],
+    "attemptsAllowed": 1,
+    "seconds": 600,
+    "retainedCombinedBytes": 262144,
+    "termSeconds": 5,
+    "killReapSeconds": 1,
+    "stdin": "DEVNULL",
+    "stdout": "PTY",
+    "stderr": "PIPE",
+    "shell": false,
+    "historicalStrictCompletionParserUnchanged": true,
+    "crossStreamPhaseOrderEstablished": false,
+    "rawOutputRecorded": false,
+    "cancellationEstablished": false,
+    "rollbackEstablished": false
+  },
+  "requiredCaseAccounting": {
+    "originalMethodCount": 6,
+    "onUnconfirmedProvisioning": "Six NOT_RUN records and failing required gate without NativeSafari.start",
+    "onConfirmedProvisioning": "Original six methods once with unchanged assertions and outcome accounting",
+    "identityDriftBeforeWebDriverRejected": true,
+    "oldAfterRunDiagnosticsSuppressedForTrial": true,
+    "durableProvisioningPolicyDeferred": true
+  },
+  "priorEvidence": {
+    "run112": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46180584874",
+    "nativeReceiptSha256": "bbfa2b3175fc344155de49961b6aa8480c8a116de42155c1de6d7973fffe5724",
+    "stockOriginalOutcomes": {
+      "PASS": 4,
+      "ERROR": 2
+    },
+    "ptyReadOnlyList": {
+      "stdoutBytes": 495,
+      "stderrBytes": 0,
+      "firstByteMs": 17.021,
+      "elapsedMs": 8649.261
+    },
+    "installerTransportAndRepairRemainUnproven": true
+  },
+  "primarySources": [
+    {
+      "url": "https://developer.apple.com/documentation/safari-release-notes/safari-27_2-release-notes",
+      "readableVersion": "https://developer.apple.com/documentation/safari-release-notes/safari-27_2-release-notes.md",
+      "supports": "Safari 27.2 released October 26, 2026 and available for Sequoia. No file-grant fix established."
+    },
+    {
+      "url": "https://www.apple.com/server/docs/Command_Line_v10.4_2nd_Ed.pdf",
+      "supports": "Historical install-by-listed-label interface, printed page 50. No current output or restart guarantee."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners#administrative-privileges",
+      "supports": "Standard hosted macOS passwordless sudo."
+    },
+    {
+      "url": "https://github.com/sudo-project/sudo/blob/SUDO_1_9_13p2/docs/sudo.man.in",
+      "supports": "Noninteractive mode and signal-forwarding limits."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request",
+      "supports": "PR synchronize, merge checkout and head SHA."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context",
+      "supports": "Event and run-attempt context."
+    },
+    {
+      "url": "https://github.com/octokit/webhooks/blob/main/payload-schemas/api.github.com/pull_request/synchronize.schema.json",
+      "supports": "Synchronize before/after schema."
+    },
+    {
+      "url": "https://docs.python.org/3.12/library/subprocess.html",
+      "supports": "Descriptor redirection, DEVNULL, no shell and session behavior."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/openpty.3.html",
+      "supports": "PTY allocation distinct from controlling-terminal setup."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/setsid.2.html",
+      "supports": "New session without controlling terminal."
+    },
+    {
+      "url": "https://github.com/Macjutsu/super/issues/279",
+      "supports": "First-hand February 2025 app-quit/download/install phase strings. Log ends in error, not a completion guarantee."
+    }
+  ],
+  "alternateFileReadAssessment": {
+    "upstreamWebKitCommit": "862e1827a0d4bac1c761e9d44abd96fc11062f8f",
+    "sharedUnderlyingFileAccess": true,
+    "safari26_6ShippedRevisionEstablished": false,
+    "alternateNativeReadSuccessObserved": false,
+    "productFileHandlingUnchanged": true,
+    "references": [
+      "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebCore/fileapi/Blob.cpp",
+      "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebCore/fileapi/FileReaderLoader.cpp",
+      "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebCore/platform/network/BlobRegistryImpl.cpp",
+      "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebKit/NetworkProcess/NetworkDataTaskBlob.cpp",
+      "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebCore/platform/network/BlobResourceHandleBase.cpp"
+    ]
+  }
+}

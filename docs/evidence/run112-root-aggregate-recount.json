@@ -1,0 +1,65 @@
+{
+  "format": "panelreply-root-aggregate-recount-v1",
+  "recordedAt": "2026-11-28T19:38:58.448219+00:00",
+  "runId": 46180584874,
+  "head": "7d4978206535ff81531ee0a1ce2d171caa2afa29",
+  "source": {
+    "sourceCommit": "e32d026ace04243614bdf2108dc37a9f7b4379c3",
+    "gitTreeHash": "5f0324985c2d3168258505133ebeece2d62fd1e4",
+    "sourceTreeSha256": "3aed7d87bbcef50f9ea4c36e52771f44412d7234a6634215f287386aec464ed0",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "artifactZipSha256": "14f45cc9879b94c89e7343ffc871d2fe634066abcb5ad0fa267708c48d606740",
+  "identity": [
+    "id",
+    "platformKey"
+  ],
+  "uniqueRows": 32970,
+  "product": {
+    "PASS": 32438,
+    "FAIL": 1,
+    "ERROR": 2
+  },
+  "distinctProductCases": 9440,
+  "generatedDistinctProductCases": 7467,
+  "harness": {
+    "PASS": 529
+  },
+  "duplicateObservationsExcluded": 7153,
+  "requirements": {
+    "automated": {
+      "PASS": 53,
+      "FAIL": 3
+    },
+    "manual": {
+      "NOT_TESTED": 7
+    }
+  },
+  "unresolvedRequirements": [
+    "client-darwin-firefox",
+    "spreadsheet-manual-program-darwin-intel-firefox",
+    "spreadsheet-program-darwin-x86_64-safari"
+  ],
+  "unresolvedProductExecutions": [
+    {
+      "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_data_survives_fixed_entrypoint_restart",
+      "platformKey": "browser/darwin/x86_64/firefox/bundled/desktop",
+      "productScope": "spreadsheet",
+      "status": "FAIL"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "productScope": "spreadsheet",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+      "productScope": "spreadsheet",
+      "status": "ERROR"
+    }
+  ],
+  "scope": "Root verified ZIP and JSON hashes, unique execution rows, product/harness counts, distinct/generated cases, duplicate observation arithmetic and recorded requirement outcomes. Independent reviewer separately rematched policy requirements. Not a rebuild from every raw suite archive. No new test execution."
+}

@@ -1,0 +1,3217 @@
+{
+  "format": "panelreply-run108-remediation-verification-v1",
+  "recordedAt": "2026-11-28T17:31:40.277Z",
+  "run": {
+    "id": 46169489364,
+    "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364",
+    "head_branch": "feature/interactive-dual-product-site",
+    "head_sha": "af916ae0b30f2999e6c14f33d52689feda48bf4b",
+    "run_number": 108,
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-28T17:15:21Z",
+    "updated_at": "2026-11-28T17:31:11Z"
+  },
+  "source": {
+    "publishedHead": "af916ae0b30f2999e6c14f33d52689feda48bf4b",
+    "testedMerge": "17235a3663e5e5790d91530f4c34ea7905131199",
+    "tree": "a53e5e8dcb62ceb667bfb73cfc95a320927c0e6e",
+    "manifestSha256": "8287a8e4b08e01c4a972cf4e694e2ca6f30d904bf3713d81913804dcf1ebcd63",
+    "manifestFiles": 209,
+    "allManifestEntriesMatchPublishedHead": true,
+    "cleanAndStable": true
+  },
+  "jobs": {
+    "total": 41,
+    "success": 39,
+    "failure": 2,
+    "inventory": [
+      {
+        "id": 141054428500,
+        "name": "Required public suspension",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428500"
+      },
+      {
+        "id": 141054428678,
+        "name": "Selected callback program (macos-15-intel, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428678"
+      },
+      {
+        "id": 141054428706,
+        "name": "Selected spreadsheet program (ubuntu-24.04, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428706"
+      },
+      {
+        "id": 141054428708,
+        "name": "Selected spreadsheet-manual program (macos-15-intel, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428708"
+      },
+      {
+        "id": 141054428712,
+        "name": "Static client (ubuntu-24.04, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428712"
+      },
+      {
+        "id": 141054428724,
+        "name": "Synthetic OCR measurements",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428724"
+      },
+      {
+        "id": 141054428725,
+        "name": "Private workflows (firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428725"
+      },
+      {
+        "id": 141054428728,
+        "name": "Selected callback program (ubuntu-24.04, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428728"
+      },
+      {
+        "id": 141054428729,
+        "name": "Selected callback program (ubuntu-24.04, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428729"
+      },
+      {
+        "id": 141054428736,
+        "name": "Synthetic concurrent HTTP workload",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428736"
+      },
+      {
+        "id": 141054428738,
+        "name": "Restricted OCR host compatibility (ubuntu-26.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428738"
+      },
+      {
+        "id": 141054428741,
+        "name": "Installed Safari fixed product workflows",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428741"
+      },
+      {
+        "id": 141054428742,
+        "name": "Selected callback program (ubuntu-24.04, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428742"
+      },
+      {
+        "id": 141054428746,
+        "name": "Selected spreadsheet program (ubuntu-24.04, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428746"
+      },
+      {
+        "id": 141054428771,
+        "name": "Portable release contracts (ubuntu-24.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428771"
+      },
+      {
+        "id": 141054428784,
+        "name": "Emulated private workflows (webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428784"
+      },
+      {
+        "id": 141054428786,
+        "name": "Selected spreadsheet-manual program (macos-15-intel, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428786"
+      },
+      {
+        "id": 141054428806,
+        "name": "Selected spreadsheet-manual program (macos-15-intel, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428806"
+      },
+      {
+        "id": 141054428817,
+        "name": "Private workflows (webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428817"
+      },
+      {
+        "id": 141054428832,
+        "name": "Portable release contracts (macos-15-intel)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428832"
+      },
+      {
+        "id": 141054428833,
+        "name": "Selected callback program (macos-15-intel, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428833"
+      },
+      {
+        "id": 141054428834,
+        "name": "Selected spreadsheet program (ubuntu-24.04, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428834"
+      },
+      {
+        "id": 141054428840,
+        "name": "Restricted OCR worker verification",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428840"
+      },
+      {
+        "id": 141054428860,
+        "name": "Emulated private workflows (chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428860"
+      },
+      {
+        "id": 141054428869,
+        "name": "demo-tests",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428869"
+      },
+      {
+        "id": 141054428870,
+        "name": "Portable release contracts (windows-2022)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428870"
+      },
+      {
+        "id": 141054428880,
+        "name": "Windows private storage component",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428880"
+      },
+      {
+        "id": 141054428913,
+        "name": "Static client (windows-2022, msedge)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428913"
+      },
+      {
+        "id": 141054428941,
+        "name": "Static client (windows-2022, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428941"
+      },
+      {
+        "id": 141054428949,
+        "name": "Static client (windows-2022, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428949"
+      },
+      {
+        "id": 141054428967,
+        "name": "Static client (windows-2022, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428967"
+      },
+      {
+        "id": 141054428974,
+        "name": "Apple Silicon contracts and selected products",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428974"
+      },
+      {
+        "id": 141054428977,
+        "name": "Static client (macos-15-intel, webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428977"
+      },
+      {
+        "id": 141054428997,
+        "name": "Static client (ubuntu-24.04, chrome)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054428997"
+      },
+      {
+        "id": 141054429012,
+        "name": "Static client (ubuntu-24.04, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054429012"
+      },
+      {
+        "id": 141054429024,
+        "name": "Static client (windows-2022, chrome)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054429024"
+      },
+      {
+        "id": 141054429060,
+        "name": "Static client (macos-15-intel, chromium)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054429060"
+      },
+      {
+        "id": 141054429086,
+        "name": "Static client (macos-15-intel, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054429086"
+      },
+      {
+        "id": 141054429185,
+        "name": "Static client (ubuntu-24.04, msedge)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054429185"
+      },
+      {
+        "id": 141054429254,
+        "name": "Selected callback program (macos-15-intel, firefox)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141054429254"
+      },
+      {
+        "id": 141058804051,
+        "name": "Account for distinct product and platform tests",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46169489364/job/141058804051"
+      }
+    ]
+  },
+  "artifacts": {
+    "total": 50,
+    "inventory": [
+      {
+        "id": 15273660294,
+        "name": "release-selected-macos-15-intel-spreadsheet-manual-firefox-attempt-1",
+        "size_in_bytes": 11721,
+        "digest": "sha256:a87517431af7f0a6c7823ee0a3b457ef4838c86430858598338f6c8fa16420ee"
+      },
+      {
+        "id": 15273600872,
+        "name": "preview-selected-macos-15-intel-callback-firefox-attempt-1",
+        "size_in_bytes": 144678,
+        "digest": "sha256:b9a9be76ef622d56db2af56b73ebdfd92437fba19998377884e4c9cf6263990c"
+      },
+      {
+        "id": 15273596155,
+        "name": "release-node-macos-15-intel-attempt-1",
+        "size_in_bytes": 353636,
+        "digest": "sha256:8af2231f9266907b2428c16b57b87455c5594aa248aea5d291befc4d33c12370"
+      },
+      {
+        "id": 15273556377,
+        "name": "release-callback-mobile-linux-chromium-attempt-1",
+        "size_in_bytes": 13462,
+        "digest": "sha256:236b7512fd8a899cee28e7d6b5317dc3c82f0ca66ccf1d722b5345ffbd7194cc"
+      },
+      {
+        "id": 15273556374,
+        "name": "release-mobile-linux-chromium-attempt-1",
+        "size_in_bytes": 12860,
+        "digest": "sha256:d9ad9a48d885745468832432a452533c15e63c8d2609f56498cb87dd579b06c3"
+      },
+      {
+        "id": 15273556367,
+        "name": "preview-native-safari-macos-15-intel-attempt-1",
+        "size_in_bytes": 752892,
+        "digest": "sha256:fdb7e93afbbaf90f737c106a837c37d7690147ff37303a9d7894b1e933f628e3"
+      },
+      {
+        "id": 15273531217,
+        "name": "windows-storage-component-evidence-attempt-1",
+        "size_in_bytes": 197396,
+        "digest": "sha256:bd8a66556376da6786647b0435e16e762e2d4ef141e81039591a8f42759edf18"
+      },
+      {
+        "id": 15273511547,
+        "name": "release-private-linux-firefox-attempt-1",
+        "size_in_bytes": 15895,
+        "digest": "sha256:99f2b3269473aaa16ca4cbb29de69bb0a3d92c08eded8f441fb921389c87d56e"
+      },
+      {
+        "id": 15273471415,
+        "name": "preview-selected-macos-15-intel-spreadsheet-manual-chromium-attempt-1",
+        "size_in_bytes": 189653,
+        "digest": "sha256:78884f8936427f5f13cd4440970fe379508ac1ba231376e6dd97b2e54ccc5b56"
+      },
+      {
+        "id": 15273446713,
+        "name": "release-native-safari-macos-15-intel-attempt-1",
+        "size_in_bytes": 36897,
+        "digest": "sha256:aae6287e7eee1aeb6e3b7ca8cba53b7387e7752a88446f3056f5a806c7a59c29"
+      },
+      {
+        "id": 15273436801,
+        "name": "release-selected-macos-15-intel-callback-chromium-attempt-1",
+        "size_in_bytes": 11851,
+        "digest": "sha256:5851dde2fa1d53fbc16a69429d65ce0d442d3c7d675c0ddd7ffaf25f8eb85ccc"
+      },
+      {
+        "id": 15273436450,
+        "name": "preview-selected-ubuntu-24.04-spreadsheet-firefox-attempt-1",
+        "size_in_bytes": 98053,
+        "digest": "sha256:4b3e46039bef8f268137be5e31d3c9fef213a2b320b9eacfa651896c32b2a85d"
+      },
+      {
+        "id": 15273431873,
+        "name": "release-platform-ubuntu-24.04-msedge-attempt-1",
+        "size_in_bytes": 15248,
+        "digest": "sha256:c031eefea7be6de6978fecdfb4c39621af77f0319e1274c959b6bf8e977b2424"
+      },
+      {
+        "id": 15273421719,
+        "name": "release-platform-windows-2022-chrome-attempt-1",
+        "size_in_bytes": 15017,
+        "digest": "sha256:e483d5042eca80cedd3e83d92ea08371ebb59354db7dd15d1e6e184e4673d4e8"
+      },
+      {
+        "id": 15273411544,
+        "name": "release-selected-macos-15-intel-callback-webkit-attempt-1",
+        "size_in_bytes": 11846,
+        "digest": "sha256:017af6218fba06b677a62016e0c448ca48e4e6ea8277cede45f97d5f8bf562d7"
+      },
+      {
+        "id": 15273401411,
+        "name": "ocr-isolation-host-ubuntu-26.04-attempt-1",
+        "size_in_bytes": 24778,
+        "digest": "sha256:0d66a6d32d5192656b5491c3f24d83c7133998be8b157b0d43e7b169a8fb1853"
+      },
+      {
+        "id": 15273397232,
+        "name": "release-platform-macos-15-intel-chromium-attempt-1",
+        "size_in_bytes": 15265,
+        "digest": "sha256:20a36345d2a88524310d173e7b12d0f78beaec332311e2a9651979476335264e"
+      },
+      {
+        "id": 15273386898,
+        "name": "release-platform-windows-2022-chromium-attempt-1",
+        "size_in_bytes": 15000,
+        "digest": "sha256:1d91672956d5925d22968fa9b31ed109da2e444d3c5987e2309095ae5efa7349"
+      },
+      {
+        "id": 15273379024,
+        "name": "preview-apple-silicon-macos-15-attempt-1",
+        "size_in_bytes": 1215289,
+        "digest": "sha256:e493b403ff2a47e6042fe7d2e9ec54a95b425743be51ca98a597e00270940cff"
+      },
+      {
+        "id": 15273341337,
+        "name": "release-private-linux-webkit-attempt-1",
+        "size_in_bytes": 15873,
+        "digest": "sha256:e3e73d43749e52a07984cba3a06baec3ea8583cb710b22aced949dde29ee0b4a"
+      },
+      {
+        "id": 15273331703,
+        "name": "release-node-windows-2022-attempt-1",
+        "size_in_bytes": 342059,
+        "digest": "sha256:d8c8e95e4b181a0c526ce27e16585adcf00dce4de760519e64fdf0f75592e3f7"
+      },
+      {
+        "id": 15273287109,
+        "name": "release-platform-ubuntu-24.04-webkit-attempt-1",
+        "size_in_bytes": 14276,
+        "digest": "sha256:8b2da0897c4f88e59fc4af180233348c515c4c7509aab3a7dd410f860a34fa98"
+      },
+      {
+        "id": 15273201763,
+        "name": "release-selected-macos-15-intel-callback-firefox-attempt-1",
+        "size_in_bytes": 11849,
+        "digest": "sha256:1d8122d93f17b65373a6fb9396d746173a3ff4a3a410082ce459c25c80a0edf3"
+      },
+      {
+        "id": 15273119730,
+        "name": "release-apple-silicon-macos-15-attempt-1",
+        "size_in_bytes": 464444,
+        "digest": "sha256:b1cca7ba8b22ad5e2de1fa650a2d79ec1510d7ea4d75c65276790b4849a08e2e"
+      },
+      {
+        "id": 15273082677,
+        "name": "release-selected-macos-15-intel-spreadsheet-manual-chromium-attempt-1",
+        "size_in_bytes": 11732,
+        "digest": "sha256:bbd12fee1bd0ef1e1af3d26bbd4888b2d5c34b60f1bd98c863589522febbe698"
+      },
+      {
+        "id": 15273028018,
+        "name": "preview-selected-macos-15-intel-callback-chromium-attempt-1",
+        "size_in_bytes": 145716,
+        "digest": "sha256:6057b07cd63dd4f3b66666981f965d4dafde392caf79ffcc55aae8c2b010abcd"
+      },
+      {
+        "id": 15273017722,
+        "name": "release-selected-ubuntu-24.04-spreadsheet-firefox-attempt-1",
+        "size_in_bytes": 11595,
+        "digest": "sha256:5a4f51a1c4f71600d75d131ba8abc07c758adcee0f72d0799db154b8bd191b80"
+      },
+      {
+        "id": 15272981740,
+        "name": "preview-selected-ubuntu-24.04-callback-chromium-attempt-1",
+        "size_in_bytes": 143394,
+        "digest": "sha256:05cc8da17f336012f727917c47ba387889047d29f041656eeaf34ac302949c1f"
+      },
+      {
+        "id": 15272962041,
+        "name": "release-callback-mobile-linux-webkit-attempt-1",
+        "size_in_bytes": 13504,
+        "digest": "sha256:a20f318586a6a9b61d98ae2b0fdefc2bc14fbbc285880f030798a4d1dcf31a4e"
+      },
+      {
+        "id": 15272956704,
+        "name": "release-selected-ubuntu-24.04-callback-chromium-attempt-1",
+        "size_in_bytes": 11863,
+        "digest": "sha256:2eeea7c33bbd1d766b6c61e01adcbea4f6a0a73601388b9fda7fb1a614377f1c"
+      },
+      {
+        "id": 15272922006,
+        "name": "release-platform-windows-2022-webkit-attempt-1",
+        "size_in_bytes": 15008,
+        "digest": "sha256:df84a5ffa73ba16cec022e3cda739a727b28d899b5965818332be502396eead3"
+      },
+      {
+        "id": 15272912120,
+        "name": "release-selected-macos-15-intel-spreadsheet-manual-webkit-attempt-1",
+        "size_in_bytes": 11719,
+        "digest": "sha256:91f68934982f4be4288731a6eb601bf174b69a4ec9e1130fb7a470f96937b88f"
+      },
+      {
+        "id": 15272911858,
+        "name": "release-node-ubuntu-24.04-attempt-1",
+        "size_in_bytes": 351078,
+        "digest": "sha256:f86fb3515f980ac3aaf73bd257915fce1cef34c05d8ea0732e46ce45aebb7d41"
+      },
+      {
+        "id": 15272862111,
+        "name": "release-platform-windows-2022-firefox-attempt-1",
+        "size_in_bytes": 15042,
+        "digest": "sha256:49a7ecfc0ce4f6940bdd6d5d9fd090b5a0c95c0cd54928d509634f1d9a8f0028"
+      },
+      {
+        "id": 15272852342,
+        "name": "release-platform-windows-2022-msedge-attempt-1",
+        "size_in_bytes": 15001,
+        "digest": "sha256:6204cada576160d41c61f73d8e393d3e2241673ef320538c170f0ff25dda18c1"
+      },
+      {
+        "id": 15272821960,
+        "name": "preview-selected-ubuntu-24.04-spreadsheet-chromium-attempt-1",
+        "size_in_bytes": 88132,
+        "digest": "sha256:4d711cb9741f3feb136dd9a7018457bf274fe90cd4e0de729ea14b49f06c0d2e"
+      },
+      {
+        "id": 15272807684,
+        "name": "release-baseline-linux-attempt-1",
+        "size_in_bytes": 431009,
+        "digest": "sha256:ce366537e40312c26546a20fd19020830dc582ccf642ddb9e68b05cf2f39b31f"
+      },
+      {
+        "id": 15272803753,
+        "name": "verified-release-test-summary-attempt-1",
+        "size_in_bytes": 1365143,
+        "digest": "sha256:b71dbfd004ee539cfbb65fa221b57b226d4fd295839910fab0acbedbbd183a5d"
+      },
+      {
+        "id": 15272782134,
+        "name": "release-selected-ubuntu-24.04-spreadsheet-webkit-attempt-1",
+        "size_in_bytes": 11594,
+        "digest": "sha256:6b00e64bbf21e9f07170a8d497820da4f8b5e4a664f3a63d7b68cb7354b90ae3"
+      },
+      {
+        "id": 15272778456,
+        "name": "preview-selected-macos-15-intel-spreadsheet-manual-firefox-attempt-1",
+        "size_in_bytes": 183628,
+        "digest": "sha256:4402fd993acc12542a242cb95e9aa96e652513f822c4ecff077803d99d6b1957"
+      },
+      {
+        "id": 15272737395,
+        "name": "release-mobile-linux-webkit-attempt-1",
+        "size_in_bytes": 12988,
+        "digest": "sha256:9a18a19fdea56ec859bce8b5aceb608abb853392b5554d055c17bc2d5ebe9368"
+      },
+      {
+        "id": 15272734639,
+        "name": "release-platform-macos-15-intel-firefox-attempt-1",
+        "size_in_bytes": 15291,
+        "digest": "sha256:e37da2880384cc399cc30c90473d8429cce0ee8a929c4f7532c5c4d554f4ca21"
+      },
+      {
+        "id": 15272698022,
+        "name": "release-platform-macos-15-intel-webkit-attempt-1",
+        "size_in_bytes": 15281,
+        "digest": "sha256:c0231edfcf76337fc890df2f29d7df5fc822299e95aa2a28025b105b519226e7"
+      },
+      {
+        "id": 15272682587,
+        "name": "release-platform-ubuntu-24.04-chrome-attempt-1",
+        "size_in_bytes": 15246,
+        "digest": "sha256:96bdd87c043c9153d44e1a3a06196171c8a427d50880e51ae093e233824c9290"
+      },
+      {
+        "id": 15272637645,
+        "name": "ocr-isolation-host-ubuntu-24.04-attempt-1",
+        "size_in_bytes": 22906,
+        "digest": "sha256:e88a3b2231bbf3965973edff27f86d0d6658e2a1ec2ad377e4983c67db669e92"
+      },
+      {
+        "id": 15272627495,
+        "name": "release-selected-ubuntu-24.04-spreadsheet-chromium-attempt-1",
+        "size_in_bytes": 11597,
+        "digest": "sha256:694fe2769ad5d5d4bf1845bdf8b797a56cfbf0356d4d907771cd330ec05df733"
+      },
+      {
+        "id": 15272579466,
+        "name": "release-platform-ubuntu-24.04-firefox-attempt-1",
+        "size_in_bytes": 14313,
+        "digest": "sha256:6a8cdaf55ae08adb6e33e8c1c6150c811528b01330f4654c99fc85f05f2cdc72"
+      },
+      {
+        "id": 15272554630,
+        "name": "preview-selected-ubuntu-24.04-callback-firefox-attempt-1",
+        "size_in_bytes": 156864,
+        "digest": "sha256:707cbf3b7edf5b1b68cd1d9afe7f4ba12d9bfd718814c386d863036078ad0fe5"
+      },
+      {
+        "id": 15272544620,
+        "name": "release-selected-ubuntu-24.04-callback-firefox-attempt-1",
+        "size_in_bytes": 11857,
+        "digest": "sha256:6933c2b33ada6ce94355ace61bd5220609646a64c79d365beadb24fb172cfabb"
+      },
+      {
+        "id": 15272529750,
+        "name": "release-selected-ubuntu-24.04-callback-webkit-attempt-1",
+        "size_in_bytes": 11857,
+        "digest": "sha256:478813de11173b68ac15944db772c19d6b23004a6d9d7312a663a0ba8f1c8bed"
+      }
+    ],
+    "downloadedDigestVerified": [
+      {
+        "id": 15273446713,
+        "bytes": 36897,
+        "sha256": "aae6287e7eee1aeb6e3b7ca8cba53b7387e7752a88446f3056f5a806c7a59c29",
+        "matchesGitHubDigest": true
+      },
+      {
+        "id": 15273531217,
+        "bytes": 197396,
+        "sha256": "bd8a66556376da6786647b0435e16e762e2d4ef141e81039591a8f42759edf18",
+        "matchesGitHubDigest": true
+      },
+      {
+        "id": 15273401411,
+        "bytes": 24778,
+        "sha256": "0d66a6d32d5192656b5491c3f24d83c7133998be8b157b0d43e7b169a8fb1853",
+        "matchesGitHubDigest": true
+      },
+      {
+        "id": 15272803753,
+        "bytes": 1365143,
+        "sha256": "b71dbfd004ee539cfbb65fa221b57b226d4fd295839910fab0acbedbbd183a5d",
+        "matchesGitHubDigest": true
+      }
+    ]
+  },
+  "aggregate": {
+    "format": "panelreply-run108-root-aggregate-recount-v1",
+    "artifactId": 15272803753,
+    "zipSha256": "b71dbfd004ee539cfbb65fa221b57b226d4fd295839910fab0acbedbbd183a5d",
+    "member": "panelreply-release-aggregate.json",
+    "memberBytes": 38178491,
+    "memberSha256": "e756c6dc18da5ea1ab99cc45d49a45a46b369acfcab90b23341e2ab8cde9b9ed",
+    "source": {
+      "sourceCommit": "17235a3663e5e5790d91530f4c34ea7905131199",
+      "gitTreeHash": "a53e5e8dcb62ceb667bfb73cfc95a320927c0e6e",
+      "sourceTreeSha256": "8287a8e4b08e01c4a972cf4e694e2ca6f30d904bf3713d81913804dcf1ebcd63",
+      "dirty": false,
+      "cleanCommittedEvidence": true
+    },
+    "product": {
+      "total": 32433,
+      "PASS": 32431,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 0,
+      "ERROR": 2
+    },
+    "productScopes": {
+      "callback": {
+        "executions": {
+          "total": 14164,
+          "PASS": 14164,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 3519,
+          "generated": 2389,
+          "passingOnEveryObservedPlatform": 3519,
+          "withUnresolvedOutcome": 0
+        }
+      },
+      "spreadsheet": {
+        "executions": {
+          "total": 15927,
+          "PASS": 15925,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 2
+        },
+        "distinctCases": {
+          "total": 4212,
+          "generated": 3782,
+          "passingOnEveryObservedPlatform": 4210,
+          "withUnresolvedOutcome": 2
+        }
+      },
+      "shared": {
+        "executions": {
+          "total": 2342,
+          "PASS": 2342,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 1701,
+          "generated": 1296,
+          "passingOnEveryObservedPlatform": 1701,
+          "withUnresolvedOutcome": 0
+        },
+        "availableTo": [
+          "callback",
+          "spreadsheet"
+        ],
+        "counting": "Counted once in portfolio totals, not added to either app-specific bucket."
+      }
+    },
+    "distinctCases": {
+      "total": 9432,
+      "generated": 7467,
+      "notMarkedGenerated": 1965,
+      "passingOnEveryObservedPlatform": 9430,
+      "withAnyPass": 9430,
+      "withUnresolvedOutcome": 2
+    },
+    "harness": {
+      "total": 527,
+      "PASS": 527,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 0,
+      "ERROR": 0
+    },
+    "requiredPlatforms": [
+      {
+        "id": "node-linux",
+        "kind": "node",
+        "match": {
+          "os": "linux",
+          "suite": "node-all"
+        },
+        "minimumCases": 8863,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 9146,
+          "PASS": 9146,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 9146,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "node-windows",
+        "kind": "node",
+        "match": {
+          "os": "windows",
+          "suite": "node-portable"
+        },
+        "minimumCases": 6938,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 7041,
+          "PASS": 7041,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 7041,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "node-darwin",
+        "kind": "node",
+        "match": {
+          "os": "darwin",
+          "suite": "node-portable",
+          "architecture": "x86_64"
+        },
+        "minimumCases": 6938,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 7041,
+          "PASS": 7041,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 7041,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-linux-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 197,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 226,
+          "PASS": 226,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 226,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-linux-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 197,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 226,
+          "PASS": 226,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 226,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-linux-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 197,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 226,
+          "PASS": 226,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 226,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-windows-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "windows",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-windows-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "windows",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-windows-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "windows",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "architecture": "x86_64"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 122,
+          "PASS": 122,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 122,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "architecture": "x86_64"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 122,
+          "PASS": 122,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 122,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "architecture": "x86_64"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 122,
+          "PASS": 122,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 122,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-linux-chrome",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "browserChannel": "chrome",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-linux-msedge",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "browserChannel": "msedge",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-windows-chrome",
+        "kind": "browser",
+        "match": {
+          "os": "windows",
+          "browserEngine": "chromium",
+          "browserChannel": "chrome",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-windows-msedge",
+        "kind": "browser",
+        "match": {
+          "os": "windows",
+          "browserEngine": "chromium",
+          "browserChannel": "msedge",
+          "profile": "desktop"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-pixel-7-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "profile": "phone_portrait"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-pixel-7-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "profile": "phone_landscape"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-galaxy-tab-s4-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "profile": "tablet_portrait"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-galaxy-tab-s4-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "profile": "tablet_landscape"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-iphone-13-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "profile": "phone_portrait"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-iphone-13-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "profile": "phone_landscape"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-ipad-pro-11-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "profile": "tablet_portrait"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "emulated-ipad-pro-11-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "profile": "tablet_landscape"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 13,
+          "PASS": 13,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 13,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-chromium-phone-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "phone_portrait",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-chromium-phone-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "phone_landscape",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-chromium-tablet-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "tablet_portrait",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-chromium-tablet-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "tablet_landscape",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-webkit-phone-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "phone_portrait",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-webkit-phone-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "phone_landscape",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-webkit-tablet-portrait",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "tablet_portrait",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-mobile-linux-webkit-tablet-landscape",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "tablet_landscape",
+          "suite": "callback-mobile",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "actual-macos-safari",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "physical-iphone-safari",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "physical-ipad-safari",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "physical-android-chrome",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "windows-private-product-workflows",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "macos-private-product-workflows",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "callback-program-linux-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-linux-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-linux-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-program-linux-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet"
+        },
+        "minimumCases": 9,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 11,
+          "PASS": 11,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 11,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-program-linux-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet"
+        },
+        "minimumCases": 9,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 11,
+          "PASS": 11,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 11,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-program-linux-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "linux",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet"
+        },
+        "minimumCases": 9,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 11,
+          "PASS": 11,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 11,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "apple-silicon-macos",
+        "kind": "manual",
+        "status": "NOT_TESTED",
+        "complete": false,
+        "passingExecutions": 0,
+        "reason": "Physical-device and actual Safari evidence is not ingested by this automated counter. A document status is not verification."
+      },
+      {
+        "id": "callback-program-darwin-intel-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-intel-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 12,
+          "PASS": 12,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 12,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-intel-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-intel-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 12,
+          "PASS": 12,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 12,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-intel-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-intel-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 12,
+          "PASS": 12,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 12,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-arm64-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-arm64-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 12,
+          "PASS": 12,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 12,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-arm64-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-arm64-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 12,
+          "PASS": 12,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 12,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-arm64-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "callback"
+        },
+        "minimumCases": 15,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 18,
+          "PASS": 18,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 18,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-manual-program-darwin-arm64-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual"
+        },
+        "minimumCases": 10,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 12,
+          "PASS": 12,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 12,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "node-darwin-arm64",
+        "kind": "node",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "suite": "node-portable"
+        },
+        "minimumCases": 6938,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 7041,
+          "PASS": 7041,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 7041,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-arm64-chromium",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "chromium",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "portable"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-arm64-firefox",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "firefox",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "portable"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "client-darwin-arm64-webkit",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "browserEngine": "webkit",
+          "browserChannel": "bundled",
+          "profile": "desktop",
+          "suite": "portable"
+        },
+        "minimumCases": 92,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 92,
+          "PASS": 92,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 92,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "callback-program-darwin-x86_64-safari",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "safari",
+          "profile": "desktop",
+          "suite": "callback-safari",
+          "deploymentMode": "callback"
+        },
+        "minimumCases": 3,
+        "status": "PASS",
+        "complete": true,
+        "counts": {
+          "total": 3,
+          "PASS": 3,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "passingExecutions": 3,
+        "reason": "Matching committed runs have no unresolved recorded outcomes."
+      },
+      {
+        "id": "spreadsheet-program-darwin-x86_64-safari",
+        "kind": "browser",
+        "match": {
+          "os": "darwin",
+          "architecture": "x86_64",
+          "browserEngine": "webkit",
+          "browserChannel": "safari",
+          "profile": "desktop",
+          "suite": "spreadsheet-manual-safari",
+          "deploymentMode": "spreadsheet"
+        },
+        "minimumCases": 3,
+        "status": "FAIL",
+        "complete": false,
+        "counts": {
+          "total": 3,
+          "PASS": 1,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 2
+        },
+        "passingExecutions": 1,
+        "reason": "Coverage, cleanliness, skipped work, infrastructure or other outcomes remain unresolved."
+      }
+    ],
+    "milestones": {
+      "scope": "portfolio",
+      "initialTarget": 10000,
+      "earlyTarget": 20000,
+      "activeTarget": 10000,
+      "deadline": "2026-12-31T00:00:00-05:00",
+      "releaseDate": "2026-12-31",
+      "timezone": "America/Detroit",
+      "recordedFirstGoalAchievedAt": null,
+      "numericTargetReached": true,
+      "initialNumericTargetReached": true,
+      "earlyNumericTargetReached": true,
+      "platformCoverageComplete": false,
+      "cleanCommittedEvidence": true,
+      "allObservedChecksPassed": false,
+      "initialGoalAchieved": false,
+      "fullGoalAchieved": false,
+      "earlyTargetEligible": false,
+      "suggestedTarget": 10000,
+      "policyChanged": false
+    },
+    "observations": 40113,
+    "duplicateObservationsExcluded": 7153,
+    "independentRecount": {
+      "uniqueCasePlatformKeys": 32960,
+      "productStatuses": {
+        "PASS": 32431,
+        "ERROR": 2
+      },
+      "harnessStatuses": {
+        "PASS": 527
+      },
+      "allLedgerAssertionsPassed": true
+    },
+    "scope": "Recount of downloaded aggregate executions. Does not claim independent reconstruction from every raw per-suite artifact."
+  },
+  "windows": {
+    "artifactId": 15273531217,
+    "zipSha256": "bd8a66556376da6786647b0435e16e762e2d4ef141e81039591a8f42759edf18",
+    "jsonSha256": "5ab1e67f0005e64398165585138342dcf0eafbecd09ff2c888f25699e7a0ad95",
+    "jobId": 141054428880,
+    "totals": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "notRun": 0,
+      "todo": 0
+    },
+    "cases": [
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.private_create_roundtrip",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.exclusive_create_preserves_existing",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.root_security_rejection",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.different_owner_rejection",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.child_security_and_hardlink_rejection",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.path_and_argument_boundaries",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.held_parent_rename_barriers",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.attribute_only_reparse_countertest",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.existing_reparse_paths_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.concurrent_exclusive_publication",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.anonymous_io_denial",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.concurrent_writer_read_refusal",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.lease_receiver_close_and_worker_cleanup",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.instrumented_relative_create_race",
+        "status": "PASS"
+      },
+      {
+        "id": "tests/windows-storage.windows.cjs::WNS.instrumented_probe_cleanup_and_isolation",
+        "status": "PASS"
+      }
+    ],
+    "fixtureCleaned": true,
+    "nativeIdentityStable": true,
+    "buildAndProjectHashesVerified": true,
+    "binaries": [
+      {
+        "name": "panelreply_windows_storage.node",
+        "sha256": "7d8a4b773ac609f948a698af5f6052ac4a883f68eec3729d58b3a5f662666a1b",
+        "bytes": 73728,
+        "testInstrumented": false
+      },
+      {
+        "name": "panelreply_windows_storage_probe.node",
+        "sha256": "1dd28e1c2a75a867d7d54376559b4847a9c425537dbc66a2af0cd254da380ea6",
+        "bytes": 76800,
+        "testInstrumented": true
+      },
+      {
+        "name": "panelreply_windows_storage_fixture.exe",
+        "sha256": "701bd025fcfb7cfca3cb416229a0633abbde22af890eb45b35d165f242a56484",
+        "bytes": 116224,
+        "testInstrumented": false
+      }
+    ],
+    "releaseCredit": false,
+    "productPassing": 0
+  },
+  "ubuntu26": {
+    "artifactId": 15273401411,
+    "zipSha256": "0d66a6d32d5192656b5491c3f24d83c7133998be8b157b0d43e7b169a8fb1853",
+    "jsonSha256": "dba7a37cb1806d1934edcf25af2171d2428280b34effaff562918b0af3be7a24",
+    "jobId": 141054428738,
+    "status": "PASS",
+    "cases": [
+      {
+        "test": "host-only canary unreadable and runtime/root mounts read only",
+        "status": "PASS",
+        "processes": [
+          {
+            "role": "wrapper",
+            "pid": 3055,
+            "probes": [
+              "ABSENT"
+            ]
+          },
+          {
+            "role": "native",
+            "pid": 3056,
+            "probes": [
+              "ABSENT"
+            ]
+          }
+        ]
+      },
+      {
+        "test": "separate network namespace and IPv4 IPv6 Unix socket creation denied",
+        "status": "PASS",
+        "processes": [
+          {
+            "role": "wrapper",
+            "pid": 3071,
+            "probes": [
+              "ABSENT"
+            ]
+          },
+          {
+            "role": "native",
+            "pid": 3072,
+            "probes": [
+              "ABSENT"
+            ]
+          }
+        ]
+      },
+      {
+        "test": "nonroot identity no capabilities no privilege escalation no worker forks and process bounds",
+        "status": "PASS",
+        "processes": [
+          {
+            "role": "wrapper",
+            "pid": 3087,
+            "probes": [
+              "ABSENT"
+            ]
+          },
+          {
+            "role": "native",
+            "pid": 3088,
+            "probes": [
+              "ABSENT"
+            ]
+          }
+        ]
+      },
+      {
+        "test": "actual image recognition and normalization execute inside the required worker",
+        "status": "PASS",
+        "processes": []
+      },
+      {
+        "test": "cancel terminates the wrapper and its actual namespace child",
+        "status": "PASS",
+        "processes": [
+          {
+            "role": "wrapper",
+            "pid": 3119,
+            "probes": [
+              "ABSENT"
+            ]
+          },
+          {
+            "role": "native",
+            "pid": 3120,
+            "probes": [
+              "ABSENT"
+            ]
+          }
+        ]
+      },
+      {
+        "test": "timeout terminates the wrapper and its actual namespace child",
+        "status": "PASS",
+        "processes": [
+          {
+            "role": "wrapper",
+            "pid": 3136,
+            "probes": [
+              "ABSENT"
+            ]
+          },
+          {
+            "role": "native",
+            "pid": 3137,
+            "probes": [
+              "ABSENT"
+            ]
+          }
+        ]
+      }
+    ],
+    "dependencySha256": "a8675cb86862301e3c765e65898f5b6acc5b8902196eed406b94c47995eb2527",
+    "dependencyStable": true,
+    "releaseCredit": false,
+    "productPassing": 0,
+    "repairCredit": false,
+    "reason": "Run108 predates the supervisor repair. Passing this attempt does not resolve the Run107 cleanup race."
+  },
+  "safari": {
+    "jobId": 141054428741,
+    "callbackTotals": {
+      "PASS": 3,
+      "FAIL": 0,
+      "ERROR": 0,
+      "NOT_RUN": 0,
+      "SKIP": 0,
+      "RUNNING": 0
+    },
+    "spreadsheetTotals": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 2,
+      "NOT_RUN": 0,
+      "SKIP": 0,
+      "RUNNING": 0
+    },
+    "failures": [
+      {
+        "case": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+        "status": "ERROR",
+        "originalRead": {
+          "maximumCalls": 4,
+          "calls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "originalExceptionCaptured": true,
+          "fileContentRecorded": false,
+          "additionalReadsStarted": 0,
+          "errorMessagesRecorded": false,
+          "scope": "original product File.arrayBuffer call",
+          "exceptionFields": [
+            "name",
+            "code"
+          ],
+          "format": "panelreply-original-file-read-v1",
+          "overflow": false,
+          "cleanup": "RESTORED",
+          "status": "INSTALLED"
+        },
+        "nativeLogObservation": {
+          "format": "panelreply-native-upload-log-v1",
+          "status": "UNAVAILABLE",
+          "events": [
+            {
+              "classification": "SANDBOX_FILE_READ_DENIED",
+              "process": "kernel",
+              "timestamp": "2026-11-28T17:17:15.121074+00:00",
+              "ownedFixtureMatch": true
+            }
+          ],
+          "scope": "original failed synthetic upload interval",
+          "rawMessagesRecorded": false,
+          "pathsRecorded": false,
+          "credentialsRecorded": false,
+          "captureComplete": true,
+          "limits": {
+            "intervalSeconds": 60,
+            "commandSeconds": 8,
+            "stopSeconds": 1,
+            "combinedBytes": 262144,
+            "eventBytes": 16384,
+            "scannedEvents": 128,
+            "recordedEvents": 16,
+            "schemaSamples": 4
+          },
+          "intervalStart": "2026-11-28T17:17:15.047414+00:00",
+          "intervalEnd": "2026-11-28T17:17:25.389443+00:00",
+          "queryRounding": "enclosing seconds; records filtered to exact interval",
+          "eventsTruncated": false,
+          "schemaObservation": {
+            "format": "panelreply-native-log-schema-v1",
+            "incomplete": true,
+            "recordsScanned": 2,
+            "eventRecords": 1,
+            "objectsWithoutEventMessage": 1,
+            "unknownRecords": 1,
+            "outsideIntervalRecords": 0,
+            "maximumSamples": 4,
+            "samples": [
+              {
+                "reason": "OBJECT_WITHOUT_EVENT_MESSAGE",
+                "lineIndex": 2,
+                "jsonType": "OBJECT",
+                "fields": {
+                  "eventMessage": "MISSING",
+                  "timestamp": "MISSING",
+                  "processImagePath": "MISSING",
+                  "eventType": "MISSING",
+                  "messageType": "MISSING",
+                  "processID": "MISSING",
+                  "subsystem": "MISSING"
+                },
+                "timestampShape": {
+                  "separator": "MISSING_OR_OTHER",
+                  "fractionDigits": null,
+                  "timezone": "MISSING_OR_OTHER"
+                },
+                "processPathShape": "MISSING_OR_OTHER"
+              }
+            ],
+            "samplesTruncated": false
+          },
+          "reason": "UNSUPPORTED_EVENT_SCHEMA"
+        },
+        "fixtureStable": true
+      },
+      {
+        "case": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+        "status": "ERROR",
+        "originalRead": {
+          "maximumCalls": 4,
+          "calls": [
+            {
+              "status": "REJECTED",
+              "selectedFileReceiver": true,
+              "error": {
+                "name": "NotReadableError",
+                "code": 0
+              },
+              "argumentCount": 0
+            }
+          ],
+          "originalExceptionCaptured": true,
+          "fileContentRecorded": false,
+          "additionalReadsStarted": 0,
+          "errorMessagesRecorded": false,
+          "scope": "original product File.arrayBuffer call",
+          "exceptionFields": [
+            "name",
+            "code"
+          ],
+          "format": "panelreply-original-file-read-v1",
+          "overflow": false,
+          "cleanup": "RESTORED",
+          "status": "INSTALLED"
+        },
+        "nativeLogObservation": {
+          "format": "panelreply-native-upload-log-v1",
+          "status": "UNAVAILABLE",
+          "events": [
+            {
+              "classification": "SANDBOX_FILE_READ_DENIED",
+              "process": "kernel",
+              "timestamp": "2026-11-28T17:17:34.352390+00:00",
+              "ownedFixtureMatch": true
+            }
+          ],
+          "scope": "original failed synthetic upload interval",
+          "rawMessagesRecorded": false,
+          "pathsRecorded": false,
+          "credentialsRecorded": false,
+          "captureComplete": true,
+          "limits": {
+            "intervalSeconds": 60,
+            "commandSeconds": 8,
+            "stopSeconds": 1,
+            "combinedBytes": 262144,
+            "eventBytes": 16384,
+            "scannedEvents": 128,
+            "recordedEvents": 16,
+            "schemaSamples": 4
+          },
+          "intervalStart": "2026-11-28T17:17:34.325252+00:00",
+          "intervalEnd": "2026-11-28T17:17:44.596400+00:00",
+          "queryRounding": "enclosing seconds; records filtered to exact interval",
+          "eventsTruncated": false,
+          "schemaObservation": {
+            "format": "panelreply-native-log-schema-v1",
+            "incomplete": true,
+            "recordsScanned": 7,
+            "eventRecords": 6,
+            "objectsWithoutEventMessage": 1,
+            "unknownRecords": 1,
+            "outsideIntervalRecords": 5,
+            "maximumSamples": 4,
+            "samples": [
+              {
+                "reason": "OBJECT_WITHOUT_EVENT_MESSAGE",
+                "lineIndex": 7,
+                "jsonType": "OBJECT",
+                "fields": {
+                  "eventMessage": "MISSING",
+                  "timestamp": "MISSING",
+                  "processImagePath": "MISSING",
+                  "eventType": "MISSING",
+                  "messageType": "MISSING",
+                  "processID": "MISSING",
+                  "subsystem": "MISSING"
+                },
+                "timestampShape": {
+                  "separator": "MISSING_OR_OTHER",
+                  "fractionDigits": null,
+                  "timezone": "MISSING_OR_OTHER"
+                },
+                "processPathShape": "MISSING_OR_OTHER"
+              }
+            ],
+            "samplesTruncated": false
+          },
+          "reason": "UNSUPPORTED_EVENT_SCHEMA"
+        },
+        "fixtureStable": true
+      }
+    ],
+    "uncountedDiagnostic": {
+      "format": "panelreply-native-file-probe-v1",
+      "status": "OBSERVED",
+      "scope": "separate about:blank native selection diagnostic",
+      "productTestCredit": 0,
+      "fileContentRecorded": false,
+      "errorMessagesRecorded": false,
+      "pathsRecorded": false,
+      "limits": {
+        "modes": 3,
+        "readsPerMode": 1,
+        "readMilliseconds": 4000,
+        "scriptSeconds": 5,
+        "pageLoadSeconds": 5,
+        "eventRecordsPerMode": 8,
+        "fixtureBytes": 2097152
+      },
+      "fixture": {
+        "before": {
+          "status": "READ",
+          "bytesRead": 26973,
+          "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "stableIdentityAndMetadata": true
+        },
+        "after": {
+          "status": "READ",
+          "bytesRead": 26973,
+          "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+          "stableIdentityAndMetadata": true
+        },
+        "stable": true
+      },
+      "nativeIdentity": {
+        "state": "OBSERVED",
+        "before": {
+          "browser": {
+            "bundleIdentifier": "com.apple.Safari",
+            "version": "26.6",
+            "build": "20624.4.5.18.1",
+            "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+            "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+          },
+          "driver": {
+            "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+            "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+          },
+          "host": {
+            "osVersion": "15.7.9",
+            "osBuild": "24G830",
+            "architecture": "x86_64"
+          }
+        },
+        "after": {
+          "browser": {
+            "bundleIdentifier": "com.apple.Safari",
+            "version": "26.6",
+            "build": "20624.4.5.18.1",
+            "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+            "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+          },
+          "driver": {
+            "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+            "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+          },
+          "host": {
+            "osVersion": "15.7.9",
+            "osBuild": "24G830",
+            "architecture": "x86_64"
+          }
+        },
+        "stable": true,
+        "session": {
+          "browserName": "Safari",
+          "browserVersion": "26.6",
+          "platformName": "macOS",
+          "safari:platformVersion": "15.7.9",
+          "safari:platformBuildVersion": "24G830",
+          "safari:useSimulator": false
+        }
+      },
+      "session": {
+        "start": {
+          "status": "STARTED"
+        },
+        "configuration": {
+          "status": "CONFIGURED"
+        },
+        "identity": {
+          "status": "OBSERVED"
+        },
+        "cleanup": {
+          "status": "CLOSED"
+        }
+      },
+      "modes": [
+        {
+          "mode": "enabled",
+          "setup": {
+            "status": "PREPARED",
+            "disabledAtSelection": false
+          },
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": false,
+            "disabledImmediatelyAfterCall": false,
+            "disabledAfterModeAction": false,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          }
+        },
+        {
+          "mode": "disabled-before-read",
+          "setup": {
+            "status": "PREPARED",
+            "disabledAtSelection": false
+          },
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": true,
+            "disabledImmediatelyAfterCall": true,
+            "disabledAfterModeAction": true,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          }
+        },
+        {
+          "mode": "read-start-then-disable",
+          "setup": {
+            "status": "PREPARED",
+            "disabledAtSelection": false
+          },
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": false,
+            "disabledImmediatelyAfterCall": false,
+            "disabledAfterModeAction": true,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          }
+        }
+      ],
+      "limitations": [
+        "No product test or release credit.",
+        "A separate about:blank session differs from the product origin, layout, input position and session.",
+        "All modes resolving cannot isolate product input disabling or establish product success.",
+        "A failed read does not identify its OS or browser cause."
+      ],
+      "observedModes": 3,
+      "countedAsProductEvidence": false
+    },
+    "interpretation": "Both original failure intervals include a complete owned-fixture sandbox read denial. Logger is kernel. Exact denied subject and file-read operation are not retained by this schema. The unknown trailing record leaves each overall log observation UNAVAILABLE. Denials alone do not establish a supported repair."
+  },
+  "unchangedOcrSourceFromRun107": [
+    "workspace/ocr.cjs",
+    "workspace/ocr-isolation.cjs",
+    "workspace/ocr-preprocess.py",
+    "scripts/test-ocr-isolation.cjs"
+  ],
+  "nextSourceRepair": "The disposable OCR supervisor and capability-verified native Safari selection comparison are not part of Run108. This run gives neither repair acceptance credit.",
+  "release": {
+    "callback": "NO-GO",
+    "spreadsheet": "NO-GO",
+    "activeTarget": 10000,
+    "fullGoalAchieved": false
+  }
+}

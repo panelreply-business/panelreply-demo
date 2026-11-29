@@ -1,0 +1,32 @@
+{
+  "format": "panelreply-safari-cleanup-control-root-review-v1",
+  "recordedAt": "2026-11-28T20:24:10.608045+00:00",
+  "baseCommit": "4281ee4df413ab27ab4e47705a4e1f2cc5bb674d",
+  "candidateCommit": "dcd7d7514d7089ac187208c255e5a2d0d0b773c0",
+  "integratedCommit": "78c81d4a5efa1ccb6d3cc2e699a193bcf8674091",
+  "allEightReviewedFilesByteIdenticalToCandidate": true,
+  "files": {
+    ".github/workflows/demo-tests.yml": "e7a293bbe89179bb9ff6bdda9094d8712ac9a43cd35bef1fb583ebf75f6862e2",
+    "docs/evidence/safari-cleanup-control-verification-2026-11-28.json": "c58ce7d707f39492c5c287fe80eaec6697bce9c00ccda1abf400149abbdb5592",
+    "docs/evidence/safari-harness99-cleanup-control-2026-11-28.log": "7c311dfe1b3490fd92df67a669e1f62c7f308c62877e246c58696e3a1d9b13b6",
+    "docs/safari-provisioning-trial.md": "cd3175279f91c546ffc24be581ea011a8577d870c51146335ed8c3469a86263e",
+    "tests/safari_provisioning.py": "a2fcf4dfca6d5d854cfde9fc03f6e5e009a5b448ea48e93f436858b831d06142",
+    "tests/safari_provisioning_test.py": "459bca7ff257732835604865d0c64ff10e990f4699b06f3588a290b371a86ca1",
+    "tests/safari_pty_inventory.py": "34feadfacce1fafec077e3c901f6c650beb23fb7d16331bc8565b306fa743816",
+    "tests/safari_pty_inventory_test.py": "22aa1d8300ad8391309318823d54f7333bb4129960fdea0308ab5d8aa1328467"
+  },
+  "protectedSourceBytesMatchBase": true,
+  "harnessTests": 99,
+  "harnessPassed": 99,
+  "rootRepeatedHarness": false,
+  "nativeExecutionPerformedLocally": false,
+  "installerExecutedLocally": false,
+  "review": [
+    "Root reviewed source, deterministic controls, local log and verification. Independent reviewer separately accepted the candidate.",
+    "Real-child control uses existing installer cleanup constants. Product assertions and production cleanup actions/deadlines remain unchanged.",
+    "Unknown source/preflight observations remain separate null values. CONFIRMED still requires both exactly true.",
+    "Only exact prior-head literals renew the next admitted event after verified zero Run 113 installer attempts.",
+    "Native acceptance remains pending. No production cleanup or Safari file-read repair has been established."
+  ],
+  "productCredit": 0
+}

@@ -1,0 +1,53 @@
+{
+  "format": "panelreply-arm-stage-control-execution-v1",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "arm_stage_observer_test.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/295f657b2ab3/panelreply-arm-stage-observer",
+  "startedUtc": "2026-11-28T23:50:27.835909+00:00",
+  "finishedUtc": "2026-11-28T23:50:28.176301+00:00",
+  "exitCode": 0,
+  "commandStatus": "COMPLETED",
+  "capture": "Stdout and stderr merged at child process creation. Complete on normal completion, captured prefix on time limit.",
+  "log": {
+    "path": "/workspace/scratch/295f657b2ab3/arm-stage-observer-controls31-2026-11-28.log",
+    "bytes": 5989,
+    "sha256": "30f626511b23d04dd32372cb539e6d432202287efe9d444fff0883cb0b0ab611"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "system": "Linux",
+    "release": "6.18.57",
+    "machine": "x86_64"
+  },
+  "sourceBefore": {
+    "tests/arm_stage_observer.py": "346f3005ac830cd17dc76abd2bc9ca125a2981c89c5fa28260ccc14a1ed8ce6d",
+    "tests/arm_stage_observer_test.py": "07793e2b7a4306f8011c3d44f4115fb5bd052bf0b4b9d4dd3726972274613e60",
+    "tests/intake_browser_test.py": "8bcc393b64167643a7f6d25f0e2066bfd151f66f0f6544a7c4ede70a920f8ba5",
+    "tests/release_platform_runner.py": "94e7b0cd7ee3559a8deaf5893fbb4eaccb15e9c8ef11b9fa5377e81f07888aa4",
+    ".github/workflows/demo-tests.yml": "ae31be7f56543dfe76a4f3fd044ac9dafa0a943e25f0514bf52e91b9c22608ba",
+    "docs/arm-webkit-stage-observation.md": "db22c408b5e035a1d00353747094bfc08f5c1088c0d73b63ca92286b2bd481c5"
+  },
+  "sourceAfter": {
+    "tests/arm_stage_observer.py": "346f3005ac830cd17dc76abd2bc9ca125a2981c89c5fa28260ccc14a1ed8ce6d",
+    "tests/arm_stage_observer_test.py": "07793e2b7a4306f8011c3d44f4115fb5bd052bf0b4b9d4dd3726972274613e60",
+    "tests/intake_browser_test.py": "8bcc393b64167643a7f6d25f0e2066bfd151f66f0f6544a7c4ede70a920f8ba5",
+    "tests/release_platform_runner.py": "94e7b0cd7ee3559a8deaf5893fbb4eaccb15e9c8ef11b9fa5377e81f07888aa4",
+    ".github/workflows/demo-tests.yml": "ae31be7f56543dfe76a4f3fd044ac9dafa0a943e25f0514bf52e91b9c22608ba",
+    "docs/arm-webkit-stage-observation.md": "db22c408b5e035a1d00353747094bfc08f5c1088c0d73b63ca92286b2bd481c5"
+  },
+  "sourceUnchanged": true,
+  "runs": 1,
+  "nativeSafari119HarnessRun": false,
+  "nativeBrowserServerProductOrCIAction": false,
+  "productCreditAdded": 0
+}

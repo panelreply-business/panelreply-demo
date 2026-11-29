@@ -1,0 +1,602 @@
+{
+  "format": "panelreply-readonly-ci-audit-v1",
+  "recordedAt": "2026-11-28T23:05:54.892877+00:00",
+  "scope": "Run 118 Apple Silicon completed reports, cancelled WebKit continuation and source-bound evidence. No tests, native sessions, installer attempts, CI reruns or source edits were performed for this audit.",
+  "run": {
+    "repository": "panelreply-business/panelreply-demo",
+    "id": 46196504724,
+    "number": 118,
+    "attempt": 1,
+    "publishedHead": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+    "testedMerge": "6f534abde2198ed3d974bc2e0a41cc34841fc47c",
+    "gitTreeHash": "4e2c428c6e71afbdb64e8c8bcf6c02bf9216710a",
+    "sourceTreeSha256": "5c15a45c50890f50818080a87cf14f4e5868c8b8ef9c5ea64b8e7ce972355dea",
+    "manifestEntries": 230
+  },
+  "job": {
+    "id": 141138785375,
+    "name": "Apple Silicon contracts and selected products",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "started_at": "2026-11-28T22:24:36Z",
+    "completed_at": "2026-11-28T22:59:58Z",
+    "html_url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46196504724/job/141138785375",
+    "labels": [
+      "macos-15"
+    ]
+  },
+  "jobSteps": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:24:37Z",
+      "completed_at": "2026-11-28T22:24:38Z"
+    },
+    {
+      "number": 2,
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:24:38Z",
+      "completed_at": "2026-11-28T22:24:41Z"
+    },
+    {
+      "number": 3,
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:24:41Z",
+      "completed_at": "2026-11-28T22:24:45Z"
+    },
+    {
+      "number": 4,
+      "name": "Run actions/setup-python@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:24:45Z",
+      "completed_at": "2026-11-28T22:24:45Z"
+    },
+    {
+      "number": 5,
+      "name": "Require actual Apple Silicon provenance",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:24:45Z",
+      "completed_at": "2026-11-28T22:24:46Z"
+    },
+    {
+      "number": 6,
+      "name": "Exercise portable Node contracts on arm64",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:24:46Z",
+      "completed_at": "2026-11-28T22:24:53Z"
+    },
+    {
+      "number": 7,
+      "name": "Install the three browser engines",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:24:53Z",
+      "completed_at": "2026-11-28T22:25:21Z"
+    },
+    {
+      "number": 8,
+      "name": "Exercise actual arm64 clients and fixed product entrypoints",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-11-28T22:25:21Z",
+      "completed_at": "2026-11-28T22:59:48Z"
+    },
+    {
+      "number": 9,
+      "name": "Preserve Apple Silicon source and platform evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:59:48Z",
+      "completed_at": "2026-11-28T22:59:51Z"
+    },
+    {
+      "number": 10,
+      "name": "Preserve Apple Silicon screenshots for visual review",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:59:51Z",
+      "completed_at": "2026-11-28T22:59:53Z"
+    },
+    {
+      "number": 18,
+      "name": "Post Run actions/setup-python@v6",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-11-28T22:59:53Z",
+      "completed_at": "2026-11-28T22:59:53Z"
+    },
+    {
+      "number": 19,
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-11-28T22:59:53Z",
+      "completed_at": "2026-11-28T22:59:53Z"
+    },
+    {
+      "number": 20,
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:59:53Z",
+      "completed_at": "2026-11-28T22:59:53Z"
+    },
+    {
+      "number": 21,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-28T22:59:53Z",
+      "completed_at": "2026-11-28T22:59:56Z"
+    }
+  ],
+  "artifact": {
+    "id": 15285505961,
+    "name": "release-apple-silicon-macos-15-attempt-1",
+    "apiBytes": 445442,
+    "apiDigest": "sha256:38c5edb702b5e6a51df5ecfd1983171846ac4994c387a4fdecbb82c9b134ad2d",
+    "digestAndSizeVerified": true,
+    "zipCrcVerified": true,
+    "file": {
+      "path": "/workspace/scratch/295f657b2ab3/run118-artifacts/run118-apple-silicon.zip",
+      "bytes": 445442,
+      "sha256": "38c5edb702b5e6a51df5ecfd1983171846ac4994c387a4fdecbb82c9b134ad2d"
+    },
+    "memberCount": 7
+  },
+  "inputs": {
+    "jobLog": {
+      "path": "/workspace/scratch/295f657b2ab3/run118-artifacts/run118-apple-silicon-job.log",
+      "bytes": 95704,
+      "sha256": "d65ad8b2a8bdf03f2985af53c21e360cc0f4d77f3f01ac6191939fb4705bcf8f"
+    },
+    "apiMetadata": {
+      "path": "/workspace/scratch/295f657b2ab3/run118-artifacts/run118-apple-silicon-api-metadata.json",
+      "bytes": 6617,
+      "sha256": "ca7e8709c9f993f6c23bc911bc4e64c0305c7e34042e22cba7c8584357582964"
+    },
+    "expectedSource": {
+      "path": "/workspace/scratch/295f657b2ab3/run118-artifacts/run118-expected-source.json",
+      "bytes": 33577,
+      "sha256": "33a3302f68e705a6cab10a59e042835cd1a8df8a887d8e9f1e439df48e124b90"
+    },
+    "testedMergeApi": {
+      "path": "/workspace/scratch/295f657b2ab3/run118-artifacts/run118-safari-tested-merge.json",
+      "bytes": 621,
+      "sha256": "dc0eca2787eb75c645fe93f4a957f03a29b875cc8deb8bf2d9f300f88cbd67b7"
+    }
+  },
+  "sourceVerification": {
+    "all230EntriesRecomputedAgainstPublishedGitObjects": true,
+    "sameCompleteManifestInAllSevenReports": true,
+    "sourceCommitMatchesTestedMergeInAllReports": true,
+    "gitTreeMatchesPublishedTreeInAllReports": true,
+    "recordedInitialDirtyFalseAndWorkingTreeStatusEmptyInAllReports": true,
+    "sourceChangedFalseAndAfterManifestHashEqualInAllReports": true,
+    "postCancellationSourceObservation": "NOT_AVAILABLE_FOR_UNFINISHED_WEBKIT_SUITE",
+    "directlyInspectedFiles": [
+      {
+        "path": ".github/workflows/demo-tests.yml",
+        "bytes": 48704,
+        "sha256": "c18033f18a2b79007d5f03867f35ffc72c6d84b34df750348997ae5e5b553d0a"
+      },
+      {
+        "path": "tests/release_platform_runner.py",
+        "bytes": 16230,
+        "sha256": "72563097acc7c6ace692ab9fc6956dc7eced058968946fe3fc452aadb01c677d"
+      },
+      {
+        "path": "tests/intake_browser_test.py",
+        "bytes": 35837,
+        "sha256": "75bce2172ec53c70b3a5022cdb2034aec18533d7a589ac620b05845b5ad4db9e"
+      },
+      {
+        "path": "tests/browser_engine.py",
+        "bytes": 2209,
+        "sha256": "af33fc4c4534b03434fa2b0a415a5169bdb21efe78e4c30927a536b3abddb8a9"
+      }
+    ]
+  },
+  "reports": [
+    {
+      "member": "chromium-callback.json",
+      "bytes": 103354,
+      "sha256": "8325ed9be2a5ba72a9efbbfda2e8b5a2438a8e0830ca1b731ea31d1a210a1404",
+      "suite": "callback",
+      "status": "PASS",
+      "tests": 18,
+      "productPass": 18,
+      "harnessPass": 0,
+      "totals": {
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expectedFailures": 0,
+        "unexpectedSuccesses": 0,
+        "notRun": 0,
+        "incomplete": 0
+      },
+      "infrastructureErrors": [],
+      "durationMs": 23670.276,
+      "platform": {
+        "os": "Darwin",
+        "release": "24.6.0",
+        "architecture": "arm64",
+        "python": "3.12.10",
+        "node": "v24.22.3",
+        "playwright": "1.62.0",
+        "browserEngine": "chromium",
+        "browserChannel": "bundled",
+        "observedBrowsers": [
+          {
+            "engine": "chromium",
+            "channel": "bundled",
+            "version": "151.0.7922.34",
+            "executableOverride": false,
+            "executablePath": null
+          }
+        ],
+        "emulated": false
+      },
+      "expectedMethods": 18,
+      "sourceBindingVerified": true
+    },
+    {
+      "member": "chromium-portable.json",
+      "bytes": 72455,
+      "sha256": "45bbfebfaafad9c0189f71f75f127b6b611394041faff20f1c981aba9f562282",
+      "suite": "portable",
+      "status": "PASS",
+      "tests": 92,
+      "productPass": 92,
+      "harnessPass": 0,
+      "totals": {
+        "passed": 92,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expectedFailures": 0,
+        "unexpectedSuccesses": 0,
+        "notRun": 0,
+        "incomplete": 0
+      },
+      "infrastructureErrors": [],
+      "durationMs": 78784.536,
+      "platform": {
+        "os": "Darwin",
+        "release": "24.6.0",
+        "architecture": "arm64",
+        "python": "3.12.10",
+        "node": "v24.22.3",
+        "playwright": "1.62.0",
+        "browserEngine": "chromium",
+        "browserChannel": "bundled",
+        "observedBrowsers": [
+          {
+            "engine": "chromium",
+            "channel": "bundled",
+            "version": "151.0.7922.34",
+            "executableOverride": false,
+            "executablePath": null
+          }
+        ],
+        "emulated": false
+      },
+      "expectedMethods": 92,
+      "sourceBindingVerified": true
+    },
+    {
+      "member": "chromium-spreadsheet-manual.json",
+      "bytes": 84310,
+      "sha256": "0c2f640c0504c6abc0b643aa668f67dc115b84038cb3b3fba5eac5e08e8143c5",
+      "suite": "spreadsheet-manual",
+      "status": "PASS",
+      "tests": 12,
+      "productPass": 12,
+      "harnessPass": 0,
+      "totals": {
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expectedFailures": 0,
+        "unexpectedSuccesses": 0,
+        "notRun": 0,
+        "incomplete": 0
+      },
+      "infrastructureErrors": [],
+      "durationMs": 17313.921,
+      "platform": {
+        "os": "Darwin",
+        "release": "24.6.0",
+        "architecture": "arm64",
+        "python": "3.12.10",
+        "node": "v24.22.3",
+        "playwright": "1.62.0",
+        "browserEngine": "chromium",
+        "browserChannel": "bundled",
+        "observedBrowsers": [
+          {
+            "engine": "chromium",
+            "channel": "bundled",
+            "version": "151.0.7922.34",
+            "executableOverride": false,
+            "executablePath": null
+          }
+        ],
+        "emulated": false
+      },
+      "expectedMethods": 12,
+      "sourceBindingVerified": true
+    },
+    {
+      "member": "firefox-callback.json",
+      "bytes": 103426,
+      "sha256": "2054ca237f2cc2fd9f0c9a1028c0f64c76c48c3050ba19f8e1b54d72aa90a225",
+      "suite": "callback",
+      "status": "PASS",
+      "tests": 18,
+      "productPass": 18,
+      "harnessPass": 0,
+      "totals": {
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expectedFailures": 0,
+        "unexpectedSuccesses": 0,
+        "notRun": 0,
+        "incomplete": 0
+      },
+      "infrastructureErrors": [],
+      "durationMs": 48610.8,
+      "platform": {
+        "os": "Darwin",
+        "release": "24.6.0",
+        "architecture": "arm64",
+        "python": "3.12.10",
+        "node": "v24.22.3",
+        "playwright": "1.62.0",
+        "browserEngine": "firefox",
+        "browserChannel": "bundled",
+        "observedBrowsers": [
+          {
+            "engine": "firefox",
+            "channel": "bundled",
+            "version": "153.0",
+            "executableOverride": false,
+            "executablePath": null
+          }
+        ],
+        "emulated": false
+      },
+      "expectedMethods": 18,
+      "sourceBindingVerified": true
+    },
+    {
+      "member": "firefox-portable.json",
+      "bytes": 72383,
+      "sha256": "f994b0e0ca1094d18f0d67ba981462f7b357d8a320b5f5512facf13b981d7453",
+      "suite": "portable",
+      "status": "PASS",
+      "tests": 92,
+      "productPass": 92,
+      "harnessPass": 0,
+      "totals": {
+        "passed": 92,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expectedFailures": 0,
+        "unexpectedSuccesses": 0,
+        "notRun": 0,
+        "incomplete": 0
+      },
+      "infrastructureErrors": [],
+      "durationMs": 142552.971,
+      "platform": {
+        "os": "Darwin",
+        "release": "24.6.0",
+        "architecture": "arm64",
+        "python": "3.12.10",
+        "node": "v24.22.3",
+        "playwright": "1.62.0",
+        "browserEngine": "firefox",
+        "browserChannel": "bundled",
+        "observedBrowsers": [
+          {
+            "engine": "firefox",
+            "channel": "bundled",
+            "version": "153.0",
+            "executableOverride": false,
+            "executablePath": null
+          }
+        ],
+        "emulated": false
+      },
+      "expectedMethods": 92,
+      "sourceBindingVerified": true
+    },
+    {
+      "member": "firefox-spreadsheet-manual.json",
+      "bytes": 84341,
+      "sha256": "0ea941ddb8350336f40333b26d939045883dccfb8e52ff26d142df785cb25272",
+      "suite": "spreadsheet-manual",
+      "status": "PASS",
+      "tests": 12,
+      "productPass": 12,
+      "harnessPass": 0,
+      "totals": {
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expectedFailures": 0,
+        "unexpectedSuccesses": 0,
+        "notRun": 0,
+        "incomplete": 0
+      },
+      "infrastructureErrors": [],
+      "durationMs": 32468.524,
+      "platform": {
+        "os": "Darwin",
+        "release": "24.6.0",
+        "architecture": "arm64",
+        "python": "3.12.10",
+        "node": "v24.22.3",
+        "playwright": "1.62.0",
+        "browserEngine": "firefox",
+        "browserChannel": "bundled",
+        "observedBrowsers": [
+          {
+            "engine": "firefox",
+            "channel": "bundled",
+            "version": "153.0",
+            "executableOverride": false,
+            "executablePath": null
+          }
+        ],
+        "emulated": false
+      },
+      "expectedMethods": 12,
+      "sourceBindingVerified": true
+    },
+    {
+      "member": "node.json",
+      "bytes": 4433554,
+      "sha256": "b0c674a37caa063af92ea3731348f801f50af1daa6d8b6637c4693598d9f657d",
+      "suite": "node-portable",
+      "status": "PASS",
+      "tests": 7153,
+      "productPass": 7041,
+      "harnessPass": 112,
+      "totals": {
+        "passed": 7153,
+        "failed": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0,
+        "harnessPassed": 112
+      },
+      "infrastructureErrors": [],
+      "durationMs": null,
+      "platform": {
+        "os": "darwin",
+        "osRelease": "24.6.0",
+        "architecture": "arm64",
+        "node": "v24.22.3",
+        "platformKey": "darwin/arm64/node24"
+      },
+      "expectedMethods": null,
+      "sourceBindingVerified": true
+    }
+  ],
+  "completedReportRows": {
+    "productPass": 7285,
+    "nodeProductPass": 7041,
+    "browserProductPass": 244,
+    "harnessPass": 112,
+    "productFail": 0,
+    "productError": 0,
+    "infrastructureErrors": 0,
+    "scope": "Only seven finalized reports. This does not count absent WebKit reports or its log-only lines."
+  },
+  "missingReports": [
+    {
+      "member": "webkit-portable.json",
+      "expectedMethods": 92,
+      "classification": "SUITE_STARTED_REPORT_MISSING_AFTER_CANCELLATION",
+      "logOnlyOkMethods": 20,
+      "addedProductCredit": 0
+    },
+    {
+      "member": "webkit-callback.json",
+      "expectedMethods": 18,
+      "classification": "NOT_REACHED_IN_SEQUENTIAL_WORKFLOW",
+      "addedProductCredit": 0
+    },
+    {
+      "member": "webkit-spreadsheet-manual.json",
+      "expectedMethods": 12,
+      "classification": "NOT_REACHED_IN_SEQUENTIAL_WORKFLOW",
+      "addedProductCredit": 0
+    }
+  ],
+  "webkitLastObservation": {
+    "engine": "webkit",
+    "channel": "bundled",
+    "versionFromLog": "26.5",
+    "platform": "macOS arm64",
+    "firstEngineLine": "2026-11-28T22:31:44.0185910Z",
+    "lastCompleteMethodLineTime": "2026-11-28T22:32:12.7246850Z",
+    "lastCompleteMethodId": "intake_browser_test.IntakeBrowserTests.test_callback_status_is_a_sample_label_and_does_not_book",
+    "lastCompletePrintedOutcome": "ok",
+    "completeOkLines": 20,
+    "lastCompleteLineToCancellationSeconds": 1656.205117,
+    "cancellationLogTime": "2026-11-28T22:59:48.9298020Z",
+    "cancellationLogMessage": "The operation was canceled.",
+    "observedProductFailureOrTracebackAtStall": false,
+    "nextMethodInSourceOrder": "intake_browser_test.IntakeBrowserTests.test_conflicting_zip_codes_require_clarification",
+    "nextMethodEntryEstablished": false,
+    "blockedOperation": "UNKNOWN"
+  },
+  "cancellationAssessment": {
+    "workflowJobTimeoutMinutes": 35,
+    "apiConclusion": "cancelled",
+    "reportedBrowserStepStart": "2026-11-28T22:25:21Z",
+    "reportedBrowserStepEnd": "2026-11-28T22:59:48Z",
+    "assessment": "The job was cancelled at its configured 35-minute wall-clock boundary. The saved log records cancellation, with no assertion or stack trace identifying the stalled operation. This does not establish a product assertion failure.",
+    "checkRunAnnotationLookup": "UNAVAILABLE_UNSUPPORTED_CONNECTOR_ENDPOINT"
+  },
+  "host": {
+    "osFromJobLog": "macOS 15.8.2",
+    "buildFromJobLog": "24H232",
+    "imageFromJobLog": "macos-15-arm64",
+    "imageVersionFromJobLog": "20261123.0558.1",
+    "architectureFromReports": "arm64",
+    "darwinReleaseFromReports": "24.6.0",
+    "pythonFromBrowserReports": "3.12.10",
+    "nodeFromReports": "v24.22.3",
+    "playwrightFromBrowserReports": "1.62.0"
+  },
+  "uploads": {
+    "releaseJsonUpload": "SUCCESS_AFTER_CANCELLATION",
+    "releaseMembers": 7,
+    "previewUpload": "SUCCESS_AFTER_CANCELLATION_LOG_AND_API",
+    "previewFilesFromLog": 12,
+    "previewZipDownloaded": false,
+    "previewArtifact": {
+      "id": 15284932436,
+      "apiBytes": 1215589,
+      "apiDigest": "sha256:5f8fa5efff0afa8ab1efb4f94fe7744dc46b31f682d175868a4068b2f438ae4c"
+    }
+  },
+  "sourceDiagnosis": {
+    "runnerReportPersistence": "EvidenceResult holds method records in memory. main calls TextTestRunner.run at line 240, then builds the report and writes JSON at line 296. Cancellation during the suite therefore prevents the WebKit report from being published.",
+    "workflowSequencing": "The Apple Silicon workflow runs Chromium, Firefox and WebKit sequentially, each with portable, callback and spreadsheet-manual. The unfinished WebKit portable command prevents the two later WebKit suites from being reached.",
+    "lowerCauseEstablished": false,
+    "proposedNextObservationOnly": "If root chooses a further source change, fixed flushed stage records around the existing runner/test lifecycle can distinguish the next entered method and setup/action/cleanup boundary. No product fix, larger assertion timeout or browser retry is justified by the current log alone."
+  },
+  "counting": {
+    "newProductCreditFromAudit": 0,
+    "logOnlyWebKitCredit": 0,
+    "missingReportsNotConvertedToPass": true,
+    "noHistoricalFailureReclassified": true
+  },
+  "limitations": [
+    "The log lacks a complete next-method entry or stack trace after the last ok line. Sorted source order does not prove which later operation began.",
+    "Completed reports preserve clean initial source and unchanged executable hashes through their own end. No final source observation exists for the cancelled WebKit suite.",
+    "Preview upload success is observed in log/API. Preview ZIP content was not downloaded or inspected.",
+    "The recorded Node 7,153 passing rows include 112 harness rows. Product accounting uses 7,041 Node product rows."
+  ]
+}

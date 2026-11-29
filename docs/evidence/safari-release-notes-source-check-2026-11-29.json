@@ -1,0 +1,24 @@
+{
+  "format": "panelreply-current-safari-release-source-check-v1",
+  "checkedAtUtc": "2026-11-29",
+  "scope": "Read-only primary release documentation review. No installation, native query, browser, fixture, or source mutation.",
+  "sources": [
+    {
+      "url": "https://developer.apple.com/documentation/safari-release-notes/",
+      "observation": "Search index excerpt still described27.3 beta20626.1.12 releasedNovember3."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes.md",
+      "observation": "Direct primary document says27.3 beta20626.1.17 releasedNovember16,2026. The direct document supersedes the index excerpt for this lookup.",
+      "reviewedSection": "WebDriver, lines626-636",
+      "exactTermSearches": {
+        "file upload": "NO_MATCH",
+        "NotReadable": "NO_MATCH",
+        "sandbox": "NO_MATCH"
+      }
+    }
+  ],
+  "conclusion": "The reviewed WebDriver release-note section does not identify a matching fix for the observed file-read rejection. Absence from release notes does not prove the implementation lacks a fix. No installed-build mapping to the upstream direct-setter patch is established.",
+  "action": "Preserve current runtime and existing owner boundaries. No further update or provisioning trial is justified by this lookup alone.",
+  "productCredit": 0
+}

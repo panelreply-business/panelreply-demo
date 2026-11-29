@@ -1,0 +1,190 @@
+{
+  "format": "panelreply-arm-stage-candidate-verification-v1",
+  "baseCommit": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "baseTree": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-arm-stage-observer",
+  "scope": "Opt-in ARM bundled-WebKit portable-suite Python boundary observation. Separate optional private-directory preparation and zero-credit diagnostic artifact.",
+  "status": "LOCAL_CONTROLS_PASS_NATIVE_OBSERVATION_PENDING",
+  "sourceFiles": [
+    {
+      "path": "tests/arm_stage_observer.py",
+      "sha256": "346f3005ac830cd17dc76abd2bc9ca125a2981c89c5fa28260ccc14a1ed8ce6d",
+      "bytes": 23570
+    },
+    {
+      "path": "tests/arm_stage_observer_test.py",
+      "sha256": "07793e2b7a4306f8011c3d44f4115fb5bd052bf0b4b9d4dd3726972274613e60",
+      "bytes": 35416
+    },
+    {
+      "path": "tests/intake_browser_test.py",
+      "sha256": "8bcc393b64167643a7f6d25f0e2066bfd151f66f0f6544a7c4ede70a920f8ba5",
+      "bytes": 37204
+    },
+    {
+      "path": "tests/release_platform_runner.py",
+      "sha256": "94e7b0cd7ee3559a8deaf5893fbb4eaccb15e9c8ef11b9fa5377e81f07888aa4",
+      "bytes": 17045
+    },
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "sha256": "ae31be7f56543dfe76a4f3fd044ac9dafa0a943e25f0514bf52e91b9c22608ba",
+      "bytes": 49838
+    },
+    {
+      "path": "docs/arm-webkit-stage-observation.md",
+      "sha256": "03bc3754099fe33ecb1a38c948b8a02ecf1738a9e6deb3f9075d0a792001dc1b",
+      "bytes": 21212
+    }
+  ],
+  "reviews": {
+    "rootSource": "ACCEPTED",
+    "independentSource": "ACCEPTED",
+    "independentSavedControlEvidence": "ACCEPTED"
+  },
+  "controls": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "arm_stage_observer_test.py",
+      "-v"
+    ],
+    "runs": 1,
+    "declared": 31,
+    "passed": 31,
+    "failed": 0,
+    "errors": 0,
+    "exitCode": 0,
+    "reportedSeconds": 0.212,
+    "allSourceIdsPassedExactlyOnce": true,
+    "ids": [
+      "test_byte_cap_preserves_complete_prefix_and_bounded_terminal",
+      "test_cancellation_exceptions_are_not_suppressed",
+      "test_class_cleanup_retains_calls_order_and_existing_join_deadline",
+      "test_close_failure_is_reported_once_after_terminal_without_closed_claim",
+      "test_encoder_failure_preserves_body_and_emits_only_fixed_failure_category",
+      "test_encoding_and_unexpected_observer_faults_do_not_repeat_the_body",
+      "test_event_cap_preserves_original_actions_and_marks_only_diagnostic_incomplete",
+      "test_exclusive_file_creation_does_not_overwrite_an_interposed_entry",
+      "test_existing_or_symlink_directory_is_not_reused_or_read",
+      "test_fixed_schema_rejects_unknown_text_without_exporting_it",
+      "test_inactive_scope_never_opens_creates_or_logs",
+      "test_intake_lifecycle_retains_existing_call_arguments_and_one_method_dispatch",
+      "test_main_observer_never_publishes_or_reads_command_file_data",
+      "test_method_delegation_retains_non_none_return_warning",
+      "test_named_directory_replacement_is_visible_without_opening_replacement_content",
+      "test_native_safari_result_dependency_remains_inactive_without_filesystem_io",
+      "test_optional_preparation_creates_empty_owned_directory_then_appends_once",
+      "test_optional_preparation_is_inactive_outside_actual_opted_in_arm_host",
+      "test_optional_preparation_refuses_existing_directory_and_does_not_set_flag",
+      "test_original_return_and_exception_survive_observer_write_error",
+      "test_owned_file_modes_and_records_are_separate_from_close_evidence",
+      "test_parent_writable_by_others_is_rejected_before_diagnostic_creation",
+      "test_partial_output_append_retains_unknown_runner_parse_without_retry",
+      "test_partial_write_is_not_retried_or_followed_by_a_terminal",
+      "test_prep_close_error_retains_written_flag_but_returns_failure",
+      "test_prep_directory_replacement_after_append_prevents_success",
+      "test_result_callbacks_retain_records_output_and_existing_clock_calls",
+      "test_setup_failure_keeps_original_framework_skip_of_method_and_teardown",
+      "test_source_registry_and_parent_rejection_have_no_filesystem_effect",
+      "test_symlink_parent_is_rejected_without_target_creation",
+      "test_unrelated_output_path_is_not_opened_or_modified"
+    ],
+    "runtime": {
+      "python": "3.12.14",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "system": "Linux",
+      "release": "6.18.57",
+      "machine": "x86_64"
+    },
+    "sourceBeforeAfterEqual": true
+  },
+  "postExecutionChanges": {
+    "executableControlAndWorkflowFilesChanged": false,
+    "designVerificationProseOnly": true,
+    "designBeforeSha256": "db22c408b5e035a1d00353747094bfc08f5c1088c0d73b63ca92286b2bd481c5",
+    "designFinalSha256": "03bc3754099fe33ecb1a38c948b8a02ecf1738a9e6deb3f9075d0a792001dc1b",
+    "independentProseRestorationVerified": true,
+    "evidenceAdded": true
+  },
+  "preservation": {
+    "wholeIntakeAndRunnerAstEqualAfterApprovedInstrumentationRemoval": true,
+    "allOriginalTestMethodSourceSegmentsEqual": true,
+    "portableMethods": 92,
+    "callbackMethods": 18,
+    "macSpreadsheetMethods": 12,
+    "otherBaseFilesByteEqual": 746,
+    "wholeWorkflowEqualAfterApprovedOptionalWiringRemoval": true,
+    "originalReportConstructionAndAccountingUnchanged": true,
+    "pageTimeoutMs": 5000,
+    "existingCleanupJoinSeconds": 5,
+    "jobTimeoutMinutes": 35,
+    "mainObserverDoesNotWriteGithubOutput": true,
+    "prepAndUploadUseActualOutcomeAndFixedFlag": true
+  },
+  "metadataBounds": {
+    "events": 2048,
+    "eventBytes": 128,
+    "headerBytes": 512,
+    "terminalBytes": 256,
+    "fileBytes": 262144,
+    "closeLogBytes": 1024,
+    "manifestEntries": 1024,
+    "manifestCanonicalBytes": 262144,
+    "preparationPeakDescriptors": 4,
+    "observerPeakDescriptors": 3,
+    "ownershipAppendAttempts": 1,
+    "closeAttemptsPerDescriptor": 1
+  },
+  "honestLimits": [
+    "Native ARM collection remains pending.",
+    "A boundary ENTER does not prove a lower browser operation was entered or caused a stall.",
+    "A COMPLETE terminal describes attempted diagnostic records, not all 92 methods or product acceptance.",
+    "The terminal precedes descriptor close. Separate fixed log evidence retains close uncertainty.",
+    "Filesystem observation adds overhead and has no hard interruption guarantee.",
+    "Private-directory handoff is a successful workflow prep plus fresh no-follow checks, not transferred cross-process inode attestation.",
+    "The previous Run118 stall cause remains unestablished.",
+    "Existing native Safari119 harness is unchanged and was not executed by this candidate. Root may run it once after integration for the shared EvidenceResult dependency."
+  ],
+  "evidenceArtifacts": [
+    {
+      "path": "docs/evidence/arm-stage-observer-source-preservation.json",
+      "sha256": "48fa92a51fc1dec279d421c837f8f0dbcfe856a991b5fb4a2ae4fa0f219b354a",
+      "bytes": 8819
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-root-source-review.json",
+      "sha256": "2bce436d3af5d5495f73d57cfa6e4e9a52b05c40a42492c149376c1ff199304d",
+      "bytes": 3875
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-independent-source-review.json",
+      "sha256": "10343622b24f35bc2a3e9bc95beeafdac822d52a2cdcb27c15f483c84955a81a",
+      "bytes": 9061
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-execution.json",
+      "sha256": "854c27da6f9c599550153469e813524244de86482937883b0b65600e075a1c46",
+      "bytes": 2543
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-controls31-2026-11-28.log",
+      "sha256": "30f626511b23d04dd32372cb539e6d432202287efe9d444fff0883cb0b0ab611",
+      "bytes": 5989
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-independent-control-review.json",
+      "sha256": "c6626604da43bf91601dcf0de950253e86b214549bf54a4421d495f9669a9e29",
+      "bytes": 2587
+    }
+  ],
+  "nativeBrowserServerProductOrCiAction": false,
+  "installerOrPermissionChange": false,
+  "published": false,
+  "productCreditAdded": 0
+}
