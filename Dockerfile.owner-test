@@ -1,0 +1,132 @@
+# syntax=docker/dockerfile:1
+# Registry digest verified for the official Node image on 2026-12-06.
+FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS bwrap-build
+
+RUN test "$(dpkg --print-architecture)" = amd64 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+       ca-certificates git build-essential meson ninja-build pkg-config \
+       libcap-dev libselinux1-dev python3 \
+    && rm -rf /var/lib/apt/lists/* \
+    && install -d -m 0755 -o node -g node /opt/bwrap
+
+USER node
+WORKDIR /opt/bwrap
+# Same reviewed, non-setuid Bubblewrap source as the native OCR CI gate.
+RUN git init --quiet source \
+    && git -C source remote add origin https://github.com/containers/bubblewrap.git \
+    && git -C source fetch --depth=1 --no-tags origin 2a76602a8c71f36c1527cf9fc3417d9149822e0c \
+    && git -C source checkout --detach FETCH_HEAD \
+    && test "$(git -C source rev-parse HEAD)" = 2a76602a8c71f36c1527cf9fc3417d9149822e0c \
+    && meson setup source/_build source --buildtype=release --prefix=/usr \
+       -Dselinux=enabled -Dtests=false -Dman=disabled \
+       -Dbash_completion=disabled -Dzsh_completion=disabled \
+    && meson compile -C source/_build \
+    && test "$(source/_build/bwrap --version)" = 'bubblewrap 0.12.0'
+
+FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+
+RUN test "$(dpkg --print-architecture)" = amd64 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+       ca-certificates libcap2 libselinux1 util-linux \
+       tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd python3 python3-pil \
+    && rm -rf /var/lib/apt/lists/* \
+    && test "$(id -u node)" = 1000 \
+    && test "$(id -g node)" = 1000 \
+    && install -d -m 0755 /opt/panelreply /var/data /usr/local/lib/panelreply
+
+COPY --from=bwrap-build --chown=0:0 --chmod=0755 /opt/bwrap/source/_build/bwrap /usr/bin/bwrap
+
+WORKDIR /opt/panelreply
+# Explicit source copies keep injected secret files, evidence, and local data out.
+COPY --chown=0:0 *.cjs ./
+COPY --chown=0:0 workspace/ ./workspace/
+COPY --chown=0:0 src/ ./src/
+COPY --chown=0:0 design-preview/mark.svg design-preview/mark-on-light.svg ./design-preview/
+COPY --chown=0:0 scripts/*.cjs ./scripts/
+COPY --chown=0:0 tests/fixtures/panels/complete.png ./tests/fixtures/panels/complete.png
+
+# This narrow privileged step only prepares a new fixed product directory.
+# Existing directories are inspected and never repaired, chmodded, or chowned.
+COPY --chmod=0644 <<'JS' /usr/local/lib/panelreply/prepare-disk.cjs
+'use strict';
+const fs = require('node:fs');
+const { O_RDONLY, O_DIRECTORY, O_NOFOLLOW } = fs.constants;
+function fail() { throw new Error('Owner test storage requires a mounted private product directory.'); }
+try {
+  const product = process.argv[2];
+  if (process.argv.length !== 3 || !['callback', 'spreadsheet'].includes(product) || process.getuid() !== 0) fail();
+  for (const parent of ['/var', '/var/data']) {
+    const stat = fs.lstatSync(parent);
+    if (!stat.isDirectory() || stat.isSymbolicLink() || ![0, 1000].includes(stat.uid) || (stat.mode & 0o022)) fail();
+  }
+  // Refuse an ephemeral substitute when the persistent disk was not attached.
+  if (!fs.readFileSync('/proc/self/mountinfo', 'utf8').split('\n').some(line => line.split(' ')[4] === '/var/data')) fail();
+  const directory = '/var/data/' + product;
+  let existing;
+  try { existing = fs.lstatSync(directory); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (existing) {
+    if (!existing.isDirectory() || existing.isSymbolicLink() || existing.uid !== 1000 || existing.gid !== 1000 || (existing.mode & 0o7777) !== 0o700) fail();
+  } else {
+    fs.mkdirSync(directory, { mode: 0o700 });
+    const descriptor = fs.openSync(directory, O_RDONLY | O_DIRECTORY | O_NOFOLLOW);
+    try {
+      const created = fs.fstatSync(descriptor);
+      if (!created.isDirectory() || created.uid !== 0 || (created.mode & 0o7777) !== 0o700) fail();
+      fs.fchownSync(descriptor, 1000, 1000);
+      const current = fs.lstatSync(directory);
+      if (current.isSymbolicLink() || current.dev !== created.dev || current.ino !== created.ino || current.uid !== 1000 || current.gid !== 1000 || (current.mode & 0o7777) !== 0o700) fail();
+    } finally { fs.closeSync(descriptor); }
+  }
+} catch {
+  console.error('Owner test storage preparation failed. Existing files were not repaired.');
+  process.exitCode = 1;
+}
+JS
+
+COPY --chmod=0755 <<'SH' /usr/local/bin/panelreply-owner-start
+#!/bin/sh
+set -eu
+umask 077
+if [ "$#" -ne 1 ]; then
+    printf '%s\n' 'Choose one fixed owner test product.' >&2
+    exit 1
+fi
+case "$1" in
+    callback)
+        [ "${CALLBACK_DATA_DIR:-}" = /var/data/callback ] || exit 1
+        entry=/opt/panelreply/hosted-callback-server.cjs
+        ;;
+    spreadsheet)
+        [ "${SPREADSHEET_DATA_DIR:-}" = /var/data/spreadsheet ] || exit 1
+        entry=/opt/panelreply/hosted-spreadsheet-server.cjs
+        ;;
+    *) printf '%s\n' 'Choose one fixed owner test product.' >&2; exit 1 ;;
+esac
+# Do not let Node preloads execute while preparing the disk as root.
+unset NODE_OPTIONS NODE_PATH
+/usr/bin/env -i PATH=/usr/bin:/bin /usr/local/bin/node /usr/local/lib/panelreply/prepare-disk.cjs "$1"
+# The app and every OCR process start without host root privileges or capabilities.
+exec /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups \
+    --no-new-privs --inh-caps=-all --ambient-caps=-all --bounding-set=-all \
+    /usr/local/bin/node "$entry"
+SH
+
+RUN node --check hosted-owner-server.cjs \
+    && node --check hosted-callback-server.cjs \
+    && node --check hosted-spreadsheet-server.cjs \
+    && node --check /usr/local/lib/panelreply/prepare-disk.cjs \
+    && /bin/sh -n /usr/local/bin/panelreply-owner-start \
+    && node -e "require('node:sqlite')" \
+    && test ! -u /usr/bin/bwrap \
+    && test ! -g /usr/bin/bwrap \
+    && /usr/bin/bwrap --version \
+    && /usr/bin/python3 -I -B workspace/ocr-preprocess.py --probe \
+    && /usr/bin/tesseract --version \
+    && dpkg-query -W -f='${Package} ${Version}\n' tesseract-ocr python3 python3-pil libcap2 libselinux1 util-linux
+
+ENV NODE_ENV=production PORT=10000
+EXPOSE 10000
+CMD ["/usr/local/bin/panelreply-owner-start", "callback"]

@@ -1,5 +1,20 @@
 # PanelReply development progress
 
+## November 29, 2026 America/Detroit — owner testing preparation
+
+The current checkout and Node 24.22.3 are available again. Both separate programs started with synthetic local owners and healthy product identities. A focused preflight passed 205 checks for configuration, product separation, panel API/XLSX and callback scheduling API. The two native Safari upload errors remain unresolved. No product source or release result changed. No working personal test link has been delivered. The next access step depends on Dom's device. See the [owner test plan and evidence](OWNER_PERSONAL_TEST_2026_11_29.md).
+
+## November 28, 2026 America/Detroit — Run 121 completed after checkpoint publication
+
+The requested Run 120 documentation push is published as `65bac51775815c4327afc98887ceed9a2059511f` on the development branch. Its 25 files match the reviewed checkpoint. PR 8 remains open and draft. Main remains unchanged. All 232 executable, test and workflow paths retain manifest `776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6`.
+
+[Run 121](https://github.com/panelreply-business/panelreply-demo/actions/runs/46206833660) completed with 39 successful jobs and two failed jobs on actual merge `8f2de5f3d8f2c3795ee5e47963f3c4d0ae411d90`. The Safari upload job and aggregate gate remain failed. The ledger retains 32,439 product PASS, two ERROR and 9,440 distinct cases, with no changed execution identities or outcomes versus Run 120. Both products remain NO_GO. Failure emails are not resolved.
+
+Safari retains four original PASS and two ERROR, plus 119 required controls PASS and 46 isolated controls PASS. The optional diagnostic now records a selection-phase `ReadTimeoutError`, leaving the raw body operation and all multipart stages NOT_RUN. Native session cleanup is UNAVAILABLE. Its 129-second duration establishes no repairable source defect. The trace again has three validated records and zero REG records, with no later comparisons, content read or native-service exit attestation.
+
+ARM retains all ten reports and its complete stage stream. Selected Mac, Windows and OCR results retain their recorded limits. Diagnostics and repeated executions add no product or distinct-case credit. See the [completed Run 121 checkpoint](RUN121_CHECKPOINT_2026_11_29.md) and its frozen evidence for the source, counts, changed optional boundary and continuation plan. December 7 remains the priority. The existing daily task and owner boundaries remain in force.
+
+
 ## November 29, 2026 UTC — Run 120 completed, Safari upload errors remain
 
 [Run 120](https://github.com/panelreply-business/panelreply-demo/actions/runs/46204204319) completed with 39 of 41 jobs successful. Installed Safari and the aggregate gate remain failed. The same two original spreadsheet uploads retain ERROR after File.arrayBuffer rejects with NotReadableError. The failed-test emails remain unresolved. [Completed source, evidence and limits](RUN120_CHECKPOINT_2026_11_29.md).

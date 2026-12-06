@@ -32,8 +32,10 @@ function separatedWorkspaceConfig(productId, env = process.env) {
   return { product: product.id, port, origin, host: '127.0.0.1', dataDir };
 }
 
-function startConfiguredWorkspace(config, { conversationProvider = null, assistantConfiguration = null } = {}) {
+function startConfiguredWorkspace(config, { conversationProvider = null, assistantConfiguration = null, ocrIsolation } = {}) {
   const product = productDefinition(config.product || 'combined');
+  if (ocrIsolation !== undefined && !['resource-limits', 'required'].includes(ocrIsolation)) throw new Error('Use a supported OCR isolation policy.');
+  if (config.runtimeMode === 'owner-test' && product.capabilities.ocr && ocrIsolation !== 'required') throw new Error('Hosted owner testing requires native OCR isolation.');
   if (!product.capabilities.intake && (conversationProvider || assistantConfiguration)) throw new Error('The spreadsheet product cannot activate callback assistance.');
   if (conversationProvider && assistantConfiguration) throw new Error('Choose one explicit assistant configuration.');
   if (conversationProvider && (conversationProvider.kind !== 'fake' || typeof conversationProvider.generate !== 'function')) throw new Error('Use approved configuration for an external assistant.');
@@ -44,8 +46,10 @@ function startConfiguredWorkspace(config, { conversationProvider = null, assista
   // needs explicit approved configuration and durable bounded reservations.
   // Environment variables, profiles and browser input cannot activate it.
   try {
-    if (product.capabilities.ocr) ocr = require('./workspace/ocr.cjs').createOcrService({ privateDataDir: path.dirname(store.filename) });
+    if (product.capabilities.ocr) ocr = require('./workspace/ocr.cjs').createOcrService({ privateDataDir: path.dirname(store.filename),
+      ...(ocrIsolation === undefined ? {} : { isolation: ocrIsolation }) });
     app = createWorkspaceApp({ store, origin: config.origin, product: product.id, conversationProvider, ...assistantOptions,
+      ...(config.runtimeMode === undefined ? {} : { runtimeMode: config.runtimeMode }),
       ...(ocr ? { recognizeImage: ocr.recognizeImage, getOcrStatus: ocr.getOcrStatus } : {}) });
   } catch (error) {
     if (ocr) ocr.shutdown().catch(() => {});
@@ -71,7 +75,7 @@ function startConfiguredWorkspace(config, { conversationProvider = null, assista
     return closePromise;
   };
   server.on('error', () => {
-    console.error('The private workspace could not listen on its configured loopback address.');
+    console.error('The private workspace could not listen on its configured address.');
     close();
     process.exitCode = 1;
   });
@@ -104,4 +108,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { workspaceConfig, startWorkspace, separatedWorkspaceConfig, startSeparatedWorkspace, initializeSeparatedWorkspace };
+module.exports = { workspaceConfig, startWorkspace, separatedWorkspaceConfig, startSeparatedWorkspace, initializeSeparatedWorkspace, startConfiguredWorkspace };

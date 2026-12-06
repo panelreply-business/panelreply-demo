@@ -1,0 +1,99 @@
+{
+  "format": "panelreply-run121-selection-timeout-source-assessment-v1",
+  "recordedAt": "2026-11-29T00:41:05.686966+00:00",
+  "status": "NATIVE_COMMAND_BOUNDARY_CAUSE_UNCONFIRMED",
+  "repairableInScopeHarnessDefectEstablished": false,
+  "primaryEvidence": {
+    "file": "/workspace/scratch/295f657b2ab3/run121-artifacts/run121-safari-verification.json",
+    "bytes": 24886,
+    "sha256": "f922aab89f9731f18ddc73a05a20ade4d610eedcc92cee8ad79a04ccffbb6aa6"
+  },
+  "independentEvidenceReview": {
+    "file": "/workspace/scratch/295f657b2ab3/run121-artifacts/run121-safari-focused-independent-review.json",
+    "bytes": 7627,
+    "sha256": "d5c98304b45eafa237b0686690dade05123f2228763eb8199076849f1e5b864c"
+  },
+  "sourceCommit": "65bac51775815c4327afc98887ceed9a2059511f",
+  "sources": [
+    {
+      "path": "tests/safari_file_transport_probe.py",
+      "bytes": 32329,
+      "sha256": "56c7611ca4ed04c5969fbc61d7e0b3ebcb6e91666daf312194cb5134e9180182"
+    },
+    {
+      "path": "tests/safari_native_file_probe.py",
+      "bytes": 21832,
+      "sha256": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc"
+    },
+    {
+      "path": "tests/release_safari_runner.py",
+      "bytes": 27912,
+      "sha256": "6741ca7f700dbf2e4e71ddb1e70094d6007f213d822ed57bedaa105b72cc0d09"
+    },
+    {
+      "path": "tests/safari_file_transport_server.py",
+      "bytes": 18285,
+      "sha256": "b1feebe62b1e2e633e89c2ba7c0520718566e1223aa480cd7a2c61c06079aa44"
+    },
+    {
+      "path": "tests/safari_driver_trace.py",
+      "bytes": 28187,
+      "sha256": "8b73a0d281866f996bcbd0dafbb9efb3048bd515cc86510abae4b84b3c3d17eb"
+    }
+  ],
+  "observedDifference": {
+    "originalProduct": "Unchanged four PASS and two upload ERROR outcomes. Both original File.arrayBuffer calls rejected NotReadableError/code 0.",
+    "optionalArrayBuffer": "One native-selected read ran and rejected NotReadableError/code 0.",
+    "optionalRawFile": "Setup PREPARED, selection UNAVAILABLE with ReadTimeoutError, body operation NOT_RUN.",
+    "optionalMultipart": "All stages NOT_RUN.",
+    "optionalSessionCleanup": "UNAVAILABLE",
+    "sink": "SERVER_TIME_LIMIT, with final owned sink/connection CLOSED.",
+    "stepDurationSeconds": 129,
+    "priorRun120StepDurationSeconds": 5,
+    "timingScope": "Whole-second GitHub step timestamps. No per-command or cleanup-stage duration is retained."
+  },
+  "sourceInterpretation": [
+    {
+      "boundary": "_run_mode selection stage",
+      "finding": "The stage label is set before driver.find_element(...).send_keys(...). It changes to operation only after that expression returns. The saved ReadTimeoutError therefore lies within the find-element/send-keys boundary.",
+      "notEstablished": "Which of those two native-client calls failed, whether a command was accepted by Safari, the internal Automation method, or a failed grant stage."
+    },
+    {
+      "boundary": "Unexecuted operation",
+      "finding": "The async OPERATION script is after the selection boundary and was not reached for raw-file. Its four-second operation timer and five-second script timeout cannot be interpreted as measured raw-body execution in this run.",
+      "notEstablished": "A raw or multipart delivery failure, a second File.arrayBuffer rejection, or a successful alternate file-read route."
+    },
+    {
+      "boundary": "Lost-session handling",
+      "finding": "ReadTimeoutError belongs to LOST_SESSION_ERRORS. The existing code records selection UNAVAILABLE, skips further page cleanup for that unavailable session, breaks before the next mode, and retains the original case outcomes. This matches the artifact.",
+      "notEstablished": "A defect in that classification or a reason to repeat the selection, continue into multipart, or relax the stop condition."
+    },
+    {
+      "boundary": "Native session cleanup",
+      "finding": "observe_transports calls native.close and records UNAVAILABLE if it raises. NativeSafari.close attempts driver.quit and calls service.stop in finally. The saved artifact does not retain a substage exception or an after-close service exit observation.",
+      "notEstablished": "Whether quit or service-stop raised, which phase consumed the additional duration, or whether the service process was ultimately reaped."
+    },
+    {
+      "boundary": "Sink deadline",
+      "finding": "The worker has its unchanged 120-second lifetime and can retain SERVER_TIME_LIMIT before final sink.close reports CLOSED. This status does not identify the cause of the prior selection-stage exception.",
+      "notEstablished": "A source regression or an incorrect timeout value from the 129-second total alone."
+    },
+    {
+      "boundary": "Trace association",
+      "finding": "The same captured PID/FD0-255 scope contains three validated file records and zero REG records. No access/path/identity comparison was reached, no log content was read, and finish returns before the service-exit check when no candidate is associated.",
+      "notEstablished": "Another writer, logger lifetime, out-of-range descriptors, successful native grants, or native-service absence."
+    }
+  ],
+  "decision": "Keep the original failures and this changed optional command boundary distinct. Existing source and saved data do not establish an in-scope harness repair. No mutation or additional probe is proposed from duration alone.",
+  "scope": {
+    "savedArtifactReadsOnly": true,
+    "sourceReadsOnly": true,
+    "newTestExecution": false,
+    "newNativeOrBrowserAction": false,
+    "newCaptureOrQuery": false,
+    "retriesAdded": false,
+    "timeoutsChanged": false,
+    "productCredit": 0
+  },
+  "receiptHandling": "The primary native receipt remains byte-for-byte frozen. This assessment and the independent review bind its existing hash separately."
+}

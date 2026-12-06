@@ -374,11 +374,20 @@ function openStore({ dataDir, now = Date.now, create = true } = {}) {
   const store = {
     filename,
     close() { db.close(); },
-    createBusinessOwner({ businessName, username: name, passwordHash }) {
+    createBusinessOwner({ businessName, username: name, passwordHash, requireEmpty = false }) {
       const validName = text(businessName, 'businessName', 100, true);
       const validUsername = username(name);
       if (typeof passwordHash !== 'string' || !passwordHash.startsWith('scrypt$')) throw new Error('A hashed password is required.');
+      if (typeof requireEmpty !== 'boolean') throw new Error('The initial-owner option must be a boolean.');
       return tx(() => {
+        // Initial hosted-owner creation must stay inside the same writer
+        // transaction as insertion. Another startup cannot add a second owner
+        // after an earlier empty-store check. Table names are trusted schema
+        // constants, never request or environment input.
+        if (requireEmpty && Object.keys(SCHEMAS[schemaVersion].tables).some(table =>
+          db.prepare('SELECT 1 FROM "' + table + '" LIMIT 1').get())) {
+          throw new StoreError(409, 'owner_store_not_empty', 'Initial owner creation requires an empty workspace. Existing accounts and data were preserved.');
+        }
         if (db.prepare('SELECT 1 FROM users WHERE username = ?').get(validUsername)) throw new StoreError(409, 'username_exists', 'That username is already configured.');
         const businessId = crypto.randomUUID(), id = crypto.randomUUID();
         const facts = Object.fromEntries(FACT_KEYS.map(key => [key, { verified: false, answer: '' }]));

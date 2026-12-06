@@ -104,13 +104,16 @@ async function readJson(req, maxBytes = MAX_BODY_BYTES) {
   } catch (_) { throw new StoreError(400, 'invalid_json', 'Send a valid JSON object.'); }
 }
 
-function createWorkspaceApp({ store, origin, product = 'combined', previewMessage, conversationProvider = null, allowExternalProvider = false, assistantUsagePolicy, recognizeImage, getOcrStatus } = {}) {
+function createWorkspaceApp({ store, origin, product = 'combined', previewMessage, conversationProvider = null, allowExternalProvider = false, assistantUsagePolicy, recognizeImage, getOcrStatus, runtimeMode = 'private-local' } = {}) {
   if (!store) throw new Error('A workspace store is required.');
+  if (!['private-local', 'owner-test'].includes(runtimeMode)) throw new Error('Use a supported workspace runtime mode.');
   const selectedProduct = productDefinition(product);
   assertStoreProduct(store, selectedProduct.id);
   const productInfo = selectedProduct.id === 'combined' ? null : productMetadata(selectedProduct.id);
   if (!selectedProduct.capabilities.intake && (conversationProvider || allowExternalProvider || assistantUsagePolicy || previewMessage)) throw new Error('The spreadsheet product cannot activate callback assistance.');
   const originUrl = validateOrigin(origin);
+  if (runtimeMode === 'owner-test' && (originUrl.protocol !== 'https:' || selectedProduct.id === 'combined'
+    || conversationProvider || allowExternalProvider || previewMessage)) throw new Error('Owner testing requires a separate HTTPS product without external assistance.');
   const auth = createAuth(store, { secure: originUrl.protocol === 'https:', product: selectedProduct.id });
   const usagePolicy = validateUsagePolicy(assistantUsagePolicy || SYNTHETIC_POLICY, { external: conversationProvider?.kind === 'external' });
   if (conversationProvider && ['reserveAssistantUsage', 'finishAssistantUsage', 'getAssistantUsage'].some(name => typeof store[name] !== 'function')) throw new Error('A provider requires durable workspace usage accounting.');
@@ -177,7 +180,7 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
       // reading a body or invoking an assistant/native OCR dependency.
       if (!allowsProductRoute(selectedProduct.id, route, req.method)) throw new StoreError(404, 'not_found', 'The requested operation was not found.');
       if (read && route === '/favicon.ico') return send(res, 204, undefined);
-      if (read && route === '/health') return send(res, 200, { ok: true, mode: 'private-local', aiEnabled: assistant.status().liveEnabled, bookingEnabled: false, ...(productInfo ? { product: productInfo } : {}) }, {}, req.method === 'HEAD');
+      if (read && route === '/health') return send(res, 200, { ok: true, mode: runtimeMode, aiEnabled: assistant.status().liveEnabled, bookingEnabled: false, ...(productInfo ? { product: productInfo } : {}) }, {}, req.method === 'HEAD');
       if (read && Object.hasOwn(ASSETS, route)) return await staticFile(req, res, ...ASSETS[route]);
       if (read && route === '/login') return await staticFile(req, res, 'workspace/login.html', 'text/html; charset=utf-8');
       if (read && ['/', '/preview', '/panels', '/dashboard'].includes(route)) {

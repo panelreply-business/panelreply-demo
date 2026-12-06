@@ -1,5 +1,34 @@
 # Autonomous development checkpoint
 
+## December 6, 2026 America/New_York — owner hosting authorized and prepared
+
+Dom explicitly authorized the work needed to repair the programs and provide personal testing links: “I give you full permission for everything.” This supersedes the earlier no-deployment/no-spending restriction for the separate authenticated owner-test services. The reviewed plan creates one callback service, one spreadsheet service and separate persistent disks on the existing development branch. Estimated incremental Render cost is $32.50/month before tax or usage overages. Main, draft PR status, historical suspended demos, customer communications and live providers remain outside this change.
+
+The new fixed hosted entrypoints use an exact HTTPS origin, secure product-specific sessions and fresh private owner bootstrap. Existing passwords and saved data survive restart. Hosted OCR requires the existing native isolation controls and reports unavailable if the selected host cannot support them. No fallback weakens those controls.
+
+Focused local verification passed 21 hosted-owner tests and 194 existing API/store/product tests, with no failures or skips. Separate account/recovery/HTTP regression verification also passed. These are local checks, not deployed-host or native Safari acceptance. See [hosted preflight evidence](evidence/owner-host-preflight-2026-12-06.log). At this checkpoint the code is prepared for publication and Render build; no working hosted link has yet been verified. Continue through actual deployment, owner login, saved-data readback and exports before delivering the links.
+
+The two previously observed automated native Safari upload errors remain unresolved. Preserve those tests and their outcomes. Personal owner testing does not replace the release gates.
+
+## November 29, 2026 America/Detroit — owner testing preparation
+
+Dom wants the remaining failures repaired and wants to test both programs personally. The [owner test plan](OWNER_PERSONAL_TEST_2026_11_29.md) records current access limits and the focused execution log. No working personal test link has been delivered. The next access step depends on his device.
+
+The checkout at `/workspace/scratch/ccb4c54d2efe/panelreply-current` recovered the published source and preserved local Run 121 documentation commit `94cd3f7`. Node 24.22.3 is available in this session. Both separate entrypoints started with synthetic local owners and healthy product identities. The focused Node preflight passed 205 checks, with no failures or skips, covering configuration, separation, panel API/XLSX and callback scheduling API. These repeated cases add no distinct-case credit.
+
+The two native Safari upload failures remain unresolved. Independent source review found no demonstrated repair. The cloud browser could not reach the temporary local test session, then rejected error-page observation under browser URL policy. No workaround was attempted. The server session was stopped. No product source, workflow, platform gate, notification, public service, provider or permission changed. Preserve this documentation for the next justified source publication without an unchanged-source CI rerun.
+
+## November 28, 2026 America/Detroit — Run 121 completed after checkpoint publication
+
+The requested Run 120 documentation push is published as `65bac51775815c4327afc98887ceed9a2059511f` on the development branch. Its 25 files match the reviewed checkpoint. PR 8 remains open and draft. Main remains unchanged. All 232 executable, test and workflow paths retain manifest `776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6`.
+
+[Run 121](https://github.com/panelreply-business/panelreply-demo/actions/runs/46206833660) completed with 39 successful jobs and two failed jobs on actual merge `8f2de5f3d8f2c3795ee5e47963f3c4d0ae411d90`. The Safari upload job and aggregate gate remain failed. The ledger retains 32,439 product PASS, two ERROR and 9,440 distinct cases, with no changed execution identities or outcomes versus Run 120. Both products remain NO_GO. Failure emails are not resolved.
+
+Safari retains four original PASS and two ERROR, plus 119 required controls PASS and 46 isolated controls PASS. The optional diagnostic now records a selection-phase `ReadTimeoutError`, leaving the raw body operation and all multipart stages NOT_RUN. Native session cleanup is UNAVAILABLE. Its 129-second duration establishes no repairable source defect. The trace again has three validated records and zero REG records, with no later comparisons, content read or native-service exit attestation.
+
+ARM retains all ten reports and its complete stage stream. Selected Mac, Windows and OCR results retain their recorded limits. Diagnostics and repeated executions add no product or distinct-case credit. See the [completed Run 121 checkpoint](RUN121_CHECKPOINT_2026_11_29.md) and its frozen evidence for the source, counts, changed optional boundary and continuation plan. December 7 remains the priority. The existing daily task and owner boundaries remain in force.
+
+
 ## November 29, 2026 UTC — Run 120 completed, Safari upload errors remain
 
 [Run 120](https://github.com/panelreply-business/panelreply-demo/actions/runs/46204204319) completed with 39 of 41 jobs successful. Installed Safari and the aggregate gate remain failed. The same two original spreadsheet uploads retain ERROR after File.arrayBuffer rejects with NotReadableError. The failed-test emails remain unresolved. [Completed source, evidence and limits](RUN120_CHECKPOINT_2026_11_29.md).
