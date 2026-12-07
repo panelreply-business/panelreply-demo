@@ -213,7 +213,9 @@ function openStore({ dataDir, now = Date.now, create = true } = {}) {
   if (typeof create !== 'boolean') throw new Error('The workspace creation option must be a boolean.');
   const filename = create ? ensurePrivateDirectory(dataDir) : existingDatabasePath(dataDir);
   if ((fs.statSync(filename).mode & 0o600) !== 0o600) throw new Error('The workspace database must permit owner read and write access (0600).');
-  const db = new DatabaseSync(filename, { enableForeignKeyConstraints: true, enableDoubleQuotedStringLiterals: false, allowExtension: false });
+  // SQLite may contend during the first schema read, before the later pragmas.
+  // Install the existing bounded wait at connection open; keep schema validation first.
+  const db = new DatabaseSync(filename, { enableForeignKeyConstraints: true, enableDoubleQuotedStringLiterals: false, allowExtension: false, timeout: 3000 });
   try {
     const version = db.prepare('PRAGMA user_version').get().user_version;
     const isEmpty = version === 0 && db.prepare('SELECT count(*) AS n FROM sqlite_schema').get().n === 0;

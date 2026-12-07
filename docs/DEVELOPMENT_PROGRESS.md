@@ -1,5 +1,13 @@
 # PanelReply development progress
 
+## December 7, 2026 America/Detroit — Run 130 and shared SQLite repair candidate
+
+[Run 130](https://github.com/panelreply-business/panelreply-demo/actions/runs/47679417174) completed 38 successful and three failed jobs on actual merge `804dd1853038f4cb5d2eac088c6165f6d28b0885`. Current ledger: 32,262 product PASS, one shared FAIL and two spreadsheet ERROR across 9,461 distinct cases; 529 harness passes and 7,153 duplicate observations excluded. Callback 14,075 PASS, spreadsheet 15,893 PASS/two ERROR, shared 2,294 PASS/one FAIL counted once. Automated gates 53 PASS, two FAIL, one BLOCKED; seven manual NOT_TESTED. Both products NO_GO. Numeric target reached, full goal false.
+
+The new HOST.bootstrap.race failure reports database is locked. A reduced SQLite diagnostic reproduced 21/100 initial schema-read lock errors before the existing busy timeout versus 0/100 with timeout:3000 at connection creation. Candidate installs the existing bounded wait at connection open and preserves later pragmas, all path/schema checks and original tests. Exact-source CI required; no full repair claimed. Native Safari retains two original NotReadableError upload errors and the alternative transport diagnostic remains inconclusive.
+
+Owner Blueprint remains created with no resources. Last known blocker is missing Render billing information, not owner consent. Both historical services remain suspended; no working hosted link exists. [Completed Run 130 evidence, repair candidate and continuation](RUN130_CHECKPOINT_2026_12_07.md).
+
 ## November 29, 2026 America/Detroit — owner testing preparation
 
 The current checkout and Node 24.22.3 are available again. Both separate programs started with synthetic local owners and healthy product identities. A focused preflight passed 205 checks for configuration, product separation, panel API/XLSX and callback scheduling API. The two native Safari upload errors remain unresolved. No product source or release result changed. No working personal test link has been delivered. The next access step depends on Dom's device. See the [owner test plan and evidence](OWNER_PERSONAL_TEST_2026_11_29.md).
