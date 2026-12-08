@@ -1,0 +1,53 @@
+'use strict';
+const {DatabaseSync}=require('node:sqlite');
+const {Worker,isMainThread,parentPort,workerData}=require('node:worker_threads');
+const {once}=require('node:events');
+const fs=require('node:fs'); const os=require('node:os'); const path=require('node:path');
+const opts={enableForeignKeyConstraints:true,enableDoubleQuotedStringLiterals:false,allowExtension:false,timeout:3000};
+if(!isMainThread){
+ const {filename,barrier,hash}=workerData;let db,stage='open';
+ try{
+  db=new DatabaseSync(filename,opts);
+  stage='user_version';db.prepare('PRAGMA user_version').get();
+  stage='schema';db.prepare('SELECT type,name,sql FROM sqlite_schema ORDER BY type,name').all();
+  stage='quick_check';db.prepare('PRAGMA quick_check').all();
+  stage='foreign_key_check';db.prepare('PRAGMA foreign_key_check').all();
+  stage='pragmas';db.exec('PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON; PRAGMA busy_timeout=3000;');
+  stage='journal_mode';db.exec('PRAGMA journal_mode=WAL;');
+  stage='last_schema_version';db.prepare('PRAGMA user_version').get();
+  const gate=new Int32Array(barrier);
+  parentPort.postMessage({ready:true});
+  Atomics.wait(gate,0,0,10000);
+  stage='begin_immediate';db.exec('BEGIN IMMEDIATE');
+  stage='owner_count';const n=db.prepare('SELECT count(*) AS n FROM users').get().n;
+  if(!n){stage='insert';db.prepare('INSERT INTO businesses VALUES (?)').run('synthetic');db.prepare('INSERT INTO users VALUES (?, ?, ?)').run('dom','synthetic',hash);}
+  stage='commit';db.exec('COMMIT');parentPort.postMessage({created:!n,code:n?'owner_store_not_empty':undefined});
+ }catch(e){parentPort.postMessage({error:true,stage,code:e.code,errcode:e.errcode,errstr:e.errstr,message:e.message});process.exitCode=1}
+ finally{db?.close()}
+}else (async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'panelreply-owner-readback-'));const N=Number(process.argv[2]||100), results={};
+ const readback=(filename)=>{let db,stage='readonly_open';try{db=new DatabaseSync(filename,{readOnly:true});stage='readonly_user_count';const users=db.prepare('SELECT count(*) AS n FROM users').get().n;stage='readonly_business_count';const businesses=db.prepare('SELECT count(*) AS n FROM businesses').get().n;stage='readonly_hash';const hash=db.prepare('SELECT password_hash FROM users').get().password_hash;return{users,businesses,hashValid:['synthetic-a','synthetic-b'].includes(hash)}}catch(e){return{error:true,stage,code:e.code,errcode:e.errcode,message:e.message}}finally{db?.close()}};
+ try{for(const arm of ['original_result_before_close','candidate_await_clean_exit']){
+ const stats=results[arm]={pairs:N,workerErrors:0,nonzeroExits:0,transactionFailures:0,readbackErrors:0,readbackErrorsByStage:{},readbackAssertionFailures:0,finalIntegrityFailures:0,example:null};
+ for(let i=0;i<N;i++){
+  const filename=path.join(dir,arm+i+'.sqlite');let db=new DatabaseSync(filename,opts);db.exec('PRAGMA journal_mode=WAL; CREATE TABLE businesses (id TEXT PRIMARY KEY) STRICT; CREATE TABLE users (name TEXT PRIMARY KEY, business_id TEXT NOT NULL REFERENCES businesses(id), password_hash TEXT NOT NULL) STRICT; PRAGMA user_version=4;');db.close();
+  const barrier=new SharedArrayBuffer(4),gate=new Int32Array(barrier);
+  const workers=['synthetic-a','synthetic-b'].map(hash=>new Worker(__filename,{workerData:{filename,barrier,hash}}));
+  const exits=workers.map(w=>new Promise(resolve=>w.once('exit',resolve)));
+  const responses=workers.map(w=>new Promise(resolve=>w.on('message',m=>{if(Object.hasOwn(m,'created')||m.error)resolve(m)})));
+  try{
+   const ready=await Promise.all(workers.map(w=>once(w,'message')));Atomics.store(gate,0,1);Atomics.notify(gate,0,2);
+   const r=await Promise.all(responses);stats.workerErrors+=r.filter(x=>x.error).length;
+   if(r.filter(x=>x.created).length!==1||r.find(x=>!x.created)?.code!=='owner_store_not_empty')stats.transactionFailures++;
+   if(arm==='candidate_await_clean_exit'){const codes=await Promise.all(exits);stats.nonzeroExits+=codes.filter(x=>x!==0).length;}
+   const observed=readback(filename);
+   if(observed.error){stats.readbackErrors++;let k=observed.stage+':'+observed.errcode;stats.readbackErrorsByStage[k]=(stats.readbackErrorsByStage[k]||0)+1;stats.example??=observed;}
+   else if(observed.users!==1||observed.businesses!==1||!observed.hashValid)stats.readbackAssertionFailures++;
+   if(arm==='original_result_before_close'){const codes=await Promise.all(exits);stats.nonzeroExits+=codes.filter(x=>x!==0).length;}
+   const final=readback(filename);if(final.error||final.users!==1||final.businesses!==1||!final.hashValid)stats.finalIntegrityFailures++;
+  }finally{await Promise.all(workers.map(w=>w.terminate()))}
+ }
+ }
+ const db=new DatabaseSync(':memory:'); console.log(JSON.stringify({node:process.version,sqlite:db.prepare('select sqlite_version() v').get().v,scope:'reduced synthetic fixture, not PanelReply product test',results},null,2));db.close();
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
+})().catch(e=>{console.error(e);process.exitCode=1});

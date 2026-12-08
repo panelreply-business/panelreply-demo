@@ -1,5 +1,13 @@
 # Pre-launch defect register
 
+## December 8, 2026 America/Detroit — Run 132; demonstrated readback race
+
+[Run 132](https://github.com/panelreply-business/panelreply-demo/actions/runs/47850370317) completed 37 successful jobs, three failed and one cancelled on development head `dfc5cfc480f5ef1399239232c819cdade46776a5`, actual PR merge `5fb4b43df173699f6fdc91a2a863671095b7d8b2`. Recounted 24,855 product PASS, one shared FAIL and two spreadsheet ERROR across 9,461 distinct cases (7,467 generated). Callback 10,672 PASS, spreadsheet 12,020 PASS/two ERROR, shared 2,163 PASS/one FAIL counted once. Exclude 417 harness PASS and 7,153 duplicate observations. ARM cancellation accounts for the 7,407 fewer passing executions than Run 130; its ten required gates remain NOT_TESTED. Automated requirements 43 PASS, two FAIL, one BLOCKED and ten NOT_TESTED; seven manual NOT_TESTED. Both products NO_GO, active target 10,000.
+
+The earlier timeout candidate did not resolve the Linux owner bootstrap race. New reduced paired reproduction identifies a separate test-harness defect: the original result messages precede SQLite close, so independent readback can overlap final WAL cleanup. Original sequence 100/100 SQLITE_BUSY at first readback; waiting for both clean worker exits 0/100. All 200 synthetic writer pairs preserve one owner/business and one winning hash. Candidate adds clean-exit observation/assertion before the existing readback, retaining both concurrent opens, writer barrier, original assertions and timeout. No product or gate change. This demonstrates the harness defect, not the exact CI stack or a confirmed product repair. Exact-source CI required.
+
+Native Safari retains two original upload errors. ARM cause unconfirmed. Render Blueprint remains created, empty, autoSync false; billing is the last known prerequisite. Both old demos remain suspended. No working owner links or hosted acceptance yet. [Detailed source, evidence, limits and next work](RUN132_CHECKPOINT_2026_12_08.md).
+
 ## December 7, 2026 America/Detroit — Run 130 and shared SQLite repair candidate
 
 [Run 130](https://github.com/panelreply-business/panelreply-demo/actions/runs/47679417174) completed 38 successful and three failed jobs on actual merge `804dd1853038f4cb5d2eac088c6165f6d28b0885`. Current ledger: 32,262 product PASS, one shared FAIL and two spreadsheet ERROR across 9,461 distinct cases; 529 harness passes and 7,153 duplicate observations excluded. Callback 14,075 PASS, spreadsheet 15,893 PASS/two ERROR, shared 2,294 PASS/one FAIL counted once. Automated gates 53 PASS, two FAIL, one BLOCKED; seven manual NOT_TESTED. Both products NO_GO. Numeric target reached, full goal false.

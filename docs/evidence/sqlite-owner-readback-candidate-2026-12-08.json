@@ -1,0 +1,37 @@
+{
+  "node": "v24.11.1",
+  "sqlite": "3.50.4",
+  "scope": "reduced synthetic fixture, not PanelReply product test",
+  "results": {
+    "original_result_before_close": {
+      "pairs": 100,
+      "workerErrors": 0,
+      "nonzeroExits": 0,
+      "transactionFailures": 0,
+      "readbackErrors": 100,
+      "readbackErrorsByStage": {
+        "readonly_user_count:5": 100
+      },
+      "readbackAssertionFailures": 0,
+      "finalIntegrityFailures": 0,
+      "example": {
+        "error": true,
+        "stage": "readonly_user_count",
+        "code": "ERR_SQLITE_ERROR",
+        "errcode": 5,
+        "message": "database is locked"
+      }
+    },
+    "candidate_await_clean_exit": {
+      "pairs": 100,
+      "workerErrors": 0,
+      "nonzeroExits": 0,
+      "transactionFailures": 0,
+      "readbackErrors": 0,
+      "readbackErrorsByStage": {},
+      "readbackAssertionFailures": 0,
+      "finalIntegrityFailures": 0,
+      "example": null
+    }
+  }
+}

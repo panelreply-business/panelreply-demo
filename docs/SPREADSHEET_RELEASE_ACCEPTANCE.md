@@ -1,5 +1,11 @@
 # Spreadsheet release acceptance
 
+## December 8, 2026 America/Detroit — Run 132; separate readiness
+
+[Run 132](https://github.com/panelreply-business/panelreply-demo/actions/runs/47850370317) on head `dfc5cfc480f5ef1399239232c819cdade46776a5` completed with 37 successful jobs, three failures and one cancellation. Portfolio: 24,855 product PASS, one shared FAIL and two spreadsheet ERROR, 9,461 distinct cases (7,467 generated). Callback 10,672 PASS, spreadsheet 12,020 PASS/two ERROR, shared 2,163 PASS/one FAIL counted once. Exclude 417 harness passes and 7,153 duplicates. Ten required Apple Silicon gates NOT_TESTED following cancellation; Linux Chromium BLOCKED, Linux Node and native Safari spreadsheet FAIL. Both products remain NO_GO. Numeric target met, full goal not achieved, active target stays 10,000.
+
+The previous startup timeout candidate did not resolve the original Linux owner race. Reduced paired evidence demonstrates a separate readback/worker-close race (100/100 errors before close synchronization, 0/100 after waiting for both workers to exit). The proposed test-only change adds clean exit observation before independent readback; it preserves concurrent initialization and all existing product assertions. It earns no product credit and requires exact-source CI. Native Safari remains unresolved. Hosting remains blocked at the last known billing prerequisite; no provider/customer activation or live owner links. [Full checkpoint and source-bound evidence](RUN132_CHECKPOINT_2026_12_08.md).
+
 ## December 7, 2026 America/Detroit — Run 130 and shared SQLite repair candidate
 
 [Run 130](https://github.com/panelreply-business/panelreply-demo/actions/runs/47679417174) completed 38 successful and three failed jobs on actual merge `804dd1853038f4cb5d2eac088c6165f6d28b0885`. Current ledger: 32,262 product PASS, one shared FAIL and two spreadsheet ERROR across 9,461 distinct cases; 529 harness passes and 7,153 duplicate observations excluded. Callback 14,075 PASS, spreadsheet 15,893 PASS/two ERROR, shared 2,294 PASS/one FAIL counted once. Automated gates 53 PASS, two FAIL, one BLOCKED; seven manual NOT_TESTED. Both products NO_GO. Numeric target reached, full goal false.

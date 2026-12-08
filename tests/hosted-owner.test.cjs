@@ -311,6 +311,9 @@ test('HOST.bootstrap.race | two simultaneous initial-owner transactions create o
   `;
   const workers = hashes.map(hash => new Worker(script, { eval: true, workerData: { root: ROOT, dataDir, barrier, hash } }));
   beforeRemoval(t, async () => { await Promise.all(workers.map(worker => worker.terminate())); });
+  // Results arrive before the worker's finally closes SQLite. Observe clean exit
+  // before independent readback, without changing the concurrent writer barrier.
+  const exits = workers.map(worker => new Promise(resolve => worker.once('exit', resolve)));
   const responses = workers.map(worker => new Promise((resolve, reject) => {
     worker.once('error', reject);
     worker.on('message', message => { if (Object.hasOwn(message, 'created')) resolve(message); });
@@ -320,6 +323,7 @@ test('HOST.bootstrap.race | two simultaneous initial-owner transactions create o
   const results = await Promise.all(responses);
   assert.equal(results.filter(value => value.created).length, 1);
   assert.equal(results.find(value => !value.created).code, 'owner_store_not_empty');
+  assert.deepEqual(await Promise.all(exits), [0, 0]);
   const database = new DatabaseSync(path.join(dataDir, 'workspace.sqlite'), { readOnly: true });
   try {
     assert.equal(database.prepare('SELECT count(*) AS n FROM users').get().n, 1);
