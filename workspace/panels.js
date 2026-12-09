@@ -21,6 +21,7 @@
   let pendingSave = null;
   let pendingUpload = null;
   let selectedFile = null;
+  let selectedCameraPhoto = false;
   let savingSource = false;
   let createKey = '';
   let ocrStatus = { available: false };
@@ -494,13 +495,14 @@
   }
   function clearSourceSelection() {
     selectedFile = null;
+    selectedCameraPhoto = false;
     $('panel-image').value = '';
     $('panel-camera').value = '';
     $('source-selection-text').textContent = '';
     $('source-selection').hidden = true;
     $('source-dropzone').dataset.dragging = 'false';
   }
-  function chooseSource(files) {
+  function chooseSource(files, { camera = false } = {}) {
     if ($('panel-image').disabled) return;
     const file = files?.[0];
     error('source-error', '');
@@ -513,7 +515,8 @@
       updateControls(); return;
     }
     selectedFile = file;
-    $('source-selection-text').textContent = `${file.name} · ${Math.ceil(file.size / 1024)} KB · Selected on this device. Save, then view the image to check it.`;
+    selectedCameraPhoto = camera === true;
+    $('source-selection-text').textContent = `${file.name} · ${Math.ceil(file.size / 1024)} KB · ${selectedCameraPhoto ? 'Saving will attempt auto-fill if OCR is available.' : 'Save, then choose Extract text or Auto-fill part draft.'}`;
     $('source-selection').hidden = false;
     updateControls();
   }
@@ -538,7 +541,7 @@
         if (expired) return;
         pendingUpload = { projectId: project.id, sourceIds: project.sources.map(source => source.id),
           body: { version: project.version, name: file.name, mime: file.type, dataBase64 },
-          key, method: 'POST', uncertain: false };
+          key, method: 'POST', uncertain: false, autoFillRequested: selectedCameraPhoto };
       } catch (_) {
         if (expired) return;
         busy = false;
@@ -559,7 +562,7 @@
       validateUploadResponse(result, operation);
       setProject(result.project, '', { expectedId: operation.projectId }); refreshSummary(result.project);
       autoSavedSource = result.source;
-      $('source-status').textContent = 'Source image saved. Checking OCR availability…';
+      $('source-status').textContent = operation.autoFillRequested ? 'Source image saved. Checking OCR availability…' : 'Source image saved. Select Extract text or Auto-fill part draft to review it.';
     } catch (cause) {
       if (!expired) {
         const rejected = cause.status >= 400 && cause.status < 500 && cause.status !== 408 && cause.status !== 429;
@@ -570,13 +573,13 @@
         error('source-error', cause.message);
       }
     } finally { busy = false; savingSource = false; if (!expired) updateControls(); }
-    if (!expired && autoSavedSource && ocrStatus.available) await extractSource(autoSavedSource, { autoFill: true });
-    else if (!expired && autoSavedSource) $('source-status').textContent = 'Source image saved. OCR unavailable on this host. Enter parts manually.';
+    if (!expired && autoSavedSource && operation.autoFillRequested && ocrStatus.available) await extractSource(autoSavedSource, { autoFill: true });
+    else if (!expired && autoSavedSource && operation.autoFillRequested) $('source-status').textContent = 'Source image saved. OCR unavailable on this host. Enter parts manually.';
   }
   async function extractSource(source, { autoFill = false } = {}) {
     if (busy || unresolved() || dirty() || conflict || !ocrStatus.available) return;
     const operation = { projectId: project.id, sourceImageId: source.id, version: project.version };
-    busy = true; updateControls(); error('source-error', ''); $('source-status').textContent = 'Extracting text locally…';
+    busy = true; updateControls(); error('source-error', ''); $('source-status').textContent = autoFill ? 'Source image saved. Extracting text locally…' : 'Extracting text locally…';
     $('ocr-result').hidden = true; ocrResult = null;
     try {
       const result = await api(`/api/panel-projects/${operation.projectId}/sources/${operation.sourceImageId}/ocr`, { method: 'POST', body: { version: operation.version } });
@@ -619,7 +622,7 @@
           $('ocr-summary').textContent = 'No new part row was added. Review the existing row or choose Add candidates to parts manually.';
           $('ocr-warnings').replaceChildren(...messages.map(message => node('li', message)));
           $('ocr-warnings').hidden = !messages.length;
-          $('source-status').textContent = 'This image already has a draft part row. No duplicate was added.';
+          $('source-status').textContent = 'Source image saved. This image already has a draft part row. No duplicate was added.';
           return;
         }
         rows.push(...filled);
@@ -630,7 +633,7 @@
         $('ocr-warnings').hidden = !warnings.length && !messages.length;
         renderRows();
         $('project-save-status').textContent = 'Auto-filled ' + filled.length + ' unreviewed part row(s) from the photo. Check PN, MAN, DES and Save project.';
-        $('source-status').textContent = 'Your photo created an unsaved draft. Verify and save before exporting.';
+        $('source-status').textContent = 'Source image saved. Your photo created an unsaved draft. Verify and save before exporting.';
         $('panel-parts-body').lastElementChild?.querySelector('input')?.focus();
         return;
       }
@@ -640,8 +643,8 @@
       $('ocr-summary').textContent = result.candidates.length ? `${result.candidates.length} candidate found. Values are unreviewed. OCR confidence describes the engine output, not the probability that a part is correct.` : 'No labelled part candidate was found. Read any extracted text and enter the fields manually.';
       $('ocr-warnings').replaceChildren(...warningNodes);
       $('ocr-warnings').hidden = !warnings.length;
-      $('source-status').textContent = 'Text extraction completed. The saved parts have not changed.';
-    } catch (cause) { if (!expired) { $('source-status').textContent = ''; error('source-error', cause.message); if (cause.status === 409 && cause.code === 'version_conflict' && project?.id) conflict = true; } }
+      $('source-status').textContent = autoFill ? 'Source image saved. Text extraction completed. Review the OCR result.' : 'Text extraction completed. The saved parts have not changed.';
+    } catch (cause) { if (!expired) { $('source-status').textContent = autoFill ? 'Source image saved. Automatic extraction could not complete; enter the part manually.' : ''; error('source-error', cause.message); if (cause.status === 409 && cause.code === 'version_conflict' && project?.id) conflict = true; } }
     finally { busy = false; if (!expired) { updateControls(); if (ocrResult?.candidates?.length) $('add-ocr-rows').focus(); } }
   }
   async function exportProject(format = 'csv') {
@@ -718,7 +721,7 @@
   for (const id of ['project-name', 'project-notes']) $(id).addEventListener('input', () => { error('project-error', ''); $('project-save-status').textContent = ''; updateControls(); });
   $('add-part').addEventListener('click', () => { if (rows.length >= 200) return; rows.push({ partNumber: '', manufacturer: '', description: '', quantity: 1, reviewStatus: 'unreviewed', sourceImageId: null, notes: '' }); renderRows(); $('panel-parts-body').lastElementChild.querySelector('input').focus(); });
   $('panel-image').addEventListener('change', () => chooseSource($('panel-image').files));
-  $('panel-camera').addEventListener('change', () => chooseSource($('panel-camera').files));
+  $('panel-camera').addEventListener('change', () => chooseSource($('panel-camera').files, { camera: true }));
   $('clear-source-selection').addEventListener('click', () => { clearSourceSelection(); error('source-error', ''); updateControls(); $('panel-image').focus(); });
   for (const name of ['dragenter', 'dragover']) $('source-dropzone').addEventListener(name, event => {
     event.preventDefault();

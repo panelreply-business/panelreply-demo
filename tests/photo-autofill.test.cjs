@@ -63,12 +63,16 @@ test('photo to row | malformed lookup and OCR data are rejected', () => {
   assert.throws(() => propose(recognized(), { total: 1, candidates: 'bad' }));
   assert.throws(() => propose(recognized(), { total: 0, candidates: catalog().candidates }));
 });
-test('photo to row | client exposes camera capture, auto-fill after saving image and explicit manual fallback', () => {
+test('photo to row | camera capture auto-fills while normal image upload keeps manual review', () => {
   const html = fs.readFileSync(path.join(__dirname, '../workspace/panels.html'), 'utf8');
   const script = fs.readFileSync(path.join(__dirname, '../workspace/panels.js'), 'utf8');
   assert.match(html, /id="panel-camera"[^>]*capture="environment"/);
   assert.match(html, /src="\/assets\/photo-autofill.js"/);
-  assert.match(script, /autoSavedSource && ocrStatus.available/);
+  assert.match(script, /autoSavedSource && operation\.autoFillRequested && ocrStatus\.available/);
+  assert.match(script, /chooseSource\(\$\('panel-camera'\)\.files, \{ camera: true \}\)/);
+  assert.match(script, /chooseSource\(\$\('panel-image'\)\.files\)/);
+  assert.match(script, /autoFillRequested: selectedCameraPhoto/);
+  assert.match(script, /Source image saved\. Select Extract text or Auto-fill part draft/);
   assert.match(script, /extractSource\(autoSavedSource, \{ autoFill: true \}\)/);
   assert.match(script, /'\/api\/vendor-catalog\/match'/);
   assert.match(script, /Auto-fill part draft/);
