@@ -63,7 +63,28 @@ function renderProductHtml(html, product) {
   result = result.replace(/<a\b(?=[^>]*\bdata-product-home\b)[^>]*>/g, tag => tag
     .replace(/\bhref="[^"]*"/, `href="${selected.home}"`)
     .replace(/\baria-label="[^"]*"/, `aria-label="${selected.label} ${product.id === 'callback' ? 'inbox' : 'projects'}"`));
-  if (page === 'login') result = result.replace('aria-label="PanelReply sign in"', `aria-label="${selected.label} sign in"`);
+  // Installable identities come from this fixed product table, not headers,
+  // localStorage, query parameters or customer/business input.
+  const pwaHead = '<link rel="manifest" href="/app.webmanifest">'
+    + '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'
+    + '<meta name="theme-color" content="#08121f">'
+    + '<meta name="apple-mobile-web-app-capable" content="yes">'
+    + '<meta name="apple-mobile-web-app-status-bar-style" content="default">'
+    + '<meta name="apple-mobile-web-app-title" content="' + selected.label + '">'
+    + '<script src="/assets/pwa-install.js" defer></script>';
+  if (!result.includes('</head>')) throw new Error('Missing product document head.');
+  result = result.replace('</head>', pwaHead + '</head>');
+  if (page === 'login') {
+    result = result.replace('aria-label="PanelReply sign in"', `aria-label="${selected.label} sign in"`);
+    const footnote = '<p class="login-footnote">';
+    if (!result.includes(footnote)) throw new Error('Missing owner sign-in footnote.');
+    const install = '<section class="pwa-install" aria-label="Install this app">'
+      + '<h3>Install ' + selected.label + '</h3>'
+      + '<p id="pwa-install-help">Use your browser menu to add this app to your home screen. Internet access is required.</p>'
+      + '<button id="pwa-install-button" class="button button-secondary" type="button" hidden>Install app</button>'
+      + '</section>';
+    result = result.replace(footnote, install + footnote);
+  }
   return result;
 }
 

@@ -43,7 +43,9 @@ WORKDIR /opt/panelreply
 COPY --chown=0:0 *.cjs ./
 COPY --chown=0:0 workspace/ ./workspace/
 COPY --chown=0:0 src/ ./src/
-COPY --chown=0:0 design-preview/mark.svg design-preview/mark-on-light.svg ./design-preview/
+COPY --chown=0:0 design-preview/mark.svg design-preview/mark-on-light.svg \
+    design-preview/pwa-callback-180.png design-preview/pwa-callback-192.png design-preview/pwa-callback-512.png \
+    design-preview/pwa-spreadsheet-180.png design-preview/pwa-spreadsheet-192.png design-preview/pwa-spreadsheet-512.png ./design-preview/
 COPY --chown=0:0 scripts/*.cjs ./scripts/
 COPY --chown=0:0 tests/fixtures/panels/complete.png ./tests/fixtures/panels/complete.png
 
@@ -157,7 +159,8 @@ exec /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups \
     /usr/local/bin/node "$entry"
 SH
 
-RUN node --check hosted-owner-server.cjs \
+RUN node --check workspace/pwa.cjs \
+    && node --check hosted-owner-server.cjs \
     && node --check hosted-callback-server.cjs \
     && node --check hosted-spreadsheet-server.cjs \
     && node --check /usr/local/lib/panelreply/prepare-disk.cjs \

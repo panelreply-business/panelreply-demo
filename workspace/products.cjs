@@ -18,7 +18,7 @@ const SOURCES = new RegExp('^/api/panel-projects/' + UUID + '/sources$');
 const SOURCE = new RegExp('^/api/panel-projects/' + UUID + '/sources/' + UUID + '$');
 const OCR = new RegExp('^/api/panel-projects/' + UUID + '/sources/' + UUID + '/ocr$');
 const SHARED_ASSETS = Object.freeze(['/assets/styles.css', '/assets/platform.css', '/assets/login.js',
-  '/assets/deletion.js', '/assets/brand-mark.svg', '/assets/brand-mark-light.svg']);
+  '/assets/deletion.js', '/assets/brand-mark.svg', '/assets/brand-mark-light.svg', '/assets/pwa-install.js']);
 const liveCapabilities = { liveCalls: false, liveMessages: false, booking: false };
 const PRODUCTS = Object.freeze({
   combined: Object.freeze({ id: 'combined', label: 'PanelReply internal integration harness', homePath: '/',
@@ -60,7 +60,7 @@ function allowsProductRoute(id, route, method) {
   const product = productDefinition(id);
   if (product.id === 'combined') return true;
   const read = method === 'GET' || method === 'HEAD';
-  if (read && ['/health', '/favicon.ico', '/login', ...SHARED_ASSETS].includes(route)) return true;
+  if (read && ['/health', '/favicon.ico', '/login', '/app.webmanifest', '/service-worker.js', '/app-icon-192.png', '/app-icon-512.png', '/apple-touch-icon.png', ...SHARED_ASSETS].includes(route)) return true;
   if ((route === '/api/login' || route === '/api/logout') && method === 'POST') return true;
   if (route === '/api/session' && method === 'GET') return true;
   if (product.id === 'callback') {

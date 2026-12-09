@@ -272,3 +272,9 @@ input:focus, textarea:focus, select:focus { border-color: #2466dd; box-shadow: 0
 .vendor-directory .directory-card a { text-decoration:underline; word-break:break-word; }
 .vendor-directory .directory-card button { white-space:normal; }
 @media (max-width:440px) { .vendor-directory .directory-results { display:block; } .vendor-directory .directory-card { margin-bottom:12px; } }
+
+/* Private, online-only install affordance. No account data is stored offline. */
+.pwa-install { margin-top: 22px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; }
+.pwa-install h3 { font-size: 1rem; line-height: 1.3; margin: 0 0 8px; }
+.pwa-install p { font-size: .88rem; line-height: 1.5; margin: 0 0 12px; }
+.pwa-install button[hidden] { display: none; }

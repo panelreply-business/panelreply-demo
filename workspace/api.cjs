@@ -22,6 +22,7 @@ const ASSETS = Object.freeze({
   '/assets/deletion.js': ['workspace/deletion.js', 'application/javascript; charset=utf-8'],
   '/assets/preview.js': ['workspace/preview.js', 'application/javascript; charset=utf-8'],
   '/assets/login.js': ['workspace/login.js', 'application/javascript; charset=utf-8'],
+  '/assets/pwa-install.js': ['workspace/pwa-install.js', 'application/javascript; charset=utf-8'],
   '/assets/panels.js': ['workspace/panels.js', 'application/javascript; charset=utf-8'],
   '/assets/photo-autofill.js': ['workspace/photo-autofill.js', 'application/javascript; charset=utf-8'],
   '/assets/vendor-catalog-client.js': ['workspace/vendor-catalog-client.js', 'application/javascript; charset=utf-8'],
@@ -184,6 +185,19 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
       // reading a body or invoking an assistant/native OCR dependency.
       if (!allowsProductRoute(selectedProduct.id, route, req.method)) throw new StoreError(404, 'not_found', 'The requested operation was not found.');
       if (read && route === '/favicon.ico') return send(res, 204, undefined);
+      if (read && productInfo && route === '/app.webmanifest') {
+        const manifest = Buffer.from(JSON.stringify(require('./pwa.cjs').manifest(productInfo.id)));
+        res.writeHead(200, { ...BASE_HEADERS, 'Content-Type': 'application/manifest+json; charset=utf-8',
+          'Content-Length': manifest.length });
+        return res.end(req.method === 'HEAD' ? undefined : manifest);
+      }
+      if (read && productInfo && route === '/service-worker.js') {
+        return await staticFile(req, res, 'workspace/pwa-service-worker.js', 'application/javascript; charset=utf-8');
+      }
+      if (read && productInfo && ['/app-icon-192.png', '/app-icon-512.png', '/apple-touch-icon.png'].includes(route)) {
+        const size = route === '/apple-touch-icon.png' ? 180 : route === '/app-icon-192.png' ? 192 : 512;
+        return await staticFile(req, res, require('./pwa.cjs').iconFile(productInfo.id, size), 'image/png');
+      }
       if (read && route === '/health') return send(res, 200, { ok: true, mode: runtimeMode, aiEnabled: assistant.status().liveEnabled, bookingEnabled: false, ...(productInfo ? { product: productInfo } : {}) }, {}, req.method === 'HEAD');
       if (read && Object.hasOwn(ASSETS, route)) return await staticFile(req, res, ...ASSETS[route]);
       if (read && route === '/login') return await staticFile(req, res, 'workspace/login.html', 'text/html; charset=utf-8');
