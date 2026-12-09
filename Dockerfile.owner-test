@@ -61,7 +61,11 @@ try {
   for (const parent of ['/var', '/var/data']) {
     check = parent === '/var' ? 'PARENT_VAR' : 'PARENT_DISK';
     const stat = fs.lstatSync(parent);
-    if (!stat.isDirectory() || stat.isSymbolicLink() || ![0, 1000].includes(stat.uid) || (stat.mode & 0o022)) fail();
+    if (!stat.isDirectory() || stat.isSymbolicLink() || ![0, 1000].includes(stat.uid) || (stat.mode & 0o022)) {
+      // Log only fixed mount metadata, never names of records or secrets.
+      if (parent === '/var/data') console.error('Owner test disk mount metadata: directory=' + stat.isDirectory() + ' symlink=' + stat.isSymbolicLink() + ' uid=' + stat.uid + ' gid=' + stat.gid + ' mode=' + (stat.mode & 0o7777).toString(8));
+      fail();
+    }
   }
   // Refuse an ephemeral substitute when the persistent disk was not attached.
   check = 'PERSISTENT_MOUNT';
