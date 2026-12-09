@@ -26,6 +26,9 @@ class CredentialBrowserTests(SelectedProductHarness, PrivateWorkspaceBrowserTest
         self.page.reload()
         self.page.locator("#nav-profile").click()
         expect(self.page.locator("#fact-badge-services")).to_have_text("Enabled in chat")
+        for width in [320, 768, 1440]:
+            self.page.set_viewport_size({"width": width, "height": 1000})
+            self.assert_no_overflow()
         self.page.locator("#credentials-link").click()
         expect(self.page).to_have_title("License and insurance · PanelReply Callback")
         for key, value in {
@@ -62,6 +65,7 @@ class CredentialBrowserTests(SelectedProductHarness, PrivateWorkspaceBrowserTest
         for width in [320, 768, 1440]:
             self.page.set_viewport_size({"width": width, "height": 1000})
             self.assert_no_overflow()
+        self.page.evaluate("window.scrollTo(0, 0)")
         self.page.screenshot(path=str(ROOT / "credential-review-preview.png"), full_page=True)
         self.page.goto(self.origin + "/preview")
         expect(self.page.locator("#credential-summary")).to_contain_text("Electrical license · Checked by PanelReply")

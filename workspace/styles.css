@@ -439,3 +439,4 @@ input[type="checkbox"] { appearance: auto; width: 17px; min-height: 17px; height
 #credential-forms legend { font-size: 1.2rem; font-weight: 650; margin-bottom: 18px; }
 #credential-forms .button { margin-top: 12px; }
 #credential-forms input[type=file] { max-width: 100%; min-width: 0; }
+body[data-workspace-page="credentials"] .preview-main > .muted { color: #b2c3d9; }
