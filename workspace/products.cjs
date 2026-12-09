@@ -74,8 +74,10 @@ function allowsProductRoute(id, route, method) {
     if (CALLBACK_TASK.test(route) && method === 'PATCH') return true;
     return CONVERSATION.test(route) && method === 'DELETE';
   }
-  if (read && ['/', '/panels', '/assets/panels.js'].includes(route)) return true;
+  if (read && ['/', '/panels', '/assets/panels.js', '/assets/vendor-catalog-client.js'].includes(route)) return true;
   if (route === '/api/panel-projects' && ['GET', 'POST'].includes(method)) return true;
+  if (route === '/api/vendor-catalog' && method === 'GET') return true;
+  if (['/api/vendor-catalog/import', '/api/vendor-catalog/match'].includes(route) && method === 'POST') return true;
   if (route === '/api/panel-ocr' && method === 'GET') return true;
   if (PANEL.test(route) && ['GET', 'PATCH', 'DELETE'].includes(method)) return true;
   if (EXPORT.test(route) && method === 'GET') return true;

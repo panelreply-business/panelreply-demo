@@ -7,6 +7,7 @@ const { StoreError, object, normalizePhone, FACT_KEYS } = require('./store.cjs')
 const { PreviewError } = require('./conversation.cjs');
 const intake = require('../src/intake.js');
 const panels = require('./panels.cjs');
+const vendorCatalog = require('./vendor-catalog.cjs');
 const { validateUsagePolicy, usageRequestHash, SYNTHETIC_POLICY } = require('./usage.cjs');
 const { productDefinition, productMetadata, allowsProductRoute, assertStoreProduct } = require('./products.cjs');
 
@@ -22,6 +23,7 @@ const ASSETS = Object.freeze({
   '/assets/preview.js': ['workspace/preview.js', 'application/javascript; charset=utf-8'],
   '/assets/login.js': ['workspace/login.js', 'application/javascript; charset=utf-8'],
   '/assets/panels.js': ['workspace/panels.js', 'application/javascript; charset=utf-8'],
+  '/assets/vendor-catalog-client.js': ['workspace/vendor-catalog-client.js', 'application/javascript; charset=utf-8'],
   '/assets/dashboard.js': ['workspace/dashboard.js', 'application/javascript; charset=utf-8'],
   '/assets/platform.css': ['workspace/platform.css', 'text/css; charset=utf-8'],
   '/assets/brand-mark.svg': ['design-preview/mark.svg', 'image/svg+xml'],
@@ -224,6 +226,7 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
         return send(res, 200, store.listCallbackTasks(session.user, filters));
       }
       if (req.method === 'GET' && route === '/api/panel-projects') return send(res, 200, { projects: store.listPanelProjects(session.user) });
+      if (req.method === 'GET' && route === '/api/vendor-catalog') return send(res, 200, vendorCatalog.summary(vendorCatalog.read(store, session.user)));
       if (req.method === 'GET' && route === '/api/panel-ocr') {
         const status = await (getOcrStatus || require('./ocr.cjs').getOcrStatus)();
         currentSession(req, session);
@@ -296,6 +299,14 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
       const updateTaskMatch = /^\/api\/callback-tasks\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.exec(route);
       if (req.method === 'PATCH' && updateTaskMatch) {
         const result = await withMutationBody(req, session, (input, current) => store.updateCallbackTask(current.user, updateTaskMatch[1], input, req.headers['idempotency-key']), 16384);
+        return send(res, 200, result);
+      }
+      if (req.method === 'POST' && route === '/api/vendor-catalog/import') {
+        const result = await withMutationBody(req, session, (input, current) => vendorCatalog.importVendor(store, current.user, input), MAX_PANEL_BODY_BYTES);
+        return send(res, 200, result);
+      }
+      if (req.method === 'POST' && route === '/api/vendor-catalog/match') {
+        const result = await withMutationBody(req, session, (input, current) => vendorCatalog.searchCatalog(store, current.user, input), 4096);
         return send(res, 200, result);
       }
       if (req.method === 'POST' && route === '/api/panel-projects') {
