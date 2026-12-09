@@ -5,7 +5,10 @@
   function note(id, value) { $(id).textContent = value; }
   function make(tag, text) { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; return el; }
   async function api(url, method = 'GET', body) {
-    const headers = { Accept: 'application/json', 'X-Workspace-Session': csrf };
+    const headers = { Accept: 'application/json' };
+    // The first session lookup has no token yet. An empty session pin is
+    // rejected as a different session and must not redirect a valid login.
+    if (csrf) headers['X-Workspace-Session'] = csrf;
     if (method !== 'GET') headers['X-CSRF-Token'] = csrf;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     const res = await fetch(url, { method, headers, credentials: 'same-origin', cache: 'no-store',
