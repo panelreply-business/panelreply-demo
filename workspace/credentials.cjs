@@ -125,7 +125,7 @@ function createCredentials({ db, tx, now, getActor, enabled = true }) {
     evidence(actor, kind) {
       ready(); getActor(actor); const record = row(actor.businessId, kind);
       if (!record) fail('No evidence was found.', 404, 'not_found');
-      return { bytes: Buffer.from(record.evidence) };
+      return { bytes: Buffer.from(record.evidence), mime: record.evidence_mime };
     },
     // Operator-only entrypoint: never exposed through an owner HTTP route.
     review(businessId, kind, expectedVersion, input) {

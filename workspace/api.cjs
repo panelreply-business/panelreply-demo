@@ -234,8 +234,9 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
       if (req.method === 'GET' && ['/api/credentials', '/api/credentials/summary'].includes(route)) return send(res, 200, store.listCredentials(session.user, route.endsWith('/summary')));
       const credentialEvidence = /^\/api\/credentials\/(license|insurance)\/evidence$/.exec(route);
       if (req.method === 'GET' && credentialEvidence) {
-        const { bytes } = store.credentialEvidence(session.user, credentialEvidence[1]);
-        res.writeHead(200, { ...BASE_HEADERS, 'Content-Type': 'application/octet-stream', 'Content-Disposition': 'attachment; filename="credential-evidence.bin"', 'Content-Length': bytes.length });
+        const { bytes, mime } = store.credentialEvidence(session.user, credentialEvidence[1]);
+        const extension = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg' }[mime];
+        res.writeHead(200, { ...BASE_HEADERS, 'Content-Type': 'application/octet-stream', 'Content-Disposition': 'attachment; filename="' + credentialEvidence[1] + '-evidence.' + extension + '"', 'Content-Length': bytes.length });
         return res.end(bytes);
       }
       if (req.method === 'GET' && route === '/api/profile') return send(res, 200, store.getProfile(session.user));

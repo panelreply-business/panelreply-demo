@@ -7,7 +7,7 @@
     const headers = { Accept: 'application/json', ...(csrf ? { 'X-Workspace-Session': csrf } : {}) };
     if (options.body) Object.assign(headers, { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf });
     const response = await fetch(path, { ...options, headers, credentials: 'same-origin', cache: 'no-store', body: options.body ? JSON.stringify(options.body) : undefined });
-    if (response.status === 401) { locked = true; root.replaceChildren(); window.location.replace('/login'); throw new Error('Sign in again.'); }
+    if (response.status === 401) { locked = true; dirty = false; root.replaceChildren(); window.location.replace('/login'); throw new Error('Sign in again.'); }
     const data = await response.json();
     if (!response.ok) throw Object.assign(new Error(data?.error?.message || 'The request could not be confirmed.'), { status: response.status });
     return data;
@@ -78,6 +78,6 @@
       refreshSummary = window.CredentialSummary.start(document.getElementById('credential-summary'), () => api('/api/credentials/summary'));
     } catch (error) { message.textContent = error.message; message.hidden = false; }
   }
-  window.addEventListener('beforeunload', event => { if (dirty || locked) { event.preventDefault(); event.returnValue = ''; } });
+  window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
   initialize();
 })();

@@ -9,7 +9,7 @@
     root.replaceChildren(el('h2', 'License and insurance checks'));
     root.append(el('p', 'These checks describe recorded credentials. Services, prices and other business answers are provided by the contractor.', 'muted small-text'));
     for (const item of data.credentials) {
-      const details = el('details'), title = el('summary', labels[item.kind] + ' · ' + statuses[item.status]);
+      const details = el('details'), title = el('summary', (item.status === 'verified' ? '✓ ' : '') + labels[item.kind] + ' · ' + statuses[item.status]);
       details.className = 'credential-summary-item'; details.append(title);
       if (item.status === 'verified') {
         for (const [label, value] of [['Named holder', item.holder], ['Issuer', item.issuer], ['Jurisdiction', item.jurisdiction],

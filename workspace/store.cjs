@@ -188,7 +188,7 @@ const SCHEMAS = Object.freeze({
 function normalizeSchemaSql(sql) { return sql.trim().replace(/\s+/g, ' ').replace(/\s*([(),])\s*/g, '$1').toLowerCase(); }
 function assertWorkspaceSchema(db) {
   const fail = (code = 'unsupported_schema') => {
-    const message = code === 'invalid_database' ? 'The workspace database integrity check failed.' : 'Use an existing workspace database with supported schema version 1, 2, 3 or 4.';
+    const message = code === 'invalid_database' ? 'The workspace database integrity check failed.' : 'Use an existing workspace database with a supported schema version (1 through ' + SCHEMA_VERSION + ').';
     throw Object.assign(new Error(message), { code });
   };
   const version = db.prepare('PRAGMA user_version').get().user_version;

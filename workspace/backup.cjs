@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const { promisify } = require('node:util');
 const { DatabaseSync, backup } = require('node:sqlite');
 const { assertPrivateDirectory, assertPrivateRegularFile, assertUnusedPath, existingDatabasePath } = require('./file-safety.cjs');
-const { validateLeadInput, validateProfileInput, normalizePhone, username, STATUSES, assertWorkspaceSchema } = require('./store.cjs');
+const { validateLeadInput, validateProfileInput, normalizePhone, username, STATUSES, SCHEMAS, assertWorkspaceSchema } = require('./store.cjs');
 const panels = require('./panels.cjs');
 const { INPUT_BYTES, OUTPUT_TOKENS, LEASE_MS, MAX_ROWS } = require('./usage.cjs');
 const { validateLifecycleDatabase } = require('./lifecycle.cjs');
@@ -211,7 +211,7 @@ function parseHeader(archive) {
   const header = archive.subarray(0, HEADER_BYTES);
   const version = header.readUInt16BE(8), productCode = header.readUInt16BE(14);
   const product = version === 2 ? Object.keys(PRODUCT_CODES).find(key => PRODUCT_CODES[key] === productCode) : null;
-  if (![1, 2].includes(version) || ![1, 2, 3, 4].includes(header.readUInt16BE(10)) || header[12] !== 1 || header[13] !== 1
+  if (![1, 2].includes(version) || !Object.hasOwn(SCHEMAS, header.readUInt16BE(10)) || header[12] !== 1 || header[13] !== 1
     || (version === 1 ? productCode !== 0 : !product) || header.readUInt32BE(60) !== 0) fail('unsupported_format', 'This archive version or encryption format is not supported.');
   const size = header.readBigUInt64BE(24);
   const timestamp = header.readBigUInt64BE(16);
