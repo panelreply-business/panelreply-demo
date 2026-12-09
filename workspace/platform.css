@@ -278,3 +278,65 @@ input:focus, textarea:focus, select:focus { border-color: #2466dd; box-shadow: 0
 .pwa-install h3 { font-size: 1rem; line-height: 1.3; margin: 0 0 8px; }
 .pwa-install p { font-size: .88rem; line-height: 1.5; margin: 0 0 12px; }
 .pwa-install button[hidden] { display: none; }
+
+/* Simplified task-first owner UI. Functionality and stable control IDs are preserved. */
+.main-shell { padding-top: 26px; }
+.page-header { margin-bottom: 18px; gap: 14px; }
+.panel { box-shadow: none; }
+.page-header h1 { letter-spacing: -.035em; }
+.sidebar-business { margin-top: 22px; margin-bottom: 20px; }
+.main-nav { gap: 3px; }
+.main-nav .nav-item { border-radius: 9px; }
+.task-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: -2px 0 19px; }
+.task-toolbar > .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.workflow-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0 0 20px; }
+.workflow-nav a { border: 1px solid var(--line); background: var(--white); padding: 10px 13px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: .78rem; font-weight: 600; line-height: 1.25; }
+.workflow-nav a:hover, .workflow-nav a:focus-visible { border-color: #4b8fff; }
+.workflow-nav a:focus-visible, .advanced-tools summary:focus-visible, .inline-help summary:focus-visible { outline: 3px solid #4b8fff; outline-offset: 3px; }
+.advanced-tools { margin-bottom: 18px; overflow: hidden; }
+.advanced-tools > summary { display: list-item; cursor: pointer; padding: 18px 24px; list-style-position: inside; font-weight: 650; }
+.advanced-tools > summary .summary-hint { display: block; font-size: .76rem; font-weight: 400; margin: 6px 0 0 22px; color: var(--muted); }
+.advanced-tools[open] > summary { border-bottom: 1px solid var(--line); }
+.advanced-tools-body { padding: 18px; display: grid; gap: 16px; }
+.advanced-tools-body > .panel { margin: 0; padding: 20px; min-width: 0; }
+.inline-help { margin: 0 0 16px; }
+.inline-help > summary { cursor: pointer; font-size: .81rem; font-weight: 600; color: #4262a1; }
+.inline-help > p { margin: 9px 0 0; font-size: .78rem; line-height: 1.6; color: var(--muted); }
+#scan, #export, #advanced-tools, #parts-title, #projects { scroll-margin-top: 20px; }
+@media (max-width: 880px) {
+  .sidebar { padding-bottom: 0; }
+  .main-nav { gap: 5px; }
+}
+@media (max-width: 680px) {
+  .main-shell { padding: 16px 13px 20px; }
+  .page-header { margin-bottom: 12px; gap: 8px; }
+  .page-header h1 { font-size: clamp(1.5rem, 6vw, 2.05rem); line-height: 1.14; }
+  .page-header h1 + p { margin-top: 5px; }
+  .header-meta { display: none; }
+  .sidebar { padding: 14px 13px 0; }
+  .sidebar .brand { font-size: 1.05rem; }
+  body[data-product-id="callback"] .main-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  body[data-product-id="spreadsheet"] .main-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .main-nav .nav-item { justify-content: center; padding: 9px 4px; min-height: 46px; font-size: .7rem; line-height: 1.18; text-align: center; }
+  .main-nav .nav-icon, .main-nav .nav-arrow { display: none; }
+  .main-nav .nav-count { margin: 0; }
+  .task-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .task-toolbar .button { padding: 10px 7px; min-height: 48px; text-align: center; white-space: normal; font-size: .78rem; }
+  .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+  .stat-card { min-width: 0; padding: 11px 5px; }
+  .stat-card > span:first-child { font-size: .65rem; line-height: 1.25; }
+  .stat-card strong { font-size: 1.5rem; }
+  .stat-card .stat-detail { display: none; }
+  .inbox-grid { gap: 13px; }
+  .request-detail-panel { padding: 18px 15px; }
+  .workflow-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 6px; margin-bottom: 13px; }
+  .workflow-nav a { white-space: nowrap; flex-shrink: 0; min-height: 42px; display: inline-flex; align-items: center; padding: 9px 11px; }
+  .advanced-tools > summary { padding: 16px; }
+  .advanced-tools-body { padding: 12px; }
+  .advanced-tools-body > .panel { padding: 16px; }
+}
+@media (max-width: 380px) {
+  .main-nav .nav-item { font-size: .66rem; }
+  .stats-grid { gap: 4px; }
+  .stat-card { padding: 10px 3px; }
+}

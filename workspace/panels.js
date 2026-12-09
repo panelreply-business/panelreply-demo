@@ -703,7 +703,14 @@
     }
     updateEmptyIntent();
   }
-  function updateEmptyIntent() { $('export-empty-help').hidden = Boolean(project) || location.hash !== '#export'; }
+  function updateEmptyIntent() {
+    $('export-empty-help').hidden = Boolean(project) || location.hash !== '#export';
+    // Direct links to the optional vendor tools must remain discoverable even
+    // though the initial mobile screen keeps that large section collapsed.
+    if (['#advanced-tools', '#vendor-catalog', '#electrical-vendor-directory'].includes(location.hash)) {
+      $('advanced-tools').open = true;
+    }
+  }
   for (const id of ['new-project', 'create-first-project']) $(id).addEventListener('click', () => guarded(newProject));
   $('project-form').addEventListener('submit', saveProject);
   $('retry-project-save').addEventListener('click', saveProject);

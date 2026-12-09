@@ -29,9 +29,13 @@
     </aside>
     <main id="main-content" class="main-shell">
       <header class="page-header">
-        <div><div class="page-kicker"><span class="status-dot" aria-hidden="true"></span> PRIVATE WORKSPACE</div><h1 id="page-title">Request inbox</h1><p id="page-subtitle">A clear view of the work coming in.</p></div>
+        <div><div class="page-kicker"><span class="status-dot" aria-hidden="true"></span> CALLBACK</div><h1 id="page-title">Request inbox</h1><p id="page-subtitle">Customer requests and follow-ups.</p></div>
         <div class="header-meta"><span class="owner-avatar" aria-hidden="true">P</span><div><strong id="business-display">Your business</strong><span>Owner workspace</span></div></div>
       </header>
+      <div class="task-toolbar" aria-label="Common tasks">
+        <a id="quick-preview-link" href="/preview" class="button button-primary">New customer request</a>
+        <button id="quick-callback-queue" type="button" class="button button-secondary">View callbacks</button>
+      </div>
       <div id="app-error" class="notice error error-with-action" role="alert" hidden><p id="app-error-text"></p><button id="retry-load" class="button button-secondary button-small" type="button">Try again</button></div>
       <section id="navigation-guard" class="notice warning navigation-guard" role="alertdialog" aria-labelledby="guard-title" aria-describedby="guard-description" hidden>
         <div><strong id="guard-title">You have unsaved changes</strong><p id="guard-description">Keep editing, or discard these changes before leaving this view.</p></div><div class="button-row"><button id="keep-editing" class="button button-secondary button-small" type="button">Keep editing</button><button id="discard-changes" class="button button-danger button-small" type="button">Discard changes</button></div>
