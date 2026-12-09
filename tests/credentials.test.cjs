@@ -50,10 +50,14 @@ test('CREDENTIAL.callback | independent review gives a scoped dated summary with
   validateCredentialDatabase(db);
 });
 test('CREDENTIAL.callback | edits immediately invalidate old verification and stale reviews cannot approve new evidence', t => {
-  const { service } = fixture(t); service.submit(owner, 'license', input()); service.review(owner.businessId, 'license', 1, review());
-  assert.equal(service.submit(owner, 'license', input('license', 2)).status, 'pending');
+  const { service, db } = fixture(t); service.submit(owner, 'license', input()); service.review(owner.businessId, 'license', 1, review());
+  const replacement = input('license', 2); replacement.details.scope = 'Different scope requiring a new check';
+  assert.equal(service.submit(owner, 'license', replacement).status, 'pending');
   assert.throws(() => service.review(owner.businessId, 'license', 1, review()), /changed/);
   assert.equal(service.list(owner, true).credentials[0].status, 'pending');
+  const reviewed = JSON.parse(db.prepare("SELECT details_json FROM credential_history WHERE action='verified'").get().details_json);
+  assert.equal(reviewed.details.scope, 'Electrical work');
+  assert.match(reviewed.evidenceSha256, /^[a-f0-9]{64}$/);
 });
 test('CREDENTIAL.callback | review and evidence submission races use revisions', t => {
   const { service } = fixture(t); service.submit(owner, 'license', input()); service.review(owner.businessId, 'license', 1, review());

@@ -118,7 +118,7 @@ function createCredentials({ db, tx, now, getActor, enabled = true }) {
         const at = timestamp(now()), prior = row(actor.businessId, kind), version = revision(prior, input.version, at);
         db.prepare('INSERT INTO credentials VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(business_id,kind) DO UPDATE SET version=excluded.version,details_json=excluded.details_json,status=excluded.status,evidence_name=excluded.evidence_name,evidence_mime=excluded.evidence_mime,evidence=excluded.evidence,review_json=NULL,updated_at=excluded.updated_at')
           .run(actor.businessId, kind, version, JSON.stringify(details), 'pending', evidence.name, evidence.mime, evidence.bytes, null, at);
-        history(actor.businessId, kind, version, 'submitted', { actorId: actor.id, evidenceSha256: crypto.createHash('sha256').update(evidence.bytes).digest('hex') }, at);
+        history(actor.businessId, kind, version, 'submitted', { actorId: actor.id, details, evidenceSha256: crypto.createHash('sha256').update(evidence.bytes).digest('hex') }, at);
         return materialize(row(actor.businessId, kind), at, businessName(actor.businessId));
       });
     },
@@ -139,7 +139,7 @@ function createCredentials({ db, tx, now, getActor, enabled = true }) {
         review.businessName = businessName(businessId);
         db.prepare('UPDATE credentials SET status=?,review_json=?,version=?,updated_at=? WHERE business_id=? AND kind=?')
           .run(review.decision, JSON.stringify(review), version, at, businessId, kind);
-        history(businessId, kind, version, review.decision, { ...review, evidenceSha256: crypto.createHash('sha256').update(record.evidence).digest('hex') }, at);
+        history(businessId, kind, version, review.decision, { ...review, details, evidenceSha256: crypto.createHash('sha256').update(record.evidence).digest('hex') }, at);
         return materialize(row(businessId, kind), at, review.businessName);
       });
     }

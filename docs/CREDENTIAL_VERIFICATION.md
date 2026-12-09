@@ -96,7 +96,7 @@ companion files. Schema 5 adds two tables and retains schemas 1–4 for migratio
 recovery. Encrypted backups include both tables and evidence. Restoring an archive
 changes previously verified records to Recheck required so an old snapshot cannot
 revive a subsequently revoked check. The original decision history remains intact.
-Replacing evidence retains its earlier SHA-256 in history, not a second document copy.
+Replacing evidence retains its earlier details and SHA-256 in history, not a second document copy.
 
 ## Validation and rollout
 
