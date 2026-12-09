@@ -516,7 +516,7 @@
     }
     selectedFile = file;
     selectedCameraPhoto = camera === true;
-    $('source-selection-text').textContent = `${file.name} · ${Math.ceil(file.size / 1024)} KB · ${selectedCameraPhoto ? 'Saving will attempt auto-fill if OCR is available.' : 'Save, then choose Extract text or Auto-fill part draft.'}`;
+    $('source-selection-text').textContent = `${file.name} · ${Math.ceil(file.size / 1024)} KB · Selected on this device. ${selectedCameraPhoto ? 'Saving will attempt auto-fill if OCR is available.' : 'Save, then choose Extract text or Auto-fill part draft.'}`;
     $('source-selection').hidden = false;
     updateControls();
   }
