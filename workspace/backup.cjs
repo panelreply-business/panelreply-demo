@@ -13,6 +13,8 @@ const { validateLifecycleDatabase } = require('./lifecycle.cjs');
 const { validateCallbackDatabase } = require('./callback-tasks.cjs');
 const { MARKER, separatedProduct, productBinding, readProductBinding } = require('./products.cjs');
 
+const { validateCredentialDatabase } = require('./credentials.cjs');
+
 const scrypt = promisify(crypto.scrypt);
 const MAGIC = Buffer.from('PRKBK001');
 const HEADER_BYTES = 64;
@@ -145,6 +147,7 @@ function validateDatabase(db) {
       const details = readJson(row.details_json);
       if (!details || typeof details !== 'object' || Array.isArray(details)) fail('invalid_database', 'The workspace contains an invalid audit record.');
     }
+    if (schemaVersion >= 5) validateCredentialDatabase(db);
     if (schemaVersion >= 4) validateCallbackDatabase(db, fail);
     if (schemaVersion >= 3) {
       validateLifecycleDatabase(db, fail);
@@ -311,6 +314,8 @@ async function restoreEncryptedBackup({ backupFile, dataDir, passphrase, product
     // Every restored owner needs a local operator reset before sign-in works.
     snapshot.exec('PRAGMA journal_mode=DELETE; PRAGMA secure_delete=ON; BEGIN IMMEDIATE; DELETE FROM sessions; DELETE FROM login_attempts;');
     snapshot.prepare('UPDATE users SET password_hash=?').run(RESTORE_DISABLED_PASSWORD);
+    // Restoring old evidence must not revive a subsequently revoked verification.
+    if (schemaVersion >= 5) snapshot.exec("UPDATE credentials SET status='needs_review' WHERE status='verified'");
     snapshot.exec('COMMIT; VACUUM;');
     const counts = validateDatabase(snapshot);
     snapshot.close(); snapshot = null;

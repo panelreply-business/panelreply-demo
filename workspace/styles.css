@@ -431,3 +431,11 @@ input[type="checkbox"] { appearance: auto; width: 17px; min-height: 17px; height
   .login-body { padding: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+
+.credential-summary { padding: 24px; margin: 24px 0; overflow-wrap: anywhere; }
+.credential-summary-item { padding: 14px 0; border-bottom: 1px solid var(--line, #ddd); }
+.credential-summary-item summary { cursor: pointer; font-weight: 600; }
+.credential-summary-item p { margin-top: 8px; }
+#credential-forms legend { font-size: 1.2rem; font-weight: 650; margin-bottom: 18px; }
+#credential-forms .button { margin-top: 12px; }
+#credential-forms input[type=file] { max-width: 100%; min-width: 0; }

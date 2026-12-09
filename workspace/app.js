@@ -242,7 +242,7 @@
     }
     const titles = { inbox: 'Request inbox', profile: 'Business profile', schedule: 'Callback queue' };
     $('page-title').textContent = titles[view];
-    $('page-subtitle').textContent = inbox ? 'Customer requests and follow-ups.' : view === 'schedule' ? 'Plan callbacks and track each follow-up.' : 'Your approved business information.';
+    $('page-subtitle').textContent = inbox ? 'Customer requests and follow-ups.' : view === 'schedule' ? 'Plan callbacks and track each follow-up.' : 'Your business answers enabled in chat.';
     const programLabel = document.body?.dataset?.productId === 'callback' ? 'PanelReply Callback' : 'PanelReply';
     document.title = `${titles[view]} · ${programLabel}`;
     if (view === 'schedule') void schedule.openQueue();
@@ -412,7 +412,7 @@
       const title = el('h3', '', label);
       title.id = `fact-title-${key}`;
       card.setAttribute('aria-labelledby', title.id);
-      const badge = el('span', 'badge badge-neutral', 'Not approved');
+      const badge = el('span', 'badge badge-neutral', 'Not enabled in chat');
       badge.id = `fact-badge-${key}`;
       heading.append(title, badge);
       const field = el('div', 'form-field');
@@ -444,9 +444,9 @@
       const checked = $(`approve-${key}`).checked;
       const answer = $(`fact-${key}`);
       answer.required = checked;
-      answer.setCustomValidity(checked && !answer.value.trim() ? 'Add an answer before approving this topic.' : '');
+      answer.setCustomValidity(checked && !answer.value.trim() ? 'Add an answer before enabling this topic.' : '');
       const badge = $(`fact-badge-${key}`);
-      badge.textContent = checked ? 'Approved' : 'Not approved';
+      badge.textContent = checked ? 'Enabled in chat' : 'Not enabled in chat';
       badge.className = `badge ${checked ? 'badge-ok' : 'badge-neutral'}`;
       if (checked && answer.value.trim()) approved += 1;
     }
@@ -718,7 +718,7 @@
       const data = await api('/api/profile', { method: 'PATCH', body: payload });
       if (expired || profile !== previous) return;
       if (!savedProfileMatches(data, payload)) throw new Error('The save response did not confirm the submitted business profile.');
-      renderProfile(data, 'Business profile saved. Approved answers are ready in the customer preview.');
+      renderProfile(data, 'Business profile saved. Enabled answers are ready in the customer preview.');
     } catch (cause) {
       if (expired) return;
       $('profile-status').textContent = '';
@@ -848,7 +848,7 @@
   $('nav-schedule').addEventListener('click', () => { if (currentView !== 'schedule') guarded(() => setView('schedule')); });
   $('quick-callback-queue').addEventListener('click', () => $('nav-schedule').click());
   $('nav-profile').addEventListener('click', () => { if (currentView !== 'profile') guarded(() => setView('profile')); });
-  for (const id of ['preview-link', 'quick-preview-link', 'empty-preview-link', 'home-link', 'dashboard-link', 'panels-link', 'projects-link', 'exports-link']) {
+  for (const id of ['credentials-link', 'preview-link', 'quick-preview-link', 'empty-preview-link', 'home-link', 'dashboard-link', 'panels-link', 'projects-link', 'exports-link']) {
     const link = $(id);
     if (link) link.addEventListener('click', event => { event.preventDefault(); guarded(() => { window.location.assign(link.getAttribute('href')); }); });
   }

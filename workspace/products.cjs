@@ -64,8 +64,10 @@ function allowsProductRoute(id, route, method) {
   if ((route === '/api/login' || route === '/api/logout') && method === 'POST') return true;
   if (route === '/api/session' && method === 'GET') return true;
   if (product.id === 'callback') {
-    if (read && ['/', '/preview', '/assets/app.js', '/assets/preview.js', '/assets/schedule.js'].includes(route)) return true;
-    if (method === 'GET' && ['/api/assistant', '/api/assistant/usage', '/api/profile', '/api/leads', '/api/export'].includes(route)) return true;
+    if (read && ['/', '/preview', '/credentials', '/assets/credentials.js', '/assets/credentials-summary.js', '/assets/app.js', '/assets/preview.js', '/assets/schedule.js'].includes(route)) return true;
+    if (method === 'GET' && ['/api/assistant', '/api/assistant/usage', '/api/credentials', '/api/credentials/summary', '/api/profile', '/api/leads', '/api/export'].includes(route)) return true;
+    if (/^\/api\/credentials\/(license|insurance)$/.test(route) && method === 'POST') return true;
+    if (/^\/api\/credentials\/(license|insurance)\/evidence$/.test(route) && method === 'GET') return true;
     if (route === '/api/profile' && method === 'PATCH') return true;
     if (['/api/leads', '/api/preview'].includes(route) && method === 'POST') return true;
     if (LEAD.test(route) && ['GET', 'PATCH', 'DELETE'].includes(method)) return true;

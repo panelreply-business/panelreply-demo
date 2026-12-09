@@ -370,8 +370,8 @@ test('schema4 encrypted recovery preserves callback state and replay metadata wh
   f.store.suppressPhone(f.owner, f.lead.phone);
   const archive = path.join(f.directory, 'snapshot.prbk'), target = path.join(f.directory, 'restored'), passphrase = 'Synthetic callback backup passphrase 2026!';
   const backup = await createEncryptedBackup({ dataDir: f.dataDir, outputFile: archive, passphrase });
-  assert.equal(backup.schemaVersion, 4); assert.equal(backup.counts.callbackTasks, 2); assert.equal(backup.counts.callbackOperations, 3);
-  const restored = await restoreEncryptedBackup({ backupFile: archive, dataDir: target, passphrase }); assert.equal(restored.schemaVersion, 4);
+  assert.equal(backup.schemaVersion, 5); assert.equal(backup.counts.callbackTasks, 2); assert.equal(backup.counts.callbackOperations, 3);
+  const restored = await restoreEncryptedBackup({ backupFile: archive, dataDir: target, passphrase }); assert.equal(restored.schemaVersion, 5);
   const store = openStore({ dataDir: target, now: f.now });
   try {
     assert.deepEqual(store.listCallbackTasks(f.owner, { state: 'all' }), f.store.listCallbackTasks(f.owner, { state: 'all' }));

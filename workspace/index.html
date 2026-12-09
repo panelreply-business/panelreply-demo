@@ -123,13 +123,14 @@
         </div>
       </section>
       <section id="profile-view" aria-labelledby="profile-title" hidden>
-        <div class="profile-intro panel"><div><span class="eyebrow">THE ANSWERS YOU STAND BEHIND</span><h2 id="profile-title">Business information</h2><p>Write the answers you want customers to receive. Approve each answer when you have checked it.</p></div><div class="profile-approval-count"><strong id="approved-count">0 of 11</strong><span>answers approved</span></div></div>
+        <div class="profile-intro panel"><div><span class="eyebrow">THE ANSWERS YOU STAND BEHIND</span><h2 id="profile-title">Business information</h2><p>Write the answers you want customers to receive. Enable each answer in chat when you have checked it. This controls chat answers; credential verification is separate.</p></div><div class="profile-approval-count"><strong id="approved-count">0 of 11</strong><span>answers enabled in chat</span></div></div>
         <p id="profile-error" class="notice error" role="alert" hidden></p>
+        <p><a id="credentials-link" class="text-link" href="/credentials">Manage license and insurance checks →</a></p>
         <div id="profile-conflict" class="notice warning" hidden><p>The saved business profile could not be confirmed. Your edits are still here. Reload the saved version before saving again.</p><button id="reload-profile" class="button button-secondary button-small" type="button">Reload saved version</button></div>
         <form id="profile-form">
           <fieldset id="profile-fields" class="plain-fieldset" disabled>
             <legend class="sr-only">Business profile answers</legend>
-            <div class="panel business-name-panel"><div class="form-field"><label for="business-name">Business name</label><input id="business-name" name="businessName" required maxlength="100" autocomplete="organization"><span class="field-help">Use the name you want customers to see.</span></div><p class="muted small-text">Only approved answers with saved text appear in the customer preview. Unapproved topics ask the customer to confirm with your team.</p></div>
+            <div class="panel business-name-panel"><div class="form-field"><label for="business-name">Business name</label><input id="business-name" name="businessName" required maxlength="100" autocomplete="organization"><span class="field-help">Use the name you want customers to see.</span></div><p class="muted small-text">Only enabled answers with saved text appear in the customer preview. Other topics ask the customer to confirm with your team.</p></div>
             <div id="profile-facts" class="profile-facts-grid"></div>
           </fieldset>
           <div class="profile-savebar panel"><div><p id="profile-status" class="form-status" role="status" aria-live="polite"></p><span id="profile-dirty" class="dirty-label" hidden>Unsaved changes</span><span id="profile-version" class="muted small-text"></span></div><button id="save-profile" type="submit" class="button button-primary" disabled>Save business profile</button></div>
