@@ -23,6 +23,7 @@ const ASSETS = Object.freeze({
   '/assets/preview.js': ['workspace/preview.js', 'application/javascript; charset=utf-8'],
   '/assets/login.js': ['workspace/login.js', 'application/javascript; charset=utf-8'],
   '/assets/panels.js': ['workspace/panels.js', 'application/javascript; charset=utf-8'],
+  '/assets/photo-autofill.js': ['workspace/photo-autofill.js', 'application/javascript; charset=utf-8'],
   '/assets/vendor-catalog-client.js': ['workspace/vendor-catalog-client.js', 'application/javascript; charset=utf-8'],
   '/assets/vendor-directory.js': ['workspace/vendor-directory.js', 'application/javascript; charset=utf-8'],
   '/assets/dashboard.js': ['workspace/dashboard.js', 'application/javascript; charset=utf-8'],

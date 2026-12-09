@@ -117,6 +117,7 @@
     for (const button of $('source-list').querySelectorAll('[data-delete-source]')) button.disabled = locked || !saved || dirty() || conflict;
     const sourceAllowed = saved && !locked && !dirty() && !conflict && project.sources.length < 5;
     $('panel-image').disabled = !sourceAllowed;
+    $('panel-camera').disabled = !sourceAllowed;
     $('upload-source').disabled = busy || !ready || Boolean(pendingSave) || (!pendingUpload && (!sourceAllowed || !selectedFile));
     $('upload-source').textContent = pendingUpload ? 'Retry image save' : 'Save image';
     $('clear-source-selection').disabled = locked;
@@ -126,7 +127,7 @@
     $('source-dropzone').setAttribute('aria-busy', String(savingSource));
     $('source-progress').hidden = !savingSource;
     $('source-save-help').textContent = unresolved() ? 'Confirm the pending save before continuing.' : !saved ? 'Save the project before adding an image.' : dirty() ? 'Save your changes before uploading an image or extracting text.' : conflict ? 'Reload the saved project before adding images or extracting text.' : project.sources.length >= 5 ? 'This project has five source images. You can still review the saved images and edit parts.' : 'Images stay with this project. Text extraction runs locally when the OCR engine is available.';
-    for (const button of $('source-list').querySelectorAll('[data-ocr]')) button.disabled = locked || !saved || dirty() || conflict || !ocrStatus.available;
+    for (const button of $('source-list').querySelectorAll('[data-ocr], [data-photo-fill]')) button.disabled = locked || !saved || dirty() || conflict || !ocrStatus.available;
     for (const button of $('source-list').querySelectorAll('[data-view]')) button.disabled = busy || !ready || expired;
     $('add-ocr-rows').disabled = locked || !ocrResult?.candidates?.length || rows.length + (ocrResult?.candidates?.length || 0) > 200;
     $('export-project').disabled = locked || !saved;
@@ -476,9 +477,11 @@
       view.addEventListener('click', () => viewSource(source, view, li));
       const extract = node('button', 'Extract text', 'button button-secondary button-small'); extract.type = 'button'; extract.dataset.ocr = source.id; extract.setAttribute('aria-label', `Extract text ${source.name}`);
       extract.addEventListener('click', () => extractSource(source));
+      const fill = node('button', 'Auto-fill part draft', 'button button-secondary button-small'); fill.type = 'button'; fill.dataset.photoFill = source.id; fill.setAttribute('aria-label', `Auto-fill part from ${source.name}`);
+      fill.addEventListener('click', () => extractSource(source, { autoFill: true }));
       const remove = node('button', 'Delete image', 'button button-danger button-small'); remove.type = 'button'; remove.dataset.deleteSource = source.id; remove.setAttribute('aria-label', `Delete image ${source.name}`);
       remove.addEventListener('click', () => beginPanelDeletion(source));
-      actions.append(view, extract, remove); header.append(info, actions); li.append(header); $('source-list').append(li);
+      actions.append(view, extract, fill, remove); header.append(info, actions); li.append(header); $('source-list').append(li);
     }
     updateControls();
   }
@@ -492,6 +495,7 @@
   function clearSourceSelection() {
     selectedFile = null;
     $('panel-image').value = '';
+    $('panel-camera').value = '';
     $('source-selection-text').textContent = '';
     $('source-selection').hidden = true;
     $('source-dropzone').dataset.dragging = 'false';
@@ -547,13 +551,15 @@
       }
     }
     const operation = pendingUpload;
+    let autoSavedSource = null;
     busy = true; savingSource = true; updateControls(); $('source-status').textContent = 'Saving source image…';
     try {
       const result = await api(`/api/panel-projects/${operation.projectId}/sources`, operation);
       if (expired) return;
       validateUploadResponse(result, operation);
       setProject(result.project, '', { expectedId: operation.projectId }); refreshSummary(result.project);
-      $('source-status').textContent = 'Source image saved. Extract text or enter the parts manually.';
+      autoSavedSource = result.source;
+      $('source-status').textContent = 'Source image saved. Checking OCR availability…';
     } catch (cause) {
       if (!expired) {
         const rejected = cause.status >= 400 && cause.status < 500 && cause.status !== 408 && cause.status !== 429;
@@ -564,8 +570,10 @@
         error('source-error', cause.message);
       }
     } finally { busy = false; savingSource = false; if (!expired) updateControls(); }
+    if (!expired && autoSavedSource && ocrStatus.available) await extractSource(autoSavedSource, { autoFill: true });
+    else if (!expired && autoSavedSource) $('source-status').textContent = 'Source image saved. OCR unavailable on this host. Enter parts manually.';
   }
-  async function extractSource(source) {
+  async function extractSource(source, { autoFill = false } = {}) {
     if (busy || unresolved() || dirty() || conflict || !ocrStatus.available) return;
     const operation = { projectId: project.id, sourceImageId: source.id, version: project.version };
     busy = true; updateControls(); error('source-error', ''); $('source-status').textContent = 'Extracting text locally…';
@@ -575,6 +583,57 @@
       if (expired) return;
       const warnings = validateExtractionResponse(result, operation);
       const warningNodes = warnings.map(message => node('li', message));
+      if (autoFill && result.candidates.length) {
+        if (rows.length + result.candidates.length > 200) throw new ApiError('The project reached the 200-row limit.', 413);
+        const filled = [], messages = [];
+        for (const candidate of result.candidates) {
+          let lookup = null;
+          if (candidate.partNumber && window.PanelReplyPhotoAutofill) {
+            try {
+              lookup = await api('/api/vendor-catalog/match', { method: 'POST',
+                body: { partNumber: candidate.partNumber, manufacturer: candidate.manufacturer } });
+              if (expired || project?.id !== operation.projectId || project.version !== operation.version) return;
+            } catch (cause) {
+              if (expired) return;
+              messages.push('Catalog lookup unavailable. The OCR draft remains available for review.');
+            }
+          }
+          const proposed = window.PanelReplyPhotoAutofill
+            ? window.PanelReplyPhotoAutofill.propose(candidate, lookup)
+            : { status: 'ocr_only', row: { partNumber: candidate.partNumber, manufacturer: candidate.manufacturer,
+              description: candidate.description, quantity: 1, reviewStatus: 'unreviewed', sourceImageId: operation.sourceImageId, notes: '' } };
+          const duplicate = rows.some(row => row.sourceImageId === operation.sourceImageId
+            && row.partNumber.trim().toUpperCase() === proposed.row.partNumber.trim().toUpperCase());
+          if (duplicate) {
+            messages.push('This source already has a row for the recognized part. No duplicate was added.');
+            continue;
+          }
+          filled.push({ ...proposed.row, reviewStatus: 'unreviewed', sourceImageId: operation.sourceImageId });
+          if (proposed.status === 'catalog_suggestion') messages.push('An owner-uploaded catalog suggested a product. Confirm its details before saving.');
+          if (proposed.status === 'ambiguous') messages.push('Multiple product identities matched. No catalog identity was chosen.');
+        }
+        if (!filled.length) {
+          ocrResult = result;
+          $('ocr-result').hidden = false;
+          $('ocr-raw-text').textContent = result.rawText || 'No text was found.';
+          $('ocr-summary').textContent = 'No new part row was added. Review the existing row or choose Add candidates to parts manually.';
+          $('ocr-warnings').replaceChildren(...messages.map(message => node('li', message)));
+          $('ocr-warnings').hidden = !messages.length;
+          $('source-status').textContent = 'This image already has a draft part row. No duplicate was added.';
+          return;
+        }
+        rows.push(...filled);
+        ocrResult = null;
+        $('ocr-result').hidden = true;
+        $('ocr-raw-text').textContent = result.rawText || 'No text was found.';
+        $('ocr-warnings').replaceChildren(...warningNodes, ...messages.map(message => node('li', message)));
+        $('ocr-warnings').hidden = !warnings.length && !messages.length;
+        renderRows();
+        $('project-save-status').textContent = 'Auto-filled ' + filled.length + ' unreviewed part row(s) from the photo. Check PN, MAN, DES and Save project.';
+        $('source-status').textContent = 'Your photo created an unsaved draft. Verify and save before exporting.';
+        $('panel-parts-body').lastElementChild?.querySelector('input')?.focus();
+        return;
+      }
       ocrResult = result;
       $('ocr-result').hidden = false;
       $('ocr-raw-text').textContent = result.rawText || 'No text was found.';
@@ -652,6 +711,7 @@
   for (const id of ['project-name', 'project-notes']) $(id).addEventListener('input', () => { error('project-error', ''); $('project-save-status').textContent = ''; updateControls(); });
   $('add-part').addEventListener('click', () => { if (rows.length >= 200) return; rows.push({ partNumber: '', manufacturer: '', description: '', quantity: 1, reviewStatus: 'unreviewed', sourceImageId: null, notes: '' }); renderRows(); $('panel-parts-body').lastElementChild.querySelector('input').focus(); });
   $('panel-image').addEventListener('change', () => chooseSource($('panel-image').files));
+  $('panel-camera').addEventListener('change', () => chooseSource($('panel-camera').files));
   $('clear-source-selection').addEventListener('click', () => { clearSourceSelection(); error('source-error', ''); updateControls(); $('panel-image').focus(); });
   for (const name of ['dragenter', 'dragover']) $('source-dropzone').addEventListener(name, event => {
     event.preventDefault();
@@ -664,6 +724,7 @@
     event.preventDefault(); $('source-dropzone').dataset.dragging = 'false';
     if ($('panel-image').disabled) return;
     $('panel-image').value = '';
+    $('panel-camera').value = '';
     chooseSource(event.dataTransfer?.files);
   });
   $('upload-source').addEventListener('click', uploadSource);
