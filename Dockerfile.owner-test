@@ -65,6 +65,9 @@ try {
   const mounted = fs.readFileSync('/proc/self/mountinfo', 'utf8').split('\\n')
     .some(line => line.split(' ')[4] === '/var/data');
   const disk = fs.lstatSync('/var/data');
+  const diskEntries = fs.readdirSync('/var/data');
+  if (disk.uid === 0 && disk.gid === 1000 && (disk.mode & 0o7777) === 0o2775)
+    console.error('Owner test fresh mount check: mounted=' + mounted + ' entries=' + diskEntries.length + ' hasOnlyLostFound=' + (diskEntries.length === 1 && diskEntries[0] === 'lost+found'));
   if (mounted && disk.isDirectory() && !disk.isSymbolicLink()
       && disk.uid === 0 && disk.gid === 1000
       && (disk.mode & 0o7777) === 0o2775
