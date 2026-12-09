@@ -50,6 +50,10 @@ for (const product of ['callback', 'spreadsheet']) {
     const page = await request(f.app, product === 'callback' ? '/' : '/panels');
     assert.equal(page.status, 303);
     assert.equal(page.headers.Location, '/login');
+    const loginPage = await request(f.app, '/login');
+    assert.equal(loginPage.status, 200);
+    assert.match(loginPage.headers['Content-Security-Policy'], /manifest-src 'self'/);
+    assert.match(loginPage.headers['Content-Security-Policy'], /worker-src 'self'/);
     const manifestResponse = await request(f.app, '/app.webmanifest');
     assert.equal(manifestResponse.status, 200);
     assert.match(manifestResponse.headers['Content-Type'], /^application\/manifest\+json/);

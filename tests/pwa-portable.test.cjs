@@ -86,6 +86,12 @@ test('PWA.webworker | network-only, no document/record/offline cache and no back
   assert.match(ui, /updateViaCache: 'none'/);
 });
 
+test('PWA.security | same-origin only manifest and worker CSP permissions are explicit', () => {
+  const api = fs.readFileSync(path.join(ROOT, 'workspace/api.cjs'), 'utf8');
+  assert.match(api, /worker-src 'self'; manifest-src 'self'/);
+  assert.doesNotMatch(api, /manifest-src \*|worker-src \*/);
+});
+
 test('PWA.combined | no installable identity is emitted by the historical integration harness', async t => {
   const source = fs.readFileSync(path.join(ROOT, 'workspace/login.html'), 'utf8');
   assert.doesNotMatch(renderProductHtml(source, { id: 'combined' }), /app.webmanifest/);
