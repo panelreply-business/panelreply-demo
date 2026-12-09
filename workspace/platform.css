@@ -262,3 +262,13 @@ input:focus, textarea:focus, select:focus { border-color: #2466dd; box-shadow: 0
 @media (max-width: 400px) {
   .inbox-grid, .request-detail-panel .form-grid, .list-toolbar { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Owner-reviewed electrical vendor directory, kept separate from product SKUs. */
+.vendor-directory .directory-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; margin:16px 0; }
+.vendor-directory .directory-card { border:1px solid var(--line); border-radius:9px; padding:14px; min-width:0; overflow-wrap:anywhere; }
+.vendor-directory .directory-card h3 { font-size:1rem; line-height:1.35; margin:0 0 8px; }
+.vendor-directory .directory-card p { font-size:.87rem; margin:5px 0 9px; }
+.vendor-directory .directory-card .button-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.vendor-directory .directory-card a { text-decoration:underline; word-break:break-word; }
+.vendor-directory .directory-card button { white-space:normal; }
+@media (max-width:440px) { .vendor-directory .directory-results { display:block; } .vendor-directory .directory-card { margin-bottom:12px; } }

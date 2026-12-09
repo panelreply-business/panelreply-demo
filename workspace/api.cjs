@@ -24,6 +24,7 @@ const ASSETS = Object.freeze({
   '/assets/login.js': ['workspace/login.js', 'application/javascript; charset=utf-8'],
   '/assets/panels.js': ['workspace/panels.js', 'application/javascript; charset=utf-8'],
   '/assets/vendor-catalog-client.js': ['workspace/vendor-catalog-client.js', 'application/javascript; charset=utf-8'],
+  '/assets/vendor-directory.js': ['workspace/vendor-directory.js', 'application/javascript; charset=utf-8'],
   '/assets/dashboard.js': ['workspace/dashboard.js', 'application/javascript; charset=utf-8'],
   '/assets/platform.css': ['workspace/platform.css', 'text/css; charset=utf-8'],
   '/assets/brand-mark.svg': ['design-preview/mark.svg', 'image/svg+xml'],
@@ -227,6 +228,7 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
       }
       if (req.method === 'GET' && route === '/api/panel-projects') return send(res, 200, { projects: store.listPanelProjects(session.user) });
       if (req.method === 'GET' && route === '/api/vendor-catalog') return send(res, 200, vendorCatalog.summary(vendorCatalog.read(store, session.user)));
+      if (req.method === 'GET' && route === '/api/vendor-directory') return send(res, 200, require('./us-electrical-vendors.json'));
       if (req.method === 'GET' && route === '/api/panel-ocr') {
         const status = await (getOcrStatus || require('./ocr.cjs').getOcrStatus)();
         currentSession(req, session);
