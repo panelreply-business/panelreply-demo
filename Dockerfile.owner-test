@@ -58,6 +58,32 @@ function fail() { throw new Error(check); }
 try {
   const product = process.argv[2];
   if (process.argv.length !== 3 || !['callback', 'spreadsheet'].includes(product) || process.getuid() !== 0) fail();
+  // Render initially mounts a new empty disk root as root:node mode 2775.
+  // Normalize ONLY that exact empty mounted volume before any application data exists.
+  // Never repair an existing populated disk or any unexpected owner/mode.
+  check = 'FRESH_DISK_MOUNT';
+  const mounted = fs.readFileSync('/proc/self/mountinfo', 'utf8').split('\\n')
+    .some(line => line.split(' ')[4] === '/var/data');
+  const disk = fs.lstatSync('/var/data');
+  if (mounted && disk.isDirectory() && !disk.isSymbolicLink()
+      && disk.uid === 0 && disk.gid === 1000
+      && (disk.mode & 0o7777) === 0o2775
+      && fs.readdirSync('/var/data').length === 0) {
+    check = 'SECURE_FRESH_DISK';
+    const fd = fs.openSync('/var/data', O_RDONLY | O_DIRECTORY | O_NOFOLLOW);
+    try {
+      const before = fs.fstatSync(fd);
+      if (!before.isDirectory() || before.dev !== disk.dev || before.ino !== disk.ino
+          || before.uid !== 0 || before.gid !== 1000
+          || (before.mode & 0o7777) !== 0o2775) fail();
+      fs.fchownSync(fd, 0, 0);
+      fs.fchmodSync(fd, 0o755);
+      const after = fs.fstatSync(fd);
+      if (after.dev !== before.dev || after.ino !== before.ino
+          || after.uid !== 0 || after.gid !== 0
+          || (after.mode & 0o7777) !== 0o755) fail();
+    } finally { fs.closeSync(fd); }
+  }
   for (const parent of ['/var', '/var/data']) {
     check = parent === '/var' ? 'PARENT_VAR' : 'PARENT_DISK';
     const stat = fs.lstatSync(parent);
