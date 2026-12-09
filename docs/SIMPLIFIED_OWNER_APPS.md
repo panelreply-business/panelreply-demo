@@ -11,7 +11,7 @@ Keep the complete existing Callback and Spreadsheet engines and features. Simpli
 - On small screens, the existing main navigation becomes four compact tabs, and all four status cards remain interactive but their explanatory footers are visually reduced. The search, status filter, JSON export, request editing, callback history, opt-out protections, business settings, sign-out and record deletion remain in the DOM.
 
 ## Spreadsheet owner app
-- A task-oriented heading and quick navigation: **Projects → Scan → Review parts → Export**, with a separate optional **Supplier tools** destination.
+- The original page title stays in place for compatibility. A new task-oriented navigation shows **Projects → Scan → Review parts → Export**, with a separate optional **Supplier tools** destination.
 - All project creation, saved project list, source image upload, camera capture, OCR extraction, review, CSV/XLSX export, project deletion and session guards remain accessible.
 - Scan section keeps image/camera picker, file validation, OCR messages, saved image viewer and photo-to-unreviewed-draft behavior.
 - Export is moved immediately before the optional supplier tools, so the common workflow stays in view.
