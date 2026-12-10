@@ -35,7 +35,7 @@ function separatedWorkspaceConfig(productId, env = process.env) {
 function startConfiguredWorkspace(config, { conversationProvider = null, assistantConfiguration = null, ocrIsolation, calendarConfiguration = null } = {}) {
   const product = productDefinition(config.product || 'combined');
   if (ocrIsolation !== undefined && !['resource-limits', 'required'].includes(ocrIsolation)) throw new Error('Use a supported OCR isolation policy.');
-  if (config.runtimeMode === 'owner-test' && product.capabilities.ocr && ocrIsolation !== 'required') throw new Error('Hosted owner testing requires native OCR isolation.');
+  if (['owner-test', 'owner-assisted-test'].includes(config.runtimeMode) && product.capabilities.ocr && ocrIsolation !== 'required') throw new Error('Hosted owner testing requires native OCR isolation.');
   if (!product.capabilities.intake && (conversationProvider || assistantConfiguration)) throw new Error('The spreadsheet product cannot activate callback assistance.');
   if (conversationProvider && assistantConfiguration) throw new Error('Choose one explicit assistant configuration.');
   if (conversationProvider && (conversationProvider.kind !== 'fake' || typeof conversationProvider.generate !== 'function')) throw new Error('Use approved configuration for an external assistant.');

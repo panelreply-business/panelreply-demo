@@ -6,12 +6,13 @@ const { createResponsesProvider } = require('./assistant-provider.cjs');
 const { validateUsagePolicy } = require('./usage.cjs');
 const approvedConfigurations = new WeakSet();
 
-function prepareExternalAssistant({ authorizationConfirmed = false, dataTransferApproved = false, apiKey, model, fetchImpl, usagePolicy, timeoutMs = 6000 } = {}) {
+function prepareExternalAssistant({ authorizationConfirmed = false, dataTransferApproved = false, apiKey, model, fetchImpl, usagePolicy, timeoutMs = 6000, reasoningEffort } = {}) {
   if (authorizationConfirmed !== true || dataTransferApproved !== true) throw new Error('Provider execution and data transfer require explicit owner approval.');
   const policy = validateUsagePolicy(usagePolicy, { external: true });
   const configuration = Object.freeze({
-    conversationProvider: createResponsesProvider({ authorizationConfirmed, apiKey, model, fetchImpl, timeoutMs }),
+    conversationProvider: createResponsesProvider({ authorizationConfirmed, apiKey, model, fetchImpl, timeoutMs, reasoningEffort }),
     allowExternalProvider: true,
+    assistantTimeoutMs: timeoutMs,
     assistantUsagePolicy: policy
   });
   approvedConfigurations.add(configuration);

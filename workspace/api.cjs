@@ -113,9 +113,9 @@ async function readJson(req, maxBytes = MAX_BODY_BYTES) {
   } catch (_) { throw new StoreError(400, 'invalid_json', 'Send a valid JSON object.'); }
 }
 
-function createWorkspaceApp({ store, origin, product = 'combined', previewMessage, conversationProvider = null, allowExternalProvider = false, assistantUsagePolicy, recognizeImage, getOcrStatus, runtimeMode = 'private-local', calendarConfiguration = null, calendarProviders } = {}) {
+function createWorkspaceApp({ store, origin, product = 'combined', previewMessage, conversationProvider = null, allowExternalProvider = false, assistantUsagePolicy, assistantTimeoutMs = 6000, recognizeImage, getOcrStatus, runtimeMode = 'private-local', calendarConfiguration = null, calendarProviders } = {}) {
   if (!store) throw new Error('A workspace store is required.');
-  if (!['private-local', 'owner-test'].includes(runtimeMode)) throw new Error('Use a supported workspace runtime mode.');
+  if (!['private-local', 'owner-test', 'owner-assisted-test'].includes(runtimeMode)) throw new Error('Use a supported workspace runtime mode.');
   const selectedProduct = productDefinition(product);
   assertStoreProduct(store, selectedProduct.id);
   if (selectedProduct.id !== 'callback' && calendarConfiguration) throw new Error('Calendar connections belong to Callback.');
@@ -126,11 +126,13 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
   const originUrl = validateOrigin(origin);
   if (runtimeMode === 'owner-test' && (originUrl.protocol !== 'https:' || selectedProduct.id === 'combined'
     || conversationProvider || allowExternalProvider || previewMessage)) throw new Error('Owner testing requires a separate HTTPS product without external assistance.');
+  if (runtimeMode === 'owner-assisted-test' && (originUrl.protocol !== 'https:' || selectedProduct.id !== 'callback'
+    || conversationProvider?.kind !== 'external' || allowExternalProvider !== true || !assistantUsagePolicy || previewMessage)) throw new Error('Assisted owner testing requires a separate HTTPS Callback product and approved external configuration.');
   const auth = createAuth(store, { secure: originUrl.protocol === 'https:', product: selectedProduct.id });
   const usagePolicy = validateUsagePolicy(assistantUsagePolicy || SYNTHETIC_POLICY, { external: conversationProvider?.kind === 'external' });
   if (conversationProvider && ['reserveAssistantUsage', 'finishAssistantUsage', 'getAssistantUsage'].some(name => typeof store[name] !== 'function')) throw new Error('A provider requires durable workspace usage accounting.');
   const assistant = selectedProduct.capabilities.intake
-    ? require('./assistant.cjs').createConversationOrchestrator({ provider: conversationProvider, allowExternal: allowExternalProvider })
+    ? require('./assistant.cjs').createConversationOrchestrator({ provider: conversationProvider, allowExternal: allowExternalProvider, timeoutMs: assistantTimeoutMs })
     : { status: () => ({ mode: 'disabled', liveEnabled: false }), close() {} };
   function send(res, status, body, extra = {}, head = false) {
     const serialized = body === undefined ? '' : JSON.stringify(body);
