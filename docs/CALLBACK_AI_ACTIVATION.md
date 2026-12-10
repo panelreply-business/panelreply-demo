@@ -10,8 +10,8 @@ selection, not a special type of API key. Standard reasoning/processing, no tool
 `store:false`, a 2,048-token output limit and a 15-second timeout are explicit.
 The orchestration timeout now follows the approved provider configuration; it no
 longer cuts a 15-second adapter request off after the old six-second default.
-Compatibility, latency and extraction quality must still be measured with this
-account and actual model responses before activation is considered verified.
+The bounded live test below verifies two intake cases with actual model responses.
+Broader output quality, hosted activation and production operation remain unverified.
 
 ## What the AI can do
 
@@ -94,10 +94,28 @@ CSRF, STOP bypass, durable allowance exhaustion, timeout propagation, hosted-mod
 guards and the browser review/save/reload journey. Existing AI safety, tenant and
 session regressions are retained.
 
-Still required: approved synthetic live calls, account billing/model access,
-measured output quality and latency, then an authorized deployment with secure
-host configuration. The locally provisioned key has not been copied to Render.
-No live requests, new customer permissions or production rollout are implied.
+On December 9, 2026, five separately authorized synthetic Responses attempts were
+completed: one credit-balance rejection, two completed responses rejected by the
+old application validator, and two accepted responses after the punctuation fix
+at `72b1020`. The correction response established that copied ending punctuation
+was being rejected. Regression tests preserve clause boundaries and allow exact
+sentence evidence, including its punctuation.
+
+The fixed application accepted all six intake fields in about 5.3 seconds and a
+phone correction in about 3.0 seconds. The correction passed its automated check.
+The intake's exact-string fixture still reports a mismatch: the model copied
+"an EV charger installed in my garage" instead of "EV charger installed in my
+garage". Review confirmed the source wording and all six field values; the
+original automated mismatch is preserved. These two examples do not establish
+general extraction quality or a latency guarantee. Application replies stated
+that no appointment was booked or message sent.
+
+The allowance is exhausted. Pricing, conflicting ZIPs and adversarial requests
+still need separate live evaluation; automated versions use simulated responses.
+Real calendar-provider operations and hosted AI activation also remain unverified.
+Deployment requires separate authorization and secure host configuration. The
+locally provisioned key has not been copied to Render. No customer data was used
+and no production rollout was performed.
 
 References:
 
