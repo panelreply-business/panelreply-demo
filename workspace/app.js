@@ -848,7 +848,7 @@
   $('nav-schedule').addEventListener('click', () => { if (currentView !== 'schedule') guarded(() => setView('schedule')); });
   $('quick-callback-queue').addEventListener('click', () => $('nav-schedule').click());
   $('nav-profile').addEventListener('click', () => { if (currentView !== 'profile') guarded(() => setView('profile')); });
-  for (const id of ['credentials-link', 'preview-link', 'quick-preview-link', 'empty-preview-link', 'home-link', 'dashboard-link', 'panels-link', 'projects-link', 'exports-link']) {
+  for (const id of ['calendar-link', 'credentials-link', 'preview-link', 'quick-preview-link', 'empty-preview-link', 'home-link', 'dashboard-link', 'panels-link', 'projects-link', 'exports-link']) {
     const link = $(id);
     if (link) link.addEventListener('click', event => { event.preventDefault(); guarded(() => { window.location.assign(link.getAttribute('href')); }); });
   }

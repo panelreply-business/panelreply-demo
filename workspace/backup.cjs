@@ -14,6 +14,7 @@ const { validateCallbackDatabase } = require('./callback-tasks.cjs');
 const { MARKER, separatedProduct, productBinding, readProductBinding } = require('./products.cjs');
 
 const { validateCredentialDatabase } = require('./credentials.cjs');
+const { validateCalendarDatabase } = require('./calendar-store.cjs');
 
 const scrypt = promisify(crypto.scrypt);
 const MAGIC = Buffer.from('PRKBK001');
@@ -147,6 +148,7 @@ function validateDatabase(db) {
       const details = readJson(row.details_json);
       if (!details || typeof details !== 'object' || Array.isArray(details)) fail('invalid_database', 'The workspace contains an invalid audit record.');
     }
+    if (schemaVersion >= 6) validateCalendarDatabase(db);
     if (schemaVersion >= 5) validateCredentialDatabase(db);
     if (schemaVersion >= 4) validateCallbackDatabase(db, fail);
     if (schemaVersion >= 3) {
@@ -316,6 +318,8 @@ async function restoreEncryptedBackup({ backupFile, dataDir, passphrase, product
     snapshot.prepare('UPDATE users SET password_hash=?').run(RESTORE_DISABLED_PASSWORD);
     // Restoring old evidence must not revive a subsequently revoked verification.
     if (schemaVersion >= 5) snapshot.exec("UPDATE credentials SET status='needs_review' WHERE status='verified'");
+    // Restored tokens must never regain access or replay an external write.
+    if (schemaVersion >= 6) snapshot.exec("DELETE FROM calendar_oauth; UPDATE calendar_accounts SET secret_blob=NULL; UPDATE calendar_bookings SET status='needs_review' WHERE provider!='ics' AND status!='cancelled'");
     snapshot.exec('COMMIT; VACUUM;');
     const counts = validateDatabase(snapshot);
     snapshot.close(); snapshot = null;

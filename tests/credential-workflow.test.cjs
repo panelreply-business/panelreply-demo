@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), http = require('node:http');
 const { Readable } = require('node:stream');
 const { openProductStore } = require('../workspace/products.cjs');
-const { openStore, SCHEMAS } = require('../workspace/store.cjs');
+const { openStore, SCHEMAS, SCHEMA_VERSION } = require('../workspace/store.cjs');
 const { hashPassword } = require('../workspace/auth.cjs');
 const { createWorkspaceApp } = require('../workspace/api.cjs');
 const { createEncryptedBackup, restoreEncryptedBackup } = require('../workspace/backup.cjs');
@@ -83,7 +83,7 @@ test('CREDENTIAL.callback | version-4 database migrates without changing saved b
   const facts = JSON.stringify({ services: { answer: 'Test 1', verified: true } });
   db.prepare('INSERT INTO businesses VALUES (?,?,?,?,?)').run('fixture-business', 'Fixture Electric', 1, facts, Date.now()); db.close();
   try { const store = openStore({ dataDir: dir }); store.close(); const check = new DatabaseSync(file);
-    try { assert.equal(check.prepare('PRAGMA user_version').get().user_version, 5); assert.equal(check.prepare('SELECT facts_json FROM businesses').get().facts_json, facts); }
+    try { assert.equal(check.prepare('PRAGMA user_version').get().user_version, SCHEMA_VERSION); assert.equal(check.prepare('SELECT facts_json FROM businesses').get().facts_json, facts); }
     finally { check.close(); }
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

@@ -5,7 +5,7 @@
 const PRODUCT_UI = Object.freeze({
   callback: Object.freeze({
     label: 'PanelReply Callback', home: '/', caption: 'CALLBACK WORKSPACE',
-    pages: Object.freeze(['login', 'inbox', 'preview', 'credentials']),
+    pages: Object.freeze(['login', 'inbox', 'preview', 'credentials', 'calendar']),
     welcome: 'Review each callback request.',
     story: 'Review customer requests and keep callback details with your business answers.',
     intro: 'Sign in to review requests, callback details and your business answers.',
@@ -22,7 +22,7 @@ const PRODUCT_UI = Object.freeze({
     environment: 'Private spreadsheet workspace',
   }),
 });
-const PAGE_TITLES = Object.freeze({ credentials: 'License and insurance', login: 'Sign in', inbox: 'Request inbox', preview: 'Customer preview', panels: 'Panel scanning' });
+const PAGE_TITLES = Object.freeze({ calendar: 'Calendar booking', credentials: 'License and insurance', login: 'Sign in', inbox: 'Request inbox', preview: 'Customer preview', panels: 'Panel scanning' });
 
 function renderProductHtml(html, product) {
   if (typeof html !== 'string') throw new TypeError('Product HTML must be a string.');

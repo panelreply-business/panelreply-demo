@@ -11,7 +11,7 @@ if (require.main === module) {
     if (args.length === 1 && args[0] === '--init') console.log(JSON.stringify(initializeCallback()));
     else {
       if (args.length) throw new Error('Usage: node callback-server.cjs [--init]. Product identity is fixed.');
-      const callback = startCallback();
+      const callback = startCallback(process.env, { calendarConfiguration: require('./workspace/calendar-providers.cjs').configurationFromEnv(process.env) });
       process.once('SIGINT', callback.close);
       process.once('SIGTERM', callback.close);
     }
