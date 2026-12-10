@@ -13,6 +13,7 @@ const { LIFECYCLE_TABLE_SQL, LIFECYCLE_INDEX_SQL, LIFECYCLE_AUTO_INDEXES, LIFECY
 const { TASK_TABLE_SQL, TASK_INDEX_SQL, TASK_AUTO_INDEXES, TASK_COLUMNS, createCallbackTasks } = require('./callback-tasks.cjs');
 
 const { CREDENTIAL_TABLE_SQL, CREDENTIAL_COLUMNS, CREDENTIAL_AUTO_INDEXES, createCredentials } = require('./credentials.cjs');
+const { CALENDAR_TABLE_SQL, CALENDAR_COLUMNS, CALENDAR_AUTO_INDEXES, createCalendarStore } = require('./calendar-store.cjs');
 
 const FACT_KEYS = Object.freeze(['services', 'pricing', 'estimates', 'hours', 'serviceArea', 'contact', 'qualifications', 'emergencyAvailability', 'permits', 'warranty', 'financing']);
 const STATUSES = Object.freeze(['new', 'needs_review', 'contacted', 'closed']);
@@ -139,6 +140,7 @@ function ensurePrivateDirectory(dataDir) {
 
 const SCHEMA_COLUMNS = Object.freeze({
   ...CREDENTIAL_COLUMNS,
+  ...CALENDAR_COLUMNS,
   ...TASK_COLUMNS,
   ...LIFECYCLE_COLUMNS,
   assistant_usage: USAGE_SCHEMA_COLUMNS,
@@ -177,13 +179,14 @@ const PANEL_INDEX_SQL = Object.freeze({
   panel_sources_project: 'CREATE INDEX panel_sources_project ON panel_sources(project_id, business_id, created_at)'
 });
 const PANEL_AUTO_INDEXES = ['sqlite_autoindex_panel_projects_1', 'sqlite_autoindex_panel_projects_2', 'sqlite_autoindex_panel_projects_3', 'sqlite_autoindex_panel_sources_1', 'sqlite_autoindex_panel_sources_2'];
-const SCHEMA_VERSION = 5;
+const SCHEMA_VERSION = 6;
 const SCHEMAS = Object.freeze({
   1: Object.freeze({ tables: TABLE_SQL, indexes: INDEX_SQL, autoIndexes: AUTO_INDEXES }),
   2: Object.freeze({ tables: Object.freeze({ ...TABLE_SQL, ...PANEL_TABLE_SQL }), indexes: Object.freeze({ ...INDEX_SQL, ...PANEL_INDEX_SQL }), autoIndexes: new Set([...AUTO_INDEXES, ...PANEL_AUTO_INDEXES]) }),
   3: Object.freeze({ tables: Object.freeze({ ...TABLE_SQL, ...PANEL_TABLE_SQL, ...LIFECYCLE_TABLE_SQL, ...USAGE_TABLE_SQL }), indexes: Object.freeze({ ...INDEX_SQL, ...PANEL_INDEX_SQL, ...LIFECYCLE_INDEX_SQL, ...USAGE_INDEX_SQL }), autoIndexes: new Set([...AUTO_INDEXES, ...PANEL_AUTO_INDEXES, ...LIFECYCLE_AUTO_INDEXES, ...USAGE_AUTO_INDEXES]) }),
   4: Object.freeze({ tables: Object.freeze({ ...TABLE_SQL, ...PANEL_TABLE_SQL, ...LIFECYCLE_TABLE_SQL, ...USAGE_TABLE_SQL, ...TASK_TABLE_SQL }), indexes: Object.freeze({ ...INDEX_SQL, ...PANEL_INDEX_SQL, ...LIFECYCLE_INDEX_SQL, ...USAGE_INDEX_SQL, ...TASK_INDEX_SQL }), autoIndexes: new Set([...AUTO_INDEXES, ...PANEL_AUTO_INDEXES, ...LIFECYCLE_AUTO_INDEXES, ...USAGE_AUTO_INDEXES, ...TASK_AUTO_INDEXES]) }),
-  5: Object.freeze({ tables: Object.freeze({ ...TABLE_SQL, ...PANEL_TABLE_SQL, ...LIFECYCLE_TABLE_SQL, ...USAGE_TABLE_SQL, ...TASK_TABLE_SQL, ...CREDENTIAL_TABLE_SQL }), indexes: Object.freeze({ ...INDEX_SQL, ...PANEL_INDEX_SQL, ...LIFECYCLE_INDEX_SQL, ...USAGE_INDEX_SQL, ...TASK_INDEX_SQL }), autoIndexes: new Set([...AUTO_INDEXES, ...PANEL_AUTO_INDEXES, ...LIFECYCLE_AUTO_INDEXES, ...USAGE_AUTO_INDEXES, ...TASK_AUTO_INDEXES, ...CREDENTIAL_AUTO_INDEXES]) })
+  5: Object.freeze({ tables: Object.freeze({ ...TABLE_SQL, ...PANEL_TABLE_SQL, ...LIFECYCLE_TABLE_SQL, ...USAGE_TABLE_SQL, ...TASK_TABLE_SQL, ...CREDENTIAL_TABLE_SQL }), indexes: Object.freeze({ ...INDEX_SQL, ...PANEL_INDEX_SQL, ...LIFECYCLE_INDEX_SQL, ...USAGE_INDEX_SQL, ...TASK_INDEX_SQL }), autoIndexes: new Set([...AUTO_INDEXES, ...PANEL_AUTO_INDEXES, ...LIFECYCLE_AUTO_INDEXES, ...USAGE_AUTO_INDEXES, ...TASK_AUTO_INDEXES, ...CREDENTIAL_AUTO_INDEXES]) }),
+  6: Object.freeze({ tables: Object.freeze({ ...TABLE_SQL, ...PANEL_TABLE_SQL, ...LIFECYCLE_TABLE_SQL, ...USAGE_TABLE_SQL, ...TASK_TABLE_SQL, ...CREDENTIAL_TABLE_SQL, ...CALENDAR_TABLE_SQL }), indexes: Object.freeze({ ...INDEX_SQL, ...PANEL_INDEX_SQL, ...LIFECYCLE_INDEX_SQL, ...USAGE_INDEX_SQL, ...TASK_INDEX_SQL }), autoIndexes: new Set([...AUTO_INDEXES, ...PANEL_AUTO_INDEXES, ...LIFECYCLE_AUTO_INDEXES, ...USAGE_AUTO_INDEXES, ...TASK_AUTO_INDEXES, ...CREDENTIAL_AUTO_INDEXES, ...CALENDAR_AUTO_INDEXES]) })
 });
 function normalizeSchemaSql(sql) { return sql.trim().replace(/\s+/g, ' ').replace(/\s*([(),])\s*/g, '$1').toLowerCase(); }
 function assertWorkspaceSchema(db) {
@@ -379,6 +382,7 @@ function openStore({ dataDir, now = Date.now, create = true } = {}) {
   }
   const store = {
     filename,
+    get calendar() { return calendar; },
     listCredentials(actor, summary = false) { return credentials.list(actor, summary); },
     submitCredential(...args) { return credentials.submit(...args); },
     credentialEvidence(...args) { return credentials.evidence(...args); },
@@ -512,7 +516,8 @@ function openStore({ dataDir, now = Date.now, create = true } = {}) {
       // audit records one consistent snapshot while another connection writes.
       db.exec('BEGIN');
       try {
-        const result = { profile: store.getProfile(actor), leads: store.listLeads(actor), callbackTasks: schemaVersion >= 4 ? callbackTasks.export(actor) : [] };
+        const result = { profile: store.getProfile(actor), leads: store.listLeads(actor), callbackTasks: schemaVersion >= 4 ? callbackTasks.export(actor) : [],
+          ...(schemaVersion >= 6 && calendar.account(actor).version > 0 ? { calendar: { settings: calendar.summary(actor), bookings: calendar.list(actor) } } : {}) };
         db.exec('COMMIT');
         return result;
       } catch (error) {
@@ -687,6 +692,7 @@ function openStore({ dataDir, now = Date.now, create = true } = {}) {
   const lifecycle = createLifecycle({ db, tx, now, getActor, store, StoreError, addAudit, assertLeadMutation, enabled: schemaVersion >= 3, callbackTasksEnabled: schemaVersion >= 4 });
   const callbackTasks = createCallbackTasks({ db, tx, now, getActor, store, StoreError, addAudit, readLeadSummary: callbackLeadSummary, enabled: schemaVersion >= 4 });
   const credentials = createCredentials({ db, tx, now, getActor, enabled: schemaVersion >= 5 });
+  const calendar = createCalendarStore({ db, tx, now, getActor, enabled: schemaVersion >= 6 });
   return store;
 }
 
