@@ -43,16 +43,18 @@ function responseText(body) {
   return value;
 }
 
-function createResponsesProvider({ authorizationConfirmed = false, apiKey, model, fetchImpl, timeoutMs = 6000 } = {}) {
+function createResponsesProvider({ authorizationConfirmed = false, apiKey, model, fetchImpl, timeoutMs = 6000, reasoningEffort } = {}) {
   if (authorizationConfirmed !== true) throw new Error('External provider configuration requires owner approval.');
   if (typeof apiKey !== 'string' || apiKey.length < 20 || apiKey.length > 512 || /\s|[\u0000-\u001f\u007f]/.test(apiKey)
     || typeof model !== 'string' || !/^[a-zA-Z0-9._:-]{1,100}$/.test(model)
     || typeof fetchImpl !== 'function' || !Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 15000) throw new Error('Provider configuration is incomplete or invalid.');
+  if (reasoningEffort !== undefined && !['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'].includes(reasoningEffort)) throw new Error('Provider reasoning configuration is invalid.');
   async function generate(untrustedContext, { signal } = {}) {
     if (signal?.aborted) throw problem('assistant_cancelled', 409);
     const { context, state } = normalizeContext(untrustedContext);
     const body = JSON.stringify({
       model, store: false, stream: false, service_tier: 'default', max_output_tokens: 2048,
+      ...(reasoningEffort === undefined ? {} : { reasoning: { effort: reasoningEffort, mode: 'standard' } }),
       input: [{ role: 'system', content: context.instructions }, { role: 'user', content: JSON.stringify(context.data) }],
       text: { format: { type: 'json_schema', name: 'panelreply_assistant_v1', strict: true, schema: compatibleSchema(OUTPUT_SCHEMA) } }
     });
