@@ -1,0 +1,155 @@
+{
+  "format": "panelreply-windows-independent-verification-v1",
+  "recordedAt": "2026-11-28T21:55:43.151730+00:00",
+  "runId": 46193629818,
+  "source": {
+    "head": "e69644a17adc3b98463b972980402f3c10146812",
+    "testedMerge": "cd41f17731ebf261f12d63113d4a36714e70dded",
+    "tree": "a709e50e5819af5bbe827df4e3277f1b018bda7d",
+    "manifestSha256": "e98b2e74fb3122e99fc0b516f3dfbebc6fc18b455a2e7260c6e8ad1a9d643c1b",
+    "files": 228,
+    "allManifestBytesMatchPublishedHead": true
+  },
+  "windows": {
+    "file": "run117-windows.zip",
+    "id": 15282851402,
+    "sha256": "07b84452dce654a92e1af39fcda490416d20969c73a8019d35a6b45aaee59686",
+    "bytes": 198375,
+    "jobId": 141129793622,
+    "jobName": "Windows private storage component",
+    "jobConclusion": "success",
+    "totals": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "notRun": 0,
+      "todo": 0
+    },
+    "stableSource": true,
+    "stableNativeIdentity": true,
+    "buildManifestSha256": "ad832241a883467265a9f8e518ed715870a157df98893aed3dc7a43acb879654",
+    "nativeBinaries": [
+      {
+        "name": "panelreply_windows_storage.node",
+        "bytes": 73728,
+        "sha256": "717c14b66ff97ce85fb548e021ff64a43c38734c2b16758db4a01323fac8c0fb",
+        "testInstrumented": false,
+        "projectSha256": "3b090078b4aa4fe473b92261d8509baf76b68138f49de493e0bbcd51b7d2c68e"
+      },
+      {
+        "name": "panelreply_windows_storage_probe.node",
+        "bytes": 76800,
+        "sha256": "4ba91a4b9d3c080004c00b7c8194a320090a36d198ce5eeb83ce88cd5432529d",
+        "testInstrumented": true,
+        "projectSha256": "79d0f9b49e9a04e147ab9eaedc096751c6009b4ec07715367e0f9ba1218a6f85"
+      },
+      {
+        "name": "panelreply_windows_storage_fixture.exe",
+        "bytes": 116224,
+        "sha256": "4b26c29bd100bace76c464a4baff72a6615f9d2b32f537b049ef04c45daeabc9",
+        "testInstrumented": false,
+        "projectSha256": "c637f0de09ed6a3eb55f817c1df7c812ad77067eafbaf5c2986991609f59b77c"
+      }
+    ],
+    "configuredToolchainDigestVerified": true,
+    "checksumManifestDigestVerified": true,
+    "originalFifteenCaseNamesUnchanged": true,
+    "productionBinaryCases": 13,
+    "instrumentedProbeCases": 2,
+    "caseResults": [
+      {
+        "name": "WNS.private_create_roundtrip",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.exclusive_create_preserves_existing",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.root_security_rejection",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.different_owner_rejection",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.child_security_and_hardlink_rejection",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.path_and_argument_boundaries",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.held_parent_rename_barriers",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.attribute_only_reparse_countertest",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.existing_reparse_paths_rejected",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.concurrent_exclusive_publication",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.anonymous_io_denial",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.concurrent_writer_read_refusal",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.lease_receiver_close_and_worker_cleanup",
+        "status": "PASS",
+        "testInstrumented": false
+      },
+      {
+        "name": "WNS.instrumented_relative_create_race",
+        "status": "PASS",
+        "testInstrumented": true
+      },
+      {
+        "name": "WNS.instrumented_probe_cleanup_and_isolation",
+        "status": "PASS",
+        "testInstrumented": true
+      }
+    ],
+    "allFifteenStartedAndCompleted": true,
+    "fixtureCleaned": true,
+    "fourRejectedRootIdentitiesUnchanged": true,
+    "unprotectedFixtureDaclPresentNonNullAndUnprotected": true,
+    "emptyDaclDirectoryAndFileCleanupVerified": true,
+    "probeCallbackLeaseCleanupVerified": true,
+    "logAndObservationDigestsVerified": true,
+    "infrastructureErrors": [],
+    "releaseCredit": false,
+    "productPassing": 0,
+    "scope": "Inactive Windows component only, 13 production-binary and two instrumented-probe cases. No application integration or product release credit."
+  },
+  "apiMetadataSha256": "92684d8edc6f8035768f6393ad3fe62375bf5f2bfc154430c32b3ee22b49f7d3",
+  "jobLog": {
+    "file": "run117-windows-job.log",
+    "sha256": "e5b1338ee8ee02984645ca499de874038d6a8674fc9e7d76c601a3e598372209"
+  },
+  "scope": "Read-only verification of the completed ordinary Windows native component artifact. No source changes, tests, reruns or publication."
+}

@@ -1,0 +1,37 @@
+PanelReply hosted owner preflight — December 6, 2026
+
+Recorded summary of the completed execution. No test was rerun to create this record.
+Command: node --test tests/hosted-owner.test.cjs
+Working directory: repository root
+Runtime: Node v24.22.3
+Process exit: 0
+Tests: 21
+Pass: 21
+Fail: 0
+Cancelled: 0
+Skipped: 0
+Todo: 0
+Observed runner duration: 4711.856413 ms
+
+Covered behavior: fixed products and exact HTTPS origins, malformed origin rejection,
+canonical salted password hashes, fresh-only private bootstrap, owner and data persistence,
+password-reset preservation, anonymous and signup refusal, cross-product route refusal,
+ignored forged forwarding headers, HTTPS secure host-only session cookies, exact Origin
+and CSRF, logout revocation, absent credential refusal, preexisting-data adoption refusal,
+malformed/linked/permissive binding refusal, other/multiple/disabled owner refusal,
+unsafe storage refusal, unrelated preexisting login state refusal, two simultaneous
+first-owner transactions, required hosted OCR isolation including low-level startup,
+and one real internal HTTP socket representing a TLS-terminating reverse proxy.
+
+Limits: these checks do not verify deployed TLS, Render persistent storage, the actual
+host OCR sandbox, physical devices, installed Safari, native Excel, or release readiness.
+The actual Safari upload failures remain separately unresolved.
+
+Source SHA-256 digests for this execution:
+265ff029a36f9cf7522a0aafd68b0683024b6fd47bea37e4950fff71676175d8  hosted-owner-server.cjs
+9feb329309ae1304f0429752ff28cd5fbeccbf9f78d6942067c2a6ac1544f7f9  hosted-callback-server.cjs
+d03a8b19ce9221fd104553b455b71177b365ec52559f5ce897996983325bf1c0  hosted-spreadsheet-server.cjs
+0e766a13ef54e5a95cc7c003dd9711bfa868d02371ad838c0c30e00b13540380  workspace-server.cjs
+5e8e811dfcebbe2e0948bc06387b1f15230142fd5b6293f55167440edc934cde  workspace/api.cjs
+13abe53be80fcac5d5e62ed9966b8e3db18135eb40845d74965cc47b19acc84b  workspace/store.cjs
+05752872ad78e1e3043af3e2bfb064d65b65e1967e99a48c16c00550e7c70d1a  tests/hosted-owner.test.cjs

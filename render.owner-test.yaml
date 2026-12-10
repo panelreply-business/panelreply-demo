@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Create the Blueprint with autoSync: false in Render. It is not a YAML field.
+# This file creates separate owner test services. It does not manage the old demos.
+previews:
+  generation: 'off'
+
+services:
+  - type: web
+    name: panelreply-callback-owner-test
+    runtime: docker
+    repo: https://github.com/panelreply-business/panelreply-demo
+    branch: feature/interactive-dual-product-site
+    region: ohio
+    plan: 0.5c-512mb
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    dockerfilePath: ./Dockerfile.owner-test
+    dockerContext: .
+    dockerCommand: /usr/local/bin/panelreply-owner-start callback
+    healthCheckPath: /health
+    disk:
+      name: callback-owner-test-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: CALLBACK_DATA_DIR
+        value: /var/data/callback
+      - key: PORT
+        value: '10000'
+      - key: PANELREPLY_OWNER_PASSWORD_HASH
+        sync: false
+
+  - type: web
+    name: panelreply-spreadsheet-owner-test
+    runtime: docker
+    repo: https://github.com/panelreply-business/panelreply-demo
+    branch: feature/interactive-dual-product-site
+    region: ohio
+    plan: 1c-2g
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    dockerfilePath: ./Dockerfile.owner-test
+    dockerContext: .
+    dockerCommand: /usr/local/bin/panelreply-owner-start spreadsheet
+    healthCheckPath: /health
+    disk:
+      name: spreadsheet-owner-test-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SPREADSHEET_DATA_DIR
+        value: /var/data/spreadsheet
+      - key: PORT
+        value: '10000'
+      - key: PANELREPLY_OWNER_PASSWORD_HASH
+        sync: false

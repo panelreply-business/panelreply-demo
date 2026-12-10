@@ -1,0 +1,374 @@
+{
+  "format": "panelreply-diagnostic-followup-publication-staging-v1",
+  "repository": "panelreply-business/panelreply-demo",
+  "branch": "feature/interactive-dual-product-site",
+  "expectedParent": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "baseTree": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+  "workingDirectory": "/workspace/scratch/295f657b2ab3/panelreply-current",
+  "sourceManifest": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+  "files": [
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "mode": "100644",
+      "bytes": 49838,
+      "sha256": "ae31be7f56543dfe76a4f3fd044ac9dafa0a943e25f0514bf52e91b9c22608ba",
+      "gitBlobSha": "48831fa551d88ff318768406c7a7413e70296903"
+    },
+    {
+      "path": "docs/AUTONOMOUS_CONTINUATION.md",
+      "mode": "100644",
+      "bytes": 121635,
+      "sha256": "589b65fb25468fe3be8056833a6462bb4236f105f055f8a4dadcf14f466ca3d8",
+      "gitBlobSha": "09190d653b6bbb65fc4e2381fbd4b5bb209746a8"
+    },
+    {
+      "path": "docs/CALLBACK_RELEASE_ACCEPTANCE.md",
+      "mode": "100644",
+      "bytes": 127011,
+      "sha256": "0da0894e351bb2fc4753475c0c62305af08cc381a0d7d01c0be80af86275cfe5",
+      "gitBlobSha": "97cfafc594b675fe0c5ecc370b0c67492fbebb62"
+    },
+    {
+      "path": "docs/DEVELOPMENT_PROGRESS.md",
+      "mode": "100644",
+      "bytes": 183123,
+      "sha256": "ace5a2dfdfe713a882bbcd560c9083e009fe0ec3789df7b8ce4900f10aa8d893",
+      "gitBlobSha": "ddb1fe25981d2e23c4d215f389354680bbb4925a"
+    },
+    {
+      "path": "docs/PRELAUNCH_DEFECTS.md",
+      "mode": "100644",
+      "bytes": 159694,
+      "sha256": "280c3abf8c43455f538861d78f4e4f3fc889cdfe60ece950a63ea8485a0268c3",
+      "gitBlobSha": "c6b027cd26a8eab4507b46fcac3cdfa701b3bdba"
+    },
+    {
+      "path": "docs/RELEASE_ACCEPTANCE.md",
+      "mode": "100644",
+      "bytes": 136851,
+      "sha256": "8c448a3d29776e03cc37c263bfd4a1ad27e3faf4276b6acae51a42066c49bb0e",
+      "gitBlobSha": "346fc44b36a0db7f975da0ca4e46825929a89b7e"
+    },
+    {
+      "path": "docs/RUN119_CHECKPOINT_2026_11_28.md",
+      "mode": "100644",
+      "bytes": 16350,
+      "sha256": "823a565beb998d8b64b5d3611996d54b9c158b8cc27307068d862d42f35d84cf",
+      "gitBlobSha": "41face568da899fbd0036d411e7608a9e2857d52"
+    },
+    {
+      "path": "docs/SPREADSHEET_RELEASE_ACCEPTANCE.md",
+      "mode": "100644",
+      "bytes": 131725,
+      "sha256": "161bde8e321e57f2771e3778795e55a97a46941ac72a0600f380a93c57be3ec1",
+      "gitBlobSha": "549f7c3fd23b417e8668a52fb3b033394f73eb7a"
+    },
+    {
+      "path": "docs/TEST_MILESTONES.md",
+      "mode": "100644",
+      "bytes": 111746,
+      "sha256": "9a60f8eac4b030b2d7f793404414c50f164d3523fd05867b6c5448dfa8be3bc9",
+      "gitBlobSha": "ef55fadf23107fdb4f1781170dc2c95c787c145c"
+    },
+    {
+      "path": "docs/arm-webkit-stage-observation.md",
+      "mode": "100644",
+      "bytes": 21438,
+      "sha256": "b7fbe2b6c8af102aa72b63589d88cd5a0cea2c5d3ac20634ba939dcafabf1277",
+      "gitBlobSha": "c9121954c50e25ef77dd48ab92aa28e745e699d6"
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-controls31-2026-11-28.log",
+      "mode": "100644",
+      "bytes": 5989,
+      "sha256": "30f626511b23d04dd32372cb539e6d432202287efe9d444fff0883cb0b0ab611",
+      "gitBlobSha": "dd8f833d972747114c2225da71e9fd3173c6a674"
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-execution.json",
+      "mode": "100644",
+      "bytes": 2543,
+      "sha256": "854c27da6f9c599550153469e813524244de86482937883b0b65600e075a1c46",
+      "gitBlobSha": "4c0ce76eb344b53db1fb792e417dd893fb4ead4e"
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-independent-control-review.json",
+      "mode": "100644",
+      "bytes": 2587,
+      "sha256": "c6626604da43bf91601dcf0de950253e86b214549bf54a4421d495f9669a9e29",
+      "gitBlobSha": "d3eb42a2a05bee85724b03ed6b77e8d3a28adc32"
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-independent-source-review.json",
+      "mode": "100644",
+      "bytes": 9061,
+      "sha256": "10343622b24f35bc2a3e9bc95beeafdac822d52a2cdcb27c15f483c84955a81a",
+      "gitBlobSha": "35533d58cf7bb22b9600c019867505b791d61934"
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-root-source-review.json",
+      "mode": "100644",
+      "bytes": 3875,
+      "sha256": "2bce436d3af5d5495f73d57cfa6e4e9a52b05c40a42492c149376c1ff199304d",
+      "gitBlobSha": "2ce1137088704bf78ff3292f3d9734f3ae4c7cfd"
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-source-preservation.json",
+      "mode": "100644",
+      "bytes": 8819,
+      "sha256": "48fa92a51fc1dec279d421c837f8f0dbcfe856a991b5fb4a2ae4fa0f219b354a",
+      "gitBlobSha": "ce4f9257483fd07d8b3d00771efb472ca3a9be68"
+    },
+    {
+      "path": "docs/evidence/arm-stage-observer-verification-2026-11-28.json",
+      "mode": "100644",
+      "bytes": 8237,
+      "sha256": "4da9b1d0af98527a1c3958ef2fb33bfac209556e5634ac2056e5ce7e72531063",
+      "gitBlobSha": "20e950b6695dd278b8929fafea6846eb93133432"
+    },
+    {
+      "path": "docs/evidence/followup-publication-manifest-2026-11-28.json",
+      "mode": "100644",
+      "bytes": 10761,
+      "sha256": "680ca0fd72a27329a5314696850e0276e2c47c7c4522012b3fa3a7aad79fe5a1",
+      "gitBlobSha": "686f16c489adead36a5e64b2e5d8ddf07b763f9f"
+    },
+    {
+      "path": "docs/evidence/followup-publication-receipt-2026-11-28.json",
+      "mode": "100644",
+      "bytes": 2120,
+      "sha256": "a105ea1c62c05207b7a3e841fec2d234fa008a327ed1734a9aa4b85952d20c54",
+      "gitBlobSha": "bba8fc8094cbe3f226aa057f3a4dd447bed13702"
+    },
+    {
+      "path": "docs/evidence/run119-apple-silicon-verification.json",
+      "mode": "100644",
+      "bytes": 13764,
+      "sha256": "cf54cd7bd6537a9f0a2e4c5c23aa0ff10dadb2953e765e761aa561b61e629f0b",
+      "gitBlobSha": "ffbfbc0592d80f162cfb5857082d2429fc0607d6"
+    },
+    {
+      "path": "docs/evidence/run119-callback-webkit-verification.json",
+      "mode": "100644",
+      "bytes": 65801,
+      "sha256": "ea763f49d4eafaaa3ca203391a41e3ad41ae3a9c8d6d100e3770e8d76f749c84",
+      "gitBlobSha": "5da6e894346ebae64bfbb7d5323f2e44c0db7470"
+    },
+    {
+      "path": "docs/evidence/run119-checkpoint-independent-review.json",
+      "mode": "100644",
+      "bytes": 15242,
+      "sha256": "7821bbefc307799375c3743c3ac39972d1b8d5abf04eb8747a2f26e9bb4ea9ca",
+      "gitBlobSha": "0e66e0d35540aeb408816ab89573f4979479f1bd"
+    },
+    {
+      "path": "docs/evidence/run119-combined-safari-controls119-2026-11-28.log",
+      "mode": "100644",
+      "bytes": 25784,
+      "sha256": "ff88d4f79474f26db6a04457988e7383799f21a2adf85a31580447ac5703441a",
+      "gitBlobSha": "49865f8a9cf0b11d1f49cfed085a064910512a91"
+    },
+    {
+      "path": "docs/evidence/run119-combined-safari-controls119-initial-reader-assumption.json",
+      "mode": "100644",
+      "bytes": 96306,
+      "sha256": "4f2069c11d6c4aaea7f54f6978ca7beaf31a8942aa7c6429eb598a8ee3611506",
+      "gitBlobSha": "a783e2bc29008c4c0c283b9e73566634ff96942b"
+    },
+    {
+      "path": "docs/evidence/run119-combined-safari-controls119-verification.json",
+      "mode": "100644",
+      "bytes": 106440,
+      "sha256": "c9f8b9de06bed2ededc7d243552254cc3dd0610b6c18b4e72e78cd705bc8d46f",
+      "gitBlobSha": "6b8d45272583a80da41e667a0dbb042d8bf53cec"
+    },
+    {
+      "path": "docs/evidence/run119-completed-independent-verification.json",
+      "mode": "100644",
+      "bytes": 16338,
+      "sha256": "5eddc1f125dc57b20b5b2a0cdaaa20099ccdc12d6712fd1a07799a74ebc7b91e",
+      "gitBlobSha": "0abcf4078bbf2d76ce475d5a93b856934de93b0b"
+    },
+    {
+      "path": "docs/evidence/run119-final-api-metadata.json",
+      "mode": "100644",
+      "bytes": 256778,
+      "sha256": "be2d9b923ce8f52c97eb14539f75f7030db9d32a556c15f4d84ed31dd34bf054",
+      "gitBlobSha": "365d53c0767315327125061b60317efd1faa992d"
+    },
+    {
+      "path": "docs/evidence/run119-followup-combined-independent-review.json",
+      "mode": "100644",
+      "bytes": 7997,
+      "sha256": "1196ece6561a73ea6355ccbf56b658a9c44711b52e7bc24b3604c920a2989e1d",
+      "gitBlobSha": "77de27d4758ae45db68618b17b75d52b3aa04825"
+    },
+    {
+      "path": "docs/evidence/run119-followup-combined-root-review.json",
+      "mode": "100644",
+      "bytes": 37155,
+      "sha256": "58137daf8f578b30fd21bac5a8fee937a9a7449fa788e8afa3cb2e4b933f6739",
+      "gitBlobSha": "3f3cd06227bf622cf55c64e608cf01756a9a7aac"
+    },
+    {
+      "path": "docs/evidence/run119-followup-independent-normalization-correction.json",
+      "mode": "100644",
+      "bytes": 777,
+      "sha256": "220bb95b5f3cce77993c2cd1c33710f1bb0d38e7d4957dfee40cc0f58547983d",
+      "gitBlobSha": "72756fd76445e9b8539f3dfc57aca8c531843acd"
+    },
+    {
+      "path": "docs/evidence/run119-ocr-independent-verification.json",
+      "mode": "100644",
+      "bytes": 10208,
+      "sha256": "9a8a80c09c8887e7386cbd3992089029eca6bf37be61ff1049d4d1a0a0d865f1",
+      "gitBlobSha": "c2f3b1f1a5d46653b3b33b365af2812d9cda53ad"
+    },
+    {
+      "path": "docs/evidence/run119-root-aggregate-recount.json",
+      "mode": "100644",
+      "bytes": 3486,
+      "sha256": "36059b2e750b9e2d5033f1d2f9af09471d4663f6c3b30f2d77601b8b556a6716",
+      "gitBlobSha": "633df57c1f8b104c8a435c75cc78c0f1f974130c"
+    },
+    {
+      "path": "docs/evidence/run119-root-recount-initial-reader-assumption.json",
+      "mode": "100644",
+      "bytes": 525,
+      "sha256": "2c2f67dd4af31afdbaa5092de822002d7b12e3ad35d41a0aa19a70ab114f63ab",
+      "gitBlobSha": "bd3ddd3c4b62af41dcddfd30ec6e682879766ce3"
+    },
+    {
+      "path": "docs/evidence/run119-safari-focused-independent-review.json",
+      "mode": "100644",
+      "bytes": 4684,
+      "sha256": "fac381a3bfadba5a2281690c1b9f8b3fdae2c8bec7577673e577ed69841309ba",
+      "gitBlobSha": "29b0833d136d1fff4ef182e366b89dafd728d6f5"
+    },
+    {
+      "path": "docs/evidence/run119-safari-verification.json",
+      "mode": "100644",
+      "bytes": 26098,
+      "sha256": "9ba2993326d6024af9c7f224a17e4806f6e2314c310c7ba7b190e02ee702263d",
+      "gitBlobSha": "222b06182e57ac1d5e0d29e5b93489037e86ed1e"
+    },
+    {
+      "path": "docs/evidence/run119-spreadsheet-manual-firefox-verification.json",
+      "mode": "100644",
+      "bytes": 48519,
+      "sha256": "8069651d9cb55076d4a7b70793ab59c4df7b6b2436928b39bd19e0fc1433cd67",
+      "gitBlobSha": "e755e2d6f5610e6a08dc9c1ae3513af3a70d6f1a"
+    },
+    {
+      "path": "docs/evidence/run119-windows-independent-verification.json",
+      "mode": "100644",
+      "bytes": 5213,
+      "sha256": "aa2284508a11e27912b87c53d99e16ed4681d0c92e2be2950dc9f6f23e09ff57",
+      "gitBlobSha": "e9fc71a2ddcec0445ce26505ba189e80b6b6f395"
+    },
+    {
+      "path": "docs/evidence/run119-windows-sqlite-independent-verification.json",
+      "mode": "100644",
+      "bytes": 52618,
+      "sha256": "dde7d64ceb3560b180496577ebf5e59245a2c2571e53b9596cc63a8368477518",
+      "gitBlobSha": "87c938344b56b8bdbae183abb86c8c3c31d69e11"
+    },
+    {
+      "path": "docs/evidence/safari-association-counter-controls46-2026-11-28.log",
+      "mode": "100644",
+      "bytes": 9765,
+      "sha256": "6109317f53e7657b9636c5144e13862ddd4236937d87790da01bd14b41675c5e",
+      "gitBlobSha": "d4355bdac7b06f9437e4bc806cdc446c012a41c2"
+    },
+    {
+      "path": "docs/evidence/safari-association-counter-execution.json",
+      "mode": "100644",
+      "bytes": 1993,
+      "sha256": "9504622ec852666a31f37a28ea265a520fa42bd01142a2594dd83308ff6e85b4",
+      "gitBlobSha": "8964c566536fb1e48c2dcd7bfbcba85e0fbf607d"
+    },
+    {
+      "path": "docs/evidence/safari-association-counter-independent-source-review.json",
+      "mode": "100644",
+      "bytes": 4398,
+      "sha256": "688e908921f188fb47ebc2fc6fe089cd164c5ac3d15272425a75da35cccddab3",
+      "gitBlobSha": "e0a8555f6d59bab4029d88f28e1e30bd375c4b5d"
+    },
+    {
+      "path": "docs/evidence/safari-association-counter-root-source-review.json",
+      "mode": "100644",
+      "bytes": 2585,
+      "sha256": "7a9885c638450c71a37b83ed31d4782172d1a6fb2109d969c8c1b10601c304c9",
+      "gitBlobSha": "6aa1872486ac1eacf8a7d0972e5c272152d5e438"
+    },
+    {
+      "path": "docs/evidence/safari-association-counter-source-check.json",
+      "mode": "100644",
+      "bytes": 2873,
+      "sha256": "f06219aabc08cdf8e60a50e530697cf0ea36b34b5c1bff5e934502f46a35e820",
+      "gitBlobSha": "f6a167724c8b99d5053570bbbc4d27aca87bc9c6"
+    },
+    {
+      "path": "docs/evidence/safari-association-counter-verification-2026-11-28.json",
+      "mode": "100644",
+      "bytes": 12418,
+      "sha256": "df782e17839e7df936417c7b94aebcbf78c0f27c093d8504a138496fc199204b",
+      "gitBlobSha": "22e8a39c73398185e2ce7ebf75da723f065f6fb7"
+    },
+    {
+      "path": "docs/safari-log-association-counters.md",
+      "mode": "100644",
+      "bytes": 7471,
+      "sha256": "035ef8579cd144ab3eaa383d98e7db6415f0199493b6bc900657f01a4cfe6758",
+      "gitBlobSha": "b359a9858535eb81fc325dd56f01b959bb014b79"
+    },
+    {
+      "path": "tests/arm_stage_observer.py",
+      "mode": "100644",
+      "bytes": 23570,
+      "sha256": "346f3005ac830cd17dc76abd2bc9ca125a2981c89c5fa28260ccc14a1ed8ce6d",
+      "gitBlobSha": "230be0271b5cb373242eb2a19bcf161103aafba2"
+    },
+    {
+      "path": "tests/arm_stage_observer_test.py",
+      "mode": "100644",
+      "bytes": 35416,
+      "sha256": "07793e2b7a4306f8011c3d44f4115fb5bd052bf0b4b9d4dd3726972274613e60",
+      "gitBlobSha": "5e1ac5dc388a19e778d4b7add7d9921a5f0c3ac5"
+    },
+    {
+      "path": "tests/intake_browser_test.py",
+      "mode": "100644",
+      "bytes": 37204,
+      "sha256": "8bcc393b64167643a7f6d25f0e2066bfd151f66f0f6544a7c4ede70a920f8ba5",
+      "gitBlobSha": "f80827a8e216ad43c136e37595d88775a7d452e0"
+    },
+    {
+      "path": "tests/release_platform_runner.py",
+      "mode": "100644",
+      "bytes": 17045,
+      "sha256": "94e7b0cd7ee3559a8deaf5893fbb4eaccb15e9c8ef11b9fa5377e81f07888aa4",
+      "gitBlobSha": "78cc522cc87f65af92fdb8547af313a54171a8c4"
+    },
+    {
+      "path": "tests/safari_driver_trace.py",
+      "mode": "100644",
+      "bytes": 28187,
+      "sha256": "8b73a0d281866f996bcbd0dafbb9efb3048bd515cc86510abae4b84b3c3d17eb",
+      "gitBlobSha": "79ce7cbcb0239736f50156b80f6da5e9912eb7e1"
+    },
+    {
+      "path": "tests/safari_driver_trace_transport_test.py",
+      "mode": "100644",
+      "bytes": 39414,
+      "sha256": "e5ca040e7ff711c87d27874fe8b4cca3da321029197ff2f5a87e926070099dcf",
+      "gitBlobSha": "23bf4cb65339b4b0ea990bd80f8eccba49edfbfa"
+    }
+  ],
+  "scope": "Final reviewed clean source and complete publication manifest. Final independent review accepted. No ref update yet.",
+  "localCommit": "7124f801c0368fdf4575ac992d164ad9c206f59f",
+  "localTree": "a1650c3154c0411eca4b873778610c6dac3bdf3c",
+  "fileCount": 51,
+  "totalBytes": 2129475,
+  "independentReviewSha256": "1196ece6561a73ea6355ccbf56b658a9c44711b52e7bc24b3604c920a2989e1d"
+}

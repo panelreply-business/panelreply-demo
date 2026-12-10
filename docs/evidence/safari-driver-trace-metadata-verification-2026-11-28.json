@@ -1,0 +1,177 @@
+{
+  "format": "panelreply-safari-driver-trace-metadata-verification-v1",
+  "recordedAt": "2026-11-28T22:16:21.871760+00:00",
+  "status": "LOCALLY_VERIFIED_NATIVE_OBSERVATION_PENDING",
+  "baseCommit": "e69644a17adc3b98463b972980402f3c10146812",
+  "scope": "Metadata/schema observation around the existing isolated native File transport session",
+  "files": {
+    "tests/safari_driver_trace.py": {
+      "bytes": 23522,
+      "sha256": "f9d11011c21701364b9b4486d4266eeffc5f97e4e425f080716ebcd1641ef726"
+    },
+    "tests/safari_driver_trace_transport_test.py": {
+      "bytes": 26170,
+      "sha256": "5571777f84c564213f1663cf8d96d4af0201da3c57e3c197d644d972243d9e70"
+    },
+    "tests/safari_file_transport_probe.py": {
+      "bytes": 32329,
+      "sha256": "56c7611ca4ed04c5969fbc61d7e0b3ebcb6e91666daf312194cb5134e9180182"
+    },
+    "tests/release_safari_runner.py": {
+      "bytes": 27912,
+      "sha256": "6741ca7f700dbf2e4e71ddb1e70094d6007f213d822ed57bedaa105b72cc0d09"
+    },
+    ".github/workflows/demo-tests.yml": {
+      "bytes": 46369,
+      "sha256": "b7c2d894d3c0f8c141ccf833b35377f14ed4e35f846f9c2f5fa2a82280986f9f"
+    },
+    "docs/safari-driver-trace-metadata.md": {
+      "bytes": 8882,
+      "sha256": "55c9d3170fd957d64a9964746759115f3a39119a71097ee3c9574f13ced94915"
+    }
+  },
+  "sourceChecks": {
+    "protectedFilesByteEqualToBase": {
+      "tests/safari_product_browser_test.py": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+      "tests/safari_runner_test.py": "4b59669827c444a3e08489cc7d0a24c2337d11fbff9df44999263d3356961265",
+      "tests/safari_file_transport_test.py": "c9d0014001bf102c9c44641fc2ddada13270aae933a07620e6fdc9157cea9710",
+      "tests/safari_file_transport_server.py": "b37ae733dc8912d1e97b1d6c9e4644a5643e64b062138d1aa95ddd0df5400aa7",
+      "tests/safari_pty_inventory.py": "34feadfacce1fafec077e3c901f6c650beb23fb7d16331bc8565b306fa743816",
+      "tests/safari_update_experiment.py": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7",
+      "tests/safari_provisioning.py": "d2053e8cb94348660325c55b83507a7a35e15633bc59d6eeb0cd583502f180bc",
+      "scripts/aggregate-test-evidence.cjs": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992",
+      "docs/test-milestones.json": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216",
+      "workspace/panels.js": "7c5a360d174f164f023f5d8e232b2559b1ad41497af078f6b094ef0953cf3a91",
+      "workspace/panels.html": "35bf53bc3d638b5daa6b14ec8ea8f43ceeb731143293f5772ee7ce1db56bea6d"
+    },
+    "runnerAstEqualAfterOnlyAuthorizedLoggingNormalization": true,
+    "runnerAllowedDelta": [
+      "optional enable_diagnostic_logging boolean, default False",
+      "boolean validation and instance attribute",
+      "Service(enable_logging=instance option)"
+    ],
+    "workflowOnlyChanges": [
+      "isolated control discovery includes existing15 plus new19",
+      "PANELREPLY_SAFARI_TRACE_METADATA=1 on transport step only"
+    ],
+    "pythonAstParse": "PASS",
+    "workflowParsedEqualityExceptDeclaredChanges": "PASS",
+    "gitDiffCheck": "PASS",
+    "transportModeFunctionAndAllConstantsAstUnchanged": true
+  },
+  "localRuntime": {
+    "system": "Linux",
+    "release": "6.18.57",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "node": "v24.22.3"
+  },
+  "controlRuns": [
+    {
+      "scope": "isolatedTransportAndTrace",
+      "filename": "safari-trace-metadata-controls34-2026-11-28.log",
+      "bytes": 7133,
+      "sha256": "4240e342dad92aae6b50df01cc2f77a01286da113528414944bf54bc35d58bd6",
+      "count": 34,
+      "uniquePassingIds": 34,
+      "seconds": 0.384,
+      "status": "PASS",
+      "idsSha256": "f0a3129455cfee4a1f5a86a49119e752681cf1e9d187d5c6d563004f7f1dd607",
+      "executions": 1,
+      "exitCode": 0,
+      "productCredit": 0,
+      "repositoryPath": "docs/evidence/safari-trace-metadata-controls34-2026-11-28.log"
+    },
+    {
+      "scope": "requiredNativeHarness",
+      "filename": "safari-trace-metadata-required119-2026-11-28.log",
+      "bytes": 25784,
+      "sha256": "46a0dfc4c4c44a59acd0bad7361d40e8899315f07f3979ca271e3ed23387565b",
+      "count": 119,
+      "uniquePassingIds": 119,
+      "seconds": 4.81,
+      "status": "PASS",
+      "idsSha256": "b03c8b9f0e88af8034a3503a4947945dc49a81a1e4f94a00a22ee6dd6bfad753",
+      "executions": 1,
+      "exitCode": 0,
+      "productCredit": 0,
+      "repositoryPath": "docs/evidence/safari-trace-metadata-required119-2026-11-28.log"
+    }
+  ],
+  "controlAccounting": {
+    "existingRequiredControls": 119,
+    "existingTransportControls": 15,
+    "newTraceControls": 19,
+    "combinedTransportControls": 34,
+    "productCredit": 0,
+    "eachSuiteExecutedOnce": true
+  },
+  "independentReview": {
+    "status": "ACCEPTED_SOURCE_AND_SAVED_LOGS",
+    "filename": "safari-trace-metadata-independent-final-review.json",
+    "bytes": 6074,
+    "sha256": "d930fb5a3f29b8cd2b145722483cf8e268da5d9547493c62cfed5f893456dede",
+    "reviewerReranTests": false,
+    "finalSourceAndSavedLogCountsAccepted": true
+  },
+  "rootReview": {
+    "sourceAccepted": true,
+    "additionalRequired119RunRequestedForConstructorRisk": true,
+    "proseCorrectionsApplied": [
+      "completed capture versus incomplete schema",
+      "post-open metadata checks before content reads"
+    ]
+  },
+  "enablementRevision": {
+    "previousProposal": "run116-artifacts/safari-driver-trace-proposal.json",
+    "previousProposalSha256": "d89824bc2d855fa32a5270f4cd79b15fca9de7c6c326803a18124a1908d9f662",
+    "SE_DEBUGCandidateExecuted": false,
+    "SE_DEBUGCandidatePublished": false,
+    "reason": "Pinned selenium.webdriver initializer sets DEBUG and a StreamHandler for SE_DEBUG; RemoteConnection logs raw parameters at DEBUG.",
+    "replacement": "Supported Service(enable_logging=True) only in the existing diagnostic factory. Ordinary NativeSafari instances retain False. No client logger changes or module-symbol replacement.",
+    "unexpectedGenericDebug": "Diagnostic stops before sink or native construction when inherited SE_DEBUG is nonempty."
+  },
+  "acceptedReviewCorrections": [
+    "Only final-directory open ENOENT can be an absent snapshot; disappearing entries are unavailable.",
+    "Every acquired metadata descriptor gets one close attempt; failed-close uncertainty survives finalization without later FD-number retries.",
+    "lsof file records must begin with f, with exact owned PID, writable REG descriptor, matching new-entry device/inode and bounded complete capture.",
+    "Named directory entry and held directory identity must agree after native close before candidate opening.",
+    "File reads allow at most a one-byte sentinel above 1MiB; retained bytes remain at most1MiB.",
+    "Filesystem and parse budget checks are cooperative, not blocked-syscall interruption promises."
+  ],
+  "evidenceLimits": {
+    "recordFraming": "UNESTABLISHED",
+    "ownSessionCorrelation": "UNESTABLISHED",
+    "selectionCommandConclusion": null,
+    "processOpenAssociationIsNotCreationOrSoleWriterOrSessionProof": true,
+    "rawLogOrLsofOutputPersistedByObserver": false,
+    "rawNativeLogsInArtifactPaths": false,
+    "nativeLoggerFileSizeCapConfigured": false,
+    "nativeLoggerDestinationChanged": false,
+    "nativeObservationPending": true,
+    "productImplementationFixtureRuntimeOrRequiredPolicyChanged": false
+  },
+  "nativeActionsThisTask": {
+    "browserSessions": 0,
+    "nativeSelections": 0,
+    "safaridriverCommands": 0,
+    "lsofCommands": 0,
+    "softwareupdateCommands": 0,
+    "installAttempts": 0,
+    "privilegeChanges": 0,
+    "permissionsOrTCCChanges": 0,
+    "reruns": 0,
+    "publications": 0
+  },
+  "primarySources": [
+    "https://github.com/SeleniumHQ/selenium/blob/f37502c8fdb53be1f4d171443249390222ac5b88/py/selenium/webdriver/safari/service.py",
+    "https://github.com/SeleniumHQ/selenium/blob/f37502c8fdb53be1f4d171443249390222ac5b88/py/selenium/webdriver/__init__.py",
+    "https://github.com/SeleniumHQ/selenium/blob/f37502c8fdb53be1f4d171443249390222ac5b88/py/selenium/webdriver/remote/remote_connection.py",
+    "https://www.selenium.dev/documentation/webdriver/browsers/safari/#logging",
+    "https://github.com/apple-oss-distributions/lsof/blob/7a8a1b2a3c0f35c30a5fcd0927f31d441c3e5255/lsof/lsof.8",
+    "https://bugs.webkit.org/show_bug.cgi?id=322937",
+    "https://github.com/titusfortner/selenium-logger/blob/0e39610041ca8efc5579ceee5fc937671294dd30/src/test/java/com/titusfortner/logging/SafariDriverLoggerTest.java",
+    "https://github.com/WebKit/WebKit/blob/862e1827a0d4bac1c761e9d44abd96fc11062f8f/Source/WebDriver/SessionHost.cpp",
+    "https://developer.apple.com/documentation/webkit/about-webdriver-for-safari.md"
+  ]
+}

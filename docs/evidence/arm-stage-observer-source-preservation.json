@@ -1,0 +1,207 @@
+{
+  "format": "panelreply-arm-stage-static-preservation-v1",
+  "baseCommit": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "baseTree": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-arm-stage-observer",
+  "method": "Static AST, exact source-segment, Git blob and parsed workflow comparison. No candidate module import or control execution.",
+  "candidateFiles": [
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "sha256": "ae31be7f56543dfe76a4f3fd044ac9dafa0a943e25f0514bf52e91b9c22608ba",
+      "bytes": 49838
+    },
+    {
+      "path": "docs/arm-webkit-stage-observation.md",
+      "sha256": "db22c408b5e035a1d00353747094bfc08f5c1088c0d73b63ca92286b2bd481c5",
+      "bytes": 19875
+    },
+    {
+      "path": "tests/arm_stage_observer.py",
+      "sha256": "346f3005ac830cd17dc76abd2bc9ca125a2981c89c5fa28260ccc14a1ed8ce6d",
+      "bytes": 23570
+    },
+    {
+      "path": "tests/arm_stage_observer_test.py",
+      "sha256": "07793e2b7a4306f8011c3d44f4115fb5bd052bf0b4b9d4dd3726972274613e60",
+      "bytes": 35416
+    },
+    {
+      "path": "tests/intake_browser_test.py",
+      "sha256": "8bcc393b64167643a7f6d25f0e2066bfd151f66f0f6544a7c4ede70a920f8ba5",
+      "bytes": 37204
+    },
+    {
+      "path": "tests/release_platform_runner.py",
+      "sha256": "94e7b0cd7ee3559a8deaf5893fbb4eaccb15e9c8ef11b9fa5377e81f07888aa4",
+      "bytes": 17045
+    }
+  ],
+  "integrationNormalization": {
+    "tests/intake_browser_test.py": {
+      "wholeModuleAstEqualAfterApprovedSyntaxOnly": true,
+      "contextExpressions": {
+        "stage('browser_close', class_id=2)": 1,
+        "stage('browser_launch', class_id=2)": 1,
+        "stage('class_setup', class_id=2)": 1,
+        "stage('class_teardown', class_id=2)": 1,
+        "stage('console_handler', self)": 1,
+        "stage('context_close', self)": 1,
+        "stage('default_timeout', self)": 1,
+        "stage('directory_cleanup', class_id=2)": 1,
+        "stage('goto', self)": 1,
+        "stage('new_context', self)": 1,
+        "stage('new_page', self)": 1,
+        "stage('pageerror_handler', self)": 1,
+        "stage('playwright_start', class_id=2)": 1,
+        "stage('playwright_stop', class_id=2)": 1,
+        "stage('route', self)": 1,
+        "stage('server_close', class_id=2)": 1,
+        "stage('server_shutdown', class_id=2)": 1,
+        "stage('setup', self)": 1,
+        "stage('teardown', self)": 1,
+        "stage('thread_join', class_id=2)": 1
+      },
+      "singleSuperclassMethodDelegation": 1,
+      "singleOuterInitializationFinalization": 0
+    },
+    "tests/release_platform_runner.py": {
+      "wholeModuleAstEqualAfterApprovedSyntaxOnly": true,
+      "contextExpressions": {
+        "stage('report_write')": 1,
+        "stage('result_start', test)": 1,
+        "stage('result_stop', test)": 1,
+        "stage('result_update', test)": 1,
+        "stage('source_after')": 1,
+        "stage('suite_run')": 1
+      },
+      "singleSuperclassMethodDelegation": 0,
+      "singleOuterInitializationFinalization": 1
+    }
+  },
+  "methodPreservation": {
+    "tests/browser_test.py": {
+      "declaredMethods": 11,
+      "originalMethodSourceSegmentsEqual": true
+    },
+    "tests/intake_browser_test.py": {
+      "declaredMethods": 42,
+      "originalMethodSourceSegmentsEqual": true
+    },
+    "tests/ui_browser_test.py": {
+      "declaredMethods": 12,
+      "originalMethodSourceSegmentsEqual": true
+    },
+    "tests/design_browser_test.py": {
+      "declaredMethods": 27,
+      "originalMethodSourceSegmentsEqual": true
+    },
+    "tests/product_browser_test.py": {
+      "declaredMethods": 29,
+      "originalMethodSourceSegmentsEqual": true
+    },
+    "tests/macos_product_browser_test.py": {
+      "declaredMethods": 2,
+      "originalMethodSourceSegmentsEqual": true
+    }
+  },
+  "selections": {
+    "portable": {
+      "count": 92,
+      "orderedIdsSha256": "188fc806a0f99c25964925065803798b4b8f9ca10238e4ed5e5124b680c7097a",
+      "unchanged": true
+    },
+    "callback": {
+      "count": 18,
+      "orderedIdsSha256": "7c894d1a3702c73fbbc461a3a19bc390935d9c5054a3d7562a777baca89c382d",
+      "unchanged": true
+    },
+    "spreadsheet-manual": {
+      "count": 12,
+      "orderedIdsSha256": "805ff3f7b30307492b4eacbb4d34fc3684c9b5b4ac209a2a5d2fe5d95b775acc",
+      "unchanged": true
+    }
+  },
+  "protectedBaseBlobs": {
+    "count": 746,
+    "allEqual": true,
+    "onlyChangedExistingPaths": [
+      ".github/workflows/demo-tests.yml",
+      "tests/intake_browser_test.py",
+      "tests/release_platform_runner.py"
+    ],
+    "includesApplicationPolicyAggregateAndNative119Controls": true
+  },
+  "workflow": {
+    "normalizedWholeWorkflowEqual": true,
+    "job": "apple-silicon-release",
+    "jobTimeoutMinutes": 35,
+    "originalBrowserCommandsAndDefaultConditionUnchanged": true,
+    "optionalPreparationContinueOnError": true,
+    "observerAndUploadRequireActualPrepSuccessAndFixedFlag": true,
+    "diagnosticUploadAfterBothOriginalUploads": true,
+    "aggregateSelectionUnchanged": true
+  },
+  "nativeDependency": {
+    "sharedEvidenceResultImportUnchanged": true,
+    "focusedInactiveControlDeclared": true,
+    "original119ControlsUnchanged": true,
+    "original119NotExecutedByThisCandidate": true
+  },
+  "helper": {
+    "imports": [
+      "hashlib",
+      "json",
+      "os",
+      "platform",
+      "re",
+      "stat",
+      "sys"
+    ],
+    "mainOpenDoesNotPublishCommandFile": true,
+    "prepPublishesExactlyOnceInSource": true
+  },
+  "controls": {
+    "declared": 31,
+    "executed": 0,
+    "ids": [
+      "ArmStageObserverControls.test_byte_cap_preserves_complete_prefix_and_bounded_terminal",
+      "ArmStageObserverControls.test_cancellation_exceptions_are_not_suppressed",
+      "ArmStageObserverControls.test_class_cleanup_retains_calls_order_and_existing_join_deadline",
+      "ArmStageObserverControls.test_close_failure_is_reported_once_after_terminal_without_closed_claim",
+      "ArmStageObserverControls.test_encoder_failure_preserves_body_and_emits_only_fixed_failure_category",
+      "ArmStageObserverControls.test_encoding_and_unexpected_observer_faults_do_not_repeat_the_body",
+      "ArmStageObserverControls.test_event_cap_preserves_original_actions_and_marks_only_diagnostic_incomplete",
+      "ArmStageObserverControls.test_exclusive_file_creation_does_not_overwrite_an_interposed_entry",
+      "ArmStageObserverControls.test_existing_or_symlink_directory_is_not_reused_or_read",
+      "ArmStageObserverControls.test_fixed_schema_rejects_unknown_text_without_exporting_it",
+      "ArmStageObserverControls.test_inactive_scope_never_opens_creates_or_logs",
+      "ArmStageObserverControls.test_intake_lifecycle_retains_existing_call_arguments_and_one_method_dispatch",
+      "ArmStageObserverControls.test_main_observer_never_publishes_or_reads_command_file_data",
+      "ArmStageObserverControls.test_method_delegation_retains_non_none_return_warning",
+      "ArmStageObserverControls.test_named_directory_replacement_is_visible_without_opening_replacement_content",
+      "ArmStageObserverControls.test_native_safari_result_dependency_remains_inactive_without_filesystem_io",
+      "ArmStageObserverControls.test_optional_preparation_creates_empty_owned_directory_then_appends_once",
+      "ArmStageObserverControls.test_optional_preparation_is_inactive_outside_actual_opted_in_arm_host",
+      "ArmStageObserverControls.test_optional_preparation_refuses_existing_directory_and_does_not_set_flag",
+      "ArmStageObserverControls.test_original_return_and_exception_survive_observer_write_error",
+      "ArmStageObserverControls.test_owned_file_modes_and_records_are_separate_from_close_evidence",
+      "ArmStageObserverControls.test_parent_writable_by_others_is_rejected_before_diagnostic_creation",
+      "ArmStageObserverControls.test_partial_output_append_retains_unknown_runner_parse_without_retry",
+      "ArmStageObserverControls.test_partial_write_is_not_retried_or_followed_by_a_terminal",
+      "ArmStageObserverControls.test_prep_close_error_retains_written_flag_but_returns_failure",
+      "ArmStageObserverControls.test_prep_directory_replacement_after_append_prevents_success",
+      "ArmStageObserverControls.test_result_callbacks_retain_records_output_and_existing_clock_calls",
+      "ArmStageObserverControls.test_setup_failure_keeps_original_framework_skip_of_method_and_teardown",
+      "ArmStageObserverControls.test_source_registry_and_parent_rejection_have_no_filesystem_effect",
+      "ArmStageObserverControls.test_symlink_parent_is_rejected_without_target_creation",
+      "ArmStageObserverControls.test_unrelated_output_path_is_not_opened_or_modified"
+    ]
+  },
+  "diffCheck": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "nativeBrowserServerOrCIExecution": false,
+  "productCreditAdded": 0
+}

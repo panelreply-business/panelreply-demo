@@ -1,0 +1,166 @@
+{
+  "format": "panelreply-run121-component-result-comparison-v1",
+  "recordedAt": "2026-11-29T00:37:54.480603+00:00",
+  "status": "VERIFIED_UNCHANGED_OUTCOMES",
+  "runId": 46206833660,
+  "source": {
+    "head": "65bac51775815c4327afc98887ceed9a2059511f",
+    "testedMerge": "8f2de5f3d8f2c3795ee5e47963f3c4d0ae411d90",
+    "tree": "5def051d547c6a9a929840a8cc418eeab13fb902",
+    "manifestSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+    "files": 232,
+    "allManifestBytesMatchPublishedHead": true
+  },
+  "sourceReuse": {
+    "executableEntries": 232,
+    "manifestUnchangedFromRun120": true,
+    "priorPublicationVerification": {
+      "file": "run120-checkpoint-publication-independent-verification.json",
+      "bytes": 3660,
+      "sha256": "112d678922297e3c90f636caef98c544e79ebe861d1f6c9c8000c3a1dfd309a2"
+    },
+    "originalSourceAndControlReviewsReused": true
+  },
+  "windows": {
+    "originalCases": 15,
+    "PASS": 15,
+    "FAIL": 0,
+    "caseIdentitiesOrderAndOutcomesMatchRun120": true,
+    "currentNativeIdentityAndBuildArtifactsVerified": true,
+    "fixtureCleaned": true,
+    "originalOwnerRejectionsAndCleanupAssertionsRetained": true,
+    "productCredit": 0
+  },
+  "sqlite": {
+    "scenarios": {
+      "observed": 8,
+      "errors": 0,
+      "notRun": 0
+    },
+    "phases": {
+      "OBSERVED": 72
+    },
+    "strictInspectionFindings": {
+      "REJECTED": 20,
+      "ACCEPTED": 18
+    },
+    "scenarioIdentitiesOrderAndOutcomesMatchRun120": true,
+    "nativeBuildMatchesPrerequisiteComponent": true,
+    "original15CasesAnd19ControlsPrecedeObservation": true,
+    "componentArtifactUploadedFirst": true,
+    "bothOutputDescriptorsClosed": true,
+    "fixtureCleaned": true,
+    "acceptance": "NOT_ESTABLISHED",
+    "productCredit": 0
+  },
+  "ocr": {
+    "originalControlIdsMatchRun120": true,
+    "kernelChildListControls": {
+      "ubuntu24": {
+        "passed": 17,
+        "failures": 0,
+        "skips": 0,
+        "seconds": 0.807,
+        "ownedChildEnumeration": "kernel /proc child list",
+        "modeledChildListFlag": false,
+        "shutdownTermRegression": "PASS",
+        "ownershipUnitControls": 4,
+        "processControls": 13,
+        "nativeOcrCredit": 0
+      },
+      "ubuntu26": {
+        "passed": 17,
+        "failures": 0,
+        "skips": 0,
+        "seconds": 0.768,
+        "ownedChildEnumeration": "kernel /proc child list",
+        "modeledChildListFlag": false,
+        "shutdownTermRegression": "PASS",
+        "ownershipUnitControls": 4,
+        "processControls": 13,
+        "nativeOcrCredit": 0
+      }
+    },
+    "ubuntu26": {
+      "nativeStatus": "PASS",
+      "nativeCases": 6,
+      "originalCaseIdentitiesOrderAndOutcomesMatchRun120": true,
+      "strictSignalZeroAbsenceProbes": 15,
+      "separateOwnedProcessIdentitiesVerified": true,
+      "productCredit": 0
+    },
+    "ubuntu24": {
+      "nativeStatus": "BLOCKED",
+      "nativeCases": 0,
+      "classification": {
+        "kind": "worker_startup_cause_unconfirmed",
+        "confirmedExternalBlocker": false,
+        "status": "BLOCKED"
+      },
+      "readinessDiagnostic": {
+        "stage": "engine_version",
+        "exitCode": 1,
+        "signal": null,
+        "spawnErrorCode": null,
+        "closed": true,
+        "stderrBytesObserved": 61,
+        "stderr": "bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted\n",
+        "stderrBytesRetained": 61,
+        "stderrTruncated": false
+      },
+      "observerExitCode": 2,
+      "sameClassificationAsRun120": true,
+      "productCredit": 0
+    }
+  },
+  "currentReceipts": [
+    {
+      "file": "run121-windows-independent-verification.json",
+      "bytes": 5213,
+      "sha256": "e57f751eefaee74534aa8758f8be2045205228996ea9cb0bcf21eeaa1c780d14"
+    },
+    {
+      "file": "run121-windows-sqlite-independent-verification.json",
+      "bytes": 52609,
+      "sha256": "1e67f3c228e445d39ed4f0de93c40147391bd96bfb94822662295ccfc5582d23"
+    },
+    {
+      "file": "run121-ocr-independent-verification.json",
+      "bytes": 10209,
+      "sha256": "ec57760591af3ceffdf20151fb466b5bcd71c5e722e7dfd9b5f0c7e48f3bc01d"
+    }
+  ],
+  "artifactApiSizeAndDigestVerified": [
+    {
+      "file": "windows-storage-component-evidence-attempt-1.zip",
+      "bytes": 198557,
+      "sha256": "85d1058143a0ce3dbf0d876a851806f622687ba25c80ad30690dacbd07983ae2"
+    },
+    {
+      "file": "run121-windows-sqlite.zip",
+      "bytes": 54412,
+      "sha256": "1d44fdebb92cfd33f97b9ae2a48abe2f42b66b7a35acccc5c934cdd12c4754ac"
+    },
+    {
+      "file": "ocr-isolation-host-ubuntu-24.04-attempt-1.zip",
+      "bytes": 25162,
+      "sha256": "b3ec4dce857c44c0ab3fa9d98fa7129d03bb5f173e13efd0986dba0166b5bf37"
+    },
+    {
+      "file": "ocr-isolation-host-ubuntu-26.04-attempt-1.zip",
+      "bytes": 27304,
+      "sha256": "3d773d0297820d6cacf1721e10395462988dca3c47f7af8a42ad14aae772809b"
+    }
+  ],
+  "savedDataReaderExecution": {
+    "file": "run121-components-saved-data-reader-results.json",
+    "bytes": 3076,
+    "sha256": "09e2bbd93418fac5c0671a0fd871453e56ad21e157ed6c96cabac6f43b69381e"
+  },
+  "auditOnlyCorrection": {
+    "file": "run121-component-comparison-audit-correction.json",
+    "bytes": 1007,
+    "sha256": "fa30d5ec3e805cae581f41612f7ad26e74277fa9a618fb0c40b229972f5ce929"
+  },
+  "scope": "Saved actual Run 121 artifact, log, API and Git-object review. Prior executable/control reviews reused. No tests, native/browser actions, privilege or source changes, manual CI reruns or publication. Repeated executions add no distinct product cases. Native components and diagnostics remain outside product counts."
+}

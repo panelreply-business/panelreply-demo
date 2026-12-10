@@ -1,0 +1,176 @@
+{
+  "format": "panelreply-selected-login-failure-verification-v1",
+  "recordedAt": "2026-11-28T19:25:54.275713+00:00",
+  "runId": 46180584874,
+  "jobId": 141089001042,
+  "jobConclusion": "failure",
+  "source": {
+    "head": "7d4978206535ff81531ee0a1ce2d171caa2afa29",
+    "testedMerge": "e32d026ace04243614bdf2108dc37a9f7b4379c3",
+    "tree": "5f0324985c2d3168258505133ebeece2d62fd1e4",
+    "manifestSha256": "3aed7d87bbcef50f9ea4c36e52771f44412d7234a6634215f287386aec464ed0",
+    "files": 217,
+    "allManifestBytesMatchPublishedHead": true,
+    "dirty": false,
+    "stable": true
+  },
+  "artifacts": [
+    {
+      "id": 15278160063,
+      "file": "run112-spreadsheet-manual-firefox.zip",
+      "sha256": "566ce5ae2e5fa46324f8056e644886769257230eca3862793e37f48833500c38",
+      "bytes": 13212
+    },
+    {
+      "id": 15277852022,
+      "file": "run112-spreadsheet-manual-firefox-preview.zip",
+      "sha256": "f995f5a7141a0e76752fff905ca0faf0cdffeb18417b1331e898fc8698ee6ab3",
+      "bytes": 183750
+    }
+  ],
+  "report": {
+    "jsonSha256": "ed8840444c8c18c551b52ecfa2c181c7c9f6b16cb667b675df32fc70beb12254",
+    "totals": {
+      "passed": 11,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "notRun": 0,
+      "incomplete": 0
+    },
+    "infrastructureErrors": [],
+    "platform": {
+      "os": "Darwin",
+      "release": "24.6.0",
+      "architecture": "x86_64",
+      "python": "3.12.10",
+      "node": "v24.19.0",
+      "playwright": "1.62.0",
+      "browserEngine": "firefox",
+      "browserChannel": "bundled",
+      "observedBrowsers": [
+        {
+          "engine": "firefox",
+          "channel": "bundled",
+          "version": "153.0",
+          "executableOverride": false,
+          "executablePath": null
+        },
+        {
+          "engine": "firefox",
+          "channel": "bundled",
+          "version": "153.0",
+          "executableOverride": false,
+          "executablePath": null
+        }
+      ],
+      "emulated": false
+    }
+  },
+  "failedCase": {
+    "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_data_survives_fixed_entrypoint_restart",
+    "status": "FAIL",
+    "firstFailingAssertion": "tests/product_browser_test.py:70 expect(self.page).to_have_url(self.origin + self.home_path)",
+    "caller": "tests/product_browser_test.py:940 initial self.login(), before project creation or restart",
+    "existingAssertionDeadlineMs": 5000,
+    "observedPath": "/login",
+    "expectedPath": "/panels",
+    "accessibilitySnapshot": {
+      "status": "Signing in\u2026",
+      "usernameDisabled": true,
+      "passwordDisabled": true,
+      "signInDisabled": true
+    },
+    "methodDurationMs": 30438.154,
+    "durationScope": "Unittest method accounting includes setup and teardown. This is not a measured login request duration."
+  },
+  "previewLimit": {
+    "files": [
+      "spreadsheet-macos-manual-and-unavailable-ocr.jpg",
+      "spreadsheet-selected-project.jpg"
+    ],
+    "capturedBy": "Later passing selected-project and macOS manual OCR methods",
+    "failurePageScreenshotRetained": false
+  },
+  "sameRelevantCodeAsRun111": {
+    "head": "b7f435ed2d42b9f8349aa294c1da7e6eaf9d2380",
+    "files": [
+      {
+        "path": "workspace/login.js",
+        "sha256": "7756811688ab7c5d19f3abc0652fea6c895d7f81938005ff75b906a777aa0dec"
+      },
+      {
+        "path": "workspace/login.html",
+        "sha256": "0cbe93901a23a571b7d1ac021462273aa951b4c6b420691ec2e8257143e91029"
+      },
+      {
+        "path": "workspace/auth.cjs",
+        "sha256": "a9619dbd1231feec4a7f18b1e976dba3da2c83b61f8bdb2dd92420f2a90884c5"
+      },
+      {
+        "path": "workspace/api.cjs",
+        "sha256": "b01e70c9bb360d95b4bebc0dacee6ccde7bb4c5f462fd7ad65feec60d0c9205e"
+      },
+      {
+        "path": "workspace/store.cjs",
+        "sha256": "0271c1e6f8ce0017411451075d22c423c64d16f9e2bddeeef587f53c407403db"
+      },
+      {
+        "path": "spreadsheet-server.cjs",
+        "sha256": "f552f097b884ce1ba77ee6afd6a0eaa34aea108dc2bf6745346bbe26abcd5a94"
+      },
+      {
+        "path": "workspace-server.cjs",
+        "sha256": "2060fd95df666c9e71da44b3863f074df0997f8776362ff704ddb160edd01707"
+      },
+      {
+        "path": "tests/product_browser_test.py",
+        "sha256": "0b11362822b9bddd7211a2951b948c7edd6f4c8571f0ac5fc613b9bed850849b"
+      },
+      {
+        "path": "tests/workspace_browser_test.py",
+        "sha256": "1dd8c1d7b2c3e5209b69fa0ccbe745e3393b55afb1cd9845ba63ec3cab23d09e"
+      },
+      {
+        "path": "tests/macos_product_browser_test.py",
+        "sha256": "05dd5e9e30e7141886d96849b3bdfdca060df498277f2f2d8b7f59e9658af50f"
+      },
+      {
+        "path": "tests/release_platform_runner.py",
+        "sha256": "72563097acc7c6ace692ab9fc6956dc7eced058968946fe3fc452aadb01c677d"
+      },
+      {
+        "path": "tests/browser_engine.py",
+        "sha256": "af33fc4c4534b03434fa2b0a415a5169bdb21efe78e4c30927a536b3abddb8a9"
+      }
+    ],
+    "priorSamePlatformCaseStatus": "PASS",
+    "priorBrowserVersions": [
+      "153.0"
+    ],
+    "priorNodeVersions": [
+      "v24.19.0"
+    ],
+    "sameCaseAcrossPriorPlatforms": 9
+  },
+  "sourceInterpretation": {
+    "loginClient": "The submit handler disables fields and sets Signing in before awaiting fetch and response.json. Navigation occurs only after response validation. Its catch clears the pending status and re-enables controls.",
+    "auth": "Unchanged asynchronous scrypt N32768/r8/p3 and two-login concurrency limit. No stage timing was captured.",
+    "sourceChangeScope": "Between Run 111 and 112, new executable code is Safari PTY inventory and its tests, plus an import in the Safari harness tests. Added workflow steps are inside the installed-Safari job, after its baseline artifacts."
+  },
+  "observationGaps": [
+    "No retained native browser request dispatch timestamp",
+    "No retained Python route callback or continuation timestamp",
+    "No retained server admission or auth duration",
+    "No retained response-header/body completion timestamp",
+    "No retained navigation request timing"
+  ],
+  "conclusion": "Newly observed first-login failure on unchanged relevant application/test code. Existing evidence does not determine a product, browser, routing or host delay, nor establish causation by the new Safari diagnostics. Later passing logins do not prove a cause or repair.",
+  "nextDiagnosticProposal": "Add bounded passive request, response, requestfinished and requestfailed timing for the existing first login, plus routing handoff timing if needed. Preserve original actions, the 5000ms assertion and all security controls. Record fixed event names, relative times, method and allowlisted route/status only. Do not retain bodies, credentials, cookies, tokens or raw errors. Any new capture is a diagnostic change, not an unchanged-code retry or repair credit.",
+  "newTestsExecuted": 0,
+  "sourceEdits": 0,
+  "reruns": 0,
+  "publication": false
+}

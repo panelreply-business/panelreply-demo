@@ -1,0 +1,67 @@
+{
+  "format": "panelreply-safari-strict-comparison-local-verification-v1",
+  "scope": "Linux harness and static checks only, no native Safari product result",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-original-read",
+  "baseCommit": "577225f09b077cee39af3182b0f73341986c9a9e",
+  "runtime": {
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "checks": {
+    "focused": {
+      "count": 13,
+      "seconds": 0.793,
+      "status": "PASS"
+    },
+    "fullHarness": {
+      "count": 48,
+      "seconds": 2.98,
+      "status": "PASS"
+    },
+    "compile": "PASS",
+    "diffCheck": "PASS"
+  },
+  "files": {
+    "tests/release_safari_runner.py": {
+      "sha256": "373dce7ecc2d5d25ba992790d42064492cad9e4351256fdaed16331edfaf3b11",
+      "bytes": 23512
+    },
+    "tests/safari_log_observer.py": {
+      "sha256": "aa0ac327312da30ca2bfb37d2149d1304801584e429491590ae58fd42930d6de",
+      "bytes": 17673
+    },
+    "tests/safari_runner_test.py": {
+      "sha256": "dcb7a43d74c0129840840968450700044f2c291a9bb3107a6d9c45dff522c79a",
+      "bytes": 111067
+    },
+    "tests/safari_strict_file_probe.py": {
+      "sha256": "763013650e2b6ee3dada764b9590745fded05ced664f62415fa232079b92867c",
+      "bytes": 16322
+    }
+  },
+  "logs": {
+    "/workspace/scratch/295f657b2ab3/safari-strict-focused-2026-11-28.log": {
+      "sha256": "6bf20cfbd4dc512ebbe6d40072bec2bdceecb84ea3480bca609f89e88ac29a28",
+      "bytes": 2959
+    },
+    "/workspace/scratch/295f657b2ab3/safari-harness48-strict-comparison-2026-11-28.log": {
+      "sha256": "5e4e888137090aecfdc76df1873a1cad814d09806434a5dd18f2073782822567",
+      "bytes": 10302
+    }
+  },
+  "limitations": [
+    "No installed Safari is available locally.",
+    "Paired diagnostics compare their own two native identities. All original/probe identities must be checked when interpreting CI.",
+    "All paired observations have zero product test credit."
+  ],
+  "commit": "09124c7cbaeaa6b6396a413756d0083da5bb0b0c",
+  "tree": "1f6a10ac4e674999f709a3cc95745d9b61cda360",
+  "independentReview": {
+    "agent": "/root/recovery_browser_check/native_selection_review",
+    "scope": "source and test review only",
+    "result": "No blocker",
+    "ranTests": false,
+    "changedFiles": false
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "format": "panelreply-run120-native-safari-focused-independent-review-v1",
+  "verdict": "ACCEPTED_RETAINED_EVIDENCE",
+  "runId": 46204204319,
+  "head": "a373f22d0506262e314b7dc44a809827be982b17",
+  "testedMerge": "c1cfb26b1bad4f93f5464e903f152bfcb29959d3",
+  "manifestSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+  "manifestEntries": 232,
+  "metadata": {
+    "file": "run120-safari-api-metadata.json",
+    "sha256": "51423987d897f0258ccbaaceff1081b3d406fe768ee8812b305d9527e208c84c"
+  },
+  "artifactDigests": [
+    {
+      "file": "run120-safari.zip",
+      "id": 15286702972,
+      "bytes": 48285,
+      "sha256": "be305cb32ce642db972e1ba26c046a90234f447515c2282c3ad203c0922c0acf"
+    },
+    {
+      "file": "run120-safari-previews.zip",
+      "id": 15286862681,
+      "bytes": 752795,
+      "sha256": "ad1e32071ad01b01b1b9c1614e4ee2fa79f5cfefadac8fd94c95f0f7da7c115d"
+    },
+    {
+      "file": "run120-safari-pty.zip",
+      "id": 15286718132,
+      "bytes": 2269,
+      "sha256": "cbac85fe19aae15781dc366094fe31dd08d80cfc591296cd583b38c4df14943c"
+    },
+    {
+      "file": "run120-safari-transport.zip",
+      "id": 15286762852,
+      "bytes": 4305,
+      "sha256": "b07532b6c59b1ee395d38228b57ec69a47c8cad10188f3da618da114c0e282eb"
+    }
+  ],
+  "source": "Both original reports match all 232 independently Git-verified expected entries. Diagnostic source keys, original report bytes and prior PTY bytes match.",
+  "originalReportedOutcomes": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+      "status": "PASS"
+    }
+  ],
+  "originalReadFailures": [
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "methodException": "TimeoutException",
+      "originalFileRead": "REJECTED",
+      "error": {
+        "name": "NotReadableError",
+        "code": 0
+      },
+      "additionalReads": 0
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "methodException": "TimeoutException",
+      "originalFileRead": "REJECTED",
+      "error": {
+        "name": "NotReadableError",
+        "code": 0
+      },
+      "additionalReads": 0
+    }
+  ],
+  "infrastructureErrors": 0,
+  "controls": {
+    "required": {
+      "passed": 119,
+      "eachSourceIdExactlyOnce": true,
+      "excludedProductCredit": true,
+      "seconds": 8.775
+    },
+    "isolated": {
+      "passed": 46,
+      "eachSourceIdExactlyOnce": true,
+      "excludedProductCredit": true,
+      "seconds": 0.588
+    }
+  },
+  "controlInventorySha256": "329b390021e83d25015d3ccd7862d532023afa4db73b776afacc843351ee04f2",
+  "jobLog": {
+    "file": "run120-native-safari-job.log",
+    "bytes": 87991,
+    "sha256": "a04e3a905370f516f15f32b394bc44b44e4874a034bacfb6a25768026cf64510"
+  },
+  "transport": {
+    "status": "INCONCLUSIVE",
+    "stopReason": "SERVER_STATE_UNCONFIRMED",
+    "freshModes": 3,
+    "arrayBufferError": {
+      "name": "NotReadableError",
+      "code": 0
+    },
+    "bodyModesReceivedBytes": [
+      0,
+      0
+    ],
+    "finalSessionCleanup": "CLOSED",
+    "finalServerCleanup": "CLOSED",
+    "finalOwnedConnection": "CLOSED",
+    "originalAndDiagnosticSessionHashesDistinct": true,
+    "runtimeAndFixtureStable": true
+  },
+  "trace": {
+    "status": "UNAVAILABLE",
+    "reason": "LOG_ASSOCIATION_MISSING",
+    "commandCaptureComplete": true,
+    "commandStdoutBytes": 123,
+    "commandStderrBytes": 0,
+    "commandCleanup": "OWNED_PROCESS_REAPED",
+    "filterCounts": {
+      "status": "OBSERVED",
+      "scanComplete": true,
+      "scope": "COMPLETE_RECORD_SET",
+      "counts": {
+        "fileRecords": 3,
+        "regularRecords": 0,
+        "accessWriteOnly": 0,
+        "accessReadWrite": 0,
+        "accessReadOnly": 0,
+        "accessMissingOrOther": 0,
+        "writableRegularRecords": 0,
+        "candidatePathMatches": 0,
+        "identitySyntaxValid": 0,
+        "deviceMatches": 0,
+        "inodeMatches": 0,
+        "identityMatches": 0
+      }
+    },
+    "content": "NOT_READ",
+    "ownSessionCorrelation": "UNESTABLISHED",
+    "recordFraming": "UNESTABLISHED",
+    "metadataDescriptors": "CLOSED",
+    "descriptorCounts": {
+      "opened": 6,
+      "closeAttempts": 6
+    }
+  },
+  "readOnlyAuditCorrection": {
+    "initialExitCode": 1,
+    "cause": "Initial inline checker compared full original native identity with the intentionally path-stripped diagnostic identity.",
+    "correction": "Check the three original fixed paths, remove exactly those three path fields, then require equality of every remaining field. No source, artifact or test outcome changed."
+  },
+  "limits": [
+    "Three validated file records failed the exact REG filter in this completed capture. Actual alternative types were not exported.",
+    "All later counters are zero because no record reached those comparisons. This is not evidence of access, path, device or inode mismatch.",
+    "One completed/reaped lsof child and six closed metadata descriptors do not attest termination of the native service.",
+    "Successful final cleanup does not erase retained SERVER_STATE_UNCONFIRMED.",
+    "No content was read, no writer/session/framing conclusion was established, and no cause or repair of the product upload failure follows.",
+    "Preview archive was digest-verified only, without visual review.",
+    "No download, new test, browser/native action, source edit or CI rerun was performed by this review."
+  ],
+  "verifier": {
+    "file": "verify_run120_safari_focus.py",
+    "sha256": "18d5d97ce7ca27d848afbc51b9699fb1a1d8209899f8c14f69707eaf4f1a65b1"
+  },
+  "productCreditAdded": 0
+}

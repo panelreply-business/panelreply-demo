@@ -1,0 +1,39 @@
+{
+  "format": "panelreply-selected-login-boundaries-root-review-v1",
+  "recordedAt": "2026-11-28T20:24:59.093541+00:00",
+  "baseCommit": "4281ee4df413ab27ab4e47705a4e1f2cc5bb674d",
+  "candidateCommit": "bf61c2a6c07a343f37cbff9d83cccd6cc366453c",
+  "allSevenFilesByteIdenticalToCandidate": true,
+  "files": {
+    "docs/evidence/playwright-assertion-source-review-2026-11-28.json": "18e59d3ca661b846b2898487e0dc4ae17117544100c3fde70c0571895ea74703",
+    "docs/evidence/selected-login-boundaries-controls-2026-11-28.log": "2a9d74e8ed89e2b48b10999e45c7e5148c6a932a614448b83b063b9f2a081f24",
+    "docs/evidence/selected-login-boundaries-verification-2026-11-28.json": "140f8cf63ddaeb2091571354b1010eb7e80b4fbf78ba5a42324cabae46ab77da",
+    "docs/selected-login-observer.md": "4b71fe25d6d7111fa29d01ad23cefdedf475ba222cc27bfb6232e28f407970de",
+    "tests/product_browser_test.py": "67e394e308b67c7fb974ffb9f56e2cbc245b2c989101097962498d469258c971",
+    "tests/selected_login_observer.py": "775e9829074e7f327d90f2bea6424e4aea6198f0268011d38da68457d5951b4c",
+    "tests/selected_login_observer_test.py": "1f6f17ff6eddf29ace946e79d3496bdd552a420ccfa33251ee600e72d0675331"
+  },
+  "wholeProductModuleAstMatchesBaseAfterRemovingOnlyNewImportAndTwoContexts": true,
+  "originalClassMethodsCompared": 42,
+  "protectedFilesByteIdenticalToBase": [
+    "workspace/login.js",
+    "workspace/auth.cjs",
+    "workspace/api.cjs",
+    "tests/release_platform_runner.py",
+    "scripts/aggregate-test-evidence.cjs",
+    "tests/browser-requirements.txt",
+    "tests/workspace_browser_test.py",
+    "docs/test-milestones.json"
+  ],
+  "focusedControlsPassed": 13,
+  "rootRepeatedFocusedControls": false,
+  "independentSourceReview": "Accepted by /root/recovery_browser_check/native_selection_review. No concrete defect found.",
+  "scope": [
+    "Fixed Python submit-expression and URL-assertion-call boundaries only.",
+    "Original actions, arguments, order, return values, exceptions and default five-second assertion remain intact.",
+    "Existing 3-observation, 32-event, 16-request and 60000-ms display limits remain intact.",
+    "No exact native deadline can be computed as Python assertion entry plus 5000 ms.",
+    "Original Run 113 callback FAIL remains. No production sign-in repair or new native execution is claimed."
+  ],
+  "productCredit": 0
+}

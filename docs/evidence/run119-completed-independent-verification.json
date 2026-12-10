@@ -1,0 +1,497 @@
+{
+  "format": "panelreply-completed-independent-aggregate-verification-v1",
+  "recordedAt": "2026-11-28T23:30:16.253092+00:00",
+  "runId": 46200721216,
+  "runNumber": 119,
+  "attempt": 1,
+  "conclusion": "failure",
+  "source": {
+    "headCommit": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+    "sourceCommit": "659f5049b72412b0cc56072b959354581142c3a8",
+    "gitTreeHash": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+    "sourceTreeSha256": "f213a6ec7970d83fe1e5b098867056fc055ac84ea793e412994d74b086aec31f",
+    "dirty": false,
+    "cleanCommittedEvidence": true,
+    "manifestFiles": 230,
+    "nativeSourceVerificationFile": "run119-ocr-independent-verification.json",
+    "nativeSourceVerificationSha256": "9a8a80c09c8887e7386cbd3992089029eca6bf37be61ff1049d4d1a0a0d865f1"
+  },
+  "apiMetadata": {
+    "file": "run119-final-api-metadata.json",
+    "sha256": "be2d9b923ce8f52c97eb14539f75f7030db9d32a556c15f4d84ed31dd34bf054"
+  },
+  "inventory": {
+    "jobs": 41,
+    "jobConclusions": {
+      "success": 39,
+      "failure": 2
+    },
+    "failedJobs": [
+      {
+        "id": 141152065525,
+        "name": "Installed Safari fixed product workflows",
+        "failedSteps": [
+          "Exercise the installed Safari with six product journeys"
+        ]
+      },
+      {
+        "id": 141155042046,
+        "name": "Account for distinct product and platform tests",
+        "failedSteps": [
+          "Report the measured totals and separate release decisions"
+        ]
+      }
+    ],
+    "cancelledJobs": [],
+    "artifacts": 53,
+    "releaseInputArchives": 36,
+    "aggregateReports": 47,
+    "platformKeys": 29,
+    "diagnosticArtifacts": [
+      {
+        "id": 15285940769,
+        "name": "diagnostic-native-safari-file-transport-attempt-1",
+        "size_in_bytes": 4167,
+        "digest": "sha256:070c9ca30fd461d975ccb17c906ca7043f88f1e6ed19a67b978d5dbfe3abceaf"
+      },
+      {
+        "id": 15285603730,
+        "name": "diagnostic-native-safari-pty-inventory-attempt-1",
+        "size_in_bytes": 2267,
+        "digest": "sha256:cc61905d514d72bf3936c5e67b0adaa1a7c852f1bad527b55ebd5bb3d1a0687e"
+      },
+      {
+        "id": 15285069963,
+        "name": "diagnostic-windows-sqlite-observation-attempt-1",
+        "size_in_bytes": 54306,
+        "digest": "sha256:6c009021963b533807969e44840a6de3faffff34ca1820bb43a0b5b2c8304533"
+      }
+    ],
+    "incompleteReports": [
+      "release-native-safari-macos-15-intel-attempt-1/spreadsheet-manual-safari.json"
+    ],
+    "infrastructureReports": []
+  },
+  "aggregate": {
+    "artifactId": 15284994416,
+    "zipSha256": "d5f0977a1e96a88d78275ec984121b870288988ac8a6ef1588f393393a4419ee",
+    "zipBytes": 1365561,
+    "jsonSha256": "bce7e2da8bc5914454d9ac80274653be1f609412142211e8bbdb748ee59c5eb4",
+    "jsonBytes": 38189023,
+    "valid": true,
+    "independentlyRecounted": true,
+    "jobLogFile": "run119-aggregate-job.log",
+    "jobLogSha256": "0b8da5b100bb08955353f944fee34e15ac881643e46aebf0884a64ae608c4ecd",
+    "uniqueExecutionIdentity": [
+      "id",
+      "platformKey"
+    ],
+    "uniqueExecutionsIncludingHarness": 32970,
+    "product": {
+      "total": 32441,
+      "PASS": 32439,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 0,
+      "ERROR": 2
+    },
+    "distinctCases": {
+      "total": 9440,
+      "generated": 7467,
+      "notMarkedGenerated": 1973,
+      "passingOnEveryObservedPlatform": 9438,
+      "withAnyPass": 9438,
+      "withUnresolvedOutcome": 2
+    },
+    "productScopes": {
+      "callback": {
+        "executions": {
+          "total": 14164,
+          "PASS": 14164,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 3519,
+          "generated": 2389,
+          "passingOnEveryObservedPlatform": 3519,
+          "withUnresolvedOutcome": 0
+        }
+      },
+      "spreadsheet": {
+        "executions": {
+          "total": 15935,
+          "PASS": 15933,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 2
+        },
+        "distinctCases": {
+          "total": 4220,
+          "generated": 3782,
+          "passingOnEveryObservedPlatform": 4218,
+          "withUnresolvedOutcome": 2
+        }
+      },
+      "shared": {
+        "executions": {
+          "total": 2342,
+          "PASS": 2342,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 1701,
+          "generated": 1296,
+          "passingOnEveryObservedPlatform": 1701,
+          "withUnresolvedOutcome": 0
+        },
+        "availableTo": [
+          "callback",
+          "spreadsheet"
+        ],
+        "counting": "Counted once in portfolio totals, not added to either app-specific bucket."
+      }
+    },
+    "harness": {
+      "total": 529,
+      "PASS": 529,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 0,
+      "ERROR": 0
+    },
+    "observations": 40123,
+    "duplicateObservationsExcluded": 7153,
+    "requirements": {
+      "automated": {
+        "PASS": 55,
+        "FAIL": 1
+      },
+      "manual": {
+        "NOT_TESTED": 7
+      },
+      "unresolvedAutomated": [
+        "spreadsheet-program-darwin-x86_64-safari"
+      ],
+      "matchingAndCompletenessIndependentlyRecomputed": true
+    },
+    "unresolvedProductExecutions": [
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "spreadsheet",
+        "status": "ERROR"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "spreadsheet",
+        "status": "ERROR"
+      }
+    ],
+    "safariOriginalProductExecutions": [
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+        "productScope": "callback",
+        "status": "PASS"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+        "productScope": "callback",
+        "status": "PASS"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+        "productScope": "callback",
+        "status": "PASS"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+        "productScope": "spreadsheet",
+        "status": "ERROR"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+        "productScope": "spreadsheet",
+        "status": "ERROR"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+        "productScope": "spreadsheet",
+        "status": "PASS"
+      }
+    ],
+    "diagnosticArtifactsExcludedFromAggregateInputs": true,
+    "nativeComponentsExcludedFromProductCounts": true,
+    "separatePythonNativeAndDiagnosticControlsExcludedFromAggregateRows": true,
+    "windowsSqliteDiagnosticOutsideReleaseInputs": true,
+    "policy": {
+      "path": "docs/test-milestones.json",
+      "sha256": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216"
+    },
+    "policyBytesMatchPublishedHead": true,
+    "comparisonWithRun118": {
+      "product": {
+        "unchanged": false
+      },
+      "harness": {
+        "unchanged": true
+      },
+      "distinctCases": {
+        "unchanged": false
+      },
+      "productScopes": {
+        "unchanged": false
+      },
+      "observations": {
+        "unchanged": false
+      },
+      "duplicateObservationsExcluded": {
+        "unchanged": true
+      },
+      "requiredPlatforms": {
+        "unchanged": false
+      }
+    },
+    "missingEvidenceComparedWithRun118": {
+      "releaseArchives": [],
+      "reportLabels": [],
+      "executionRowsAbsent": 0,
+      "newExecutionRows": 122,
+      "groups": [],
+      "scope": "Missing aggregate evidence is not assigned a test outcome. Prior passes do not supply current credit."
+    },
+    "restoredEvidenceComparedWithRun118": {
+      "reportLabels": [
+        "release-apple-silicon-macos-15-attempt-1/webkit-callback.json",
+        "release-apple-silicon-macos-15-attempt-1/webkit-portable.json",
+        "release-apple-silicon-macos-15-attempt-1/webkit-spreadsheet-manual.json"
+      ],
+      "executionRowsRestoredComparedWithRun118": 122,
+      "newRowsWithoutEarlierRun117Identity": 0,
+      "currentRestoredOutcomes": {
+        "PASS": 122
+      },
+      "currentRestoredScopes": {
+        "callback": 83,
+        "shared": 27,
+        "spreadsheet": 12
+      },
+      "distinctProductCaseChange": 0,
+      "scope": "Restored rows receive only their current report outcomes. Restored platform observations are not additional distinct product cases."
+    },
+    "reportCatalogVerification": {
+      "currentCatalogBoundToActualArchive": true,
+      "artifactId": 15285134246,
+      "zipFile": "run119-apple-silicon.zip",
+      "zipBytes": 502803,
+      "zipSha256": "017f19d9411c1291a5ad7a95cea287ef3c3ac062e101c36c59694a4103081829",
+      "members": [
+        "chromium-callback.json",
+        "chromium-spreadsheet-manual.json",
+        "chromium-portable.json",
+        "firefox-callback.json",
+        "firefox-portable.json",
+        "firefox-spreadsheet-manual.json",
+        "node.json",
+        "webkit-callback.json",
+        "webkit-portable.json",
+        "webkit-spreadsheet-manual.json"
+      ],
+      "missingPlannedMembers": [],
+      "scope": "Current archive members determine report availability. Missing reports and log-only lines receive no current execution credit."
+    },
+    "numericTargetReached": true,
+    "fullGoalAchieved": false,
+    "productReleaseDecisions": {
+      "callback": "NOT_DETERMINED_BY_TEST_COUNT",
+      "spreadsheet": "NOT_DETERMINED_BY_TEST_COUNT"
+    }
+  },
+  "appleSiliconCompletedAndMissingEvidence": {
+    "receiptFile": "run119-apple-silicon-verification.json",
+    "receiptSha256": "cf54cd7bd6537a9f0a2e4c5c23aa0ff10dadb2953e765e761aa561b61e629f0b",
+    "currentAggregateRows": {
+      "product": {
+        "total": 7407,
+        "PASS": 7407,
+        "SKIP": 0,
+        "TODO": 0,
+        "EXPECTED_FAILURE": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0,
+        "RUNNING": 0,
+        "CANCELLED": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "FAIL": 0,
+        "ERROR": 0
+      },
+      "harness": {
+        "total": 112,
+        "PASS": 112,
+        "SKIP": 0,
+        "TODO": 0,
+        "EXPECTED_FAILURE": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0,
+        "RUNNING": 0,
+        "CANCELLED": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "FAIL": 0,
+        "ERROR": 0
+      }
+    },
+    "missingPlannedReports": [],
+    "logOnlyWebKitCredit": 0,
+    "scope": "Current completed reports retain measured outcomes. Missing reports receive no inherited outcomes or credit."
+  },
+  "separateNativeAndDiagnosticEvidence": {
+    "safariReceipt": {
+      "file": "run119-safari-focused-independent-review.json",
+      "sha256": "fac381a3bfadba5a2281690c1b9f8b3fdae2c8bec7577673e577ed69841309ba"
+    },
+    "safariPrimaryReceipt": {
+      "file": "run119-safari-verification.json",
+      "sha256": "9ba2993326d6024af9c7f224a17e4806f6e2314c310c7ba7b190e02ee702263d"
+    },
+    "originalSafariOutcomesMatchAggregate": true,
+    "safariInfrastructureErrors": 0,
+    "safariControlsExcludedFromProductRows": {
+      "required": {
+        "PASS": 119,
+        "seconds": 9.659
+      },
+      "isolated": {
+        "PASS": 40,
+        "seconds": 0.775
+      },
+      "nativeProductCreditFromControls": 0
+    },
+    "safariTransport": {
+      "status": "INCONCLUSIVE",
+      "stopReason": "SERVER_STATE_UNCONFIRMED",
+      "sessionCleanup": "CLOSED",
+      "serverCleanup": "CLOSED",
+      "ownedConnection": "CLOSED",
+      "sourceFixtureAndBaselineUnchanged": true,
+      "threeModePagesRemoved": true,
+      "rawBody": {
+        "bytes": 0,
+        "complete": false,
+        "reason": "BODY_INCOMPLETE"
+      },
+      "multipartBody": {
+        "bytes": 0,
+        "complete": true,
+        "reason": "MULTIPART_START"
+      },
+      "scope": "Final owned cleanup does not erase the earlier stop reason or establish successful file delivery or OS-wide process absence."
+    },
+    "safariTrace": {
+      "status": "UNAVAILABLE",
+      "reason": "LOG_ASSOCIATION_MISSING",
+      "ownSessionCorrelation": "UNESTABLISHED",
+      "recordFraming": "UNESTABLISHED",
+      "content": "NOT_READ",
+      "selectionCommandConclusion": null,
+      "oneLsofCommandCompletedAndOwnedProcessReaped": true,
+      "ownedMetadataDescriptors": {
+        "opened": 6,
+        "closeAttempts": 6,
+        "state": "CLOSED"
+      },
+      "scope": "A known owned service/session digest and one new regular candidate did not establish a process-open log association. No trace content, session attribution, selection result, grant or denial follows."
+    },
+    "windowsSqliteReceipt": {
+      "file": "run119-windows-sqlite-independent-verification.json",
+      "sha256": "dde7d64ceb3560b180496577ebf5e59245a2c2571e53b9596cc63a8368477518"
+    },
+    "windowsSqliteCollection": {
+      "status": "OBSERVATIONS_COMPLETE",
+      "scenarioTotals": {
+        "observed": 8,
+        "errors": 0,
+        "notRun": 0
+      },
+      "phaseStatusCounts": {
+        "OBSERVED": 72
+      },
+      "strictInspectionObservationCounts": {
+        "REJECTED": 20,
+        "ACCEPTED": 18
+      },
+      "acceptance": "NOT_ESTABLISHED",
+      "releaseCredit": false,
+      "productPassing": 0
+    }
+  },
+  "historicalLoginFailures": {
+    "run112MacFirefoxSpreadsheet": "Cause remains unresolved. Current observed outcome is separate from repair evidence.",
+    "run113MacWebKitCallback": "Cause remains unresolved. Current observed outcome is separate from repair evidence.",
+    "pythonBoundaryMarkersAreNotNativeAssertionTimestamps": true,
+    "currentExecutions": [
+      {
+        "id": "product_browser_test.SpreadsheetProductBrowserTests.test_spreadsheet_data_survives_fixed_entrypoint_restart",
+        "platformKey": "browser/darwin/x86_64/firefox/bundled/desktop",
+        "status": "PASS"
+      },
+      {
+        "id": "product_browser_test.CallbackProductBrowserTests.test_callback_approved_business_answers_stay_in_this_program",
+        "platformKey": "browser/darwin/x86_64/webkit/bundled/desktop",
+        "status": "PASS"
+      }
+    ]
+  },
+  "ubuntu24OutsideProductCounts": {
+    "status": "BLOCKED",
+    "cases": 0,
+    "classification": {
+      "kind": "worker_startup_cause_unconfirmed",
+      "confirmedExternalBlocker": false,
+      "status": "BLOCKED"
+    },
+    "releaseCredit": false,
+    "productPassing": 0
+  },
+  "readOnlyVerifier": {
+    "file": "recount_run119_aggregate.py",
+    "sha256": "d909f47e5c203d5c9eefe93af8f7454d1281f2104755ce9a9049c38384c1979e"
+  },
+  "scope": "Read-only recount of the aggregate execution rows, observation multiplicities, matrix and policy requirements. The current API inventory and downloaded aggregate archive were independently verified. This is not a fresh download or reconstruction of all raw suite archives. No tests, reruns, source edits or publication."
+}

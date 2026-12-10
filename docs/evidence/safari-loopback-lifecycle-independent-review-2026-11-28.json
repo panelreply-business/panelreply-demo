@@ -1,0 +1,65 @@
+{
+  "format": "panelreply-safari-loopback-lifecycle-independent-source-review-v1",
+  "recordedAt": "2026-11-28T22:58:08.238500+00:00",
+  "status": "ACCEPTED_SOURCE_AND_SAVED_VALIDATION_REVIEW",
+  "baseCommit": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+  "candidateCommit": "9c42931d654ffc34765e109eb98e4bcb953713c6",
+  "candidateTree": "97cc07cc7160c2d660411a6e410f001abc45fc6a",
+  "files": {
+    "tests/safari_file_transport_server.py": {
+      "sha256": "b1feebe62b1e2e633e89c2ba7c0520718566e1223aa480cd7a2c61c06079aa44",
+      "bytes": 18285
+    },
+    "tests/safari_file_transport_test.py": {
+      "sha256": "bf04739553adb77b7c5f233d0869af5f9837ef714e00f49fce212b27f785dbb1",
+      "bytes": 47450
+    },
+    "docs/safari-loopback-lifecycle.md": {
+      "sha256": "3fb61c6046a7a5a44346e3ddfe689b090a429a252b23afe6c417ae0194410b91",
+      "bytes": 6569
+    },
+    "docs/evidence/safari-loopback-lifecycle-verification-2026-11-28.json": {
+      "sha256": "639821f8be2bef868b42c7321aab133d2779fab7ec99c03c73574a1fa39aa9d8",
+      "bytes": 8392
+    },
+    "docs/evidence/safari-loopback-lifecycle-controls40-2026-11-28.log": {
+      "sha256": "c726ee4f57221856dca4b96c4f370dc44116a45a6771aa4af75e3786ead00825",
+      "bytes": 8395
+    }
+  },
+  "propertiesReviewed": [
+    "Duplicate drain occurs only after the existing host, origin, token, route, mode and declared-length checks. It retains the original five-second absolute deadline and 65,536-byte body bound, with reads at most 4,096 bytes.",
+    "The duplicate remains DUPLICATE_BODY/INCONCLUSIVE whether discard succeeds, fails or times out. No reply, payload hash, fixture match or partial-body continuation is credited.",
+    "The worker alone closes accepted sockets and the started listener. Caller shutdown holds the same lock, then joins under the unchanged two-second bound.",
+    "Stop observed after accept but before active publication closes the accepted socket without publishing or counting a request.",
+    "Listener and accepted-socket close failures are latched. Accepted-close failure retains ownedConnection UNCONFIRMED even after the active reference is cleared, and no later retry targets that handle.",
+    "All 15 original control source segments and all module constants are unchanged. The four original parse/read functions are source-exact. Six controls are additive.",
+    "Product module, native runner, transport probe, 19-control trace file, workflow and aggregate implementation remain byte-identical to the base."
+  ],
+  "savedValidation": {
+    "command": "python -m unittest discover -s tests -p safari_*transport_test.py -v",
+    "passingUniqueIds": 40,
+    "transportIds": 21,
+    "originalTransportControls": 15,
+    "addedTransportControls": 6,
+    "unchangedTraceControls": 19,
+    "seconds": 0.428,
+    "result": "OK",
+    "logSha256": "c726ee4f57221856dca4b96c4f370dc44116a45a6771aa4af75e3786ead00825",
+    "reviewerReranControls": false
+  },
+  "reviewerActions": {
+    "sourceReads": true,
+    "ASTAndSourceSegmentComparison": true,
+    "savedLogParsing": true,
+    "testsOrServersExecuted": 0,
+    "nativeBrowserOrCIExecuted": 0,
+    "editsToCandidate": 0
+  },
+  "limits": [
+    "Run 118 native six remain NOT_RUN after a separate NEW_SESSION timeout. The candidate does not establish that startup failure cause.",
+    "Run 118 isolated controls retain their actual 32 PASS / one FAIL / one ERROR result. These later local 40-control passes do not replace it.",
+    "Linux loopback/control evidence does not establish a Mac result or resolve native file access.",
+    "Neither product methods nor acceptance gates change. Additional product credit is zero."
+  ]
+}

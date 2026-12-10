@@ -1,0 +1,25 @@
+{
+  "format": "panelreply-supervisor-finalization-reproduction-v1",
+  "helper": "/workspace/scratch/295f657b2ab3/panelreply-ocr-finalization/workspace/ocr-supervisor.py",
+  "helperSha256": "fb93fc254c6bd586e4abdb488bcefe750e49bc9e21a297e7dff5a12895173db6",
+  "interpreter": "Python 3.13.5",
+  "records": [
+    {
+      "lateSignal": false,
+      "exitCode": 125,
+      "stdout": "",
+      "stderr": "",
+      "processAbsent": true
+    },
+    {
+      "lateSignal": true,
+      "exitCode": 125,
+      "stdout": "",
+      "stderr": "",
+      "processAbsent": true
+    }
+  ],
+  "workerForked": false,
+  "nativeOcrCases": 0,
+  "scope": "Real isolated interpreter and actual production entry point. The intentional parent-identity mismatch reaches the real signal setup, then fails before a worker fork. A finalizer sends one self-owned TERM during actual interpreter shutdown. This exposes the completed-exit window but does not identify the sender of the Run 110 signal."
+}

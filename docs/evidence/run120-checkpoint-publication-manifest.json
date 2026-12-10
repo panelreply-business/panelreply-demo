@@ -1,0 +1,216 @@
+{
+  "format": "panelreply-run120-checkpoint-publication-manifest-v1",
+  "repository": "panelreply-business/panelreply-demo",
+  "branch": "feature/interactive-dual-product-site",
+  "expectedRemoteHead": "a373f22d0506262e314b7dc44a809827be982b17",
+  "baseTree": "a1650c3154c0411eca4b873778610c6dac3bdf3c",
+  "reviewedLocalCommit": "7de20398bd5a590757e8c1c39829e7b39d058d46",
+  "reviewedTree": "5def051d547c6a9a929840a8cc418eeab13fb902",
+  "documentationOnly": true,
+  "sourceTreeSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+  "sourcePathCount": 232,
+  "files": [
+    {
+      "path": "docs/AUTONOMOUS_CONTINUATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fd5e085cf1876162292a800a3baec1ec17e15d3",
+      "sha256": "8c7dcca638f121a8af080adf94611bf0746c0d3dae4f608ab1f738ecb022353f",
+      "bytes": 124360
+    },
+    {
+      "path": "docs/CALLBACK_RELEASE_ACCEPTANCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cbbe862e5ecb9d34e8381df2ee0db8ebd19f8f8",
+      "sha256": "28824ba2210188c57ff0e24d42b91d226f81dcd46dfbe2560292e38500fa51ec",
+      "bytes": 129736
+    },
+    {
+      "path": "docs/DEVELOPMENT_PROGRESS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4533266080afe81e18eae69162172119774d85b",
+      "sha256": "a8339bffdfc6c09810331c75e49a453f157d9fd4d6ed385460b2d0b3523f3c2f",
+      "bytes": 185848
+    },
+    {
+      "path": "docs/PRELAUNCH_DEFECTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98b10db7b52fb19523b62b4a084e4ba6000f4d2d",
+      "sha256": "b2f6260a606f8cfea47b22fca0cded9e545eb8a644087effe45772f7d0b7caac",
+      "bytes": 162419
+    },
+    {
+      "path": "docs/RELEASE_ACCEPTANCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bb8864ef9ab0a325d20595394d2d31b7e02f3da",
+      "sha256": "111190f74590b622ab5a60ca617bdf179143e4bb525e1479da5675aa4b31a3b4",
+      "bytes": 139576
+    },
+    {
+      "path": "docs/RUN120_CHECKPOINT_2026_11_29.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b69517b70196930d3d976a09e3ee1b80dfbf0bfc",
+      "sha256": "e8b04ef846f08506026589b2cb2aa553ebfcd055bb738eacabb196d3e482dadf",
+      "bytes": 11229
+    },
+    {
+      "path": "docs/SPREADSHEET_RELEASE_ACCEPTANCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b182358ce93f787336409fdd42706788f4af583",
+      "sha256": "413a3129351ba63bf517a7b77c55cfad7923fa92bef9bc6bf6955f57ef57b58b",
+      "bytes": 134450
+    },
+    {
+      "path": "docs/TEST_MILESTONES.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6adae676fbc06842b7075484bb8d82db94a4dbec",
+      "sha256": "a777871e9f7d0219269b38da673029719598fa9bb0f9831d527e56e41c27704f",
+      "bytes": 114471
+    },
+    {
+      "path": "docs/evidence/diagnostic-followup-publication-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31ac298b91d01e9c79219095bd364b13a357c1a6",
+      "sha256": "cacc323cf8deaa13be35f3ccf57f9dc9086af8acddd6f8480443e2ec75b53e45",
+      "bytes": 14850
+    },
+    {
+      "path": "docs/evidence/diagnostic-followup-publication-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1413682c1b07e0e2add64c6046dd608abb7ec33a",
+      "sha256": "5db1593d2f381943732a6a8c1966f1445ff29cd999d757b0c48c18b84937f61d",
+      "bytes": 1772
+    },
+    {
+      "path": "docs/evidence/run120-apple-silicon-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "547321e4932f605cadbdf323cd8ccf0223d211b5",
+      "sha256": "7d55c1eb6f68f4da9115294f832d387735e3eb57965122753672148b4cc109f5",
+      "bytes": 27777
+    },
+    {
+      "path": "docs/evidence/run120-arm-stage-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "711aeb68356f3e857dcca859dbefb8aa2aece872",
+      "sha256": "6f7ee6fb0cc7639c0d29afe3887198847f5947c8a432928e925d1f2cad9f5e13",
+      "bytes": 7888
+    },
+    {
+      "path": "docs/evidence/run120-callback-webkit-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa28e1fbc5f210b26ca838316c5d2f70a6322a24",
+      "sha256": "73d2c6ca3a8a02b88e756fa753b30b96819abe5ffcb2bb7b105c4eea3260d6b2",
+      "bytes": 66031
+    },
+    {
+      "path": "docs/evidence/run120-checkpoint-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24e7a7f235f1a582dbe4e9ad00fad56a863d9011",
+      "sha256": "4353c7c70a1a761203fea91cfdf692dba8be9a99738b0c2ea76471fbf2dbba16",
+      "bytes": 9892
+    },
+    {
+      "path": "docs/evidence/run120-completed-independent-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f41e98f28e6c28b2b5c042b6b4e7e7a9394cc4f6",
+      "sha256": "d54c5dff62358d9828a8412966661312bfcc04453413adcdd6f53b6ca0e9f109",
+      "bytes": 17010
+    },
+    {
+      "path": "docs/evidence/run120-final-api-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18a3afb8d1286b27c64b09605fcd57e15e78f363",
+      "sha256": "454bf0c03e1f2a9bc64f78eee8b0e2285697d4701ab81fcdf3921f8b5c16c5b4",
+      "bytes": 261564
+    },
+    {
+      "path": "docs/evidence/run120-ocr-independent-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f9c6dd14969ec8e2a53099b5fb8c2673a6a2e84",
+      "sha256": "70dc2cc6601c74b8d2dd80b4ef2bd4f505d8df81780c4effe6e33ef9b8ef957b",
+      "bytes": 10209
+    },
+    {
+      "path": "docs/evidence/run120-root-aggregate-recount.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "751ce592b341b5322381e1516c5b8fe286167fbd",
+      "sha256": "49962ba93c7b303ae33662f45ce447230d8376b7acb3e2e255b5c06fe25173b7",
+      "bytes": 2356
+    },
+    {
+      "path": "docs/evidence/run120-safari-focused-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b42a1753eba6ae12e5f5aec7c363e3e57299a7b",
+      "sha256": "bc8a6b9a80839e0c62f131b221d59be56afeaf8f88f1e8ddd8796ce6cb5a74c5",
+      "bytes": 6571
+    },
+    {
+      "path": "docs/evidence/run120-safari-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4194e25758120bbf8c38d2b8c2e193a77fd7defe",
+      "sha256": "fa55e6aa4d2519c6c0a24d67d98e74d12963d9a2554c0cd2467c43f1d3aca545",
+      "bytes": 28296
+    },
+    {
+      "path": "docs/evidence/run120-spreadsheet-manual-firefox-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "706816799f78051063323f95557653e946eb916f",
+      "sha256": "b45ffa3c6194ad1d7e3e1812f17931264e8837c556bb48c32756353c407d0bcb",
+      "bytes": 48738
+    },
+    {
+      "path": "docs/evidence/run120-windows-independent-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c17c70c6757e04503fa4929c48b9fc64d8074a94",
+      "sha256": "bd982f92250035e9527f3cb3e852b958af98157b17c1f72a42ca243e9079f5cb",
+      "bytes": 5213
+    },
+    {
+      "path": "docs/evidence/run120-windows-sqlite-independent-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b0bcd3f5cb44459b3542377ad5d354610b3c2eb",
+      "sha256": "5d08948aa8675747ebc58e99f31bc1011cf60a88bdde2fdcf26d4cde8e95fd33",
+      "bytes": 52610
+    },
+    {
+      "path": "docs/evidence/safari-release-notes-source-check-2026-11-29.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "886be95647f5a3b135c68a8b4755ff04ca245dea",
+      "sha256": "51ded087bdfd6ff04c294bc704168b402be709951b43eddcd9ad4e73aad82608",
+      "bytes": 1369
+    },
+    {
+      "path": "docs/evidence/safari-repair-source-assessment-2026-11-28.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac99c4a154d07bc89ddd0dc0cefb900f518673a7",
+      "sha256": "0c3d20342f591aa0a6da61f2334bf40ca01440d4b443116cc4e00c13b8082a24",
+      "bytes": 34291
+    }
+  ],
+  "totalBytes": 1598526,
+  "authorization": "Dom repeated the instruction to push prepared changes after source publication. Publish this remaining reviewed checkpoint. The earlier docs-only deferral was an internal plan, not an owner prohibition. Preserve workflow triggers and gates. No manual rerun."
+}

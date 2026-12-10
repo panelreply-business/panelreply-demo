@@ -1,0 +1,185 @@
+{
+  "format": "panelreply-safari-provisioning-output-local-verification-v1",
+  "recordedAt": "2026-11-28",
+  "status": "LOCAL_CONTROLS_PASS_NATIVE_ACCEPTANCE_PENDING",
+  "baseCommit": "59703284a5eed9bef2ed1014d159e119d57c1d0b",
+  "branch": "continuation/safari-provisioning-output-2026-11-28",
+  "productTestCredit": 0,
+  "countedAsProductEvidence": false,
+  "nativeSafariExecutedLocally": false,
+  "appleInstallerExecutedLocally": false,
+  "files": {
+    ".github/workflows/demo-tests.yml": "7528744fa12fafac33370c3cf24dd12d9775e74fec6fcf890834f4bdbdc3acce",
+    "docs/safari-provisioning-trial.md": "10cb221477d81aa4d0260f3c5fb96e73e3c53a8f826e5fd198722c8703729775",
+    "tests/safari_provisioning.py": "d2053e8cb94348660325c55b83507a7a35e15633bc59d6eeb0cd583502f180bc",
+    "tests/safari_provisioning_output.py": "bd7a590b0113dfbf9c591ba12b8837419df444f2893e92a24af0449386db35c3",
+    "tests/safari_provisioning_output_test.py": "7edbebdb7ffee4cfa547f6dd54b8dcd44be4327c1714442f3e31bd9139a43a34",
+    "tests/safari_provisioning_test.py": "b991200d656a325db603506a30ed3d1b9889985abcd5c78b8315d834bbe31cca",
+    "tests/safari_runner_test.py": "104d55f609f225f7f51c1ffa5c0e4553159d885787e787c77d2f8e896b49b911"
+  },
+  "harness": {
+    "returnCode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "safari_runner_test.py",
+      "-v"
+    ],
+    "workflowHarnessEnvironment": {
+      "PANELREPLY_SAFARI_PROVISIONING_REQUIRED": "false"
+    },
+    "resolvedFromTrialJobFlag": true,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "testCount": 107,
+    "harnessSeconds": 4.625,
+    "wallSeconds": 4.833,
+    "filesUnchangedDuringHarness": true
+  },
+  "harnessLog": {
+    "path": "docs/evidence/safari-harness107-provisioning-output-2026-11-28.log",
+    "sha256": "a4f5e46722215814e1f2abd248e9d70837b3362cb1dd54a240ea41dfd1ab3aa3"
+  },
+  "controls": {
+    "original99IdsRetainedOnce": true,
+    "newIds": [
+      "safari_provisioning_output_test.SafariProvisioningOutputTests.test_block_after_any_update_activity_and_post_completion_extras_fail",
+      "safari_provisioning_output_test.SafariProvisioningOutputTests.test_complete_block_receipt_runs_original_six_once_and_rejects_changed_evidence",
+      "safari_provisioning_output_test.SafariProvisioningOutputTests.test_exact_contiguous_block_preserves_physical_sequence_and_untouched_stderr",
+      "safari_provisioning_output_test.SafariProvisioningOutputTests.test_full_original_bounds_are_checked_before_block_removal_or_delegation",
+      "safari_provisioning_output_test.SafariProvisioningOutputTests.test_malformed_duplicate_foreign_reordered_and_fragment_blocks_remain_unknown",
+      "safari_provisioning_output_test.SafariProvisioningOutputTests.test_partial_capture_keeps_prefix_hash_scope_and_cannot_authorize_installation",
+      "safari_provisioning_output_test.SafariProvisioningOutputTests.test_plain_completion_keeps_historical_result_and_exact_stream_hashes",
+      "safari_provisioning_output_test.SafariProvisioningOutputTests.test_primary_error_excerpt_unknown_restart_stderr_and_nonhistorical_separators_fail"
+    ],
+    "newFocused": {
+      "run": 8,
+      "pass": 8,
+      "seconds": 0.036
+    },
+    "existingProvisioningFocused": {
+      "run": 16,
+      "pass": 16,
+      "seconds": 0.128
+    },
+    "originalAssertionsUnchanged": true,
+    "completeBlockReceiptReachesOriginalSixMethodsOnceUsingDoubles": true
+  },
+  "staticValidation": {
+    "compiledPythonFiles": 5,
+    "gitDiffCheck": "PASS",
+    "yamlParser": "PyYAML 6.0.3",
+    "existingProvisioningAndRunnerTestClassAstsUnchanged": true,
+    "workflowOnlyExactPriorHeadLiteralChanged": true,
+    "harnessOnlyModeOverride": "false"
+  },
+  "protectedFilesByteIdenticalToBase": {
+    "tests/release_safari_runner.py": "69d4d3eddcfa6fb8aee5fff05fbc2bac556a15595215640eb34f29d3bdc156c2",
+    "tests/safari_product_browser_test.py": "0b99e73dcc0f3db2bdf2a42e440f589ff96e79d94d3a3f9fe39b35fe5d04333c",
+    "tests/safari_update_experiment.py": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7",
+    "tests/safari_update_experiment_test.py": "fe180e3dace46f24e633f6c4508dd0f6ed61d2d3faaac79f856a8c6854dcef1c",
+    "tests/safari_pty_inventory.py": "34feadfacce1fafec077e3c901f6c650beb23fb7d16331bc8565b306fa743816",
+    "tests/safari_pty_inventory_test.py": "22aa1d8300ad8391309318823d54f7333bb4129960fdea0308ab5d8aa1328467",
+    "tests/safari_update_inventory.py": "6ae2b68ce7e5901e83d9b69ad10731897e1b4c0a5bba310231925da37fefcdca",
+    "tests/safari_native_file_probe.py": "f500905f8047691fd6ec199bd3d09fca93a978aa1509c81ea407fcc1892cf2bc",
+    "tests/safari_strict_file_probe.py": "763013650e2b6ee3dada764b9590745fded05ced664f62415fa232079b92867c",
+    "docs/test-milestones.json": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216",
+    "scripts/test-evidence.cjs": "760e48c53578bb028a3b0909b6b50931ac3b0a05590d3bf3dd044437ec3ff387"
+  },
+  "review": {
+    "independentReviewer": "/root/recovery_browser_check/native_selection_review",
+    "independentStatus": "ACCEPTED_NO_BLOCKER",
+    "independentScope": "Seven source/docs files, source review only, no edits or native commands",
+    "rootReview": "Accepted full source, controls and design. Authorized the frozen candidate plus log/receipt commit after independent acceptance."
+  },
+  "primarySource": {
+    "url": "https://github.com/Macjutsu/super/issues/279",
+    "kind": "First-hand February 2025 updater log on another runtime",
+    "supports": "Exact six-line app-quit block shape only",
+    "transcriptEndsInError": true,
+    "errorExcerptRejectedByControls": true,
+    "isAppleOutputContract": false,
+    "recoversRun114UnknownText": false
+  },
+  "recognition": {
+    "scope": "Provisioning-only wrapper",
+    "historicalParserByteUnchanged": true,
+    "maximumBlocks": 1,
+    "blockLines": 6,
+    "fixedIdsInOrder": [
+      "com.apple.Safari.SafariQuickLookPreview",
+      "com.apple.Safari"
+    ],
+    "firstIdCommaRequired": true,
+    "secondIdCommaForbidden": true,
+    "requiredFollowingMessages": [
+      "Waiting for user to quit any relevant apps",
+      "Successfully quit all apps"
+    ],
+    "mustPrecedeDownloadInstallProgressOrCompletion": true,
+    "originalBoundsValidatedBeforeFiltering": [
+      "combined captured bytes",
+      "UTF-8 decode",
+      "historical control-character rule",
+      "historical CR/LF physical-line normalization",
+      "physical-line limit in both streams",
+      "line-byte limit in both streams",
+      "stdout final terminator"
+    ],
+    "stderrPassedUntouched": true,
+    "historicalCompletionAndFailureRulesRetained": true,
+    "unknownMalformedDuplicateForeignReorderedFragmentRestartErrorOrPostCompletionExtrasRejected": true
+  },
+  "evidence": {
+    "orderedFixedVariantsWithOriginalLineIndexes": true,
+    "unknownTextRecorded": false,
+    "unknownVariant": "UNKNOWN",
+    "streams": [
+      "stdout",
+      "stderr"
+    ],
+    "hashAlgorithm": "SHA-256",
+    "completeHashScope": "COMPLETE_CAPTURE",
+    "incompleteHashScope": "CAPTURED_PREFIX",
+    "fullOriginalLineBounds": 2048,
+    "combinedCaptureBytes": 262144,
+    "reportedQuitSuccessEstablishesProcessAbsence": false,
+    "nativeAdmissionRequiresNewEvidence": true,
+    "hashValidationLimit": "The validator checks hash syntax and capture/sequence metadata consistency. Fixed tokens cannot reconstruct original bytes or independently authenticate an arbitrary altered receipt. Hashes are computed over actual captured bytes by the source-bound observer."
+  },
+  "renewedAdmission": {
+    "event": "pull_request",
+    "action": "synchronize",
+    "repository": "panelreply-business/panelreply-demo",
+    "pullRequest": 8,
+    "before": "59703284a5eed9bef2ed1014d159e119d57c1d0b",
+    "runAttempt": 1,
+    "allOtherAdmissionChecksUnchanged": true,
+    "installerAttemptsAllowed": 1
+  },
+  "preservedInstallerAndProductContract": {
+    "installSeconds": 600,
+    "combinedBytes": 262144,
+    "termSeconds": 5,
+    "killReapSeconds": 1,
+    "originalProductMethods": 6,
+    "originalProductAssertionsUnchanged": true,
+    "nativeStartupStillRequiresConfirmedCommandAndStableTargetSourceFixtureHost": true,
+    "durableProvisioningPolicyDeferred": true
+  },
+  "run114Preserved": {
+    "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46186391491",
+    "receiptSha256": "288f008b4fa4b1b4afc76846b4fc33b880a192a669a6d28d4551ebe49d4f3a8c",
+    "historicalInstallationOutcome": "UNKNOWN",
+    "originalMethodsNotRun": 6,
+    "rawUnknownLinesRecovered": false,
+    "retroactivelyAccepted": false
+  },
+  "pending": "Only a newly admitted native CI observation can establish actual parser acceptance, provisioning confirmation and six product outcomes. No additional installer or browser execution occurred locally."
+}

@@ -1,0 +1,66 @@
+{
+  "format": "panelreply-root-run117-aggregate-recount-v1",
+  "recordedAt": "2026-11-28T22:04:53.706710+00:00",
+  "runId": 46193629818,
+  "runUrl": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46193629818",
+  "source": {
+    "sourceCommit": "cd41f17731ebf261f12d63113d4a36714e70dded",
+    "gitTreeHash": "a709e50e5819af5bbe827df4e3277f1b018bda7d",
+    "sourceTreeSha256": "e98b2e74fb3122e99fc0b516f3dfbebc6fc18b455a2e7260c6e8ad1a9d643c1b",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "publishedHead": "e69644a17adc3b98463b972980402f3c10146812",
+  "manifestFiles": 228,
+  "apiMetadataSha256": "b02c802cd8c84ba1b4b332e743b5ddaf501d148ff94e8dac19a214691ae2a0c1",
+  "aggregateZipSha256": "82d0a512430fd356c6a8a523c10719919f73ffea459602963bf230f03f3c85c6",
+  "aggregateJsonSha256": "1ab792a257f26cbcd258ceb6f9bdee5a56ff22440213176f7efebc5e9e1c00a0",
+  "jobs": {
+    "success": 39,
+    "failure": 2
+  },
+  "inventory": {
+    "artifacts": 52,
+    "releaseArchives": 36,
+    "reports": 47,
+    "platformKeys": 29
+  },
+  "product": {
+    "PASS": 32439,
+    "ERROR": 2
+  },
+  "scopes": {
+    "callback": {
+      "PASS": 14164
+    },
+    "spreadsheet": {
+      "PASS": 15933,
+      "ERROR": 2
+    },
+    "shared": {
+      "PASS": 2342
+    }
+  },
+  "distinctCases": 9440,
+  "generatedCases": 7467,
+  "harnessPassExcluded": 529,
+  "observations": 40123,
+  "duplicatesExcluded": 7153,
+  "requirements": {
+    "automatedPASS": 55,
+    "automatedFAIL": 1,
+    "manualNOT_TESTED": 7
+  },
+  "originalSafariOutcomesMatchNativeArtifact": true,
+  "nativeReceiptSha256": "147d39a63c903ff6920b5378a0ab7af4f10f9c2d2d5f3b42362e4192355dd491",
+  "windowsRootReceiptSha256": "762335d9133c27fa023e44ceb16b9ed72a7a4dceaa20e1d83a6946615e806396",
+  "independentRecountSha256": "63cac531a8b535ec8fb4dd796590b319f71097ca14f53900b27c13eb24add17c",
+  "policySha256Verified": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216",
+  "activeTarget": 10000,
+  "fullGoalAchieved": false,
+  "recountDevelopment": {
+    "initialAttempt": "The read-only verifier stopped because it presumed the final job label contained aggregate. The actual final API label and job ID were then read and asserted exactly. No CI or product test was rerun.",
+    "initialAttemptLogSha256": "ef0dec57995600799d15b51f33c25d6bf626d5f403f0272b157444db5b262caf"
+  },
+  "scope": "Root read-only recount of downloaded aggregate, source/API bindings, row uniqueness, scope totals, diagnostic exclusions and original Safari outcome agreement. No tests or native operations. Did not reconstruct all 47 raw suite reports. Independent reviewer separately recomputed requirement matching and report completeness."
+}

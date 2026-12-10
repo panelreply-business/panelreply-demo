@@ -1,0 +1,211 @@
+{
+  "format": "panelreply-run120-arm-stage-independent-review-v1",
+  "recordedAt": "2026-11-29T00:15:04.101222+00:00",
+  "status": "ACCEPTED_NO_MATERIAL_CORRECTION",
+  "scope": "Independent read-only review of the saved diagnostic ZIP, job log, API artifact record and two published source snippets. The original ten release reports remain the parent audit scope. No candidate import, test, browser, native command or download.",
+  "inputs": {
+    "stageArchive": {
+      "file": "run120-arm-stages.zip",
+      "bytes": 9191,
+      "sha256": "f34630d5f07fd998e6e8a2c16c6de85ec054564b86d9d890414e15d00e94176c"
+    },
+    "apiMetadata": {
+      "file": "run120-arm-artifacts-api.json",
+      "bytes": 42210,
+      "sha256": "d50d79e4d62c19dbe80b65e7d6d620d6e1a6fd1cc23885181f8c97ceaa4aa316"
+    },
+    "jobLog": {
+      "file": "run120-apple-silicon-job.log",
+      "bytes": 125535,
+      "sha256": "73926e72ade48087b9c789f36a6779da7760dfca04325924a921e62607cec976"
+    },
+    "parentFullAudit": {
+      "file": "run120-apple-silicon-verification.json",
+      "bytes": 27777,
+      "sha256": "7d55c1eb6f68f4da9115294f832d387735e3eb57965122753672148b4cc109f5"
+    },
+    "expectedSource": {
+      "file": "run120-expected-source.json",
+      "bytes": 34124,
+      "sha256": "b13a18a5492a8eca950e753627788975e0aba7c3d527ef6acf7d60b1be015034"
+    }
+  },
+  "artifactId": 15286094773,
+  "apiSizeAndDigestMatch": true,
+  "stageStream": {
+    "member": "stages.ndjson",
+    "bytes": 113704,
+    "sha256": "1c5d06a11bc8aea4a47fa12c43dbc6dc9a05558481e6a0c4e579d38df13c6159",
+    "header": {
+      "kind": "header",
+      "format": "panelreply-arm-stage-observation-v1",
+      "sourceCommit": "c1cfb26b1bad4f93f5464e903f152bfcb29959d3",
+      "gitTreeHash": "a1650c3154c0411eca4b873778610c6dac3bdf3c",
+      "sourceTreeSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+      "caseIdsSha256": "188fc806a0f99c25964925065803798b4b8f9ca10238e4ed5e5124b680c7097a",
+      "caseCount": 92,
+      "platform": "darwin/arm64",
+      "engine": "webkit",
+      "channel": "bundled",
+      "suite": "portable"
+    },
+    "physicalLines": 1504,
+    "events": 1502,
+    "maximumEventLineBytes": 83,
+    "asciiAndLfFraming": true,
+    "duplicatesOrUnknownFields": false,
+    "sequenceContinuous": true,
+    "allBoundaryPairsMatched": true,
+    "ordinary1502BoundaryShapeMatches": true,
+    "resultCases": 92,
+    "intakeSetupMethodTeardownCases": 42,
+    "classCounts": {
+      "browser_test.DemoBrowserTests": 11,
+      "intake_browser_test.IntakeBrowserTests": 42,
+      "ui_browser_test.WorkspaceBrowserTests": 12,
+      "design_browser_test.DesignBrowserTests": 27
+    },
+    "stageEdgeCounts": {
+      "browser_close/ENTER": 1,
+      "browser_close/RETURN": 1,
+      "browser_launch/ENTER": 1,
+      "browser_launch/RETURN": 1,
+      "class_setup/ENTER": 1,
+      "class_setup/RETURN": 1,
+      "class_teardown/ENTER": 1,
+      "class_teardown/RETURN": 1,
+      "console_handler/ENTER": 42,
+      "console_handler/RETURN": 42,
+      "context_close/ENTER": 42,
+      "context_close/RETURN": 42,
+      "default_timeout/ENTER": 42,
+      "default_timeout/RETURN": 42,
+      "directory_cleanup/ENTER": 1,
+      "directory_cleanup/RETURN": 1,
+      "goto/ENTER": 42,
+      "goto/RETURN": 42,
+      "method/ENTER": 42,
+      "method/RETURN": 42,
+      "new_context/ENTER": 42,
+      "new_context/RETURN": 42,
+      "new_page/ENTER": 42,
+      "new_page/RETURN": 42,
+      "pageerror_handler/ENTER": 42,
+      "pageerror_handler/RETURN": 42,
+      "playwright_start/ENTER": 1,
+      "playwright_start/RETURN": 1,
+      "playwright_stop/ENTER": 1,
+      "playwright_stop/RETURN": 1,
+      "report_write/ENTER": 1,
+      "report_write/RETURN": 1,
+      "result_start/ENTER": 92,
+      "result_start/RETURN": 92,
+      "result_stop/ENTER": 92,
+      "result_stop/RETURN": 92,
+      "result_update/ENTER": 92,
+      "result_update/RETURN": 92,
+      "route/ENTER": 42,
+      "route/RETURN": 42,
+      "server_close/ENTER": 1,
+      "server_close/RETURN": 1,
+      "server_shutdown/ENTER": 1,
+      "server_shutdown/RETURN": 1,
+      "setup/ENTER": 42,
+      "setup/RETURN": 42,
+      "source_after/ENTER": 1,
+      "source_after/RETURN": 1,
+      "suite_run/ENTER": 1,
+      "suite_run/RETURN": 1,
+      "teardown/ENTER": 42,
+      "teardown/RETURN": 42,
+      "thread_join/ENTER": 1,
+      "thread_join/RETURN": 1
+    },
+    "terminal": {
+      "kind": "terminal",
+      "records": "COMPLETE",
+      "reason": "NONE",
+      "events": 1502,
+      "confirmedBytesBeforeTerminal": 113595
+    },
+    "trailingFragmentBytes": 0,
+    "terminalMakesDescriptorCloseClaim": false,
+    "terminalMakesProductPassClaim": false
+  },
+  "caseHeaderBinding": {
+    "methodIdsFromWebkitPortableLog": 92,
+    "allIdsUnique": true,
+    "allLoggedOutcomes": "ok",
+    "caseIdsSha256": "188fc806a0f99c25964925065803798b4b8f9ca10238e4ed5e5124b680c7097a",
+    "matchesHeader": true,
+    "sourceBinding": {
+      "merge": "c1cfb26b1bad4f93f5464e903f152bfcb29959d3",
+      "tree": "a1650c3154c0411eca4b873778610c6dac3bdf3c",
+      "manifest": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6"
+    }
+  },
+  "preparation": {
+    "closeObservation": {
+      "at": "2026-11-29T00:00:43.3099890Z",
+      "value": {
+        "format": "panelreply-arm-stage-observation-v1",
+        "kind": "close-observation",
+        "purpose": "prepare",
+        "fileClose": "NOT_OPENED",
+        "directoryCloses": "CONFIRMED",
+        "fileCloseAttempts": 0,
+        "directoryCloseAttempts": 7,
+        "namedIdentityBeforeClose": "CONFIRMED",
+        "terminalWritten": false,
+        "events": 0,
+        "confirmedBytesWritten": 0,
+        "reason": "NONE",
+        "freshDirectoryCreated": true,
+        "ownershipOutputWrite": "CONFIRMED",
+        "ownershipOutputReason": "NONE",
+        "ownershipOutputAppendAttempts": 1,
+        "ownershipOutputConfirmedBytes": 33,
+        "ownershipOutputClose": "CONFIRMED",
+        "ownershipOutputCloseAttempts": 1,
+        "runnerOutputParse": "NOT_OBSERVED"
+      }
+    },
+    "evaluatedPreparedFlag": [
+      {
+        "at": "2026-11-29T00:00:43.3241090Z",
+        "value": 1
+      }
+    ],
+    "boundWorkflowExpressionVerified": true,
+    "interpretation": "PREPARED=1 in the actual suite environment supports both conditions in the published outcome-and-output expression. The preparation helper itself still correctly reports runnerOutputParse NOT_OBSERVED."
+  },
+  "separateObservationClose": {
+    "at": "2026-11-29T00:07:59.8391560Z",
+    "value": {
+      "format": "panelreply-arm-stage-observation-v1",
+      "kind": "close-observation",
+      "purpose": "observe",
+      "fileClose": "CONFIRMED",
+      "directoryCloses": "CONFIRMED",
+      "fileCloseAttempts": 1,
+      "directoryCloseAttempts": 6,
+      "namedIdentityBeforeClose": "CONFIRMED",
+      "terminalWritten": true,
+      "events": 1502,
+      "confirmedBytesWritten": 113704,
+      "reason": "NONE"
+    }
+  },
+  "sourceSnippets": {
+    "workflowSha256": "ae31be7f56543dfe76a4f3fd044ac9dafa0a943e25f0514bf52e91b9c22608ba",
+    "observerSha256": "346f3005ac830cd17dc76abd2bc9ca125a2981c89c5fa28260ccc14a1ed8ce6d"
+  },
+  "limitations": [
+    "COMPLETE establishes the bounded record stream completed, not that product cases passed. Product accounting comes from the separate original reports.",
+    "The later close log reports the owned observer file and directories. The earlier terminal does not attest to those closes.",
+    "RETURN markers establish return from the recorded Python boundary. They do not establish absence of all browser or operating-system processes.",
+    "This successful current suite does not establish the cause or repair of Run 118's earlier stall.",
+    "The diagnostic artifact contributes zero additional product or release-test credit."
+  ],
+  "newProductCredit": 0
+}

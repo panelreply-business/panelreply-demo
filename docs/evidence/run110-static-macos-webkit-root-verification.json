@@ -1,0 +1,82 @@
+{
+  "format": "panelreply-static-macos-root-verification-v1",
+  "recordedAt": "2026-11-28T18:13:39.728187+00:00",
+  "runId": 46173512581,
+  "jobId": 141066986225,
+  "artifactId": 15274802057,
+  "archive": {
+    "path": "/workspace/scratch/295f657b2ab3/run110-artifacts/run110-static-macos-webkit.zip",
+    "zipBytes": 15483,
+    "zipSha256": "0718528946af5e600cf857ba90db64a90d9b0b22cc52d840d962ab5bf3f2244b",
+    "member": "panelreply-release-platform.json",
+    "memberBytes": 70152,
+    "memberSha256": "091d7cb78929ae1c3f72d2dcef31404ad4ca2d8a1c82a07d2e108e9ec0145945"
+  },
+  "source": {
+    "publishedCommit": "a84af17af829b3f63622010ba82a0e900d11d2de",
+    "testedCommit": "e38fec042da74c2df2dd02887eadd1c45a243a27",
+    "gitTreeHash": "a95d7c876b2076d2a1d533f1b6668e0dd81e33af",
+    "manifestSha256": "6166381d14ff911509b1ada7550e3111997a70f300b1e66f5537634a8821ba00",
+    "verifiedFiles": 213,
+    "clean": true,
+    "stable": true
+  },
+  "summary": {
+    "PASS": 92,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "originalKeyboardCase": {
+    "id": "browser_test.DemoBrowserTests.test_keyboard_access_to_every_control",
+    "platformKey": "darwin/x86_64/webkit/bundled/desktop",
+    "productScope": "callback",
+    "profile": "desktop",
+    "emulated": false,
+    "emulatedDevice": null,
+    "status": "PASS",
+    "durationMs": 1516.436
+  },
+  "platform": {
+    "os": "Darwin",
+    "release": "24.6.0",
+    "architecture": "x86_64",
+    "python": "3.12.10",
+    "node": "v24.19.0",
+    "playwright": "1.62.0",
+    "browserEngine": "webkit",
+    "browserChannel": "bundled",
+    "observedBrowsers": [
+      {
+        "engine": "webkit",
+        "channel": "bundled",
+        "version": "26.5",
+        "executableOverride": false,
+        "executablePath": null
+      },
+      {
+        "engine": "webkit",
+        "channel": "bundled",
+        "version": "26.5",
+        "executableOverride": false,
+        "executablePath": null
+      },
+      {
+        "engine": "webkit",
+        "channel": "bundled",
+        "version": "26.5",
+        "executableOverride": false,
+        "executablePath": null
+      },
+      {
+        "engine": "webkit",
+        "channel": "bundled",
+        "version": "26.5",
+        "executableOverride": false,
+        "executablePath": null
+      }
+    ],
+    "emulated": false
+  },
+  "scope": "Original unchanged 92-method suite, with no repeated failed run or synthetic click substitution. Current source removes document smooth scrolling and refreshes the matching style CSP hash."
+}

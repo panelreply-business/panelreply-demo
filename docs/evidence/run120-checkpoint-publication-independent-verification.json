@@ -1,0 +1,80 @@
+{
+  "format": "panelreply-run120-checkpoint-independent-publication-verification-v1",
+  "recordedAt": "2026-11-29T00:34:04.927302+00:00",
+  "status": "VERIFIED",
+  "scope": "Read-only verification of prepared manifest, local Git objects and fresh public Git API objects. No repository mutation, artifact download, tests, native/browser action, manual CI rerun or publication by this reviewer. Only scratch API evidence and this receipt were saved.",
+  "repository": "panelreply-business/panelreply-demo",
+  "publishedHead": "65bac51775815c4327afc98887ceed9a2059511f",
+  "soleParent": "a373f22d0506262e314b7dc44a809827be982b17",
+  "publishedTree": "5def051d547c6a9a929840a8cc418eeab13fb902",
+  "reviewedLocalCommit": "7de20398bd5a590757e8c1c39829e7b39d058d46",
+  "reviewedLocalTreeExact": true,
+  "publicationContent": {
+    "manifest": {
+      "path": "run120-artifacts/run120-checkpoint-publication-manifest.json",
+      "bytes": 8075,
+      "sha256": "90081ac1fc26208bdb35571507c6a899646ea862429fd0c413abc62d321aa32b"
+    },
+    "changedFileCount": 25,
+    "totalChangedFileBytes": 1598526,
+    "onlyDocumentationPaths": true,
+    "exactChangedPathSet": true,
+    "deletions": 0,
+    "manifestBlobShasMatchFreshPublicTree": true,
+    "all25LocalBlobBytesAndSha256MatchPreparedManifest": true,
+    "all25BlobObjectIdsRecomputed": true,
+    "fullPublicRecursiveTreeEntries": 823,
+    "fullPublicTreeEqualsBothLocalGitTrees": true,
+    "publicTreeTruncated": false
+  },
+  "executableSource": {
+    "manifestSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+    "pathCount": 232,
+    "all232BlobIdentitiesUnchangedFromPublishedParent": true,
+    "workflowAndProductSourceChanged": false,
+    "manifestInput": {
+      "path": "run120-artifacts/run120-expected-source.json",
+      "bytes": 34124,
+      "sha256": "b13a18a5492a8eca950e753627788975e0aba7c3d527ef6acf7d60b1be015034"
+    }
+  },
+  "freshRemoteState": {
+    "capturedAt": "2026-11-29T00:33:31.360Z",
+    "developmentHead": "65bac51775815c4327afc98887ceed9a2059511f",
+    "main": "c6152b38ae2e3a824e6a81199aa0d757d47a19ae",
+    "prNumber": 8,
+    "prHead": "65bac51775815c4327afc98887ceed9a2059511f",
+    "prState": "open",
+    "prDraft": true
+  },
+  "ordinaryWorkflowObservation": {
+    "id": 46206833660,
+    "url": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46206833660",
+    "number": 121,
+    "attempt": 1,
+    "status": "queued",
+    "conclusion": null,
+    "event": "pull_request",
+    "headSha": "65bac51775815c4327afc98887ceed9a2059511f",
+    "headBranch": "feature/interactive-dual-product-site",
+    "createdAt": "2026-11-29T00:31:57Z",
+    "updatedAt": "2026-11-29T00:31:57Z"
+  },
+  "reviewedCheckpointReceipt": {
+    "path": "run120-artifacts/run120-checkpoint-independent-review.json",
+    "bytes": 9892,
+    "sha256": "4353c7c70a1a761203fea91cfdf692dba8be9a99738b0c2ea76471fbf2dbba16"
+  },
+  "publicApiEvidence": {
+    "path": "run120-artifacts/run120-checkpoint-publication-independent-api.json",
+    "bytes": 287174,
+    "sha256": "5bab2e58472f3859072c2571991de021d7a685890df358cef7638a5f314f3b19"
+  },
+  "limits": [
+    "The fresh reads establish published content, ancestry and current refs. They do not independently attest the number or force flag of historical write requests.",
+    "Run 121 was queued at this API capture. No Run 121 test result or Safari repair is claimed.",
+    "The previous Run 120 result and original Safari failures remain historical evidence. Documentation publication does not change executable source or prove those failures resolved."
+  ],
+  "materialDiscrepancies": [],
+  "newProductTestCredit": 0
+}

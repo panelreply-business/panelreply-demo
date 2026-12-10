@@ -1,0 +1,63 @@
+{
+  "format": "panelreply-arm-stage-independent-saved-control-review-v1",
+  "verdict": "ACCEPTED_SAVED_LOCAL_CONTROLS",
+  "reviewer": "panelreply_recent_audit",
+  "method": "Read and hash existing first log and execution receipt, match source-defined IDs, compare frozen source hashes and inspect result-only documentation changes. No candidate import or test execution by reviewer.",
+  "sourceReview": {
+    "path": "run119-artifacts/arm-stage-observer-independent-source-review.json",
+    "bytes": 9061,
+    "sha256": "10343622b24f35bc2a3e9bc95beeafdac822d52a2cdcb27c15f483c84955a81a"
+  },
+  "executionReceipt": {
+    "path": "run119-artifacts/arm-stage-observer-execution.json",
+    "bytes": 2543,
+    "sha256": "854c27da6f9c599550153469e813524244de86482937883b0b65600e075a1c46"
+  },
+  "firstLog": {
+    "path": "arm-stage-observer-controls31-2026-11-28.log",
+    "bytes": 5989,
+    "sha256": "30f626511b23d04dd32372cb539e6d432202287efe9d444fff0883cb0b0ab611",
+    "completeCaptureDeclaredByExecutionReceipt": true
+  },
+  "observedResult": {
+    "runs": 1,
+    "declaredSourceIds": 31,
+    "loggedDistinctIds": 31,
+    "eachIdExactlyOnce": true,
+    "pass": 31,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "durationSeconds": 0.212,
+    "exitCode": 0,
+    "runtime": {
+      "python": "3.12.14",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "system": "Linux",
+      "release": "6.18.57",
+      "machine": "x86_64"
+    }
+  },
+  "sourceBinding": {
+    "beforeEqualsAfterEqualsReviewedSixHashes": true,
+    "currentFiveExecutableControlWorkflowHashesUnchanged": true,
+    "copiedLogExecutionAndIndependentSourceReceiptByteEqual": true
+  },
+  "finalDesign": {
+    "path": "docs/arm-webkit-stage-observation.md",
+    "bytes": 21212,
+    "sha256": "03bc3754099fe33ecb1a38c948b8a02ecf1738a9e6deb3f9075d0a792001dc1b",
+    "onlyStatusAndLocalVerificationProseChanged": true,
+    "proof": "Restoring only those two prose sections reproduces the exact reviewed db22c408 document hash.",
+    "relativeLinksResolved": true
+  },
+  "limits": [
+    "The 31 controls use synthetic inputs and owned local temporary files on Linux/x86_64.",
+    "No hosted ARM/native browser product method or CI execution was performed by this candidate.",
+    "This does not establish the cause or repair of the Run 118 stall.",
+    "The existing shared 119-control native Safari harness remains reserved for root after integration.",
+    "No product or release acceptance credit is added."
+  ],
+  "testsExecutedByReviewer": 0,
+  "productCreditAdded": 0
+}

@@ -1,0 +1,137 @@
+{
+  "format": "panelreply-combined-native-observers-root-review-v1",
+  "recordedAt": "2026-11-28T22:20:12.235528+00:00",
+  "status": "REVIEWED_FOR_DEVELOPMENT_CI",
+  "baseCommit": "e69644a17adc3b98463b972980402f3c10146812",
+  "traceCandidate": "3cb198f9a1bfe2e46cd1fd096c71bf9271254c22",
+  "windowsCandidate": "a7f8842a3c93099ee145cf2fe78855a5a520983a",
+  "localIntegratedHeadBeforeReceipt": "ffd97efdfe7888077afb0dafcbaf2afc337661f2",
+  "files": {
+    "tests/safari_driver_trace.py": {
+      "traceReviewedSha256": "f9d11011c21701364b9b4486d4266eeffc5f97e4e425f080716ebcd1641ef726",
+      "integratedSha256": "f9d11011c21701364b9b4486d4266eeffc5f97e4e425f080716ebcd1641ef726"
+    },
+    "tests/safari_driver_trace_transport_test.py": {
+      "traceReviewedSha256": "5571777f84c564213f1663cf8d96d4af0201da3c57e3c197d644d972243d9e70",
+      "integratedSha256": "5571777f84c564213f1663cf8d96d4af0201da3c57e3c197d644d972243d9e70"
+    },
+    "tests/safari_file_transport_probe.py": {
+      "traceReviewedSha256": "56c7611ca4ed04c5969fbc61d7e0b3ebcb6e91666daf312194cb5134e9180182",
+      "integratedSha256": "56c7611ca4ed04c5969fbc61d7e0b3ebcb6e91666daf312194cb5134e9180182"
+    },
+    "tests/release_safari_runner.py": {
+      "traceReviewedSha256": "6741ca7f700dbf2e4e71ddb1e70094d6007f213d822ed57bedaa105b72cc0d09",
+      "integratedSha256": "6741ca7f700dbf2e4e71ddb1e70094d6007f213d822ed57bedaa105b72cc0d09"
+    },
+    ".github/workflows/demo-tests.yml": {
+      "traceReviewedSha256": "b7c2d894d3c0f8c141ccf833b35377f14ed4e35f846f9c2f5fa2a82280986f9f",
+      "integratedSha256": "c18033f18a2b79007d5f03867f35ffc72c6d84b34df750348997ae5e5b553d0a",
+      "windowsReviewedSha256": "ff16ed91ce3b779bc23e330048cc2e5b978e5ea5f63d058eb3649ec9e8bd653d"
+    },
+    "docs/safari-driver-trace-metadata.md": {
+      "traceReviewedSha256": "55c9d3170fd957d64a9964746759115f3a39119a71097ee3c9574f13ced94915",
+      "integratedSha256": "55c9d3170fd957d64a9964746759115f3a39119a71097ee3c9574f13ced94915"
+    },
+    "docs/WINDOWS_SQLITE_CI_OBSERVATION_2026_11_28.md": {
+      "windowsReviewedSha256": "8aeb3eced82cbf87fcaed6f13820304f14b6d54beb5ada166096f0611cbf1619",
+      "integratedSha256": "8aeb3eced82cbf87fcaed6f13820304f14b6d54beb5ada166096f0611cbf1619"
+    },
+    "docs/evidence/windows-sqlite-readonly-followup-2026-11-28.json": {
+      "windowsReviewedSha256": "c559bd025ebe45aeecf616e21f37d8d930d728042891b6ca0f332fc063944b24",
+      "integratedSha256": "c559bd025ebe45aeecf616e21f37d8d930d728042891b6ca0f332fc063944b24"
+    }
+  },
+  "protectedFilesByteEqualToBase": {
+    "tests/safari_product_browser_test.py": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+    "tests/safari_runner_test.py": "4b59669827c444a3e08489cc7d0a24c2337d11fbff9df44999263d3356961265",
+    "tests/safari_file_transport_test.py": "c9d0014001bf102c9c44641fc2ddada13270aae933a07620e6fdc9157cea9710",
+    "tests/safari_file_transport_server.py": "b37ae733dc8912d1e97b1d6c9e4644a5643e64b062138d1aa95ddd0df5400aa7",
+    "tests/safari_pty_inventory.py": "34feadfacce1fafec077e3c901f6c650beb23fb7d16331bc8565b306fa743816",
+    "tests/safari_update_experiment.py": "05e35d2243b40cb35d291a6bc599bf17235f23f1499d048a4fda0d0ce57047f7",
+    "tests/safari_provisioning.py": "d2053e8cb94348660325c55b83507a7a35e15633bc59d6eeb0cd583502f180bc",
+    "scripts/aggregate-test-evidence.cjs": "68434c118d7381304fe91a26d39f29acba257bbe64d0dae8409a0e62dba93992",
+    "docs/test-milestones.json": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216",
+    "workspace/panels.js": "7c5a360d174f164f023f5d8e232b2559b1ad41497af078f6b094ef0953cf3a91",
+    "workspace/panels.html": "35bf53bc3d638b5daa6b14ec8ea8f43ceeb731143293f5772ee7ce1db56bea6d",
+    "scripts/observe-windows-sqlite.cjs": "eaa2e47d8ad219206bfeda0d6dc8e46cee0ca49ddcdf81f451b078bd30f40e20",
+    "scripts/run-windows-storage.cjs": "cb1b4c127518821868edbce3c93d4486dddb4708b3296e9db3ecc7733a83ddd4",
+    "tests/windows-storage-cases.cjs": "f70d254ae8fdf7cc19c17ab2a6e2e1e07ae01a762a92ac87871c76c21a7d07d4",
+    "tests/windows-storage-support.cjs": "63f7fa7226bcee63c995c7912b2671f90eafe997816eeb157db11d7da896545f",
+    "tests/windows-storage.windows.cjs": "264e3c3908d9462d66fa6a6b80b3faa716531f72b0f1aa8c782ad85d06e864fc",
+    "tests/windows-sqlite-observer-child.cjs": "580b3cff02b9ee0932e0326350e809f7f13d674577d6f67048492c20b56fb19c",
+    "tests/windows-sqlite-observer-process.cjs": "5e2d624f08a20fdacfccb15228ee7af1b6b6842b3e2c666cc817a32b5a5b9335",
+    "tests/windows-sqlite-observation-support.cjs": "89da2d3f5e080e8efd24022aaa9e8de1dd07b70b104a955764e6402f2b18cd04",
+    "tests/windows-sqlite-output-support.cjs": "0be1484d9eb560a142cb98cd7f197ad77fedc70fb68808e613913755c8e23450",
+    "tests/windows-sqlite-observation.harness.cjs": "338a58f5a1bc3ac7cba41e2985ad8602add5a0861ffb1e3497a980ecb6cd2772",
+    "workspace/native/windows-storage/load.cjs": "33a2f9d1ddede758c8a3a5d9e1f482c30c2b2a4d8d78ed4b799c8c47b8dd7ca3",
+    "workspace/native/windows-storage/storage.cc": "63fce31b69e259603aeb08f016254b3a56cd62e89133c4b35861ef2d7edd84f8",
+    "workspace/native/windows-storage/fixture.cc": "60c4f0da85201f8cff359cd24dd66badc38b0899b54716291d2cfb28aaa81424",
+    "workspace/native/windows-storage/toolchain.json": "1cef6da62d5d9146025af815991e3cb1bb8084a3fa1215df4492790030e0dcce",
+    "scripts/test-evidence.cjs": "760e48c53578bb028a3b0909b6b50931ac3b0a05590d3bf3dd044437ec3ff387"
+  },
+  "integration": {
+    "traceFilesMatchAcceptedCandidateExceptComposedWorkflow": true,
+    "windowsFilesMatchAcceptedCandidateExceptComposedWorkflow": true,
+    "removingOnlyWindowsAdditionsEqualsReviewedTraceWorkflow": true,
+    "removingOnlySafariAdditionsEqualsReviewedWindowsWorkflow": true,
+    "otherJobsParsedEqualToBase": true,
+    "yamlDuplicateKeysRejected": true,
+    "runnerAstEqualsBaseAfterOnlyDeclaredLoggingNormalization": true,
+    "probeOtherFunctionsAndConstantsAstEqualToBase": true,
+    "originalProductMethodsAndAssertionsByteUnchanged": true
+  },
+  "savedControlLogs": [
+    {
+      "path": "docs/evidence/safari-trace-metadata-controls34-2026-11-28.log",
+      "sha256": "4240e342dad92aae6b50df01cc2f77a01286da113528414944bf54bc35d58bd6",
+      "count": 34,
+      "uniqueIds": 34,
+      "reexecutedByRoot": false
+    },
+    {
+      "path": "docs/evidence/safari-trace-metadata-required119-2026-11-28.log",
+      "sha256": "46a0dfc4c4c44a59acd0bad7361d40e8899315f07f3979ca271e3ed23387565b",
+      "count": 119,
+      "uniqueIds": 119,
+      "reexecutedByRoot": false
+    }
+  ],
+  "independentReviewSha256": "d930fb5a3f29b8cd2b145722483cf8e268da5d9547493c62cfed5f893456dede",
+  "controlLogIdentityReview": {
+    "firstRootComparison": "Stopped because the earlier directly executed harness uses __main__ for its 57 local methods, while unittest discovery uses safari_runner_test.",
+    "resolution": "Normalize only that module prefix. All 119 class/method identities then match exactly. The 62 imported method identities are unchanged. No test was rerun."
+  },
+  "enablementReview": {
+    "genericSE_DEBUGRejectedBeforeExecution": true,
+    "reason": "Pinned selenium.webdriver initializer forces a DEBUG logger and console handler, while RemoteConnection logs command parameters and response data.",
+    "serviceOnlyLoggingAccepted": true,
+    "originalNativeLoggingDefault": false,
+    "inheritedGenericDebugStopsOnlyIsolatedDiagnostic": true
+  },
+  "limits": {
+    "traceFraming": "UNESTABLISHED",
+    "traceOwnSessionCorrelation": "UNESTABLISHED",
+    "selectionCommandConclusion": null,
+    "nativeTraceObservation": "PENDING",
+    "windowsEightScenarioObservation": "PENDING",
+    "windowsAdapterAcceptance": "NOT_ESTABLISHED",
+    "productCredit": 0,
+    "windowsMissingMeasurements": [
+      "TokenDefaultDacl",
+      "SQLite compile_options",
+      "full temporary-file and VACUUM/backup boundary",
+      "explicit checkpoint and sidecar recreation",
+      "reparse/path replacement",
+      "persistent restore publication and 64 MiB boundary"
+    ]
+  },
+  "diffCheck": {
+    "exitCode": 2,
+    "output": "docs/evidence/run117-final-api-metadata.json:6589: new blank line at EOF.\n",
+    "disposition": "Preserve the exact independently verified raw final API JSON, including its final blank line. Its 255527 bytes and SHA-256 b02c802cd8c84ba1b4b332e743b5ddaf501d148ff94e8dac19a214691ae2a0c1 bind the receipts. No other whitespace finding or configured gate change."
+  },
+  "rootTestsRun": 0,
+  "rootNativeActions": 0,
+  "rootInstallerActions": 0,
+  "publication": "PENDING"
+}

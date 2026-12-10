@@ -1,0 +1,46 @@
+{
+  "format": "panelreply-run120-checkpoint-publication-receipt-v1",
+  "recordedAt": "2026-11-29T00:37:19.617899+00:00",
+  "repository": "panelreply-business/panelreply-demo",
+  "branch": "feature/interactive-dual-product-site",
+  "publishedHead": "65bac51775815c4327afc98887ceed9a2059511f",
+  "soleParent": "a373f22d0506262e314b7dc44a809827be982b17",
+  "tree": "5def051d547c6a9a929840a8cc418eeab13fb902",
+  "reviewedLocalCommit": "7de20398bd5a590757e8c1c39829e7b39d058d46",
+  "sourceTreeSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+  "sourceFiles": 232,
+  "allExecutableBytesUnchanged": true,
+  "filesPublished": 25,
+  "bytesPublished": 1598526,
+  "allBlobIdentitiesVerified": true,
+  "fullTreeEqualsReviewedTree": true,
+  "documentationOnly": true,
+  "nonforceExpectedHeadUpdate": true,
+  "refUpdates": 1,
+  "prNumber": 8,
+  "prOpenDraft": true,
+  "prHeadVerified": "65bac51775815c4327afc98887ceed9a2059511f",
+  "mainUnchanged": "c6152b38ae2e3a824e6a81199aa0d757d47a19ae",
+  "initialPrMetadataLag": {
+    "branch": "65bac51775815c4327afc98887ceed9a2059511f",
+    "initialPrHead": "a373f22d0506262e314b7dc44a809827be982b17",
+    "followupPrHead": "65bac51775815c4327afc98887ceed9a2059511f",
+    "noRepeatedRefUpdate": true
+  },
+  "ordinaryCiRun": {
+    "id": 46206833660,
+    "number": 121,
+    "event": "pull_request",
+    "createdAt": "2026-11-29T00:31:57Z",
+    "completionNotEstablishedByThisPublicationReceipt": true
+  },
+  "manualCiRerun": false,
+  "workflowOrGateChanges": false,
+  "testExecutionDuringPublication": false,
+  "independentReview": {
+    "file": "run120-checkpoint-publication-independent-verification.json",
+    "bytes": 3660,
+    "sha256": "112d678922297e3c90f636caef98c544e79ebe861d1f6c9c8000c3a1dfd309a2"
+  },
+  "authorization": "Dom repeated the instruction to push prepared changes after source publication. Publish this remaining reviewed checkpoint. The earlier docs-only deferral was an internal plan, not an owner prohibition. Preserve workflow triggers and gates. No manual rerun."
+}

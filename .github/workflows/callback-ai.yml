@@ -1,0 +1,45 @@
+name: Callback AI activation
+on:
+  pull_request:
+    branches: ['codex/callback-calendar-booking', 'feature/interactive-dual-product-site']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ai-activation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify production container packaging
+        run: docker build --tag panelreply-owner-test:ci --file Dockerfile.owner-test .
+      - name: Install browser verification tools
+        run: |
+          python -m pip install -r tests/browser-requirements.txt -r tests/prelaunch-requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Check activation and all Node regressions
+        env:
+          WORKSPACE_HTTP_TESTS: '1'
+        run: node scripts/run-release-node.cjs --output "${{ runner.temp }}/callback-ai-node-evidence.json"
+      - name: Verify simulated AI and calendar journeys
+        run: |
+          python tests/callback_ai_browser_test.py
+          python tests/assistant_browser_test.py
+          python tests/calendar_browser_test.py
+      - name: Preserve activation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: callback-ai-evidence
+          path: |
+            callback-ai-simulated-preview.png
+            calendar-booking-preview.png
+            ${{ runner.temp }}/callback-ai-node-evidence.json
+            ${{ runner.temp }}/callback-ai-node-evidence.log
+          if-no-files-found: warn

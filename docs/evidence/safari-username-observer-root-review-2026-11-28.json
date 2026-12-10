@@ -1,0 +1,43 @@
+{
+  "format": "panelreply-safari-username-root-review-v1",
+  "recordedAt": "2026-11-28T21:20:51.449987+00:00",
+  "baseCommit": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+  "candidateCommit": "4c2f5421edb7ef73f1a54b833071891142d5b7a5",
+  "integratedCommit": "2974b6174ec0be30e548dd217aac1974015a9ccb",
+  "fourCandidateFilesByteExact": true,
+  "sourceHashes": {
+    "tests/safari_username_observer.py": "6bc36b81d019f11d397906144220ea72cc332a23f24f71fe4becd437afcf7299",
+    "tests/safari_username_observer_test.py": "64e037728f36a926389da8d59a640458f617af8e99df817dcb52a20f584263c3",
+    "tests/safari_product_browser_test.py": "eb6bc496a1e60357f05944d25eb1d720f8bbad37641383f8f7e2617e0231bdc9",
+    "tests/safari_runner_test.py": "a00cc6cc4f7cb597eeee20714b78696e41759a17ef5fdcf3121a1a18fe416f3e"
+  },
+  "wholeProductModuleAstEqualAfterRemovingOnlyObserverImportAndUnwrappingOneFillContext": true,
+  "originalHarnessClassAstsUnchanged": true,
+  "originalClassMethods": 39,
+  "protectedPathsUnchanged": [
+    ".github/workflows/demo-tests.yml",
+    "tests/release_safari_runner.py",
+    "tests/safari_provisioning.py",
+    "tests/safari_provisioning_output.py",
+    "tests/safari_update_experiment.py",
+    "tests/safari_native_file_probe.py",
+    "tests/safari_strict_file_probe.py",
+    "scripts/test-evidence.cjs",
+    "docs/test-milestones.json",
+    "workspace/panels.js",
+    "workspace/api.cjs"
+  ],
+  "localVerificationReceipt": {
+    "path": "docs/evidence/safari-username-observer-verification-2026-11-28.json",
+    "sha256": "3397404c6e630d0f519c89e2bd33226951dc3e25e624d2da7c5d5b634ad8a315",
+    "controls": 117,
+    "originalControls": 107,
+    "addedControls": 10,
+    "nativeExecutions": 0
+  },
+  "independentSourceReviewSha256": "5155d28def7038762d756f464ffe2fafd8f8ae5200e3f03280279016f7100fb3",
+  "productTestCredit": 0,
+  "scope": "Root reviewed corrected metadata and directly verified exact integrated bytes and normalized whole-module source preservation. No tests repeated during this integration review. No application, workflow, installer, runner, platform or accounting change in this candidate. Native observation remains pending on its recorded runtime.",
+  "original107ControlIdsEachPassOnceInSaved117ControlLog": true,
+  "newControlIdsDistinct": 10
+}

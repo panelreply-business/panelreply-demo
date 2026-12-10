@@ -1,0 +1,698 @@
+{
+  "format": "panelreply-run112-native-safari-verification-v1",
+  "recordedAt": "2026-11-28T19:32:14.658127+00:00",
+  "runId": 46180584874,
+  "jobId": 141089001253,
+  "jobConclusion": "failure",
+  "addedProductTestCredit": 0,
+  "countedAsProductEvidence": false,
+  "source": {
+    "publishedCommit": "7d4978206535ff81531ee0a1ce2d171caa2afa29",
+    "testedMergeCommit": "e32d026ace04243614bdf2108dc37a9f7b4379c3",
+    "gitTreeHash": "5f0324985c2d3168258505133ebeece2d62fd1e4",
+    "sourceTreeSha256": "3aed7d87bbcef50f9ea4c36e52771f44412d7234a6634215f287386aec464ed0",
+    "manifestFiles": 217,
+    "allManifestEntriesVerifiedAgainstPublishedCommit": true,
+    "baselineAndDiagnosticSourceAgree": true,
+    "clean": true,
+    "stable": true
+  },
+  "artifacts": {
+    "baseline": {
+      "id": 15277043006,
+      "bytes": 39010,
+      "sha256": "cb354cfba504ef80826befcbd1d997d35b25ac02e2e5a25bb26b8e1484e959ef",
+      "apiDigestVerified": true,
+      "entries": {
+        "callback-safari.json": {
+          "bytes": 93207,
+          "sha256": "72675c4e65f4c5b398e8dbfd4ffd258d8ee3841cceae52b5d0a57dafab8df19c"
+        },
+        "spreadsheet-manual-safari.json": {
+          "bytes": 172899,
+          "sha256": "d496dfd95f380b01a9990b68d893f754bb018bf5ab4b393bdd21e4819a399687"
+        }
+      }
+    },
+    "pty": {
+      "id": 15277362274,
+      "bytes": 2212,
+      "sha256": "a83d7135520500877d357c52258f8dceb35339bfb212948c2b900abd763be51e",
+      "apiDigestVerified": true,
+      "entries": {
+        "safari-pty-inventory.json": {
+          "bytes": 5919,
+          "sha256": "c3a8e5b763b7543e4cab0ea9c0c6b9af9a1df2cc575db7a863ce7b2b3ad6c56a"
+        }
+      }
+    },
+    "previews": {
+      "id": 15277397192,
+      "apiSha256": "sha256:bdca5a86882706beb6b25b01b2453be61f5e69fff4e8de123dcdc8c914c2757f",
+      "downloadedHere": false,
+      "uploadReceiptMatches": true
+    }
+  },
+  "nativeHarness": {
+    "tests": 80,
+    "seconds": 6.717,
+    "status": "PASS",
+    "jobLogSha256": "cd660b15fe00c9e34a2cac99d46cae1da38e2432489bd2ff8724a4e930250120"
+  },
+  "originalOutcomes": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+      "status": "PASS"
+    }
+  ],
+  "originalTotals": {
+    "callback-safari.json": {
+      "PASS": 3,
+      "FAIL": 0,
+      "ERROR": 0,
+      "NOT_RUN": 0,
+      "SKIP": 0,
+      "RUNNING": 0
+    },
+    "spreadsheet-manual-safari.json": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 2,
+      "NOT_RUN": 0,
+      "SKIP": 0,
+      "RUNNING": 0
+    }
+  },
+  "infrastructureErrors": {
+    "callback-safari.json": [],
+    "spreadsheet-manual-safari.json": []
+  },
+  "nativeInstallation": {
+    "browser": {
+      "bundleIdentifier": "com.apple.Safari",
+      "version": "26.6",
+      "build": "20624.4.5.18.1",
+      "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+      "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+    },
+    "driver": {
+      "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+      "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+    },
+    "host": {
+      "osVersion": "15.7.9",
+      "osBuild": "24G830",
+      "architecture": "x86_64"
+    }
+  },
+  "identityChecks": {
+    "original": {
+      "observed": true,
+      "stable": true,
+      "beforeMatchesOriginal": true,
+      "afterMatchesOriginal": true
+    },
+    "threeMode": {
+      "observed": true,
+      "stable": true,
+      "beforeMatchesOriginal": true,
+      "afterMatchesOriginal": true
+    },
+    "strictFalse": {
+      "observed": true,
+      "stable": true,
+      "beforeMatchesOriginal": true,
+      "afterMatchesOriginal": true
+    },
+    "strictTrue": {
+      "observed": true,
+      "stable": true,
+      "beforeMatchesOriginal": true,
+      "afterMatchesOriginal": true
+    },
+    "piped": {
+      "beforeMatchesOriginal": true,
+      "afterMatchesOriginal": true,
+      "stable": true
+    },
+    "pty": {
+      "beforeMatchesOriginal": true,
+      "afterMatchesOriginal": true,
+      "stable": true
+    }
+  },
+  "originalUploads": [
+    {
+      "case": "test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "caseStatus": "ERROR",
+      "originalCalls": [
+        {
+          "status": "REJECTED",
+          "selectedFileReceiver": true,
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "argumentCount": 0
+        }
+      ],
+      "additionalReadsStarted": 0,
+      "readObserverCleanup": "RESTORED",
+      "trustedEvents": [
+        {
+          "type": "input",
+          "targetId": "panel-image",
+          "trusted": true
+        },
+        {
+          "type": "change",
+          "targetId": "panel-image",
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "targetId": "upload-source",
+          "trusted": true
+        }
+      ],
+      "fixtureBefore": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "fixtureAfter": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "fixtureMetadataUnchanged": true,
+      "sourceCount": 0,
+      "nativeLogs": {
+        "status": "UNAVAILABLE",
+        "reason": "COMMAND_TIME_LIMIT",
+        "captureComplete": false,
+        "events": []
+      }
+    },
+    {
+      "case": "test_file_upload_source_links_and_unavailable_ocr",
+      "caseStatus": "ERROR",
+      "originalCalls": [
+        {
+          "status": "REJECTED",
+          "selectedFileReceiver": true,
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "argumentCount": 0
+        }
+      ],
+      "additionalReadsStarted": 0,
+      "readObserverCleanup": "RESTORED",
+      "trustedEvents": [
+        {
+          "type": "input",
+          "targetId": "panel-image",
+          "trusted": true
+        },
+        {
+          "type": "change",
+          "targetId": "panel-image",
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "targetId": "upload-source",
+          "trusted": true
+        }
+      ],
+      "fixtureBefore": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "fixtureAfter": {
+        "status": "READ",
+        "bytesRead": 26973,
+        "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+        "stableIdentityAndMetadata": true
+      },
+      "fixtureMetadataUnchanged": true,
+      "sourceCount": 0,
+      "nativeLogs": {
+        "status": "UNAVAILABLE",
+        "reason": "UNSUPPORTED_EVENT_SCHEMA",
+        "captureComplete": true,
+        "events": [
+          {
+            "classification": "SANDBOX_FILE_READ_DENIED",
+            "process": "kernel",
+            "timestamp": "2026-11-28T19:24:54.548902+00:00",
+            "ownedFixtureMatch": true,
+            "deniedProcess": "com.apple.WebKit.Networking",
+            "operation": "file-read-data"
+          }
+        ]
+      }
+    }
+  ],
+  "priorDiagnostics": {
+    "threeModeStatus": "OBSERVED",
+    "threeModeReads": [
+      {
+        "mode": "enabled",
+        "read": {
+          "status": "REJECTED",
+          "calls": 1,
+          "disabledAtStart": false,
+          "disabledImmediatelyAfterCall": false,
+          "disabledAfterModeAction": false,
+          "bytesRead": null,
+          "matchesSelectedBytes": null,
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "timeout": {
+            "status": "NOT_OCCURRED",
+            "milliseconds": 4000
+          }
+        },
+        "cleanup": {
+          "status": "REMOVED"
+        }
+      },
+      {
+        "mode": "disabled-before-read",
+        "read": {
+          "status": "REJECTED",
+          "calls": 1,
+          "disabledAtStart": true,
+          "disabledImmediatelyAfterCall": true,
+          "disabledAfterModeAction": true,
+          "bytesRead": null,
+          "matchesSelectedBytes": null,
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "timeout": {
+            "status": "NOT_OCCURRED",
+            "milliseconds": 4000
+          }
+        },
+        "cleanup": {
+          "status": "REMOVED"
+        }
+      },
+      {
+        "mode": "read-start-then-disable",
+        "read": {
+          "status": "REJECTED",
+          "calls": 1,
+          "disabledAtStart": false,
+          "disabledImmediatelyAfterCall": false,
+          "disabledAfterModeAction": true,
+          "bytesRead": null,
+          "matchesSelectedBytes": null,
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "timeout": {
+            "status": "NOT_OCCURRED",
+            "milliseconds": 4000
+          }
+        },
+        "cleanup": {
+          "status": "REMOVED"
+        }
+      }
+    ],
+    "strictComparison": {
+      "status": "COMPARABLE",
+      "outcome": "BOTH_FAILED",
+      "sameNativeIdentity": true,
+      "separateNativeSessions": true,
+      "strictInteractionObserved": true
+    },
+    "strictCapabilityAcceptance": [
+      {
+        "name": "strictFileInteractability",
+        "requested": false,
+        "requestConfirmed": true,
+        "returned": false,
+        "returnedType": "BOOLEAN",
+        "status": "ACCEPTED"
+      },
+      {
+        "name": "strictFileInteractability",
+        "requested": true,
+        "requestConfirmed": true,
+        "returned": true,
+        "returnedType": "BOOLEAN",
+        "status": "ACCEPTED"
+      }
+    ],
+    "pipedInventory": {
+      "format": "panelreply-native-safari-update-inventory-v1",
+      "status": "OBSERVED",
+      "productTestCredit": 0,
+      "scope": "ordinary-user inventory on the original Intel macOS 15 installation",
+      "rawOutputRecorded": false,
+      "pathsRecorded": false,
+      "credentialsRecorded": false,
+      "limits": {
+        "commandSeconds": 30,
+        "stopSeconds": 1,
+        "combinedBytes": 65536,
+        "lineBytes": 2048,
+        "lines": 128,
+        "records": 32,
+        "safariRecords": 4
+      },
+      "command": {
+        "argv": [
+          "/usr/sbin/softwareupdate",
+          "--list"
+        ],
+        "status": "COMPLETED",
+        "returnCode": 0,
+        "captureComplete": true,
+        "stdoutBytes": 485,
+        "stderrBytes": 0,
+        "cleanup": "REAPED"
+      },
+      "installation": {
+        "before": {
+          "browser": {
+            "bundleIdentifier": "com.apple.Safari",
+            "version": "26.6",
+            "build": "20624.4.5.18.1",
+            "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+            "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+          },
+          "driver": {
+            "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+            "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+          },
+          "host": {
+            "osVersion": "15.7.9",
+            "osBuild": "24G830",
+            "architecture": "x86_64"
+          }
+        },
+        "after": {
+          "browser": {
+            "bundleIdentifier": "com.apple.Safari",
+            "version": "26.6",
+            "build": "20624.4.5.18.1",
+            "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+            "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+          },
+          "driver": {
+            "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+            "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+          },
+          "host": {
+            "osVersion": "15.7.9",
+            "osBuild": "24G830",
+            "architecture": "x86_64"
+          }
+        },
+        "matchesOriginal": true,
+        "stable": true
+      },
+      "inventory": {
+        "status": "PARSED",
+        "records": 3,
+        "nonSafariRecords": 2,
+        "statement": "SAFARI_CANDIDATES_REPORTED",
+        "candidates": [
+          {
+            "identifier": "Safari27.2SequoiaAuto-27.2",
+            "title": "Safari",
+            "version": "27.2",
+            "recommended": "YES",
+            "actionRequirement": "NOT_REPORTED"
+          }
+        ]
+      },
+      "limitations": [
+        "Inventory only. No update is selected, downloaded or installed.",
+        "A reported candidate is not proof of successful installation or a fix for the native read failure.",
+        "The text layout is an observed CLI format, not a stable Apple machine-readable schema.",
+        "An absent action is NOT_REPORTED, not proof that restart, authentication or other steps are unnecessary.",
+        "A reported empty list describes only this completed command on this host at this time."
+      ],
+      "countedAsProductEvidence": false
+    }
+  },
+  "baselineUploadsBeforeDiagnostic": {
+    "receiptsMatchAPI": {
+      "baseline": true,
+      "screenshots": true
+    },
+    "sameWorkerLogTimestamps": {
+      "baselineJsonUploaded": "2026-11-28T19:25:52.4615800Z",
+      "baselinePreviewsUploaded": "2026-11-28T19:25:54.2728240Z",
+      "ptyDiagnosticInvoked": "2026-11-28T19:25:54.3039870Z"
+    }
+  },
+  "ptyDiagnostic": {
+    "format": "panelreply-safari-pty-inventory-v1",
+    "status": "INCONCLUSIVE",
+    "productTestCredit": 0,
+    "countedAsProductEvidence": false,
+    "rawOutputRecorded": false,
+    "processArgumentsRecorded": false,
+    "processPathsRecorded": false,
+    "phase": "PTY_INVENTORY_ATTEMPT_STARTED",
+    "limits": {
+      "inventorySeconds": 30,
+      "processSeconds": 2,
+      "eachCombinedBytes": 65536,
+      "processPhysicalLines": 512,
+      "termSeconds": 1,
+      "killSeconds": 1
+    },
+    "processSnapshot": {
+      "status": "INCONCLUSIVE",
+      "command": {
+        "status": "COMPLETED",
+        "argv": [
+          "/bin/ps",
+          "-A",
+          "-c",
+          "-o",
+          "comm="
+        ],
+        "returnCode": 0,
+        "startedAt": "2026-11-28T19:25:54.977971+00:00",
+        "captureComplete": true,
+        "stdoutBytes": 8460,
+        "stderrBytes": 0,
+        "stdoutFirstByteMs": 94.734,
+        "stderrFirstByteMs": null,
+        "elapsedMs": 94.989,
+        "stdoutEnd": "EMPTY_READ",
+        "stderrEnd": "EMPTY_READ",
+        "stdoutTransport": "PIPE",
+        "stdin": "DEVNULL",
+        "stderrTransport": "PIPE",
+        "controllingTerminalConfigured": false,
+        "inputForwarding": false,
+        "byteLimitExceeded": false,
+        "forcedStop": false,
+        "stopAction": "NONE",
+        "cleanup": "OWNED_PROCESS_REAPED",
+        "descriptors": "CLOSED",
+        "ownedChildRunningAtCleanup": false
+      },
+      "reportedNameMatches": null,
+      "reason": "PROCESS_LINE_LIMIT"
+    },
+    "ptyInventory": {
+      "status": "OBSERVED",
+      "command": {
+        "status": "COMPLETED",
+        "argv": [
+          "/usr/sbin/softwareupdate",
+          "--list"
+        ],
+        "returnCode": 0,
+        "startedAt": "2026-11-28T19:25:55.074855+00:00",
+        "captureComplete": true,
+        "stdoutBytes": 495,
+        "stderrBytes": 0,
+        "stdoutFirstByteMs": 17.021,
+        "stderrFirstByteMs": null,
+        "elapsedMs": 8649.261,
+        "stdoutEnd": "EMPTY_READ",
+        "stderrEnd": "EMPTY_READ",
+        "stdoutTransport": "PTY",
+        "stdin": "DEVNULL",
+        "stderrTransport": "PIPE",
+        "controllingTerminalConfigured": false,
+        "inputForwarding": false,
+        "byteLimitExceeded": false,
+        "forcedStop": false,
+        "stopAction": "NONE",
+        "cleanup": "OWNED_PROCESS_REAPED",
+        "descriptors": "CLOSED",
+        "ownedChildRunningAtCleanup": false
+      },
+      "inventory": {
+        "status": "PARSED",
+        "statement": "SAFARI_CANDIDATES_REPORTED",
+        "records": 3,
+        "safariCandidates": 1,
+        "nonSafariRecords": 2
+      }
+    },
+    "comparison": {
+      "status": "INCONCLUSIVE",
+      "inventoryEqual": true,
+      "pipedFirstByteTimingAvailable": false,
+      "causalIsolation": false
+    },
+    "limitations": [
+      "One post-cleanup snapshot counts exact reported names, not executable identity, persistence or an installer blocker.",
+      "The PTY and prior pipe observations occur at different times. Service, cache and network state can differ.",
+      "Inventory transport observations do not establish installer output behavior or the cause of Run 111.",
+      "No update is selected, downloaded or installed. No application is quit.",
+      "Unknown output, capture or identity stays inconclusive. An absent action does not prove no restart is required.",
+      "Reaping an owned read-only command does not attest to background service state."
+    ],
+    "baselineUploads": {
+      "baseline": {
+        "artifactId": "15277043006",
+        "artifactSha256": "cb354cfba504ef80826befcbd1d997d35b25ac02e2e5a25bb26b8e1484e959ef",
+        "uploadOutcome": "success"
+      },
+      "screenshots": {
+        "artifactId": "15277397192",
+        "artifactSha256": "bdca5a86882706beb6b25b01b2453be61f5e69fff4e8de123dcdc8c914c2757f",
+        "uploadOutcome": "success"
+      }
+    },
+    "source": {
+      "sourceCommit": "e32d026ace04243614bdf2108dc37a9f7b4379c3",
+      "gitTreeHash": "5f0324985c2d3168258505133ebeece2d62fd1e4",
+      "sourceTreeSha256": "3aed7d87bbcef50f9ea4c36e52771f44412d7234a6634215f287386aec464ed0"
+    },
+    "baselineFileSha256": {
+      "callback-safari": "72675c4e65f4c5b398e8dbfd4ffd258d8ee3841cceae52b5d0a57dafab8df19c",
+      "spreadsheet-manual-safari": "d496dfd95f380b01a9990b68d893f754bb018bf5ab4b393bdd21e4819a399687"
+    },
+    "pipedInventory": {
+      "inventory": {
+        "status": "PARSED",
+        "statement": "SAFARI_CANDIDATES_REPORTED",
+        "records": 3,
+        "safariCandidates": 1,
+        "nonSafariRecords": 2
+      },
+      "firstByteTimingAvailable": false,
+      "stdoutBytes": 485,
+      "stderrBytes": 0
+    },
+    "installation": {
+      "before": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      },
+      "after": {
+        "browser": {
+          "bundleIdentifier": "com.apple.Safari",
+          "version": "26.6",
+          "build": "20624.4.5.18.1",
+          "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+          "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+        },
+        "driver": {
+          "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+          "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+        },
+        "host": {
+          "osVersion": "15.7.9",
+          "osBuild": "24G830",
+          "architecture": "x86_64"
+        }
+      },
+      "matchesBaseline": true,
+      "stable": true
+    },
+    "reason": "PROCESS_SNAPSHOT_UNCONFIRMED",
+    "sourceUnchanged": true,
+    "baselineFilesUnchanged": true
+  },
+  "noNewInstallerAttempt": {
+    "installerStep": "skipped",
+    "oldBudgetStep": "skipped",
+    "oldExperimentArtifactUpload": "skipped",
+    "installerInvocationAbsentFromLog": true,
+    "observedDiagnosticInvocationCount": 1,
+    "fixedReadOnlyArgumentsVerified": true
+  },
+  "ptyStepBookkeeping": {
+    "apiConclusion": "success",
+    "actualExitCode": 1,
+    "logSummary": {
+      "status": "INCONCLUSIVE",
+      "productTestCredit": 0
+    },
+    "interpretation": "continue-on-error reports step success despite actual exit 1 and INCONCLUSIVE."
+  },
+  "independentReview": {
+    "status": "COMPLETE_NO_DISCREPANCY",
+    "reviewer": "/root/recovery_browser_check/native_selection_review",
+    "scope": "Both ZIP digests, all 217 source entries, six original outcomes, all identities, upload order and receipts, native PTY and process observations, actual exit and skipped installer.",
+    "screenshotBytesReviewed": false
+  },
+  "limits": [
+    "The new diagnostic contributes zero product-test credit.",
+    "A single process snapshot counts reported names, not binary identity, persistence or an installer blocker.",
+    "The PTY inventory and earlier piped inventory ran at different times and do not isolate a transport cause.",
+    "Full parsed inventory equality is the source-bound helper recorded observation. Exported counts and prior report hashes independently agree; raw PTY text was intentionally not retained.",
+    "These observations cannot establish the cause or outcome of the Run 111 installation timeout."
+  ]
+}

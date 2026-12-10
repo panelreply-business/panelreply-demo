@@ -1,0 +1,198 @@
+{
+  "format": "panelreply-run121-native-safari-focused-independent-review-v1",
+  "verdict": "ACCEPTED_RETAINED_EVIDENCE",
+  "runId": 46206833660,
+  "head": "65bac51775815c4327afc98887ceed9a2059511f",
+  "testedMerge": "8f2de5f3d8f2c3795ee5e47963f3c4d0ae411d90",
+  "manifestSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+  "manifestEntries": 232,
+  "metadata": {
+    "file": "run121-safari-api-metadata.json",
+    "sha256": "c9b234852f11f919cbbc71c66f04657b2aeb0f77af27414a3d53bf6a2aa292bb"
+  },
+  "artifactDigests": [
+    {
+      "file": "run121-safari.zip",
+      "id": 15288107387,
+      "bytes": 47986,
+      "sha256": "ba5f9945d974529cbe59d30a6b00762a916bb56f43b8311e53147fad3625ee9b"
+    },
+    {
+      "file": "run121-safari-previews.zip",
+      "id": 15288580583,
+      "bytes": 753093,
+      "sha256": "6a8704f7eb896517f85881970c55b2401ae38334dd41457fbb7113cfa7b2e691"
+    },
+    {
+      "file": "run121-safari-pty.zip",
+      "id": 15288575505,
+      "bytes": 2272,
+      "sha256": "b68793728d0546035b45fa16212944824f0fdc9a2dee16c1342792ee09286c2c"
+    },
+    {
+      "file": "run121-safari-transport.zip",
+      "id": 15288296031,
+      "bytes": 4147,
+      "sha256": "3840b834cafdd99f158afdbaa25c8ee74b8b15da3b537907cb534145cf7a5bfa"
+    }
+  ],
+  "source": "Both original reports match all 232 independently Git-verified expected entries. Diagnostic source keys, original report bytes and prior PTY bytes match.",
+  "originalReportedOutcomes": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "status": "PASS"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "ERROR"
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+      "status": "PASS"
+    }
+  ],
+  "originalReadFailures": [
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "methodException": "TimeoutException",
+      "originalFileRead": "REJECTED",
+      "error": {
+        "name": "NotReadableError",
+        "code": 0
+      },
+      "additionalReads": 0
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "methodException": "TimeoutException",
+      "originalFileRead": "REJECTED",
+      "error": {
+        "name": "NotReadableError",
+        "code": 0
+      },
+      "additionalReads": 0
+    }
+  ],
+  "infrastructureErrors": 0,
+  "controls": {
+    "required": {
+      "passed": 119,
+      "eachSourceIdExactlyOnce": true,
+      "excludedProductCredit": true,
+      "seconds": 7.842
+    },
+    "isolated": {
+      "passed": 46,
+      "eachSourceIdExactlyOnce": true,
+      "excludedProductCredit": true,
+      "seconds": 0.505
+    }
+  },
+  "controlInventorySha256": "329b390021e83d25015d3ccd7862d532023afa4db73b776afacc843351ee04f2",
+  "jobLog": {
+    "file": "run121-native-safari-job.log",
+    "bytes": 87983,
+    "sha256": "fa9125bed59cc29de697d0475cb6aaf5875adb3b3d37159010ae589009da7995"
+  },
+  "transport": {
+    "status": "INCONCLUSIVE",
+    "stopReason": "SESSION_OR_MODE_COMPLETION_UNCONFIRMED",
+    "plannedModes": 3,
+    "observedNativeSelections": 1,
+    "arrayBufferError": {
+      "name": "NotReadableError",
+      "code": 0
+    },
+    "rawFileSelection": {
+      "status": "UNAVAILABLE",
+      "error": {
+        "name": "ReadTimeoutError",
+        "code": null
+      }
+    },
+    "rawFileBodyOperation": "NOT_RUN",
+    "multipartStages": "NOT_RUN",
+    "bodyRecords": 0,
+    "bodyDeliveryConclusion": "NOT_ESTABLISHED_NO_BODY_OPERATION_RAN",
+    "finalSessionCleanup": "UNAVAILABLE",
+    "finalServerStatus": "INCONCLUSIVE",
+    "finalServerReason": "SERVER_TIME_LIMIT",
+    "finalServerCleanup": "CLOSED",
+    "finalOwnedConnection": "CLOSED",
+    "originalAndDiagnosticSessionHashesDistinct": true,
+    "runtimeAndFixtureStable": true
+  },
+  "trace": {
+    "status": "UNAVAILABLE",
+    "reason": "LOG_ASSOCIATION_MISSING",
+    "commandCaptureComplete": true,
+    "commandStdoutBytes": 122,
+    "commandStderrBytes": 0,
+    "commandCleanup": "OWNED_PROCESS_REAPED",
+    "filterCounts": {
+      "status": "OBSERVED",
+      "scanComplete": true,
+      "scope": "COMPLETE_RECORD_SET",
+      "counts": {
+        "fileRecords": 3,
+        "regularRecords": 0,
+        "accessWriteOnly": 0,
+        "accessReadWrite": 0,
+        "accessReadOnly": 0,
+        "accessMissingOrOther": 0,
+        "writableRegularRecords": 0,
+        "candidatePathMatches": 0,
+        "identitySyntaxValid": 0,
+        "deviceMatches": 0,
+        "inodeMatches": 0,
+        "identityMatches": 0
+      }
+    },
+    "content": "NOT_READ",
+    "ownSessionCorrelation": "UNESTABLISHED",
+    "recordFraming": "UNESTABLISHED",
+    "metadataDescriptors": "CLOSED",
+    "descriptorCounts": {
+      "opened": 6,
+      "closeAttempts": 6
+    }
+  },
+  "sourceReviewReuse": {
+    "priorExpectedControlInventory": "run120-artifacts/run120-safari-expected-controls.json",
+    "allModuleDigestsMatchUnchangedPublishedManifest": true,
+    "newSourceReviewOrTestRun": false
+  },
+  "primaryDraft": {
+    "file": "run121-safari-verification.json",
+    "sha256AtReview": "f922aab89f9731f18ddc73a05a20ade4d610eedcc92cee8ad79a04ccffbb6aa6",
+    "scope": "Primary draft before separate independent-review binding."
+  },
+  "limits": [
+    "Original product outcomes remain four PASS and two TimeoutException ERROR. The optional selection timeout is separate.",
+    "ReadTimeoutError records the client-side selection-stage failure. It does not establish whether the underlying native selection completed or why the command failed.",
+    "Raw-file body operation and every multipart stage were NOT_RUN. Two served pages and no BODY records do not establish attempted body delivery or another file-read rejection.",
+    "Session cleanup is UNAVAILABLE. Sink and owned-connection CLOSED do not attest native-service or browser termination. SERVER_TIME_LIMIT and SESSION_OR_MODE_COMPLETION_UNCONFIRMED remain.",
+    "Three validated records fail the exact REG filter in the completed FD0-255 capture. Later comparisons were not reached. Actual other types, another writer, out-of-range descriptors and logger lifetime are not established.",
+    "One completed/reaped lsof child and six closed metadata descriptors are separate from native-service exit, which remains unattested.",
+    "Trace content was not read. Session, framing and selection-command conclusions remain unestablished. No original-upload cause or repair follows.",
+    "Preview archive was digest-verified only, without visual review.",
+    "Saved evidence only. No downloads, tests, native/browser actions, source edits or CI reruns were performed by this review."
+  ],
+  "verifier": {
+    "file": "verify_run121_safari_focus.py",
+    "sha256": "7fd9f229db5351945f565d5b51ef7d038e43ca82383859020f457ad471ed0b07"
+  },
+  "productCreditAdded": 0
+}

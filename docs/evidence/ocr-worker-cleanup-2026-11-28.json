@@ -1,0 +1,156 @@
+{
+  "format": "panelreply-ocr-cleanup-repair-v1",
+  "recordedAt": "2026-11-28T17:28:38Z",
+  "causeRun": "https://github.com/panelreply-business/panelreply-demo/actions/runs/46167231758/job/141047364269",
+  "cause": "Killing the outer Bubblewrap monitor can leave its terminated namespace child unreaped. Pinned startup also creates its child before releasing the startup eventfd and before the later parent-death binding, so cleanup must handle adopted live children.",
+  "isolatedSource": {
+    "sourceCommit": "f3b65890f62bef761517bf817889db2254e08f53",
+    "gitTreeHash": "52bed02049381328f328a03a8be5046771bc84e9",
+    "dirty": false,
+    "files": 211,
+    "sourceTreeSha256": "0f43bb1c542f6b45784577684c2c018ea0f4d8a26c29bf0ffb7085ae670bdb4a"
+  },
+  "changedFiles": [
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "sha256": "d4d9a377ac96b7efde3b6b7629c536fe4d390e19a1548f08b83b211dd3455618"
+    },
+    {
+      "path": "docs/OCR_ISOLATION.md",
+      "sha256": "aa15e306857983fe3ea8d8a62b73dece115e2daf7c5e6c7779d3526a5e57adb0"
+    },
+    {
+      "path": "scripts/ocr-isolation-diagnostics.cjs",
+      "sha256": "5abb634f7b1d2064b19f1da288c053e547a2eb88483e1d508a303af0f435bb37"
+    },
+    {
+      "path": "scripts/ocr-process-diagnostics.cjs",
+      "sha256": "1b991cf34222f2cc99360a873ca206d6a86b029d3af20a1a7cd945e4fb11b016"
+    },
+    {
+      "path": "scripts/test-ocr-isolation.cjs",
+      "sha256": "b3da6c9fe99e762e7b4f20fd1b3e33aaae77c5a1eb16cf5dbdc227e862fc925a"
+    },
+    {
+      "path": "tests/ocr-isolation-diagnostics.test.cjs",
+      "sha256": "e97fe608304fe39a5729c0bf8b894a6bd89526e1d99a2cac24ff135eb7594780"
+    },
+    {
+      "path": "tests/ocr-path-boundary.test.cjs",
+      "sha256": "037f7a460e590eeebe75310a6a8782d07cfd0327d75840c587fd5448128785c5"
+    },
+    {
+      "path": "tests/ocr.test.cjs",
+      "sha256": "dd7f99342d3f76a9d5c2997463ec05c138d055c8ccb6104b725c14f5bbc1bc5b"
+    },
+    {
+      "path": "tests/ocr_supervisor_test.py",
+      "sha256": "b99333f00961e968f154f40e642b55ad12a67ad84e047a13aaf53f5d8a60951f"
+    },
+    {
+      "path": "workspace/ocr-isolation.cjs",
+      "sha256": "9ca256135bb5e7eaec69877d21dc571f78e4007db7ca07aa450a0a8cef79ff19"
+    },
+    {
+      "path": "workspace/ocr-supervisor.py",
+      "sha256": "20b714c57a9dfd56232960e7f23c1e9e53d0dc84ea963328293be70607349cde"
+    },
+    {
+      "path": "workspace/ocr.cjs",
+      "sha256": "19949dc5fcd15c4fa6beb724f44539e440b2dfaa8235a67cc1a163b12358d00b"
+    }
+  ],
+  "preservedPolicy": {
+    "sandboxArgumentBuilderAndSeccompGeneratorUnchanged": true,
+    "unchangedRegionSha256": "f2fa7d62a25b285f03ef9ccf88c38686218acb4e1feda6d462c80c13590e948d",
+    "privilegesChanged": false,
+    "nativeCasesRemoved": 0,
+    "originalAbsenceAssertionsRetained": true,
+    "recognitionDeadlineChanged": false,
+    "cleanupDeadlineSeconds": 1,
+    "runtimeFallback": false
+  },
+  "affectedNodeChecks": {
+    "passed": 167,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "scope": "Affected Node adapter, policy, path-boundary and diagnostic checks, with simulated native transport. Not 167 native cases."
+  },
+  "affectedNodeLogSha256": "0d083bb1ff37fa1af0b504f61807d082dbfd2f2321864cbedaf30b0f50e0fd6d",
+  "pythonControls": {
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "command": "/usr/bin/python3 -I -S -B tests/ocr_supervisor_test.py --modeled-child-list",
+    "ownershipEnumeration": "MODELED",
+    "processForkAdoptionKillWaitAndSignalZeroAbsence": "REAL",
+    "nativeOcrCases": 0
+  },
+  "pythonControlsLogSha256": "7eb8fc707932d58e4ced82b0cb8a25551ef567c5d39117f5c369f5b659602dda",
+  "localBaselineNative": {
+    "status": "BLOCKED",
+    "cases": 0,
+    "reason": "isolation_unavailable"
+  },
+  "localCandidateNative": {
+    "status": "FAIL",
+    "cases": 0,
+    "reason": "isolation_supervisor_unavailable",
+    "nativeDenyBehavior": "NOT TESTED",
+    "prerequisite": "Local container omits /proc/self/task/<pid>/children. Candidate fails before worker fork."
+  },
+  "integratedNodeApiHttp": {
+    "format": "panelreply-node-evidence-v1",
+    "sourceCommit": "9af0b924095b385a69badde9c56d9371dfbb2df6",
+    "gitTreeHash": "57ffc940f57a79e1ccab95cd39e0d999313c090e",
+    "dirty": false,
+    "sourceTreeSha256": "ad48c7c0756e253154b8904b19a60bc0f490a052f830d56973b4e02fb9ac33b8",
+    "sourceChanged": false,
+    "sourceTreeSha256After": "ad48c7c0756e253154b8904b19a60bc0f490a052f830d56973b4e02fb9ac33b8",
+    "startedAt": "2026-11-28T17:26:43.534Z",
+    "completedAt": "2026-11-28T17:27:31.386Z",
+    "platform": {
+      "os": "linux",
+      "osRelease": "6.18.57",
+      "architecture": "x86_64",
+      "node": "v24.22.3",
+      "platformKey": "linux/x86_64/node24"
+    },
+    "totals": {
+      "passed": 9347,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "cancelled": 0,
+      "harnessPassed": 193
+    },
+    "summarySuccess": true,
+    "infrastructureErrors": [],
+    "scope": "Linux Node/component/SQLite/API/HTTP scope, subject to explicit per-case statuses. Browser/native OCR/provider/physical-device results are separate.",
+    "realProviderCalls": 0
+  },
+  "integratedNodeApiHttpReport": {
+    "bytes": 5616298,
+    "sha256": "7e45ac503d3004bfcbff93f9ace31b038174deff30851eba7d42d2b9339d1452",
+    "testedFiles": 58,
+    "productPassing": 9154,
+    "notANativeIsolationResult": true
+  },
+  "review": {
+    "independentSourceReview": "No remaining blocker identified",
+    "rootSourceReview": "Reviewed ownership, reaping, startup cancellation, descriptor and process limits, failure latching, and preservation of native absence assertions",
+    "rootIntegratedGate": "PASS"
+  },
+  "nativeCiStatus": "NOT_YET_TESTED",
+  "nextGate": "Ordinary Ubuntu CI runs the unmodeled supervisor harness and all six native isolation cases on this exact source. Native pass remains unestablished.",
+  "nativeProductCredit": 0,
+  "fullGoalAchieved": false,
+  "sources": [
+    "https://github.com/containers/bubblewrap/blob/2a76602a8c71f36c1527cf9fc3417d9149822e0c/bubblewrap.c",
+    "https://man7.org/linux/man-pages/man2/waitpid.2.html",
+    "https://man7.org/linux/man-pages/man2/PR_SET_CHILD_SUBREAPER.2const.html",
+    "https://man7.org/linux/man-pages/man5/proc_tid_children.5.html",
+    "https://docs.python.org/3/using/cmdline.html"
+  ]
+}

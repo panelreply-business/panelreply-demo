@@ -1,0 +1,37 @@
+{
+  "scope": "Disposable unprotected Windows directory fixture only",
+  "baseCommit": "64761cd045854dec0e169151ffe4bac4e1e72669",
+  "changedFiles": [
+    "workspace/native/windows-storage/fixture.cc"
+  ],
+  "beforeSha256": "fed3df76677eb0dbd432d88adf967f352527741f29129fcd6594fbd64a5469d6",
+  "afterSha256": "60c4f0da85201f8cff359cd24dd66badc38b0899b54716291d2cfb28aaa81424",
+  "implementation": "After exclusive creation of the unprotected directory, open an exact held handle with READ_CONTROL, FILE_READ_ATTRIBUTES and WRITE_DAC. Retrieve and validate the non-null input DACL, then apply DACL_SECURITY_INFORMATION | UNPROTECTED_DACL_SECURITY_INFORMATION. Preserve all other fixture branches and read actual metadata afterward.",
+  "validation": {
+    "diffCheck": "PASS",
+    "manualSourceReview": "PASS",
+    "nativeCompile": "NOT_RUN",
+    "nativeExecution": "NOT_RUN",
+    "reason": "No Windows compiler or Windows runtime was found locally. Existing native Windows CI and all 15 cases remain required.",
+    "productTestCredit": 0
+  },
+  "preserved": [
+    "Production storage.cc/load.cjs policy",
+    "All native test bodies and case IDs",
+    "Owner and SACL settings",
+    "Private/null/empty/broad/file fixture paths",
+    "Parent and host ACLs",
+    "Process privileges"
+  ],
+  "priorEvidence": {
+    "run": 105,
+    "artifactSha256": "97f68f32c750d92ed92e22e1716da51e7ead08e55333475185df00b96e8f5445",
+    "case": "WNS.root_security_rejection",
+    "observed": "unprotected directory fixture protectedDacl=true; assertion failed before runtime open",
+    "nativePassClaim": false
+  },
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-setsecurityinfo",
+    "https://learn.microsoft.com/en-us/windows/win32/secauthz/security-information"
+  ]
+}

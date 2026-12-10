@@ -1,0 +1,335 @@
+{
+  "format": "panelreply-completed-independent-aggregate-verification-v1",
+  "recordedAt": "2026-11-28T21:01:35.219908+00:00",
+  "runId": 46188403518,
+  "runNumber": 115,
+  "attempt": 1,
+  "conclusion": "failure",
+  "source": {
+    "headCommit": "89854e25e1a6fa2369a34133ac43e9fe4210b798",
+    "sourceCommit": "6ef9509b1bf27ab86b3d8c7c72dcb81cc4623c3e",
+    "gitTreeHash": "5f96bd7fa4b442e8c66bbe8090d9e8910e886b4b",
+    "sourceTreeSha256": "7ad315a82a568cce2db4a3bab3cb307b2f47945f7cc717eb0a53681677106ea3",
+    "dirty": false,
+    "cleanCommittedEvidence": true,
+    "manifestFiles": 223,
+    "nativeSourceVerificationFile": "run115-ocr-independent-verification.json",
+    "nativeSourceVerificationSha256": "95cd9ecb7944b122415662b336fcd6a21c9e43e77598cd2d6c292950cdff50ca"
+  },
+  "apiMetadata": {
+    "file": "run115-final-api-metadata.json",
+    "sha256": "87bcd4690136a8a39b0f05d20aa21158ceeaf1c50981aa0a2890a3a271941cef"
+  },
+  "inventory": {
+    "jobs": 41,
+    "jobConclusions": {
+      "success": 39,
+      "failure": 2
+    },
+    "failedJobs": [
+      {
+        "id": 141113408317,
+        "name": "Installed Safari fixed product workflows",
+        "failedSteps": [
+          "Exercise the installed Safari with six product journeys"
+        ]
+      },
+      {
+        "id": 141116384062,
+        "name": "Account for distinct product and platform tests",
+        "failedSteps": [
+          "Report the measured totals and separate release decisions"
+        ]
+      }
+    ],
+    "artifacts": 52,
+    "releaseInputArchives": 36,
+    "aggregateReports": 47,
+    "platformKeys": 29,
+    "diagnosticArtifacts": [
+      {
+        "id": 15281165019,
+        "name": "diagnostic-native-safari-provisioning-preflight-attempt-1",
+        "size_in_bytes": 2316,
+        "digest": "sha256:ceca6bde4c978d4e37d0aab6135c378eac45c08f79840a8be25cb273b782ec99"
+      },
+      {
+        "id": 15280277404,
+        "name": "diagnostic-native-safari-provisioning-attempt-1",
+        "size_in_bytes": 3033,
+        "digest": "sha256:2612730821c10e703bf6d56aeba29e05519481dcc19ecd0dd2ea4f946896fd06"
+      }
+    ],
+    "incompleteReports": [
+      "release-native-safari-macos-15-intel-attempt-1/callback-safari.json",
+      "release-native-safari-macos-15-intel-attempt-1/spreadsheet-manual-safari.json"
+    ],
+    "infrastructureReports": []
+  },
+  "aggregate": {
+    "artifactId": 15280188756,
+    "zipSha256": "787445bcac4f563f9fa71ebce59ba42a4bff1a7c8a8cde2e2b8c4f647156dbf2",
+    "zipBytes": 1365600,
+    "jsonSha256": "52799a0685ecbfda228f6082fb927a1c8e6e9b6c2b067540a2c27e86f0bd58d9",
+    "jsonBytes": 38189052,
+    "valid": true,
+    "independentlyRecounted": true,
+    "uniqueExecutionIdentity": [
+      "id",
+      "platformKey"
+    ],
+    "uniqueExecutionsIncludingHarness": 32970,
+    "product": {
+      "total": 32441,
+      "PASS": 32436,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 3,
+      "ERROR": 2
+    },
+    "distinctCases": {
+      "total": 9440,
+      "generated": 7467,
+      "notMarkedGenerated": 1973,
+      "passingOnEveryObservedPlatform": 9435,
+      "withAnyPass": 9435,
+      "withUnresolvedOutcome": 5
+    },
+    "productScopes": {
+      "callback": {
+        "executions": {
+          "total": 14164,
+          "PASS": 14161,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 3,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 3519,
+          "generated": 2389,
+          "passingOnEveryObservedPlatform": 3516,
+          "withUnresolvedOutcome": 3
+        }
+      },
+      "spreadsheet": {
+        "executions": {
+          "total": 15935,
+          "PASS": 15933,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 2
+        },
+        "distinctCases": {
+          "total": 4220,
+          "generated": 3782,
+          "passingOnEveryObservedPlatform": 4218,
+          "withUnresolvedOutcome": 2
+        }
+      },
+      "shared": {
+        "executions": {
+          "total": 2342,
+          "PASS": 2342,
+          "SKIP": 0,
+          "TODO": 0,
+          "EXPECTED_FAILURE": 0,
+          "BLOCKED": 0,
+          "NOT_RUN": 0,
+          "RUNNING": 0,
+          "CANCELLED": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "FAIL": 0,
+          "ERROR": 0
+        },
+        "distinctCases": {
+          "total": 1701,
+          "generated": 1296,
+          "passingOnEveryObservedPlatform": 1701,
+          "withUnresolvedOutcome": 0
+        },
+        "availableTo": [
+          "callback",
+          "spreadsheet"
+        ],
+        "counting": "Counted once in portfolio totals, not added to either app-specific bucket."
+      }
+    },
+    "harness": {
+      "total": 529,
+      "PASS": 529,
+      "SKIP": 0,
+      "TODO": 0,
+      "EXPECTED_FAILURE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "CANCELLED": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "FAIL": 0,
+      "ERROR": 0
+    },
+    "observations": 40123,
+    "duplicateObservationsExcluded": 7153,
+    "requirements": {
+      "automated": {
+        "PASS": 54,
+        "FAIL": 2
+      },
+      "manual": {
+        "NOT_TESTED": 7
+      },
+      "unresolvedAutomated": [
+        "callback-program-darwin-x86_64-safari",
+        "spreadsheet-program-darwin-x86_64-safari"
+      ],
+      "matchingAndCompletenessIndependentlyRecomputed": true
+    },
+    "unresolvedProductExecutions": [
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "callback",
+        "status": "FAIL"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "callback",
+        "status": "FAIL"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "callback",
+        "status": "FAIL"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "spreadsheet",
+        "status": "ERROR"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+        "platformKey": "browser/darwin/x86_64/webkit/safari/desktop",
+        "productScope": "spreadsheet",
+        "status": "ERROR"
+      }
+    ],
+    "safariOriginalProductExecutions": [
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+        "productScope": "callback",
+        "status": "FAIL"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+        "productScope": "callback",
+        "status": "FAIL"
+      },
+      {
+        "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+        "productScope": "callback",
+        "status": "FAIL"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+        "productScope": "spreadsheet",
+        "status": "ERROR"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+        "productScope": "spreadsheet",
+        "status": "ERROR"
+      },
+      {
+        "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+        "productScope": "spreadsheet",
+        "status": "PASS"
+      }
+    ],
+    "diagnosticArtifactsExcludedFromAggregateInputs": true,
+    "nativeComponentsExcludedFromProductCounts": true,
+    "policy": {
+      "path": "docs/test-milestones.json",
+      "sha256": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216"
+    },
+    "policyBytesMatchPublishedHead": true,
+    "comparisonWithRun114": {
+      "product": {
+        "unchanged": false
+      },
+      "harness": {
+        "unchanged": true
+      },
+      "distinctCases": {
+        "unchanged": false
+      },
+      "productScopes": {
+        "unchanged": false
+      },
+      "observations": {
+        "unchanged": true
+      },
+      "duplicateObservationsExcluded": {
+        "unchanged": true
+      },
+      "requiredPlatforms": {
+        "unchanged": false
+      }
+    },
+    "numericTargetReached": true,
+    "fullGoalAchieved": false,
+    "productReleaseDecisions": {
+      "callback": "NOT_DETERMINED_BY_TEST_COUNT",
+      "spreadsheet": "NOT_DETERMINED_BY_TEST_COUNT"
+    }
+  },
+  "historicalLoginFailures": {
+    "run112MacFirefoxSpreadsheet": "Unresolved cause. Run 115 original case PASS adds no repair credit.",
+    "run113MacWebKitCallback": "Unresolved cause. Run 115 original case PASS adds no repair credit.",
+    "pythonBoundaryMarkersAreNotNativeAssertionTimestamps": true,
+    "receipts": [
+      {
+        "file": "run115-spreadsheet-manual-firefox-verification.json",
+        "sha256": "e09cb9e9d7be01a654c0c06394b9b1543e678e1a9ccaeec6f32f6a97dc02725c"
+      },
+      {
+        "file": "run115-callback-webkit-verification.json",
+        "sha256": "9d59008d47674e682e9be152a9eae735a0761db3f62860bdd0c991f7ca038c6d"
+      }
+    ]
+  },
+  "ubuntu24OutsideProductCounts": {
+    "status": "BLOCKED",
+    "cases": 0,
+    "classification": {
+      "kind": "worker_startup_cause_unconfirmed",
+      "confirmedExternalBlocker": false,
+      "status": "BLOCKED"
+    },
+    "releaseCredit": false,
+    "productPassing": 0
+  },
+  "scope": "Read-only recount of the aggregate execution rows, observation multiplicities, matrix and policy requirements. The current API inventory and downloaded aggregate archive were independently verified. This is not a fresh download or reconstruction of all raw suite archives. No tests, reruns, source edits or publication."
+}

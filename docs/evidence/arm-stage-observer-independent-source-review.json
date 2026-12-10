@@ -1,0 +1,114 @@
+{
+  "format": "panelreply-arm-stage-independent-source-review-v1",
+  "reviewer": "panelreply_recent_audit",
+  "baseCommit": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "baseTree": "fb21a0fe336f9136a0400126ca37ceeddea039f7",
+  "verdict": "ACCEPTED_SOURCE_ONLY",
+  "scope": "Read-only source, design, static preservation and workflow review. No candidate module import, control execution, browser, server, native process, CI rerun or publication.",
+  "candidateFiles": [
+    {
+      "path": "tests/arm_stage_observer.py",
+      "bytes": 23570,
+      "sha256": "346f3005ac830cd17dc76abd2bc9ca125a2981c89c5fa28260ccc14a1ed8ce6d"
+    },
+    {
+      "path": "tests/arm_stage_observer_test.py",
+      "bytes": 35416,
+      "sha256": "07793e2b7a4306f8011c3d44f4115fb5bd052bf0b4b9d4dd3726972274613e60"
+    },
+    {
+      "path": "tests/intake_browser_test.py",
+      "bytes": 37204,
+      "sha256": "8bcc393b64167643a7f6d25f0e2066bfd151f66f0f6544a7c4ede70a920f8ba5"
+    },
+    {
+      "path": "tests/release_platform_runner.py",
+      "bytes": 17045,
+      "sha256": "94e7b0cd7ee3559a8deaf5893fbb4eaccb15e9c8ef11b9fa5377e81f07888aa4"
+    },
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "bytes": 49838,
+      "sha256": "ae31be7f56543dfe76a4f3fd044ac9dafa0a943e25f0514bf52e91b9c22608ba"
+    },
+    {
+      "path": "docs/arm-webkit-stage-observation.md",
+      "bytes": 19875,
+      "sha256": "db22c408b5e035a1d00353747094bfc08f5c1088c0d73b63ca92286b2bd481c5"
+    }
+  ],
+  "sourcePreservationReceipt": {
+    "path": "run118-artifacts/arm-stage-observer-source-preservation.json",
+    "bytes": 8819,
+    "sha256": "48fa92a51fc1dec279d421c837f8f0dbcfe856a991b5fb4a2ae4fa0f219b354a"
+  },
+  "rootSourceReviewReceipt": {
+    "path": "run119-artifacts/arm-stage-observer-root-source-review.json",
+    "bytes": 3875,
+    "sha256": "2bce436d3af5d5495f73d57cfa6e4e9a52b05c40a42492c149376c1ff199304d"
+  },
+  "independentFindings": {
+    "integration": "Previously independently normalized both complete integration modules against the base by removing only exact observer imports, stage contexts, the single superclass method delegate and outer start/finish wrapper. Both ASTs matched. Their frozen hashes remain unchanged. Original receivers, arguments, call order, assertions, report expressions, result logic and deadlines are preserved.",
+    "scope": "Main observer requires opt-in, successful-preparation flag, actual Darwin/arm64, bundled WebKit and portable suite. Complete bounded existing source manifest is validated in memory against its supplied hash. Exact 92-case registration is required. Inactive observation performs no diagnostic filesystem I/O or logging.",
+    "preparation": "Only the optional prep step creates the fresh private directory and appends one fixed ownership flag to its checked existing GITHUB_OUTPUT file. Main observation performs no command-file I/O. Named and held parent/directory identities and permissions are rechecked after append. Unknown append/close/identity yields prep failure.",
+    "workflow": "Original browser step condition, loop, actions and 35-minute deadline are unchanged. Actual prep outcome success and fixed output true jointly admit observation/upload. Partial command-file parsing failure stays in optional prep. Diagnostic upload follows both original uploads, uses diagnostic-* and is excluded by unchanged release-* aggregation.",
+    "ownership": "No-follow directory traversal, exclusive fresh preparation directory, exclusive metadata file, UID/type/mode/link/size and named-held checks. No replacement content is read, overwritten or removed. Cross-process inode continuity is not claimed. Each owned descriptor is removed before one close attempt. Uncertain closes are retained without retry.",
+    "boundsPrivacy": "Only fixed labels, source/case-list hashes and bounded numeric ordinals/counters are emitted. At most 2048 events, 128 bytes per event, 262144 file bytes and 1024 close-log bytes. No raw arguments, paths, values, URLs, credentials, tokens, request/response data, exception details or timestamps are exported.",
+    "outcomes": "Ordinary observation failures disable evidence and preserve the original operation and return/exception. Context exit is false. Original cancellation exceptions propagate. A partial record write prevents a later terminal. Terminal record completeness remains distinct from close, case execution and product outcome.",
+    "designLimits": "Final design explicitly states Python boundary markers do not prove the lower call began or stalled, observation adds overhead, filesystem calls have no blocking-time guarantee, COMPLETE can accompany class setup failure/unexecuted methods, and hard termination can prevent terminal/close/upload evidence.",
+    "accounting": "No diagnostic fields are added to release reports and no product credit is introduced. Product/native test bodies and policy remain unchanged. Shared native Safari EvidenceResult use is inactive without diagnostic filesystem work."
+  },
+  "resolvedDraftFindings": [
+    "Moved GITHUB_OUTPUT append from original browser step to separate optional prep, preserving original browser-step outcome isolation.",
+    "Prep final identity verification now checks current named and held parent/directory identities and permissions even though prep creates no metadata file."
+  ],
+  "controls": {
+    "declared": 31,
+    "executedByReviewer": 0,
+    "executionStateAtReview": "PENDING_AUTHORIZED_AUTHOR_RUN",
+    "ids": [
+      "ArmStageObserverControls.test_byte_cap_preserves_complete_prefix_and_bounded_terminal",
+      "ArmStageObserverControls.test_cancellation_exceptions_are_not_suppressed",
+      "ArmStageObserverControls.test_class_cleanup_retains_calls_order_and_existing_join_deadline",
+      "ArmStageObserverControls.test_close_failure_is_reported_once_after_terminal_without_closed_claim",
+      "ArmStageObserverControls.test_encoder_failure_preserves_body_and_emits_only_fixed_failure_category",
+      "ArmStageObserverControls.test_encoding_and_unexpected_observer_faults_do_not_repeat_the_body",
+      "ArmStageObserverControls.test_event_cap_preserves_original_actions_and_marks_only_diagnostic_incomplete",
+      "ArmStageObserverControls.test_exclusive_file_creation_does_not_overwrite_an_interposed_entry",
+      "ArmStageObserverControls.test_existing_or_symlink_directory_is_not_reused_or_read",
+      "ArmStageObserverControls.test_fixed_schema_rejects_unknown_text_without_exporting_it",
+      "ArmStageObserverControls.test_inactive_scope_never_opens_creates_or_logs",
+      "ArmStageObserverControls.test_intake_lifecycle_retains_existing_call_arguments_and_one_method_dispatch",
+      "ArmStageObserverControls.test_main_observer_never_publishes_or_reads_command_file_data",
+      "ArmStageObserverControls.test_method_delegation_retains_non_none_return_warning",
+      "ArmStageObserverControls.test_named_directory_replacement_is_visible_without_opening_replacement_content",
+      "ArmStageObserverControls.test_native_safari_result_dependency_remains_inactive_without_filesystem_io",
+      "ArmStageObserverControls.test_optional_preparation_creates_empty_owned_directory_then_appends_once",
+      "ArmStageObserverControls.test_optional_preparation_is_inactive_outside_actual_opted_in_arm_host",
+      "ArmStageObserverControls.test_optional_preparation_refuses_existing_directory_and_does_not_set_flag",
+      "ArmStageObserverControls.test_original_return_and_exception_survive_observer_write_error",
+      "ArmStageObserverControls.test_owned_file_modes_and_records_are_separate_from_close_evidence",
+      "ArmStageObserverControls.test_parent_writable_by_others_is_rejected_before_diagnostic_creation",
+      "ArmStageObserverControls.test_partial_output_append_retains_unknown_runner_parse_without_retry",
+      "ArmStageObserverControls.test_partial_write_is_not_retried_or_followed_by_a_terminal",
+      "ArmStageObserverControls.test_prep_close_error_retains_written_flag_but_returns_failure",
+      "ArmStageObserverControls.test_prep_directory_replacement_after_append_prevents_success",
+      "ArmStageObserverControls.test_result_callbacks_retain_records_output_and_existing_clock_calls",
+      "ArmStageObserverControls.test_setup_failure_keeps_original_framework_skip_of_method_and_teardown",
+      "ArmStageObserverControls.test_source_registry_and_parent_rejection_have_no_filesystem_effect",
+      "ArmStageObserverControls.test_symlink_parent_is_rejected_without_target_creation",
+      "ArmStageObserverControls.test_unrelated_output_path_is_not_opened_or_modified"
+    ]
+  },
+  "verificationLimits": [
+    "Source acceptance is not a native ARM observation or a repair claim for the Run 118 stall.",
+    "Root-authorized author may execute the single 31-control run. Review its first saved log without repetition.",
+    "The existing 119-control shared dependency gate belongs to root after integration. It was not run here."
+  ],
+  "diffCheck": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "productCreditAdded": 0
+}

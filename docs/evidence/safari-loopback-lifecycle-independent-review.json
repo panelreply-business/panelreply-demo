@@ -1,0 +1,56 @@
+{
+  "format": "panelreply-loopback-lifecycle-independent-review-v1",
+  "recordedAt": "2026-11-28T22:55:05.885270+00:00",
+  "status": "ACCEPTED_SOURCE_AND_SAVED_LOG",
+  "base": "489d4611ec8a3d2e16fabe40fac2d2f68ab85f5c",
+  "worktree": "/workspace/scratch/295f657b2ab3/panelreply-safari-loopback-lifecycle",
+  "files": [
+    {
+      "path": "tests/safari_file_transport_server.py",
+      "bytes": 18285,
+      "sha256": "b1feebe62b1e2e633e89c2ba7c0520718566e1223aa480cd7a2c61c06079aa44"
+    },
+    {
+      "path": "tests/safari_file_transport_test.py",
+      "bytes": 47450,
+      "sha256": "bf04739553adb77b7c5f233d0869af5f9837ef714e00f49fce212b27f785dbb1"
+    },
+    {
+      "path": "docs/safari-loopback-lifecycle.md",
+      "bytes": 6569,
+      "sha256": "3fb61c6046a7a5a44346e3ddfe689b090a429a252b23afe6c417ae0194410b91"
+    }
+  ],
+  "sourceFindings": [
+    "Duplicate discard follows existing route/token/origin/length admission, uses existing absolute request/global limits and retains fixed DUPLICATE_BODY rejection. No duplicate payload hash or product credit is produced.",
+    "The worker owns accepted socket and listener closes once. Caller requests shutdown under the ownership lock without closing an active descriptor. Never-started listener cleanup remains separate.",
+    "A late accept after stop closes without publishing a request. Accepted close OSError remains ownedConnectionUNCONFIRMED and overall cleanupUNCONFIRMED. Repeated close calls do not retry that handle.",
+    "All15 original transport control method source segments and all server module constants remain exact. Six additions target the observed failure paths and closure uncertainty."
+  ],
+  "protectedSourcePathsByteEqual": [
+    "tests/safari_product_browser_test.py",
+    "tests/safari_file_transport_probe.py",
+    "tests/release_safari_runner.py",
+    "tests/safari_driver_trace.py",
+    "tests/safari_driver_trace_transport_test.py",
+    ".github/workflows/demo-tests.yml",
+    "docs/test-milestones.json"
+  ],
+  "controlLog": {
+    "path": "/workspace/scratch/295f657b2ab3/safari-loopback-lifecycle-controls40-2026-11-28.log",
+    "bytes": 8395,
+    "sha256": "c726ee4f57221856dca4b96c4f370dc44116a45a6771aa4af75e3786ead00825",
+    "uniquePassingMethods": 40,
+    "seconds": 0.428,
+    "allSourceMethodIdsExactlyOnce": true,
+    "traceControls": 19,
+    "transportControls": 21,
+    "resourceWarningsOrTracebacks": false,
+    "executedByReviewer": false
+  },
+  "limits": [
+    "Review and saved-log inspection only. Reviewer ran no controls, server, browser, native command or CI job.",
+    "Linux controls do not establish repaired macOS behavior. Run118 failures remain recorded.",
+    "The source fixes identified lifecycle/protocol risks. They do not prove the exact kernel mechanism behind Run118 or explain its separate Safari NEW_SESSION timeout."
+  ]
+}

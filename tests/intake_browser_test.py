@@ -17,6 +17,8 @@ import shutil
 import unittest
 
 from playwright.sync_api import Error, expect, sync_playwright
+from browser_engine import launch_browser
+from arm_stage_observer import stage
 
 
 ACCESS_CODE = "test-only-access-code-0123456789abcdef0123456789"
@@ -41,61 +43,81 @@ class QuietHandler(SimpleHTTPRequestHandler):
 class IntakeBrowserTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.directory = TemporaryDirectory(prefix="panelreply-intake-browser-")
-        root = Path(__file__).resolve().parent.parent
-        target = Path(cls.directory.name)
-        html = (root / "index.html").read_text(encoding="utf-8")
-        if 'data-ai-enabled="false"' not in html:
-            raise AssertionError("The published static demo must keep AI disabled")
-        (target / "index.html").write_text(html, encoding="utf-8")
-        shutil.copy2(root / "robots.txt", target / "robots.txt")
-        (target / "ai").mkdir()
-        (target / "ai" / "index.html").write_text(
-            html.replace('data-ai-enabled="false"', 'data-ai-enabled="true"', 1),
-            encoding="utf-8",
-        )
-        cls.server = ThreadingHTTPServer(
-            ("127.0.0.1", 0), partial(QuietHandler, directory=cls.directory.name)
-        )
-        cls.thread = Thread(target=cls.server.serve_forever, daemon=True)
-        cls.thread.start()
-        cls.origin = f"http://127.0.0.1:{cls.server.server_port}"
-        cls.playwright = sync_playwright().start()
-        executable = os.environ.get("PANELREPLY_CHROMIUM_EXECUTABLE")
-        cls.browser = cls.playwright.chromium.launch(
-            headless=True, **({"executable_path": executable} if executable else {})
-        )
-        print(f"INTAKE_CHROMIUM_VERSION={cls.browser.version}", flush=True)
+        with stage("class_setup", class_id=2):
+            cls.directory = TemporaryDirectory(prefix="panelreply-intake-browser-")
+            root = Path(__file__).resolve().parent.parent
+            target = Path(cls.directory.name)
+            html = (root / "index.html").read_text(encoding="utf-8")
+            if 'data-ai-enabled="false"' not in html:
+                raise AssertionError("The published static demo must keep AI disabled")
+            (target / "index.html").write_text(html, encoding="utf-8")
+            shutil.copy2(root / "robots.txt", target / "robots.txt")
+            (target / "ai").mkdir()
+            (target / "ai" / "index.html").write_text(
+                html.replace('data-ai-enabled="false"', 'data-ai-enabled="true"', 1),
+                encoding="utf-8",
+            )
+            cls.server = ThreadingHTTPServer(
+                ("127.0.0.1", 0), partial(QuietHandler, directory=cls.directory.name)
+            )
+            cls.thread = Thread(target=cls.server.serve_forever, daemon=True)
+            cls.thread.start()
+            cls.origin = f"http://127.0.0.1:{cls.server.server_port}"
+            with stage("playwright_start", class_id=2):
+                cls.playwright = sync_playwright().start()
+            with stage("browser_launch", class_id=2):
+                cls.browser = launch_browser(cls.playwright)
 
     @classmethod
     def tearDownClass(cls):
-        cls.browser.close()
-        cls.playwright.stop()
-        cls.server.shutdown()
-        cls.server.server_close()
-        cls.thread.join(timeout=5)
-        cls.directory.cleanup()
+        with stage("class_teardown", class_id=2):
+            with stage("browser_close", class_id=2):
+                cls.browser.close()
+            with stage("playwright_stop", class_id=2):
+                cls.playwright.stop()
+            with stage("server_shutdown", class_id=2):
+                cls.server.shutdown()
+            with stage("server_close", class_id=2):
+                cls.server.server_close()
+            with stage("thread_join", class_id=2):
+                cls.thread.join(timeout=5)
+            with stage("directory_cleanup", class_id=2):
+                cls.directory.cleanup()
 
     def setUp(self):
-        self.context = self.browser.new_context(viewport={"width": 1280, "height": 900})
-        self.external_requests = []
-        self.errors = []
-        self.api_requests = []
-        self.api_handler = None
-        self.expected_api_http_error = False
-        self.held_routes = []
-        self.context.route("**/*", self.route)
-        self.page = self.context.new_page()
-        self.page.set_default_timeout(5000)
-        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
-        self.page.on("console", self.console)
-        response = self.page.goto(self.origin + "/")
-        self.assertEqual(response.status, 200)
+        with stage("setup", self):
+            with stage("new_context", self):
+                self.context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+            self.external_requests = []
+            self.errors = []
+            self.api_requests = []
+            self.api_handler = None
+            self.expected_api_http_error = False
+            self.held_routes = []
+            with stage("route", self):
+                self.context.route("**/*", self.route)
+            with stage("new_page", self):
+                self.page = self.context.new_page()
+            with stage("default_timeout", self):
+                self.page.set_default_timeout(5000)
+            with stage("pageerror_handler", self):
+                self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+            with stage("console_handler", self):
+                self.page.on("console", self.console)
+            with stage("goto", self):
+                response = self.page.goto(self.origin + "/")
+            self.assertEqual(response.status, 200)
+
+    def _callTestMethod(self, method):
+        with stage("method", self):
+            return super()._callTestMethod(method)
 
     def tearDown(self):
-        self.context.close()
-        self.assertEqual(self.external_requests, [], "An external request was attempted")
-        self.assertEqual(self.errors, [], "Browser script or console errors")
+        with stage("teardown", self):
+            with stage("context_close", self):
+                self.context.close()
+            self.assertEqual(self.external_requests, [], "An external request was attempted")
+            self.assertEqual(self.errors, [], "Browser script or console errors")
 
     def console(self, message):
         if message.type != "error":

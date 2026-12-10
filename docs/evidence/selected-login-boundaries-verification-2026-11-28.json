@@ -1,0 +1,75 @@
+{
+  "format": "panelreply-selected-login-boundaries-verification-v1",
+  "recordedAt": "2026-11-28T20:22:30.803215+00:00",
+  "baseCommit": "4281ee4df413ab27ab4e47705a4e1f2cc5bb674d",
+  "sourceFiles": [
+    {
+      "path": "tests/product_browser_test.py",
+      "sha256": "67e394e308b67c7fb974ffb9f56e2cbc245b2c989101097962498d469258c971"
+    },
+    {
+      "path": "tests/selected_login_observer.py",
+      "sha256": "775e9829074e7f327d90f2bea6424e4aea6198f0268011d38da68457d5951b4c"
+    },
+    {
+      "path": "tests/selected_login_observer_test.py",
+      "sha256": "1f6f17ff6eddf29ace946e79d3496bdd552a420ccfa33251ee600e72d0675331"
+    }
+  ],
+  "preservation": {
+    "originalProductMethodBodiesCompared": 42,
+    "originalTestMethodsCompared": 29,
+    "allOriginalStatementsAndArgumentsPreserved": true,
+    "addedContexts": [
+      "submit_action",
+      "url_assertion"
+    ],
+    "existingObserverFunctionBodiesUnchanged": 13,
+    "existingBoundsUnchanged": true,
+    "originalFiveSecondUrlAssertionDefaultUnchanged": true,
+    "byteIdenticalPaths": [
+      "workspace/login.js",
+      "workspace/auth.cjs",
+      "workspace/api.cjs",
+      "tests/release_platform_runner.py",
+      "scripts/aggregate-test-evidence.cjs",
+      ".github/workflows/demo-tests.yml",
+      "tests/browser-requirements.txt"
+    ]
+  },
+  "controls": {
+    "command": "python -B -m unittest discover -s tests -p selected_login_observer_test.py -v",
+    "passed": 13,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "log": "docs/evidence/selected-login-boundaries-controls-2026-11-28.log",
+    "logSha256": "2a9d74e8ed89e2b48b10999e45c7e5148c6a932a614448b83b063b9f2a081f24",
+    "scope": "Python controls with fake event sources. No browser, server login or new native case ran."
+  },
+  "accounting": {
+    "fixtureArtifact": 15279173492,
+    "fixtureArchiveSha256": "641cd72faf309764917477ae6ea43b9b0b23327fa11bd138076d57f21fdee54f",
+    "fixtureJsonSha256": "cf6f454a89f7152db3dd7cb11eaa951669a27b566cf5ae21a0092e36e0a736bf",
+    "check": "The original Run 113 callback failure report and a copy with maximum bounded new-label metadata produce identical complete aggregates.",
+    "completeAggregateUnchanged": true,
+    "originalExecutions": 18,
+    "originalPassing": 17,
+    "originalFailures": 1,
+    "addedProductCredit": 0,
+    "addedHarnessCredit": 0
+  },
+  "preservedEvidence": {
+    "callbackReceipt": "docs/evidence/run113-callback-webkit-verification.json",
+    "callbackReceiptSha256": "47712277cde3cdd2624179b7c445e84f10edc12f4952726f9ce41c1a87267962",
+    "playwrightSourceReview": "docs/evidence/playwright-assertion-source-review-2026-11-28.json",
+    "playwrightSourceReviewSha256": "18e59d3ca661b846b2898487e0dc4ae17117544100c3fde70c0571895ea74703",
+    "callbackReceiptProvidedByRootCheckpoint": true,
+    "callbackReceiptIncludedInThisCandidate": false
+  },
+  "scopeLimits": [
+    "Markers record Python call entry, return or raised exception, not native assertion timer or snapshot generation.",
+    "Original FAIL remains in the preserved Run 113 evidence.",
+    "No production repair, retry, deadline change, workflow edit, browser execution or publication."
+  ]
+}

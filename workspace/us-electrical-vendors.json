@@ -1,0 +1,2218 @@
+{
+  "format": "panelreply-us-electrical-vendor-directory",
+  "version": 1,
+  "source": "Owner-supplied PanelReply-US-Electrical-Vendors.csv",
+  "scope": "Company names, roles, example categories and source references only. No product SKUs or verified current availability.",
+  "counts": {
+    "total": 315,
+    "manufacturers": 265,
+    "suppliers": 50
+  },
+  "entries": [
+    {
+      "id": 0,
+      "name": "Allied Moulded Products",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 1,
+      "name": "Austin Electrical Enclosures",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 2,
+      "name": "BELL",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.hubbell.com/bell/en/history"
+    },
+    {
+      "id": 3,
+      "name": "Carlon",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.abb.com/global/en/areas/electrification/brands/carlon"
+    },
+    {
+      "id": 4,
+      "name": "Hammond Manufacturing",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://idea4industry.com/press-releases/idea-recognizes-companies-participating-in-the-harmonized-data-model-hdm/"
+    },
+    {
+      "id": 5,
+      "name": "Lew Electric",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 6,
+      "name": "Mulberry Metal Products",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 7,
+      "name": "nVent HOFFMAN",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.nvent.com/en-us/hoffman"
+    },
+    {
+      "id": 8,
+      "name": "Orbit Industries",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 9,
+      "name": "RACO",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 10,
+      "name": "Saginaw Control & Engineering",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 11,
+      "name": "Steel City",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 12,
+      "name": "TayMac",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 13,
+      "name": "Wiegmann",
+      "role": "Manufacturer or product brand",
+      "category": "Boxes, covers, floor boxes and enclosures",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 14,
+      "name": "AFC Cable Systems",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://www.nema.org/docs/default-source/news-document-library/NEMA-ESPG.pdf#page=98"
+    },
+    {
+      "id": 15,
+      "name": "CME Wire and Cable",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://www.nema.org/docs/default-source/news-document-library/NEMA-ESPG.pdf#page=98"
+    },
+    {
+      "id": 16,
+      "name": "Coleman Cable",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 17,
+      "name": "Draka",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 18,
+      "name": "Encore Wire",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 19,
+      "name": "General Cable",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 20,
+      "name": "Priority Wire & Cable",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 21,
+      "name": "Prysmian",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 22,
+      "name": "Republic Wire",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 23,
+      "name": "Service Wire",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 24,
+      "name": "Southwire",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 25,
+      "name": "The Okonite Company",
+      "role": "Manufacturer or product brand",
+      "category": "Building wire, armored cable and cord",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 26,
+      "name": "Allied Tube & Conduit",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 27,
+      "name": "Anamet Electrical",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 28,
+      "name": "Atkore",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 29,
+      "name": "Cal Conduit",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 30,
+      "name": "CANTEX",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 31,
+      "name": "Champion Fiberglass",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 32,
+      "name": "Conduit Pipe Products",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 33,
+      "name": "Electri-Flex",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 34,
+      "name": "Heritage Plastics",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 35,
+      "name": "IPEX",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 36,
+      "name": "JM Eagle",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 37,
+      "name": "Kraloy",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 38,
+      "name": "National Pipe & Plastics",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 39,
+      "name": "Ocal",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 40,
+      "name": "Picoma",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 41,
+      "name": "Republic Conduit",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 42,
+      "name": "Robroy Industries",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 43,
+      "name": "Western Tube",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 44,
+      "name": "Wheatland Tube",
+      "role": "Manufacturer or product brand",
+      "category": "Conduit, tubing and elbows",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 45,
+      "name": "Allen-Bradley",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://www.rockwellautomation.com/en-us/products/hardware/motor-control.html"
+    },
+    {
+      "id": 46,
+      "name": "Danfoss",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 47,
+      "name": "Finder",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 48,
+      "name": "Functional Devices",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://blog.functionaldevices.com/industry-insights/sourcing-rib-relays-illinois"
+    },
+    {
+      "id": 49,
+      "name": "IDEC",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 50,
+      "name": "Lovato Electric",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 51,
+      "name": "Macromatic",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 52,
+      "name": "Omron",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 53,
+      "name": "Phoenix Contact",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://www.phoenixcontact.com/en-us/products/starter-kit-utme-6-set-power-3036000?type=pdf#page=2"
+    },
+    {
+      "id": 54,
+      "name": "Rockwell Automation",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 55,
+      "name": "Selecta-Switch",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 56,
+      "name": "Weidmüller",
+      "role": "Manufacturer or product brand",
+      "category": "Control panels, contactors and relays",
+      "sourceUrl": "https://www.weidmullerusa.com/"
+    },
+    {
+      "id": 57,
+      "name": "AFL",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 58,
+      "name": "Aiphone",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.aiphone.com/"
+    },
+    {
+      "id": 59,
+      "name": "Axis Communications",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.axis.com/en-us/products"
+    },
+    {
+      "id": 60,
+      "name": "Belden",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.belden.com/"
+    },
+    {
+      "id": 61,
+      "name": "CommScope",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 62,
+      "name": "Corning",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 63,
+      "name": "Genesis",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 64,
+      "name": "Hubbell Premise Wiring",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 65,
+      "name": "Signamax",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 66,
+      "name": "Speco Technologies",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 67,
+      "name": "Superior Essex",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 68,
+      "name": "Valcom",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 69,
+      "name": "West Penn Wire",
+      "role": "Manufacturer or product brand",
+      "category": "Data, intercom and security",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 70,
+      "name": "Arrow Hart",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 71,
+      "name": "Bryant Electric",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 72,
+      "name": "Enerlites",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://www.nema.org/docs/default-source/news-document-library/NEMA-ESPG.pdf#page=98"
+    },
+    {
+      "id": 73,
+      "name": "Greengate",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 74,
+      "name": "Hubbell",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 75,
+      "name": "Hubbell Wiring Device-Kellems",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 76,
+      "name": "Intermatic",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 77,
+      "name": "Legrand",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 78,
+      "name": "Lutron",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 79,
+      "name": "nLight",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 80,
+      "name": "Pass & Seymour",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 81,
+      "name": "SensorSwitch",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 82,
+      "name": "TORK",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 83,
+      "name": "Wattstopper",
+      "role": "Manufacturer or product brand",
+      "category": "Devices, dimmers, switches and timers",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 84,
+      "name": "Autel",
+      "role": "Manufacturer or product brand",
+      "category": "EV charging",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 85,
+      "name": "ChargePoint",
+      "role": "Manufacturer or product brand",
+      "category": "EV charging",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 86,
+      "name": "FLO",
+      "role": "Manufacturer or product brand",
+      "category": "EV charging",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 87,
+      "name": "Tesla",
+      "role": "Manufacturer or product brand",
+      "category": "EV charging",
+      "sourceUrl": "https://www.tesla.com/support/charging/home-charging"
+    },
+    {
+      "id": 88,
+      "name": "Wallbox",
+      "role": "Manufacturer or product brand",
+      "category": "EV charging",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 89,
+      "name": "BRK",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 90,
+      "name": "Edwards Signaling",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 91,
+      "name": "Fire-Lite",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://buildings.honeywell.com/us/en/solutions/fire"
+    },
+    {
+      "id": 92,
+      "name": "Firex",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 93,
+      "name": "First Alert",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://www.firstalert.com/pages/sc5-compatible-alarms/"
+    },
+    {
+      "id": 94,
+      "name": "Honeywell",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://buildings.honeywell.com/us/en/solutions/fire"
+    },
+    {
+      "id": 95,
+      "name": "Kidde",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 96,
+      "name": "NOTIFIER",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://buildings.honeywell.com/us/en/solutions/fire"
+    },
+    {
+      "id": 97,
+      "name": "Potter Electric Signal",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://www.pottersignal.com/"
+    },
+    {
+      "id": 98,
+      "name": "Silent Knight",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://buildings.honeywell.com/us/en/solutions/fire"
+    },
+    {
+      "id": 99,
+      "name": "System Sensor",
+      "role": "Manufacturer or product brand",
+      "category": "Fire alarms, smoke and CO detection",
+      "sourceUrl": "https://buildings.honeywell.com/us/en/solutions/fire"
+    },
+    {
+      "id": 100,
+      "name": "3M",
+      "role": "Manufacturer or product brand",
+      "category": "Firestop, sealants and insulating materials",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 101,
+      "name": "Hilti",
+      "role": "Manufacturer or product brand",
+      "category": "Firestop, sealants and insulating materials",
+      "sourceUrl": "https://www.hilti.com/media-canonical/ASSET_DOC_LOC_4063200_APC_RAW#page=1"
+    },
+    {
+      "id": 102,
+      "name": "RectorSeal",
+      "role": "Manufacturer or product brand",
+      "category": "Firestop, sealants and insulating materials",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 103,
+      "name": "Specified Technologies (STI)",
+      "role": "Manufacturer or product brand",
+      "category": "Firestop, sealants and insulating materials",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 104,
+      "name": "American Fittings",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 105,
+      "name": "Appleton",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 106,
+      "name": "Arlington Industries",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 107,
+      "name": "B-Line series",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 108,
+      "name": "Bridgeport Fittings",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 109,
+      "name": "Cablofil",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 110,
+      "name": "Chalfant",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 111,
+      "name": "Crouse-Hinds series",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.eaton.com/content/dam/eaton/products/conduit-cable-and-wire-management/crouse-hinds/catalog-pages/crouse-hinds-connectors-couplings-fmc-catalog-page.pdf#page=14"
+    },
+    {
+      "id": 112,
+      "name": "Cully",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://michiganelectricsupply.com/product-lines"
+    },
+    {
+      "id": 113,
+      "name": "Gripple",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 114,
+      "name": "Halex",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://halexco.com/wp-content/uploads/Halex-Catalog-ED-Version-Second-Edition-6.25-Download.pdf#page=15"
+    },
+    {
+      "id": 115,
+      "name": "Killark",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 116,
+      "name": "L.H. Dottie",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 117,
+      "name": "Metallics",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 118,
+      "name": "Minerallac",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 119,
+      "name": "MonoSystems",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 120,
+      "name": "MP Husky",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 121,
+      "name": "nVent CADDY",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 122,
+      "name": "O-Z/Gedney",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 123,
+      "name": "PHD Manufacturing",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 124,
+      "name": "Power-Strut",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 125,
+      "name": "Ramset",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 126,
+      "name": "Thomas & Betts",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 127,
+      "name": "Unistrut",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.atkore.com/about-us/brands/unistrut"
+    },
+    {
+      "id": 128,
+      "name": "Wiremold",
+      "role": "Manufacturer or product brand",
+      "category": "Fittings, supports, strut and raceway",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 129,
+      "name": "Acme Electric",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 130,
+      "name": "Bussmann series",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 131,
+      "name": "DITEK",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://www.diteksurgeprotection.com/wp-content/uploads/DTK-120_240BK1-191665-R2.pdf#page=1"
+    },
+    {
+      "id": 132,
+      "name": "Edison Fuse",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 133,
+      "name": "Federal Pacific (transformers)",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 134,
+      "name": "Hammond Power Solutions",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 135,
+      "name": "Jefferson Electric",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 136,
+      "name": "Littelfuse",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 137,
+      "name": "Mersen",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 138,
+      "name": "MGM Transformer Company",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 139,
+      "name": "SolaHD",
+      "role": "Manufacturer or product brand",
+      "category": "Fuses, surge protection and transformers",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 140,
+      "name": "ASCO Power Technologies",
+      "role": "Manufacturer or product brand",
+      "category": "Generators and transfer switches",
+      "sourceUrl": "https://www.se.com/us/en/product-subcategory/89175-automatic-transfer-switches/"
+    },
+    {
+      "id": 141,
+      "name": "Briggs & Stratton",
+      "role": "Manufacturer or product brand",
+      "category": "Generators and transfer switches",
+      "sourceUrl": "https://energy.briggsandstratton.com/en-us/products/residential-standby-generators"
+    },
+    {
+      "id": 142,
+      "name": "Cummins",
+      "role": "Manufacturer or product brand",
+      "category": "Generators and transfer switches",
+      "sourceUrl": "https://www.cummins.com/en-na/generators/products/quietconnecttm-series?v=3151"
+    },
+    {
+      "id": 143,
+      "name": "Generac",
+      "role": "Manufacturer or product brand",
+      "category": "Generators and transfer switches",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 144,
+      "name": "KOHLER Home Energy",
+      "role": "Manufacturer or product brand",
+      "category": "Generators and transfer switches",
+      "sourceUrl": "https://www.kohlerhomeenergy.rehlko.com/"
+    },
+    {
+      "id": 145,
+      "name": "Reliance Controls",
+      "role": "Manufacturer or product brand",
+      "category": "Generators and transfer switches",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 146,
+      "name": "Acuity Brands Lighting (Acuity Brands)",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 147,
+      "name": "Barron Lighting Group",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 148,
+      "name": "Bulbrite",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 149,
+      "name": "Columbia Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 150,
+      "name": "Cooper Lighting Solutions",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 151,
+      "name": "Current Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 152,
+      "name": "Diode LED",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 153,
+      "name": "EiKO",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 154,
+      "name": "ELCO Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 155,
+      "name": "Elite Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 156,
+      "name": "Finelite",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 157,
+      "name": "Fulham",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 158,
+      "name": "H.E. Williams",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 159,
+      "name": "HALO",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 160,
+      "name": "Hinkley",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 161,
+      "name": "Holophane",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 162,
+      "name": "IOTA",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://img.acuitybrands.com/general-site-storage/IOTA/Acuity%20Life%20Safety%20Catalog.pdf#page=3"
+    },
+    {
+      "id": 163,
+      "name": "Isolite",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 164,
+      "name": "Juno",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 165,
+      "name": "Kenall",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 166,
+      "name": "Keystone Technologies",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 167,
+      "name": "Kichler",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kichler.com/"
+    },
+    {
+      "id": 168,
+      "name": "Light Efficient Design",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 169,
+      "name": "Lithonia Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 170,
+      "name": "LSI Industries",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 171,
+      "name": "Lumark",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 172,
+      "name": "MaxLite",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 173,
+      "name": "McGraw-Edison",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 174,
+      "name": "Metalux",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 175,
+      "name": "National Specialty Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 176,
+      "name": "NICOR",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 177,
+      "name": "Nora Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 178,
+      "name": "Philips",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 179,
+      "name": "Progress Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 180,
+      "name": "RAB Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 181,
+      "name": "SATCO",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 182,
+      "name": "Signify",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 183,
+      "name": "Sure-Lites",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 184,
+      "name": "WAC Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 185,
+      "name": "Westgate Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 186,
+      "name": "Westinghouse Lighting",
+      "role": "Manufacturer or product brand",
+      "category": "Lighting, exit signs and emergency lighting",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 187,
+      "name": "ABB",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://tools.electrification.us.abb.com/loadcenter/"
+    },
+    {
+      "id": 188,
+      "name": "Connecticut Electric",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 189,
+      "name": "Cutler-Hammer",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 190,
+      "name": "Durham",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/common/quicklinks/builders/builders-electric/electric-checklist-guides/section_5.pdf#page=113"
+    },
+    {
+      "id": 191,
+      "name": "Eaton",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://www.eaton.com/us/en-us/products/low-voltage-power-distribution-control-systems/loadcenters.html"
+    },
+    {
+      "id": 192,
+      "name": "Erickson Electrical Equipment",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 193,
+      "name": "GE (legacy load centers)",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://tools.electrification.us.abb.com/loadcenter/"
+    },
+    {
+      "id": 194,
+      "name": "Leviton",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://leviton.com/support/resources/product-support/decora-smart-support/leviton-load-center/what-is-the-leviton-load-center"
+    },
+    {
+      "id": 195,
+      "name": "Midwest Electric Products",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 196,
+      "name": "Milbank",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 197,
+      "name": "Murray (legacy)",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 198,
+      "name": "Schneider Electric",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://www.se.com/us/en/download/document/1100CT0501/"
+    },
+    {
+      "id": 199,
+      "name": "Siemens",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 200,
+      "name": "Square D",
+      "role": "Manufacturer or product brand",
+      "category": "Panels, breakers and service equipment",
+      "sourceUrl": "https://www.se.com/us/en/download/document/1100CT0501/"
+    },
+    {
+      "id": 201,
+      "name": "APsystems",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 202,
+      "name": "Canadian Solar",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 203,
+      "name": "EcoFasten",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 204,
+      "name": "Enphase Energy",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://blog.springfieldelectric.com/wp-content/uploads/2023/05/Solar-Solutions-One-Page-All-OpCos.pdf"
+    },
+    {
+      "id": 205,
+      "name": "IronRidge",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 206,
+      "name": "JinkoSolar",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 207,
+      "name": "Qcells",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 208,
+      "name": "REC Group",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://blog.springfieldelectric.com/wp-content/uploads/2023/05/Solar-Solutions-One-Page-All-OpCos.pdf"
+    },
+    {
+      "id": 209,
+      "name": "Roof Tech",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 210,
+      "name": "S-5!",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 211,
+      "name": "SMA",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 212,
+      "name": "Sol-Ark",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 213,
+      "name": "SolarEdge",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 214,
+      "name": "sonnen",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 215,
+      "name": "Tamarack Solar Products",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 216,
+      "name": "Tigo Energy",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 217,
+      "name": "Trina Solar",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 218,
+      "name": "Unirac",
+      "role": "Manufacturer or product brand",
+      "category": "Solar modules, power electronics, storage and mounting",
+      "sourceUrl": "https://www.goagilix.com/wp-content/uploads/2025/04/SOLAR_LINECARD.pdf"
+    },
+    {
+      "id": 219,
+      "name": "Blackburn",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.abb.com/global/en/areas/electrification/low-voltage/connectors-grounding-terminations/grounding/blackburn"
+    },
+    {
+      "id": 220,
+      "name": "Brady",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 221,
+      "name": "Buchanan",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.mcgowanelectric.com/products/electrical-supplies"
+    },
+    {
+      "id": 222,
+      "name": "BURNDY",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 223,
+      "name": "CADWELD",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 224,
+      "name": "Gardner Bender",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 225,
+      "name": "Greaves",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 226,
+      "name": "Harger",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 227,
+      "name": "HellermannTyton",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 228,
+      "name": "IDEAL Electrical",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 229,
+      "name": "ILSCO",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 230,
+      "name": "NSI Industries",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 231,
+      "name": "nVent ERICO",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 232,
+      "name": "Panduit",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 233,
+      "name": "Penn-Union",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 234,
+      "name": "Polaris",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 235,
+      "name": "WAGO",
+      "role": "Manufacturer or product brand",
+      "category": "Terminations, grounding and wire identification",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 236,
+      "name": "Bosch",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 237,
+      "name": "Cementex",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 238,
+      "name": "Current Tools",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 239,
+      "name": "DEWALT",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 240,
+      "name": "FLIR",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 241,
+      "name": "Fluke",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 242,
+      "name": "Greenlee",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 243,
+      "name": "iTOOLco",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 244,
+      "name": "Klein Tools",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 245,
+      "name": "KNIPEX",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 246,
+      "name": "Makita",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.mainelectricsupply.com/about/linecard"
+    },
+    {
+      "id": 247,
+      "name": "Milwaukee Tool",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 248,
+      "name": "Polywater",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 249,
+      "name": "Rack-A-Tiers",
+      "role": "Manufacturer or product brand",
+      "category": "Tools, meters and installation supplies",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 250,
+      "name": "Air King",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 251,
+      "name": "Airmaster Fan",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 252,
+      "name": "Berko",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 253,
+      "name": "Broan-NuTone",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 254,
+      "name": "Chromalox",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 255,
+      "name": "Delta Breez",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://www.deltabreez.com/ventilation-fans.php"
+    },
+    {
+      "id": 256,
+      "name": "Dimplex",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 257,
+      "name": "EasyHeat",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 258,
+      "name": "Fantech",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://www.fantech.net/en-us/our-solutions/residential/ventilation-bathrooms"
+    },
+    {
+      "id": 259,
+      "name": "Hunter Fan",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 260,
+      "name": "Marley Engineered Products",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 261,
+      "name": "Panasonic",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 262,
+      "name": "QMark",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 263,
+      "name": "TPI Corporation",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 264,
+      "name": "Warmup",
+      "role": "Manufacturer or product brand",
+      "category": "Ventilation, fans and electric heat",
+      "sourceUrl": "https://www.kendallelectric.com/resources/linecards/"
+    },
+    {
+      "id": 265,
+      "name": "Agilix Solutions",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 266,
+      "name": "Border States",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 267,
+      "name": "Butler Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 268,
+      "name": "Caniff Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://www.smcneca.org/associate-members"
+    },
+    {
+      "id": 269,
+      "name": "City Electric Supply (CES)",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 270,
+      "name": "Colonial Electric",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 271,
+      "name": "Connexion",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://www.cxconnect.com/electrical-line-card"
+    },
+    {
+      "id": 272,
+      "name": "Consolidated Electrical Distributors (CED)",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 273,
+      "name": "Crescent Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 274,
+      "name": "DSG Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 275,
+      "name": "Eckart Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 276,
+      "name": "Edges Electrical Group",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 277,
+      "name": "Elliott Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 278,
+      "name": "Granite City Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 279,
+      "name": "Graybar",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 280,
+      "name": "Green Mountain Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 281,
+      "name": "Inline Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 282,
+      "name": "J&T Electrical Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://jtelectrical.com/line-card"
+    },
+    {
+      "id": 283,
+      "name": "K/E Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://www.smcneca.org/associate-members"
+    },
+    {
+      "id": 284,
+      "name": "Kendall Electric",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 285,
+      "name": "Kirby Risk Electrical Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 286,
+      "name": "Loeb Electric",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 287,
+      "name": "Lonestar Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 288,
+      "name": "Madison Electric",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://www.smcneca.org/associate-members"
+    },
+    {
+      "id": 289,
+      "name": "Main Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 290,
+      "name": "McGowan Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://www.mcgowanelectric.com/products/electrical-supplies"
+    },
+    {
+      "id": 291,
+      "name": "McNaughton-McKay Electric",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://www.smcneca.org/associate-members"
+    },
+    {
+      "id": 292,
+      "name": "Michigan Electric Supply Company",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://michiganelectricsupply.com/product-lines"
+    },
+    {
+      "id": 293,
+      "name": "Rexel USA",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 294,
+      "name": "Schaedler Yesco Distribution",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 295,
+      "name": "Scott Electric",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 296,
+      "name": "Service Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://www.smcneca.org/associate-members"
+    },
+    {
+      "id": 297,
+      "name": "Sonepar",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 298,
+      "name": "Standard Electric Company (Michigan)",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://www.sonepar.com/en/newsroom/sonepar-announces-acquisitions-of-madison-electric-company-and-standard-electric-company-90070"
+    },
+    {
+      "id": 299,
+      "name": "State Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 300,
+      "name": "Turtle",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 301,
+      "name": "U.S. Electrical Services",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 302,
+      "name": "United Electric Supply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 303,
+      "name": "Van Meter",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 304,
+      "name": "Wesco",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 305,
+      "name": "Wholesale Electric Supply (Texarkana)",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 306,
+      "name": "Winsupply",
+      "role": "Supplier",
+      "category": "Electrical wholesale",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 307,
+      "name": "Lowe's",
+      "role": "Supplier",
+      "category": "Retail / pro counter",
+      "sourceUrl": "https://www.lowes.com/l/Pro/maintenance-and-repair-supplies"
+    },
+    {
+      "id": 308,
+      "name": "Menards",
+      "role": "Supplier",
+      "category": "Retail / pro counter",
+      "sourceUrl": "https://www.menards.com/main/electrical/c-6290.htm"
+    },
+    {
+      "id": 309,
+      "name": "The Home Depot",
+      "role": "Supplier",
+      "category": "Retail / pro counter",
+      "sourceUrl": "https://www.homedepot.com/b/Electrical/N-5yc1vZarcd"
+    },
+    {
+      "id": 310,
+      "name": "ADI Global Distribution",
+      "role": "Supplier",
+      "category": "Specialty distribution",
+      "sourceUrl": "https://www.adiglobaldistribution.us/"
+    },
+    {
+      "id": 311,
+      "name": "Fastenal",
+      "role": "Supplier",
+      "category": "Specialty distribution",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 312,
+      "name": "Greentech Renewables",
+      "role": "Supplier",
+      "category": "Specialty distribution",
+      "sourceUrl": "https://www.greentechrenewables.com/products/solar-inverters"
+    },
+    {
+      "id": 313,
+      "name": "Villa Lighting Supply",
+      "role": "Supplier",
+      "category": "Specialty distribution",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    },
+    {
+      "id": 314,
+      "name": "W.W. Grainger",
+      "role": "Supplier",
+      "category": "Specialty distribution",
+      "sourceUrl": "https://img.electricalmarketing.com/files/base/ebm/electricalmarketing/document/2026/06/6a2b082d204e3a251036372e-em06122026_digital.pdf?dl=6a2b082d204e3a251036372e-em06122026_digital.pdf#page=2"
+    }
+  ]
+}

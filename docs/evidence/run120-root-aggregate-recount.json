@@ -1,0 +1,82 @@
+{
+  "format": "panelreply-root-run120-aggregate-recount-v1",
+  "recordedAt": "2026-11-29T00:14:35.758610+00:00",
+  "runId": 46204204319,
+  "publishedHead": "a373f22d0506262e314b7dc44a809827be982b17",
+  "source": {
+    "sourceCommit": "c1cfb26b1bad4f93f5464e903f152bfcb29959d3",
+    "gitTreeHash": "a1650c3154c0411eca4b873778610c6dac3bdf3c",
+    "sourceTreeSha256": "776f3aa5e1f1132acbb7de03fafb2a396978bb392f7afc730fff22698b9383f6",
+    "dirty": false,
+    "cleanCommittedEvidence": true
+  },
+  "manifestFiles": 232,
+  "nativeManifestExactPublishedSource": true,
+  "jobs": {
+    "success": 39,
+    "failure": 2
+  },
+  "inventory": {
+    "artifacts": 54,
+    "releaseArchives": 36,
+    "reports": 47,
+    "platformKeys": 29
+  },
+  "product": {
+    "PASS": 32439,
+    "ERROR": 2
+  },
+  "scopes": {
+    "callback": {
+      "PASS": 14164
+    },
+    "spreadsheet": {
+      "PASS": 15933,
+      "ERROR": 2
+    },
+    "shared": {
+      "PASS": 2342
+    }
+  },
+  "distinctCases": 9440,
+  "generatedCases": 7467,
+  "passingOnEveryObservedPlatform": 9438,
+  "unresolvedCases": 2,
+  "harnessPassExcluded": 529,
+  "observations": 40123,
+  "uniqueRows": 32970,
+  "duplicatesExcluded": 7153,
+  "requirements": [
+    {
+      "kind": "automated",
+      "status": "FAIL",
+      "count": 1
+    },
+    {
+      "kind": "automated",
+      "status": "PASS",
+      "count": 55
+    },
+    {
+      "kind": "manual",
+      "status": "NOT_TESTED",
+      "count": 7
+    }
+  ],
+  "unresolvedAutomatedRequirements": [
+    "spreadsheet-program-darwin-x86_64-safari"
+  ],
+  "originalSafariOutcomesMatchNativeArtifact": true,
+  "run119ExecutionKeySetAndObservationCountsUnchanged": true,
+  "run119ExistingLedgerStatusesChanged": 0,
+  "armStageArtifactOutsideReleaseAccounting": [
+    "diagnostic-apple-silicon-webkit-stages-attempt-1"
+  ],
+  "apiMetadataSha256": "454bf0c03e1f2a9bc64f78eee8b0e2285697d4701ab81fcdf3921f8b5c16c5b4",
+  "aggregateZipSha256": "be0dcc12bda5a869fad62ac75f64ad09d25fc74e2c991c776ca4828edc1f53ab",
+  "aggregateJsonSha256": "2a040a1020f7e58fb0df66c7ab7c523409f674a81e56350f35919ea45503c8f7",
+  "policySha256Verified": "1d44f761935bdd80d8fe1dde99add06e8e4e7d39912ce72d8f70fd65c2783216",
+  "activeTarget": 10000,
+  "fullGoalAchieved": false,
+  "scope": "Read-only recount of saved actual CI evidence. No tests, native/browser actions, source changes or CI reruns."
+}

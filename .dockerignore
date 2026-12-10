@@ -1,0 +1,39 @@
+# An allowlist keeps credentials, local databases, reports, and Git history out.
+**
+!Dockerfile.owner-test
+!*.cjs
+!workspace/
+!workspace/**
+!src/
+!src/**
+!design-preview/
+!design-preview/mark.svg
+!design-preview/mark-on-light.svg
+!scripts/
+!scripts/*.cjs
+!tests/
+!tests/fixtures/
+!tests/fixtures/panels/
+!tests/fixtures/panels/complete.png
+
+# Defense in depth if a sensitive local file appears inside an allowed directory.
+**/.git
+**/.env
+**/.env.*
+**/node_modules
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+**/*.prbk
+**/*.log
+**/*.pem
+**/*.key
+**/*credentials*
+**/*secret*
+
+# Reviewed application modules/pages, not credential values or local secret files.
+!workspace/credentials.cjs
+!workspace/credentials.js
+!workspace/credentials.html
+!workspace/credentials-summary.js
+!scripts/review-credentials.cjs

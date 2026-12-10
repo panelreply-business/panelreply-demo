@@ -1,0 +1,1121 @@
+{
+  "format": "panelreply-run117-native-safari-verification-v1",
+  "recordedAt": "2026-11-28T21:57:52.976997+00:00",
+  "status": "VERIFIED_OBSERVED_FAILURES",
+  "runId": 46193629818,
+  "jobId": 141129793632,
+  "runAttempt": 1,
+  "publishedHead": "e69644a17adc3b98463b972980402f3c10146812",
+  "testedMergeCommit": "cd41f17731ebf261f12d63113d4a36714e70dded",
+  "gitTreeHash": "a709e50e5819af5bbe827df4e3277f1b018bda7d",
+  "sourceTreeSha256": "e98b2e74fb3122e99fc0b516f3dfbebc6fc18b455a2e7260c6e8ad1a9d643c1b",
+  "sourceEntriesVerified": 228,
+  "sourceCleanAndStable": true,
+  "allSourceEntriesComparedToGitObjects": true,
+  "artifacts": [
+    {
+      "id": 15282687232,
+      "name": "release-native-safari-macos-15-intel-attempt-1",
+      "filename": "run117-safari.zip",
+      "bytes": 47637,
+      "sha256": "06f12897160cc99ff11d54b3b7d62646a23a8f061ed759cf5d0f6236d00ee1c0",
+      "apiDigestVerified": true,
+      "entries": {
+        "callback-safari.json": {
+          "bytes": 262359,
+          "sha256": "1951f56ecbc9619c94f6a5509e17b27da00cc4996ee30318a0dffb57bf0ca443"
+        },
+        "spreadsheet-manual-safari.json": {
+          "bytes": 174997,
+          "sha256": "dfd5749327d57a08e2049355744b383610d63dfbc16eb9a668550dbc89b8ed03"
+        }
+      }
+    },
+    {
+      "id": 15282841655,
+      "name": "preview-native-safari-macos-15-intel-attempt-1",
+      "filename": "run117-safari-preview.zip",
+      "bytes": 753091,
+      "sha256": "a0caa49ab6a57bbe3f1958188056c20734ea491d446625a5e9e1ff78b619e83d",
+      "apiDigestVerified": true,
+      "entries": {
+        "callback-native-safari-intake.png": {
+          "bytes": 187243,
+          "sha256": "5922439d0a7a95ecb216e6c04228b2866360d97e9170985324851f6f4cfd59ad"
+        },
+        "spreadsheet-native-safari-corrections.png": {
+          "bytes": 171248,
+          "sha256": "6fdd755cd58c881c81ba436c6b58788fa5581cac74fe01faab1caf90c55940fa"
+        },
+        "callback-native-safari-schedule.png": {
+          "bytes": 129937,
+          "sha256": "25e5421a415973938fa1894436dad28fc535d5fd321de1d557a960245d4367d3"
+        },
+        "spreadsheet-native-safari-test_bound_recovery_revokes_archived_sessions_and_credentials-failure.png": {
+          "bytes": 177167,
+          "sha256": "a370c3c290c22e0985cd6ae8b241a7851979665c280732ff12a5cd8d547e3554"
+        },
+        "spreadsheet-native-safari-test_file_upload_source_links_and_unavailable_ocr-failure.png": {
+          "bytes": 177262,
+          "sha256": "8dd7235080e2093813583c3ef77320f85f6284f819633fe9de5dbe17906f33e1"
+        }
+      }
+    },
+    {
+      "id": 15283160364,
+      "name": "diagnostic-native-safari-pty-inventory-attempt-1",
+      "filename": "run117-safari-pty.zip",
+      "bytes": 2270,
+      "sha256": "c2cbd52920f9988a1634a9d71b9c6898140afadbfcfbe27c75f5c210cefba87c",
+      "apiDigestVerified": true,
+      "entries": {
+        "safari-pty-inventory.json": {
+          "bytes": 6286,
+          "sha256": "ca835bd13ce71f89a6e9fd243ac99d95a80861a35186e7233de042856f2b6129"
+        }
+      }
+    },
+    {
+      "id": 15283041028,
+      "name": "diagnostic-native-safari-file-transport-attempt-1",
+      "filename": "run117-safari-file-transport.zip",
+      "bytes": 3228,
+      "sha256": "fe027bfaa78fbcc40ab9b16b11cccb98a704bacd7a477dda10529af5f1934d14",
+      "apiDigestVerified": true,
+      "entries": {
+        "safari-native-file-transport.json": {
+          "bytes": 14091,
+          "sha256": "105330d09fa72febe66db5a9a34fda3b22ddc19b639d2f2be1deb84d9d268ac8"
+        }
+      }
+    }
+  ],
+  "nativeJobLog": {
+    "filename": "run117-native-safari-job.log",
+    "bytes": 80148,
+    "sha256": "7577fd3988f04f1b91fa87f1a9b2a5567b5d451869008eb376246bd679b9080c"
+  },
+  "harness": {
+    "required": {
+      "count": 119,
+      "uniquePassingIds": 119,
+      "seconds": 8.206,
+      "result": "PASS",
+      "idsSha256": "d8d397285103c38bd8dd379f863cd7cb70dc14c83548d9031967f6dcd04c879f"
+    },
+    "isolatedTransport": {
+      "count": 15,
+      "uniquePassingIds": 15,
+      "seconds": 0.528,
+      "result": "PASS",
+      "idsSha256": "9db9e7d553d39f8b36fbc9b3afaec61286e1cf156bd347fd66141f7713195a39"
+    },
+    "productCredit": 0
+  },
+  "originalOutcomes": [
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_contact_hold_and_keyboard_dirty_edit_guard",
+      "status": "PASS",
+      "durationMs": 26422.937
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_intake_status_persistence_and_sign_out",
+      "status": "PASS",
+      "durationMs": 6189.844
+    },
+    {
+      "id": "safari_product_browser_test.SafariCallbackBrowserTests.test_schedule_reschedule_outcome_follow_up_and_cancel",
+      "status": "PASS",
+      "durationMs": 8729.94
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "status": "ERROR",
+      "durationMs": 22081.65
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "status": "ERROR",
+      "durationMs": 15129.104
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_manual_corrections_persist_and_native_downloads_match",
+      "status": "PASS",
+      "durationMs": 6475.108
+    }
+  ],
+  "originalTotals": {
+    "PASS": 4,
+    "ERROR": 2,
+    "FAIL": 0,
+    "NOT_RUN": 0
+  },
+  "infrastructureErrors": [],
+  "originalMethodsExecutedOnce": true,
+  "originalProductGate": "FAIL",
+  "platform": {
+    "os": "Darwin",
+    "release": "24.6.0",
+    "architecture": "x86_64",
+    "python": "3.12.10",
+    "node": "v24.19.0",
+    "selenium": "4.54.0",
+    "browserEngine": "webkit",
+    "browserChannel": "safari",
+    "emulated": false,
+    "observedBrowsers": [
+      {
+        "engine": "webkit",
+        "channel": "safari",
+        "version": "26.6"
+      }
+    ]
+  },
+  "installation": {
+    "browser": {
+      "bundleIdentifier": "com.apple.Safari",
+      "version": "26.6",
+      "build": "20624.4.5.18.1",
+      "infoPlistSha256": "52a4854edcf022d0c49dbd39ffd10d71384c4d64abc4b64647329f2d20ec942c",
+      "executableSha256": "9fa8856a7436c96f23ae1d053077c168e16ba0c82ec446a899ef502d1db6e688"
+    },
+    "driver": {
+      "version": "Included with Safari 26.6 (20624.4.5.18.1)",
+      "sha256": "837a52713607bebe5bfefdddc6f0914e5a84a3ddadbd78dac5a9b97fa440f50c"
+    },
+    "host": {
+      "osVersion": "15.7.9",
+      "osBuild": "24G830",
+      "architecture": "x86_64"
+    }
+  },
+  "allRecordedNativeInstallationsMatch": true,
+  "nativeSessionFingerprints": {
+    "original": "57074a1df5402cf0d2b7ef672550107004a0ef433776cf1a3b9266d49d5195b0",
+    "strictFalse": "ea5eb895475917fc5929079cc119bdacddf144f6a61db6c189154edad30da42d",
+    "strictTrue": "a87abe2360783512cb11553da8a3ff65fc212af351222bac77b258fd0a002963",
+    "fileTransport": "77314ea95c4b3ef7d03208eeae8d60b74893426b5cb6d6e3815a222f2a9cedfa",
+    "threeModeProbeFingerprint": null,
+    "threeModeProbeFingerprintRecorded": false
+  },
+  "fixture": {
+    "bytes": 26973,
+    "sha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+    "metadata": {
+      "kind": "regular",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "device": "16777220",
+      "inode": "12888343243",
+      "links": 1,
+      "bytes": 26973,
+      "modifiedNs": "1795902647715461036",
+      "changedNs": "1795902647715461036",
+      "flags": 0
+    }
+  },
+  "fixtureStableAcrossOriginalAndTransport": true,
+  "originalUploads": [
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_bound_recovery_revokes_archived_sessions_and_credentials",
+      "originalRead": {
+        "maximumCalls": 4,
+        "calls": [
+          {
+            "status": "REJECTED",
+            "selectedFileReceiver": true,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "argumentCount": 0
+          }
+        ],
+        "originalExceptionCaptured": true,
+        "fileContentRecorded": false,
+        "additionalReadsStarted": 0,
+        "errorMessagesRecorded": false,
+        "scope": "original product File.arrayBuffer call",
+        "exceptionFields": [
+          "name",
+          "code"
+        ],
+        "format": "panelreply-original-file-read-v1",
+        "overflow": false,
+        "cleanup": "RESTORED",
+        "status": "INSTALLED"
+      },
+      "trustedInputChangeClick": true,
+      "hostFixtureReadAndStableBeforeAfter": true,
+      "ancestorSymlinkObserved": false,
+      "fixtureBytes": 26973,
+      "fixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+      "savedSources": 0,
+      "nativeLogObservation": {
+        "format": "panelreply-native-upload-log-v1",
+        "status": "UNAVAILABLE",
+        "events": [],
+        "scope": "original failed synthetic upload interval",
+        "rawMessagesRecorded": false,
+        "pathsRecorded": false,
+        "credentialsRecorded": false,
+        "captureComplete": true,
+        "limits": {
+          "intervalSeconds": 60,
+          "commandSeconds": 8,
+          "stopSeconds": 1,
+          "combinedBytes": 262144,
+          "eventBytes": 16384,
+          "scannedEvents": 128,
+          "recordedEvents": 16,
+          "schemaSamples": 4
+        },
+        "intervalStart": "2026-11-28T21:52:11.449720+00:00",
+        "intervalEnd": "2026-11-28T21:52:21.844085+00:00",
+        "queryRounding": "enclosing seconds; records filtered to exact interval",
+        "eventsTruncated": false,
+        "schemaObservation": {
+          "format": "panelreply-native-log-schema-v1",
+          "incomplete": true,
+          "recordsScanned": 6,
+          "eventRecords": 5,
+          "objectsWithoutEventMessage": 1,
+          "unknownRecords": 1,
+          "outsideIntervalRecords": 5,
+          "maximumSamples": 4,
+          "samples": [
+            {
+              "reason": "OBJECT_WITHOUT_EVENT_MESSAGE",
+              "lineIndex": 6,
+              "jsonType": "OBJECT",
+              "fields": {
+                "eventMessage": "MISSING",
+                "timestamp": "MISSING",
+                "processImagePath": "MISSING",
+                "eventType": "MISSING",
+                "messageType": "MISSING",
+                "processID": "MISSING",
+                "subsystem": "MISSING"
+              },
+              "timestampShape": {
+                "separator": "MISSING_OR_OTHER",
+                "fractionDigits": null,
+                "timezone": "MISSING_OR_OTHER"
+              },
+              "processPathShape": "MISSING_OR_OTHER"
+            }
+          ],
+          "samplesTruncated": false
+        },
+        "reason": "UNSUPPORTED_EVENT_SCHEMA"
+      },
+      "afterFailureArrayBufferAndFileReader": "NotReadableError",
+      "windowPolicyEvents": 0
+    },
+    {
+      "id": "safari_product_browser_test.SafariSpreadsheetBrowserTests.test_file_upload_source_links_and_unavailable_ocr",
+      "originalRead": {
+        "maximumCalls": 4,
+        "calls": [
+          {
+            "status": "REJECTED",
+            "selectedFileReceiver": true,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "argumentCount": 0
+          }
+        ],
+        "originalExceptionCaptured": true,
+        "fileContentRecorded": false,
+        "additionalReadsStarted": 0,
+        "errorMessagesRecorded": false,
+        "scope": "original product File.arrayBuffer call",
+        "exceptionFields": [
+          "name",
+          "code"
+        ],
+        "format": "panelreply-original-file-read-v1",
+        "overflow": false,
+        "cleanup": "RESTORED",
+        "status": "INSTALLED"
+      },
+      "trustedInputChangeClick": true,
+      "hostFixtureReadAndStableBeforeAfter": true,
+      "ancestorSymlinkObserved": false,
+      "fixtureBytes": 26973,
+      "fixtureSha256": "2244272b8541f205097364a2b5f4bddbe508da36a21ae0888e96a7d46085dc18",
+      "savedSources": 0,
+      "nativeLogObservation": {
+        "format": "panelreply-native-upload-log-v1",
+        "status": "UNAVAILABLE",
+        "events": [],
+        "scope": "original failed synthetic upload interval",
+        "rawMessagesRecorded": false,
+        "pathsRecorded": false,
+        "credentialsRecorded": false,
+        "captureComplete": true,
+        "limits": {
+          "intervalSeconds": 60,
+          "commandSeconds": 8,
+          "stopSeconds": 1,
+          "combinedBytes": 262144,
+          "eventBytes": 16384,
+          "scannedEvents": 128,
+          "recordedEvents": 16,
+          "schemaSamples": 4
+        },
+        "intervalStart": "2026-11-28T21:52:32.942560+00:00",
+        "intervalEnd": "2026-11-28T21:52:43.165793+00:00",
+        "queryRounding": "enclosing seconds; records filtered to exact interval",
+        "eventsTruncated": false,
+        "schemaObservation": {
+          "format": "panelreply-native-log-schema-v1",
+          "incomplete": true,
+          "recordsScanned": 7,
+          "eventRecords": 6,
+          "objectsWithoutEventMessage": 1,
+          "unknownRecords": 1,
+          "outsideIntervalRecords": 6,
+          "maximumSamples": 4,
+          "samples": [
+            {
+              "reason": "OBJECT_WITHOUT_EVENT_MESSAGE",
+              "lineIndex": 7,
+              "jsonType": "OBJECT",
+              "fields": {
+                "eventMessage": "MISSING",
+                "timestamp": "MISSING",
+                "processImagePath": "MISSING",
+                "eventType": "MISSING",
+                "messageType": "MISSING",
+                "processID": "MISSING",
+                "subsystem": "MISSING"
+              },
+              "timestampShape": {
+                "separator": "MISSING_OR_OTHER",
+                "fractionDigits": null,
+                "timezone": "MISSING_OR_OTHER"
+              },
+              "processPathShape": "MISSING_OR_OTHER"
+            }
+          ],
+          "samplesTruncated": false
+        },
+        "reason": "UNSUPPORTED_EVENT_SCHEMA"
+      },
+      "afterFailureArrayBufferAndFileReader": "NotReadableError",
+      "windowPolicyEvents": 0
+    }
+  ],
+  "failureScreenshots": [
+    {
+      "filename": "spreadsheet-native-safari-test_bound_recovery_revokes_archived_sessions_and_credentials-failure.png",
+      "bytes": 177167,
+      "sha256": "a370c3c290c22e0985cd6ae8b241a7851979665c280732ff12a5cd8d547e3554"
+    },
+    {
+      "filename": "spreadsheet-native-safari-test_file_upload_source_links_and_unavailable_ocr-failure.png",
+      "bytes": 177262,
+      "sha256": "8dd7235080e2093813583c3ef77320f85f6284f819633fe9de5dbe17906f33e1"
+    }
+  ],
+  "nativeDownloads": [
+    {
+      "format": "csv",
+      "status": "OBSERVED",
+      "bytes": 183,
+      "sha256": "9a64fff99663de28e705c6f3f0320bc3f35bf9e09d2c0f70ba1c5db8feaa87a8"
+    },
+    {
+      "format": "xlsx",
+      "status": "OBSERVED",
+      "bytes": 9095,
+      "sha256": "5ca4801b96bbd2ff72617249bb580c3be514631f079ae87b24efe5c2187adbe8"
+    }
+  ],
+  "consumeLogObserver": {
+    "sourceSha256": "49ad71737e601c7713cda6e43043229624ea413ee96d7b69d69ccf60f88f1b6c",
+    "newControlsPassed": [
+      "test_open_panel_consume_failure_keeps_exact_interval_and_unknown_capture_inconclusive (safari_runner_test.SafariNativeLogObservationTests.test_open_panel_consume_failure_keeps_exact_interval_and_unknown_capture_inconclusive)",
+      "test_open_panel_consume_failure_requires_exact_message_and_webcontent_without_fixture_attribution (safari_runner_test.SafariNativeLogObservationTests.test_open_panel_consume_failure_requires_exact_message_and_webcontent_without_fixture_attribution)"
+    ],
+    "retainedConsumeFailureEvents": 0,
+    "retainedDenialEvents": 0,
+    "originalIntervalsComplete": false,
+    "absenceOfFailureEstablished": false,
+    "bareKernelSchemaObserved": false,
+    "outsideExactIntervalCounts": [
+      5,
+      6
+    ],
+    "missingEventMessageObjects": [
+      1,
+      1
+    ]
+  },
+  "priorDiagnostics": {
+    "threeMode": {
+      "status": "OBSERVED",
+      "sessionCleanup": {
+        "status": "CLOSED"
+      },
+      "modes": [
+        {
+          "mode": "enabled",
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": false,
+            "disabledImmediatelyAfterCall": false,
+            "disabledAfterModeAction": false,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          }
+        },
+        {
+          "mode": "disabled-before-read",
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": true,
+            "disabledImmediatelyAfterCall": true,
+            "disabledAfterModeAction": true,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          }
+        },
+        {
+          "mode": "read-start-then-disable",
+          "selection": {
+            "status": "OBSERVED",
+            "fileCount": 1,
+            "bytes": 26973,
+            "inputEvents": 1,
+            "changeEvents": 1,
+            "trustedInputEvents": 1,
+            "trustedChangeEvents": 1,
+            "untrustedEvents": 0,
+            "eventOverflow": false,
+            "matchesFixtureBytes": true
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": false,
+            "disabledImmediatelyAfterCall": false,
+            "disabledAfterModeAction": true,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "cleanup": {
+            "status": "REMOVED"
+          }
+        }
+      ]
+    },
+    "strict": {
+      "status": "OBSERVED",
+      "comparison": {
+        "status": "COMPARABLE",
+        "outcome": "BOTH_FAILED",
+        "sameNativeIdentity": true,
+        "separateNativeSessions": true,
+        "strictInteractionObserved": true
+      },
+      "sessions": [
+        {
+          "capability": {
+            "name": "strictFileInteractability",
+            "requested": false,
+            "requestConfirmed": true,
+            "returned": false,
+            "returnedType": "BOOLEAN",
+            "status": "ACCEPTED"
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": false,
+            "disabledImmediatelyAfterCall": false,
+            "disabledAfterModeAction": false,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "sessionCleanup": {
+            "status": "CLOSED"
+          },
+          "inputCleanup": {
+            "status": "REMOVED"
+          },
+          "beforeSelection": {
+            "status": "OBSERVED",
+            "disabled": false,
+            "focused": false,
+            "belowFold": true,
+            "inViewport": false,
+            "inputTop": 1084,
+            "inputBottom": 1116,
+            "inputHeight": 32,
+            "viewportHeight": 948,
+            "scrollY": 0
+          },
+          "afterSelection": {
+            "status": "OBSERVED",
+            "disabled": false,
+            "focused": false,
+            "belowFold": true,
+            "inViewport": false,
+            "inputTop": 1084,
+            "inputBottom": 1116,
+            "inputHeight": 32,
+            "viewportHeight": 948,
+            "scrollY": 0
+          }
+        },
+        {
+          "capability": {
+            "name": "strictFileInteractability",
+            "requested": true,
+            "requestConfirmed": true,
+            "returned": true,
+            "returnedType": "BOOLEAN",
+            "status": "ACCEPTED"
+          },
+          "read": {
+            "status": "REJECTED",
+            "calls": 1,
+            "disabledAtStart": false,
+            "disabledImmediatelyAfterCall": false,
+            "disabledAfterModeAction": false,
+            "bytesRead": null,
+            "matchesSelectedBytes": null,
+            "error": {
+              "name": "NotReadableError",
+              "code": 0
+            },
+            "timeout": {
+              "status": "NOT_OCCURRED",
+              "milliseconds": 4000
+            }
+          },
+          "sessionCleanup": {
+            "status": "CLOSED"
+          },
+          "inputCleanup": {
+            "status": "REMOVED"
+          },
+          "beforeSelection": {
+            "status": "OBSERVED",
+            "disabled": false,
+            "focused": false,
+            "belowFold": true,
+            "inViewport": false,
+            "inputTop": 1084,
+            "inputBottom": 1116,
+            "inputHeight": 32,
+            "viewportHeight": 948,
+            "scrollY": 0
+          },
+          "afterSelection": {
+            "status": "OBSERVED",
+            "disabled": false,
+            "focused": true,
+            "belowFold": false,
+            "inViewport": true,
+            "inputTop": 908,
+            "inputBottom": 940,
+            "inputHeight": 32,
+            "viewportHeight": 948,
+            "scrollY": 176
+          }
+        }
+      ]
+    },
+    "pipedInventory": {
+      "status": "OBSERVED",
+      "command": {
+        "argv": [
+          "/usr/sbin/softwareupdate",
+          "--list"
+        ],
+        "status": "COMPLETED",
+        "returnCode": 0,
+        "captureComplete": true,
+        "stdoutBytes": 485,
+        "stderrBytes": 0,
+        "cleanup": "REAPED"
+      },
+      "inventory": {
+        "status": "PARSED",
+        "records": 3,
+        "nonSafariRecords": 2,
+        "statement": "SAFARI_CANDIDATES_REPORTED",
+        "candidates": [
+          {
+            "identifier": "Safari27.2SequoiaAuto-27.2",
+            "title": "Safari",
+            "version": "27.2",
+            "recommended": "YES",
+            "actionRequirement": "NOT_REPORTED"
+          }
+        ]
+      }
+    },
+    "ptyInventory": {
+      "status": "OBSERVED",
+      "phase": "FINISHED",
+      "processSnapshot": {
+        "status": "OBSERVED",
+        "command": {
+          "status": "COMPLETED",
+          "argv": [
+            "/bin/ps",
+            "-A",
+            "-c",
+            "-o",
+            "comm="
+          ],
+          "returnCode": 0,
+          "startedAt": "2026-11-28T21:53:34.453618+00:00",
+          "captureComplete": true,
+          "stdoutBytes": 8464,
+          "stderrBytes": 0,
+          "stdoutFirstByteMs": 130.785,
+          "stderrFirstByteMs": null,
+          "elapsedMs": 131.056,
+          "stdoutEnd": "EMPTY_READ",
+          "stderrEnd": "EMPTY_READ",
+          "stdoutTransport": "PIPE",
+          "stdin": "DEVNULL",
+          "stderrTransport": "PIPE",
+          "controllingTerminalConfigured": false,
+          "inputForwarding": false,
+          "byteLimitExceeded": false,
+          "forcedStop": false,
+          "stopAction": "NONE",
+          "cleanup": "OWNED_PROCESS_REAPED",
+          "descriptors": "CLOSED",
+          "cleanupEscalation": null,
+          "cleanupFailure": null,
+          "ownedChildRunningAtCleanup": false
+        },
+        "reportedNameMatches": {
+          "SAFARI_NAME": 1,
+          "SAFARIDRIVER_NAME": 0,
+          "SOFTWAREUPDATE_NAME": 0,
+          "SOFTWAREUPDATED_NAME": 2
+        },
+        "capturedPhysicalLines": 523,
+        "physicalLines": 523,
+        "unmatchedNameLines": 520,
+        "binaryIdentityEstablished": false,
+        "persistenceEstablished": false,
+        "installerBlockerEstablished": false
+      },
+      "ptyInventory": {
+        "status": "OBSERVED",
+        "command": {
+          "status": "COMPLETED",
+          "argv": [
+            "/usr/sbin/softwareupdate",
+            "--list"
+          ],
+          "returnCode": 0,
+          "startedAt": "2026-11-28T21:53:34.586989+00:00",
+          "captureComplete": true,
+          "stdoutBytes": 495,
+          "stderrBytes": 0,
+          "stdoutFirstByteMs": 17.676,
+          "stderrFirstByteMs": null,
+          "elapsedMs": 21674.853,
+          "stdoutEnd": "EMPTY_READ",
+          "stderrEnd": "EMPTY_READ",
+          "stdoutTransport": "PTY",
+          "stdin": "DEVNULL",
+          "stderrTransport": "PIPE",
+          "controllingTerminalConfigured": false,
+          "inputForwarding": false,
+          "byteLimitExceeded": false,
+          "forcedStop": false,
+          "stopAction": "NONE",
+          "cleanup": "OWNED_PROCESS_REAPED",
+          "descriptors": "CLOSED",
+          "cleanupEscalation": null,
+          "cleanupFailure": null,
+          "ownedChildRunningAtCleanup": false
+        },
+        "inventory": {
+          "status": "PARSED",
+          "statement": "SAFARI_CANDIDATES_REPORTED",
+          "records": 3,
+          "safariCandidates": 1,
+          "nonSafariRecords": 2
+        }
+      },
+      "comparison": {
+        "status": "OBSERVED_AT_DIFFERENT_TIMES",
+        "inventoryEqual": true,
+        "pipedFirstByteTimingAvailable": false,
+        "causalIsolation": false
+      },
+      "sourceUnchanged": true,
+      "baselineFilesUnchanged": true
+    }
+  },
+  "fileTransport": {
+    "status": "INCONCLUSIVE",
+    "phase": "FINISHED",
+    "allThreeModesAttemptedOnce": true,
+    "sourceUnchanged": true,
+    "baselineFilesUnchanged": true,
+    "priorPtyFileUnchanged": true,
+    "fixtureUnchanged": true,
+    "modes": [
+      {
+        "mode": "array-buffer",
+        "setup": {
+          "status": "PREPARED",
+          "serviceWorkerControlled": false,
+          "secureContext": true,
+          "disabled": false,
+          "fileCount": 0
+        },
+        "selection": {
+          "status": "OBSERVED",
+          "fileCount": 1,
+          "bytes": 26973,
+          "filenameAndTypeMatch": true,
+          "trustedInputAndChange": true,
+          "disabled": false,
+          "serviceWorkerControlled": false
+        },
+        "operation": {
+          "status": "REJECTED",
+          "calls": 1,
+          "fileReadCalls": 1,
+          "fetchCalls": 0,
+          "readStatus": "REJECTED",
+          "failureStage": "FILE_READ",
+          "bytes": null,
+          "sha256": null,
+          "httpStatus": null,
+          "error": {
+            "name": "NotReadableError",
+            "code": 0
+          },
+          "timeout": false,
+          "cancellationEstablished": false
+        },
+        "serverRecords": [
+          {
+            "route": "PAGE",
+            "mode": "array-buffer",
+            "status": "SERVED",
+            "bodyComplete": true,
+            "bodyBytes": 0,
+            "payloadBytes": null,
+            "payloadSha256": null,
+            "matchesFixture": null,
+            "headerBytes": 474,
+            "declaredBodyBytes": 0
+          }
+        ],
+        "cleanup": {
+          "status": "REMOVED"
+        },
+        "outcome": "OPERATION_REJECTED",
+        "serverObservation": "OBSERVED"
+      },
+      {
+        "mode": "raw-file",
+        "setup": {
+          "status": "PREPARED",
+          "serviceWorkerControlled": false,
+          "secureContext": true,
+          "disabled": false,
+          "fileCount": 0
+        },
+        "selection": {
+          "status": "OBSERVED",
+          "fileCount": 1,
+          "bytes": 26973,
+          "filenameAndTypeMatch": true,
+          "trustedInputAndChange": true,
+          "disabled": false,
+          "serviceWorkerControlled": false
+        },
+        "operation": {
+          "status": "REJECTED",
+          "calls": 1,
+          "fileReadCalls": 0,
+          "fetchCalls": 1,
+          "readStatus": "NOT_RUN",
+          "failureStage": "FETCH",
+          "bytes": null,
+          "sha256": null,
+          "httpStatus": null,
+          "error": {
+            "name": "TypeError",
+            "code": null
+          },
+          "timeout": false,
+          "cancellationEstablished": false
+        },
+        "serverRecords": [
+          {
+            "route": "PAGE",
+            "mode": "raw-file",
+            "status": "SERVED",
+            "bodyComplete": true,
+            "bodyBytes": 0,
+            "payloadBytes": null,
+            "payloadSha256": null,
+            "matchesFixture": null,
+            "headerBytes": 470,
+            "declaredBodyBytes": 0
+          },
+          {
+            "route": "BODY",
+            "mode": "raw-file",
+            "status": "INCONCLUSIVE",
+            "bodyComplete": false,
+            "bodyBytes": 0,
+            "payloadBytes": null,
+            "payloadSha256": null,
+            "matchesFixture": null,
+            "headerBytes": 610,
+            "declaredBodyBytes": 26973,
+            "reason": "BODY_INCOMPLETE"
+          }
+        ],
+        "cleanup": {
+          "status": "REMOVED"
+        },
+        "outcome": "INCONCLUSIVE",
+        "serverObservation": "OBSERVED"
+      },
+      {
+        "mode": "multipart-file",
+        "setup": {
+          "status": "PREPARED",
+          "serviceWorkerControlled": false,
+          "secureContext": true,
+          "disabled": false,
+          "fileCount": 0
+        },
+        "selection": {
+          "status": "OBSERVED",
+          "fileCount": 1,
+          "bytes": 26973,
+          "filenameAndTypeMatch": true,
+          "trustedInputAndChange": true,
+          "disabled": false,
+          "serviceWorkerControlled": false
+        },
+        "operation": {
+          "status": "REJECTED",
+          "calls": 1,
+          "fileReadCalls": 0,
+          "fetchCalls": 1,
+          "readStatus": "NOT_RUN",
+          "failureStage": "FETCH",
+          "bytes": null,
+          "sha256": null,
+          "httpStatus": null,
+          "error": {
+            "name": "TypeError",
+            "code": null
+          },
+          "timeout": false,
+          "cancellationEstablished": false
+        },
+        "serverRecords": [
+          {
+            "route": "PAGE",
+            "mode": "multipart-file",
+            "status": "SERVED",
+            "bodyComplete": true,
+            "bodyBytes": 0,
+            "payloadBytes": null,
+            "payloadSha256": null,
+            "matchesFixture": null,
+            "headerBytes": 476,
+            "declaredBodyBytes": 0
+          },
+          {
+            "route": "BODY",
+            "mode": "multipart-file",
+            "status": "INCONCLUSIVE",
+            "bodyComplete": true,
+            "bodyBytes": 0,
+            "payloadBytes": null,
+            "payloadSha256": null,
+            "matchesFixture": null,
+            "headerBytes": 677,
+            "declaredBodyBytes": 0,
+            "reason": "MULTIPART_START"
+          }
+        ],
+        "cleanup": {
+          "status": "REMOVED"
+        },
+        "outcome": "INCONCLUSIVE",
+        "serverObservation": "OBSERVED"
+      }
+    ],
+    "server": {
+      "status": "INCONCLUSIVE",
+      "reason": "REQUEST_INCONCLUSIVE",
+      "requestCount": 5,
+      "cleanup": "CLOSED",
+      "ownedConnection": "CLOSED",
+      "pendingPartialMode": null,
+      "partialDecisions": [
+        {
+          "mode": "raw-file",
+          "decision": "REJECTED_FETCH_AND_CLOSED_CONNECTION"
+        }
+      ],
+      "contentRecorded": false,
+      "headersRecorded": false,
+      "pathsRecorded": false
+    },
+    "modeRecordsEqualServerRecords": true,
+    "session": {
+      "start": "STARTED",
+      "cleanup": "CLOSED"
+    },
+    "stopReason": "SERVER_STATE_UNCONFIRMED",
+    "priorDiagnosticAdmission": {
+      "nativeFileReadProbeStatus": "OBSERVED",
+      "strictComparisonStatus": "OBSERVED",
+      "pipedInventoryStatus": "OBSERVED",
+      "nativeSessionCleanup": "CLOSED",
+      "pipedOwnedProcessCleanup": "REAPED",
+      "inventoryParsingRequired": false
+    },
+    "priorPtyAdmission": {
+      "status": "OBSERVED",
+      "commandAdmission": "OWNED_PROCESSES_REAPED_DESCRIPTORS_CLOSED",
+      "inventoryParsingRequired": false
+    },
+    "baselineFileSha256": {
+      "callback-safari": "1951f56ecbc9619c94f6a5509e17b27da00cc4996ee30318a0dffb57bf0ca443",
+      "spreadsheet-manual-safari": "dfd5749327d57a08e2049355744b383610d63dfbc16eb9a668550dbc89b8ed03"
+    },
+    "priorPtyFileSha256": "ca835bd13ce71f89a6e9fd243ac99d95a80861a35186e7233de042856f2b6129",
+    "noCompleteMatchingFilePayloadObserved": true,
+    "rawPayloadRehashByAuditorPossible": false,
+    "multipartZeroBodyFramingCompleteDoesNotMeanFileDelivery": true,
+    "helperProcessExit": 1,
+    "optionalStepApiConclusion": "success",
+    "continueOnErrorBookkeeping": true
+  },
+  "ordering": {
+    "orderedEvents": [
+      "2026-11-28T21:53:29.8072650Z",
+      "2026-11-28T21:53:32.1196880Z",
+      "2026-11-28T21:53:33.7508900Z",
+      "2026-11-28T21:53:33.7832750Z",
+      "2026-11-28T21:53:58.6131220Z",
+      "2026-11-28T21:53:58.6417140Z",
+      "2026-11-28T21:53:59.5834930Z",
+      "2026-11-28T21:53:59.6329030Z",
+      "2026-11-28T21:54:07.6875820Z",
+      "2026-11-28T21:54:09.2536960Z"
+    ],
+    "uploadedOriginalEvidenceBeforeDiagnostic": true,
+    "priorPtyUploadedBeforeControls": true,
+    "ownControlsPassedBeforeComparison": true,
+    "installerStepsSkipped": true,
+    "installerAttempts": 0
+  },
+  "usernameIndependentReceipt": {
+    "filename": "run117-native-observations-independent-verification.json",
+    "sha256": "86b94e81a9b1e613e0445eecb63b6d5518fe88a6b62dbfc6f7705d3ad75e68ec",
+    "observedFills": 3,
+    "allObservedFillsPassed": true,
+    "historicalTypingCauseResolved": false
+  },
+  "limits": [
+    "No retained full body is available for an independent second payload hash. The source-bound sink reports its received bytes and classification.",
+    "The arrayBuffer read rejected. Raw File delivered zero body bytes after declaring 26973. FormData declared and delivered zero body bytes and failed multipart framing.",
+    "The TypeError results and zero-byte receipts do not identify the exact file grant failure. No matching request-body route supports a product fallback.",
+    "Run 117 retained no native denial or newly recognized consumption-failure event. Both native log streams remain inconclusive because a record lacked eventMessage. Five and six valid records respectively were outside the exact intervals. This does not prove no consumption failure occurred.",
+    "No BARE_KERNEL schema sample occurred in either original interval. The source-level process-path inconsistency is not established as this run's suppressor.",
+    "Process counts are name matches after earlier cleanup, not binary identity, process persistence or an installer blocker.",
+    "Callback passes on stock 26.6 do not resolve Run 115 typing failures on 27.2 or establish an instrumentation-free repair."
+  ],
+  "verificationScope": {
+    "readOnlySavedArtifactAudit": true,
+    "newProductOrDiagnosticExecutions": 0,
+    "newInstallerAttempts": 0,
+    "sourceModified": false,
+    "productCreditAdded": 0
+  }
+}

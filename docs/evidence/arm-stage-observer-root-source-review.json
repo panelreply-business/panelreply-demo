@@ -1,0 +1,104 @@
+{
+  "format": "panelreply-arm-stage-root-source-review-v1",
+  "baseCommit": "4d8aadb806789444bd11ef961b5bc9ed29ef576a",
+  "accepted": true,
+  "candidateFiles": [
+    {
+      "path": ".github/workflows/demo-tests.yml",
+      "sha256": "ae31be7f56543dfe76a4f3fd044ac9dafa0a943e25f0514bf52e91b9c22608ba",
+      "bytes": 49838
+    },
+    {
+      "path": "docs/arm-webkit-stage-observation.md",
+      "sha256": "db22c408b5e035a1d00353747094bfc08f5c1088c0d73b63ca92286b2bd481c5",
+      "bytes": 19875
+    },
+    {
+      "path": "tests/arm_stage_observer.py",
+      "sha256": "346f3005ac830cd17dc76abd2bc9ca125a2981c89c5fa28260ccc14a1ed8ce6d",
+      "bytes": 23570
+    },
+    {
+      "path": "tests/arm_stage_observer_test.py",
+      "sha256": "07793e2b7a4306f8011c3d44f4115fb5bd052bf0b4b9d4dd3726972274613e60",
+      "bytes": 35416
+    },
+    {
+      "path": "tests/intake_browser_test.py",
+      "sha256": "8bcc393b64167643a7f6d25f0e2066bfd151f66f0f6544a7c4ede70a920f8ba5",
+      "bytes": 37204
+    },
+    {
+      "path": "tests/release_platform_runner.py",
+      "sha256": "94e7b0cd7ee3559a8deaf5893fbb4eaccb15e9c8ef11b9fa5377e81f07888aa4",
+      "bytes": 17045
+    }
+  ],
+  "normalizedIntegration": {
+    "tests/intake_browser_test.py": {
+      "wholeModuleEqualAfterInstrumentationRemoval": true,
+      "unchangedTestMethodBodies": 42,
+      "removedScopes": 20,
+      "removedObserverImports": 1,
+      "removedDelegate": 1,
+      "removedOuterWrapper": 0
+    },
+    "tests/release_platform_runner.py": {
+      "wholeModuleEqualAfterInstrumentationRemoval": true,
+      "unchangedTestMethodBodies": 0,
+      "removedScopes": 6,
+      "removedObserverImports": 1,
+      "removedDelegate": 0,
+      "removedOuterWrapper": 1
+    }
+  },
+  "protectedBaseFiles": 746,
+  "wholeWorkflowEqualAfterOnlyOptionalInstrumentationRemoval": true,
+  "originalBrowserDefaultConditionUnchanged": true,
+  "prepActualOutcomeAndFixedFlagRequired": true,
+  "mainObserverNeverPublishesOutputCommand": true,
+  "nativeSharedResultDependencyCoveredByDeclaredControl": true,
+  "focusedControlsDeclared": 31,
+  "candidateControlsExecutedByRoot": 0,
+  "primaryRunnerSources": {
+    "ActionRunner": {
+      "sha256": "c31156e4c36b8d83ea6dba73eeb0129831d4679db5ef5080beaf29902aeb8381",
+      "bytes": 21529
+    },
+    "FileCommandManager": {
+      "sha256": "268729f04fda88a340eaf39e17bfaa2cf2d5ccd1ca8bfd7ea3b59161cedfda14",
+      "bytes": 19645
+    },
+    "StepsRunner": {
+      "sha256": "7f89529ca548e704db0e6dc97df1a2d291c0db85ad18701d17db59330861ca6c",
+      "bytes": 19002
+    },
+    "ExecutionContext": {
+      "sha256": "d2e079200bf885ec1153a38e65c4eb9186f0348f74a01cc582b208ef992e3f14",
+      "bytes": 71143
+    },
+    "SuccessFunction": {
+      "sha256": "2b077962f9ce83225a264225d78d5e58bbad329660ee4f70de1b8577794aa44a",
+      "bytes": 3322
+    },
+    "PipelineTemplateConverter": {
+      "sha256": "3388e7b92c8604657649c7f511d845fa22991f3178f8d6c343f0a6a19484a6c9",
+      "bytes": 33486
+    }
+  },
+  "manualReview": [
+    "Bounded allowlisted source and case metadata",
+    "Fresh optional directory preparation with held and named identity checks before close",
+    "One-attempt owned file and command-output writes and closes",
+    "Continue-on-error isolates optional prep command parsing from product step",
+    "Terminal describes record completion only, separate log describes close attempts",
+    "Inactive native/result paths perform no filesystem work",
+    "No new browser calls, clocks, retries, product assertions, relaxed timeouts, or release credit"
+  ],
+  "limits": [
+    "Local controls remain pending at this review",
+    "No native ARM execution or causal repair of historical Run118 stall",
+    "Cooperative filesystem operations do not create a hard I/O deadline",
+    "Existing product report duration/source hashes may change, report construction remains preserved"
+  ]
+}
