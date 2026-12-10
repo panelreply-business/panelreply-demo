@@ -37,6 +37,8 @@ function createCalendarStore({db,tx,now,getActor,enabled}) {
   };return api;
 }
 function validateCalendarDatabase(db){
+  if(db.prepare('SELECT 1 FROM calendar_oauth s JOIN users u ON u.id=s.actor_id WHERE s.business_id!=u.business_id LIMIT 1').get())R.fail('Invalid calendar authorization owner.');
+  if(db.prepare('SELECT 1 FROM calendar_bookings GROUP BY business_id HAVING count(*)>2000 LIMIT 1').get())R.fail('Calendar booking history exceeds its limit.');
   const stamp=n=>Number.isSafeInteger(n)&&n>=0&&n<=8640000000000000;
   const encrypted=s=>typeof s==='string'&&s.length<65536&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(s);
   for(const a of db.prepare('SELECT * FROM calendar_accounts').iterate()){if(!R.PROVIDERS.includes(a.provider)||!Number.isSafeInteger(a.version)||a.version<1||!stamp(a.updated_at)||(a.secret_blob!==null&&!encrypted(a.secret_blob)))R.fail('Invalid calendar account.');R.text(a.calendar_id,2048,false);R.text(a.calendar_name,300,false);R.settings(JSON.parse(a.settings_json));}

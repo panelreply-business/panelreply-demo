@@ -1,6 +1,10 @@
 'use strict';
 const { fail, text, time } = require('./calendar-rules.cjs');
 const GOOGLE='https://www.googleapis.com/calendar/v3', GRAPH='https://graph.microsoft.com/v1.0';
+function providerInstant(value){
+  if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,7})?(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/.test(value)||!Number.isFinite(Date.parse(value))||new Date(value.slice(0,10)).toISOString().slice(0,10)!==value.slice(0,10))fail('The calendar returned an invalid timestamp.',502,'calendar_unavailable');
+  return Date.parse(value);
+}
 const DEFINITIONS=Object.freeze({
   google:{auth:'https://accounts.google.com/o/oauth2/v2/auth',token:'https://oauth2.googleapis.com/token',scope:'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.freebusy'},
   microsoft:{auth:'https://login.microsoftonline.com/common/oauth2/v2.0/authorize',token:'https://login.microsoftonline.com/common/oauth2/v2.0/token',scope:'offline_access https://graph.microsoft.com/Calendars.ReadWrite'}
@@ -44,7 +48,7 @@ function createProviders({ origin, configurations={}, fetchImpl=globalThis.fetch
     const a=booking.appointment;
     const starts=id==='google'?d?.start?.dateTime:utc(d?.start);
     const ends=id==='google'?d?.end?.dateTime:utc(d?.end);
-    if(!d || typeof d.id!=='string'||!d.id||d.id.length>2048 || Date.parse(starts)!==time(a.startAt) || Date.parse(ends)!==time(a.endAt) || (id==='google'?(d.status==='cancelled'||d.extendedProperties?.private?.panelreplyBooking!==booking.id):d.isCancelled===true||d.transactionId!==booking.id))fail('The returned appointment did not match the requested booking. Review the calendar.',502,'calendar_unavailable');
+    if(!d || typeof d.id!=='string'||!d.id||d.id.length>2048 || providerInstant(starts)!==time(a.startAt) || providerInstant(ends)!==time(a.endAt) || (id==='google'?(d.status!=='confirmed'||d.extendedProperties?.private?.panelreplyBooking!==booking.id):d.isCancelled!==false||d.transactionId!==booking.id))fail('The returned appointment did not match the requested booking. Review the calendar.',502,'calendar_unavailable');
     return {eventId:d.id};
   }
   function utc(value) { if(!value||value.timeZone!=='UTC'||typeof value.dateTime!=='string')fail('The calendar time zone could not be confirmed.',502,'calendar_unavailable');return value.dateTime.replace(/Z$/,'')+'Z'; }
@@ -62,12 +66,12 @@ function createProviders({ origin, configurations={}, fetchImpl=globalThis.fetch
       if(id==='google'){
         const d=await api(id,tokens,'/freeBusy','POST',{timeMin:new Date(start).toISOString(),timeMax:new Date(end).toISOString(),items:[{id:calendarId}]});
         const c=d?.calendars?.[calendarId];if(!c||c.errors?.length||!Array.isArray(c.busy)||c.busy.length>2000)fail('Calendar availability could not be confirmed.',502,'calendar_unavailable');
-        return c.busy.map(x=>{const a=Date.parse(x.start),b=Date.parse(x.end);if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a)fail('Invalid calendar availability.',502,'calendar_unavailable');return[a,b];});
+        return c.busy.map(x=>{const a=providerInstant(x.start),b=providerInstant(x.end);if(b<=a)fail('Invalid calendar availability.',502,'calendar_unavailable');return[a,b];});
       }
       const q=new URLSearchParams({startDateTime:new Date(start).toISOString(),endDateTime:new Date(end).toISOString(),'$select':'id,start,end,showAs,isCancelled','$top':'1000'});
       const d=await api(id,tokens,'/me/calendars/'+encodeURIComponent(calendarId)+'/calendarView?'+q);
       if(!Array.isArray(d?.value)||d.value.length>1000||d['@odata.nextLink'])fail('Calendar availability exceeds this check limit.',502,'calendar_unavailable');
-      return d.value.filter(x=>!x.isCancelled&&x.showAs!=='free').map(x=>{const a=Date.parse(utc(x.start)),b=Date.parse(utc(x.end));if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a)fail('Invalid calendar availability.',502,'calendar_unavailable');return[a,b];});
+      return d.value.filter(x=>!x.isCancelled&&x.showAs!=='free').map(x=>{const a=providerInstant(utc(x.start)),b=providerInstant(utc(x.end));if(b<=a)fail('Invalid calendar availability.',502,'calendar_unavailable');return[a,b];});
     },
     async create(id,tokens,calendarId,booking){
       const a=booking.appointment;
