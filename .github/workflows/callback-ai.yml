@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Verify production container packaging
+        run: docker build --tag panelreply-owner-test:ci --file Dockerfile.owner-test .
       - name: Install browser verification tools
         run: |
           python -m pip install -r tests/browser-requirements.txt -r tests/prelaunch-requirements.txt

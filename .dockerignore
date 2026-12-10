@@ -30,3 +30,10 @@
 **/*.key
 **/*credentials*
 **/*secret*
+
+# Reviewed application modules/pages, not credential values or local secret files.
+!workspace/credentials.cjs
+!workspace/credentials.js
+!workspace/credentials.html
+!workspace/credentials-summary.js
+!scripts/review-credentials.cjs
