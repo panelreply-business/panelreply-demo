@@ -175,6 +175,11 @@ RUN node --check workspace/pwa.cjs \
     && node --check hosted-callback-server.cjs \
     && node --check hosted-spreadsheet-server.cjs \
     && node --check callback-ai-server.cjs \
+    && node -e "require('./callback-ai-server.cjs'); require('./hosted-spreadsheet-server.cjs')" \
+    && test -s workspace/credentials.html \
+    && test -s workspace/credentials.js \
+    && test -s workspace/credentials-summary.js \
+    && test -s scripts/review-credentials.cjs \
     && node --check /usr/local/lib/panelreply/prepare-disk.cjs \
     && /bin/sh -n /usr/local/bin/panelreply-owner-start \
     && node -e "require('node:sqlite')" \
