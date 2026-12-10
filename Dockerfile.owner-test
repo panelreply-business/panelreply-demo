@@ -141,10 +141,17 @@ if [ "$#" -ne 1 ]; then
 fi
 case "$1" in
     callback)
+        product=callback
         [ "${CALLBACK_DATA_DIR:-}" = /var/data/callback ] || exit 1
         entry=/opt/panelreply/hosted-callback-server.cjs
         ;;
+    callback-ai)
+        product=callback
+        [ "${CALLBACK_DATA_DIR:-}" = /var/data/callback ] || exit 1
+        entry=/opt/panelreply/callback-ai-server.cjs
+        ;;
     spreadsheet)
+        product=spreadsheet
         [ "${SPREADSHEET_DATA_DIR:-}" = /var/data/spreadsheet ] || exit 1
         entry=/opt/panelreply/hosted-spreadsheet-server.cjs
         ;;
@@ -152,17 +159,22 @@ case "$1" in
 esac
 # Do not let Node preloads execute while preparing the disk as root.
 unset NODE_OPTIONS NODE_PATH
-/usr/bin/env -i PATH=/usr/bin:/bin /usr/local/bin/node /usr/local/lib/panelreply/prepare-disk.cjs "$1"
+/usr/bin/env -i PATH=/usr/bin:/bin /usr/local/bin/node /usr/local/lib/panelreply/prepare-disk.cjs "$product"
+case "$1" in
+    callback-ai) set -- --hosted ;;
+    *) set -- ;;
+esac
 # The app and every OCR process start without host root privileges or capabilities.
 exec /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups \
     --no-new-privs --inh-caps=-all --ambient-caps=-all --bounding-set=-all \
-    /usr/local/bin/node "$entry"
+    /usr/local/bin/node "$entry" "$@"
 SH
 
 RUN node --check workspace/pwa.cjs \
     && node --check hosted-owner-server.cjs \
     && node --check hosted-callback-server.cjs \
     && node --check hosted-spreadsheet-server.cjs \
+    && node --check callback-ai-server.cjs \
     && node --check /usr/local/lib/panelreply/prepare-disk.cjs \
     && /bin/sh -n /usr/local/bin/panelreply-owner-start \
     && node -e "require('node:sqlite')" \

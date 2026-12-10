@@ -353,6 +353,7 @@ test('callback task and operation quotas reject further writes without losing ex
 test('schema3 migration adds scheduling while preserving all original records and schema3 read-only recovery', async t => {
   const f = await fixture(t); const original = f.snapshot();
   f.db(db => {
+    db.exec('DROP TABLE calendar_bookings; DROP TABLE calendar_oauth; DROP TABLE calendar_accounts; DROP TABLE credential_history; DROP TABLE credentials;');
     for (const name of Object.keys(TASK_TABLE_SQL).reverse()) db.exec('DROP TABLE ' + name);
     db.exec('DROP INDEX leads_id_business; PRAGMA user_version=3;');
     assert.equal(assertWorkspaceSchema(db), 3);
@@ -360,7 +361,7 @@ test('schema3 migration adds scheduling while preserving all original records an
   const legacy = openStore({ dataDir: f.dataDir, create: false });
   assert.throws(() => legacy.listCallbackTasks(f.owner), { code: 'upgrade_required' });
   assert.deepEqual(legacy.exportBusiness(f.owner).callbackTasks, []); legacy.close();
-  f.reopen(); f.db(db => assert.equal(assertWorkspaceSchema(db), 4));
+  f.reopen(); f.db(db => assert.equal(assertWorkspaceSchema(db), SCHEMA_VERSION));
   const migrated = f.snapshot(); assert.deepEqual(migrated, original); assert.equal(f.create().created, true);
 });
 
@@ -370,8 +371,8 @@ test('schema4 encrypted recovery preserves callback state and replay metadata wh
   f.store.suppressPhone(f.owner, f.lead.phone);
   const archive = path.join(f.directory, 'snapshot.prbk'), target = path.join(f.directory, 'restored'), passphrase = 'Synthetic callback backup passphrase 2026!';
   const backup = await createEncryptedBackup({ dataDir: f.dataDir, outputFile: archive, passphrase });
-  assert.equal(backup.schemaVersion, 4); assert.equal(backup.counts.callbackTasks, 2); assert.equal(backup.counts.callbackOperations, 3);
-  const restored = await restoreEncryptedBackup({ backupFile: archive, dataDir: target, passphrase }); assert.equal(restored.schemaVersion, 4);
+  assert.equal(backup.schemaVersion, SCHEMA_VERSION); assert.equal(backup.counts.callbackTasks, 2); assert.equal(backup.counts.callbackOperations, 3);
+  const restored = await restoreEncryptedBackup({ backupFile: archive, dataDir: target, passphrase }); assert.equal(restored.schemaVersion, SCHEMA_VERSION);
   const store = openStore({ dataDir: target, now: f.now });
   try {
     assert.deepEqual(store.listCallbackTasks(f.owner, { state: 'all' }), f.store.listCallbackTasks(f.owner, { state: 'all' }));

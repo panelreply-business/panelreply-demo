@@ -17,6 +17,10 @@ const MAX_PANEL_BODY_BYTES = 3 * 1024 * 1024;
 const ROOT = path.resolve(__dirname, '..');
 const ASSETS = Object.freeze({
   '/assets/styles.css': ['workspace/styles.css', 'text/css; charset=utf-8'],
+  '/assets/credentials.js': ['workspace/credentials.js', 'application/javascript; charset=utf-8'],
+  '/assets/calendar.js': ['workspace/calendar.js', 'application/javascript; charset=utf-8'],
+  '/assets/calendar-oauth.js': ['workspace/calendar-oauth.js', 'application/javascript; charset=utf-8'],
+  '/assets/credentials-summary.js': ['workspace/credentials-summary.js', 'application/javascript; charset=utf-8'],
   '/assets/app.js': ['workspace/app.js', 'application/javascript; charset=utf-8'],
   '/assets/schedule.js': ['workspace/schedule.js', 'application/javascript; charset=utf-8'],
   '/assets/deletion.js': ['workspace/deletion.js', 'application/javascript; charset=utf-8'],
@@ -109,21 +113,26 @@ async function readJson(req, maxBytes = MAX_BODY_BYTES) {
   } catch (_) { throw new StoreError(400, 'invalid_json', 'Send a valid JSON object.'); }
 }
 
-function createWorkspaceApp({ store, origin, product = 'combined', previewMessage, conversationProvider = null, allowExternalProvider = false, assistantUsagePolicy, recognizeImage, getOcrStatus, runtimeMode = 'private-local' } = {}) {
+function createWorkspaceApp({ store, origin, product = 'combined', previewMessage, conversationProvider = null, allowExternalProvider = false, assistantUsagePolicy, assistantTimeoutMs = 6000, recognizeImage, getOcrStatus, runtimeMode = 'private-local', calendarConfiguration = null, calendarProviders } = {}) {
   if (!store) throw new Error('A workspace store is required.');
-  if (!['private-local', 'owner-test'].includes(runtimeMode)) throw new Error('Use a supported workspace runtime mode.');
+  if (!['private-local', 'owner-test', 'owner-assisted-test'].includes(runtimeMode)) throw new Error('Use a supported workspace runtime mode.');
   const selectedProduct = productDefinition(product);
   assertStoreProduct(store, selectedProduct.id);
-  const productInfo = selectedProduct.id === 'combined' ? null : productMetadata(selectedProduct.id);
+  if (selectedProduct.id !== 'callback' && calendarConfiguration) throw new Error('Calendar connections belong to Callback.');
+  const calendar = require('./calendar-service.cjs').createCalendarService({ store, origin, configuration: calendarConfiguration, providers: calendarProviders });
+  const metadata = selectedProduct.id === 'combined' ? null : productMetadata(selectedProduct.id);
+  const productInfo = metadata && { ...metadata, capabilities: { ...metadata.capabilities, booking: calendar.directEnabled } };
   if (!selectedProduct.capabilities.intake && (conversationProvider || allowExternalProvider || assistantUsagePolicy || previewMessage)) throw new Error('The spreadsheet product cannot activate callback assistance.');
   const originUrl = validateOrigin(origin);
   if (runtimeMode === 'owner-test' && (originUrl.protocol !== 'https:' || selectedProduct.id === 'combined'
     || conversationProvider || allowExternalProvider || previewMessage)) throw new Error('Owner testing requires a separate HTTPS product without external assistance.');
+  if (runtimeMode === 'owner-assisted-test' && (originUrl.protocol !== 'https:' || selectedProduct.id !== 'callback'
+    || conversationProvider?.kind !== 'external' || allowExternalProvider !== true || !assistantUsagePolicy || previewMessage)) throw new Error('Assisted owner testing requires a separate HTTPS Callback product and approved external configuration.');
   const auth = createAuth(store, { secure: originUrl.protocol === 'https:', product: selectedProduct.id });
   const usagePolicy = validateUsagePolicy(assistantUsagePolicy || SYNTHETIC_POLICY, { external: conversationProvider?.kind === 'external' });
   if (conversationProvider && ['reserveAssistantUsage', 'finishAssistantUsage', 'getAssistantUsage'].some(name => typeof store[name] !== 'function')) throw new Error('A provider requires durable workspace usage accounting.');
   const assistant = selectedProduct.capabilities.intake
-    ? require('./assistant.cjs').createConversationOrchestrator({ provider: conversationProvider, allowExternal: allowExternalProvider })
+    ? require('./assistant.cjs').createConversationOrchestrator({ provider: conversationProvider, allowExternal: allowExternalProvider, timeoutMs: assistantTimeoutMs })
     : { status: () => ({ mode: 'disabled', liveEnabled: false }), close() {} };
   function send(res, status, body, extra = {}, head = false) {
     const serialized = body === undefined ? '' : JSON.stringify(body);
@@ -198,10 +207,13 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
         const size = route === '/apple-touch-icon.png' ? 180 : route === '/app-icon-192.png' ? 192 : 512;
         return await staticFile(req, res, require('./pwa.cjs').iconFile(productInfo.id, size), 'image/png');
       }
-      if (read && route === '/health') return send(res, 200, { ok: true, mode: runtimeMode, aiEnabled: assistant.status().liveEnabled, bookingEnabled: false, ...(productInfo ? { product: productInfo } : {}) }, {}, req.method === 'HEAD');
+      if (read && route === '/health') return send(res, 200, { ok: true, mode: runtimeMode, aiEnabled: assistant.status().liveEnabled, bookingEnabled: calendar.directEnabled, ...(productInfo ? { product: productInfo } : {}) }, {}, req.method === 'HEAD');
+      // SameSite=Strict login cookies remain unchanged. The fixed landing page
+      // completes OAuth through same-origin, session-pinned, CSRF-protected POST.
+      if (read && route === '/calendar/oauth/callback') return await staticFile(req, res, 'workspace/calendar-oauth.html', 'text/html; charset=utf-8');
       if (read && Object.hasOwn(ASSETS, route)) return await staticFile(req, res, ...ASSETS[route]);
       if (read && route === '/login') return await staticFile(req, res, 'workspace/login.html', 'text/html; charset=utf-8');
-      if (read && ['/', '/preview', '/panels', '/dashboard'].includes(route)) {
+      if (read && ['/', '/preview', '/panels', '/dashboard', '/credentials', '/calendar'].includes(route)) {
         if (!auth.session(req)) {
           res.writeHead(303, { ...BASE_HEADERS, Location: '/login', 'Content-Type': 'text/plain; charset=utf-8' });
           return res.end();
@@ -210,7 +222,7 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
           res.writeHead(303, { ...BASE_HEADERS, Location: selectedProduct.homePath, 'Content-Type': 'text/plain; charset=utf-8' });
           return res.end();
         }
-        const page = { '/': 'index', '/preview': 'preview', '/panels': 'panels', '/dashboard': 'dashboard' }[route];
+        const page = { '/calendar': 'calendar', '/credentials': 'credentials', '/': 'index', '/preview': 'preview', '/panels': 'panels', '/dashboard': 'dashboard' }[route];
         return await staticFile(req, res, 'workspace/' + page + '.html', 'text/html; charset=utf-8');
       }
       if (req.method === 'POST' && route === '/api/login') {
@@ -223,12 +235,40 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
       }
       if (!route.startsWith('/api/')) throw new StoreError(404, 'not_found', 'The page was not found.');
       const session = sessionRequired(req);
+      const calendarCheck = () => currentSession(req, session);
+      if (req.method === 'GET' && route === '/api/calendar') return send(res,200,calendar.summary(session.user));
+      if (req.method === 'GET' && route === '/api/calendar/calendars') return send(res,200,await calendar.choices(session.user,calendarCheck));
+      if (req.method === 'GET' && route === '/api/calendar/bookings') return send(res,200,calendar.list(session.user));
+      if (req.method === 'GET' && route === '/api/calendar/availability') {
+        const query=new URL(req.url,origin).searchParams;
+        if([...query.keys()].join(',')!=='date') throw new StoreError(400,'invalid_input','Choose one appointment date.');
+        return send(res,200,await calendar.availability(session.user,query.get('date'),calendarCheck));
+      }
+      const calendarExport=/^\/api\/calendar\/bookings\/([a-f0-9-]{36})\.ics$/.exec(route);
+      if(req.method==='GET'&&calendarExport){const body=Buffer.from(calendar.export(session.user,calendarExport[1]));res.writeHead(200,{...BASE_HEADERS,'Content-Type':'text/calendar; charset=utf-8','Content-Disposition':'attachment; filename="appointment.ics"','Content-Length':body.length});return res.end(body);}
+      const calendarActions={ '/api/calendar/connect':'begin','/api/calendar/oauth/complete':'complete','/api/calendar/settings':'save','/api/calendar/disconnect':'disconnect','/api/calendar/bookings':'create' };
+      if(req.method==='POST'&&Object.hasOwn(calendarActions,route)){
+        const method=calendarActions[route];const result=await withMutationBody(req,session,(input,current)=>{
+          const check=()=>currentMutationSession(req,session);
+          return method==='begin'||method==='complete'?calendar[method](current.user,input,current.token,check):method==='create'?calendar.create(current.user,input,req.headers['idempotency-key'],check):calendar[method](current.user,input,check);
+        },8192);return send(res,200,result);
+      }
+      const calendarAction=/^\/api\/calendar\/bookings\/([a-f0-9-]{36})\/(cancel|refresh)$/.exec(route);
+      if(req.method==='POST'&&calendarAction){const result=await withMutationBody(req,session,(input,current)=>{object(input,[]);return calendar[calendarAction[2]](current.user,calendarAction[1],()=>currentMutationSession(req,session));},256);return send(res,200,{booking:result});}
       if (req.method === 'GET' && route === '/api/session') return send(res, 200, { user: session.user, csrfToken: session.csrfToken, ...(productInfo ? { product: productInfo } : {}) });
       if (req.method === 'GET' && route === '/api/assistant') {
         const { mode, liveEnabled } = assistant.status();
         return send(res, 200, { mode, liveEnabled });
       }
       if (req.method === 'GET' && route === '/api/assistant/usage') return send(res, 200, store.getAssistantUsage(session.user));
+      if (req.method === 'GET' && ['/api/credentials', '/api/credentials/summary'].includes(route)) return send(res, 200, store.listCredentials(session.user, route.endsWith('/summary')));
+      const credentialEvidence = /^\/api\/credentials\/(license|insurance)\/evidence$/.exec(route);
+      if (req.method === 'GET' && credentialEvidence) {
+        const { bytes, mime } = store.credentialEvidence(session.user, credentialEvidence[1]);
+        const extension = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg' }[mime];
+        res.writeHead(200, { ...BASE_HEADERS, 'Content-Type': 'application/octet-stream', 'Content-Disposition': 'attachment; filename="' + credentialEvidence[1] + '-evidence.' + extension + '"', 'Content-Length': bytes.length });
+        return res.end(bytes);
+      }
       if (req.method === 'GET' && route === '/api/profile') return send(res, 200, store.getProfile(session.user));
       if (req.method === 'GET' && route === '/api/leads') return send(res, 200, { leads: store.listLeads(session.user) });
       if (req.method === 'GET' && route === '/api/callback-tasks') {
@@ -299,6 +339,11 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
           ? store.deletePanelSource(current.user, panelMatch[1], panelMatch[3], input, req.headers['idempotency-key'])
           : store.deletePanelProject(current.user, panelMatch[1], input, req.headers['idempotency-key']), 2048);
         return send(res, 200, { receipt });
+      }
+      const credentialSubmit = /^\/api\/credentials\/(license|insurance)$/.exec(route);
+      if (req.method === 'POST' && credentialSubmit) {
+        const result = await withMutationBody(req, session, (input, current) => store.submitCredential(current.user, credentialSubmit[1], input), 3 * 1024 * 1024);
+        return send(res, 200, result);
       }
       if (req.method === 'PATCH' && route === '/api/profile') {
         const result = await withMutationBody(req, session, (input, current) => store.updateProfile(current.user, input));
@@ -463,7 +508,7 @@ function createWorkspaceApp({ store, origin, product = 'combined', previewMessag
       throw new StoreError(404, 'not_found', 'The requested operation was not found.');
     } catch (error) {
       if (res.writableEnded || res.destroyed) return;
-      const expected = error instanceof StoreError || error instanceof panels.PanelError || (typeof PreviewError === 'function' && error instanceof PreviewError) || (error && error.name === 'OcrError' && error instanceof require('./ocr.cjs').OcrError);
+      const expected = error instanceof require('./calendar-rules.cjs').CalendarError || error instanceof require('./credentials.cjs').CredentialError || error instanceof StoreError || error instanceof panels.PanelError || (typeof PreviewError === 'function' && error instanceof PreviewError) || (error && error.name === 'OcrError' && error instanceof require('./ocr.cjs').OcrError);
       const status = expected ? error.status : 500;
       const detail = expected ? { code: error.code, message: error.message, ...(error.fields ? { fields: error.fields } : {}) } : { code: 'internal_error', message: 'The request could not be completed. Try again.' };
       const extra = status === 429 ? { 'Retry-After': '900' } : {};

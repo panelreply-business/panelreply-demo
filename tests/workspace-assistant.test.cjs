@@ -121,6 +121,38 @@ for (const [label, message, part] of badGrounding) {
   test('evidence checks reject ' + label, () => assert.throws(() => parseOutput(proposal([part]), message, seed()), error => error.code === 'invalid_assistant_output'));
 }
 
+for (const ending of ['.', ';', '!']) {
+  test('explicit phone correction accepts evidence with its original ending ' + ending, async () => {
+    const evidence = 'Actually my phone is 586-555-0102' + ending;
+    const a = fake(() => proposal([change('phone', '586-555-0102', evidence, 'correct')]));
+    const result = await a.previewMessage(evidence + ' Everything else is unchanged.', seed(), {}, opts());
+    assert.equal(result.assistance.mode, 'fake-provider');
+    assert.deepEqual(fields(result.state), { ...fields(seed()), phone: '+15865550102' });
+    a.close();
+  });
+  test('punctuated evidence still cannot cross a clause boundary ' + ending, () => {
+    const message = 'Actually my phone is wrong' + ending + ' Phone: 586-555-0102.';
+    assert.throws(() => parseOutput(proposal([change('phone', '586-555-0102', message, 'correct')]), message, seed()), error => error.code === 'invalid_assistant_output');
+  });
+}
+
+test('full customer message accepts each complete source sentence as evidence', async () => {
+  const parts = [
+    change('customerName', 'Jamie Stone', 'My name is Jamie Stone.'),
+    change('phone', '586-555-0101', 'My phone is 586-555-0101.'),
+    change('job', 'EV charger installed in my garage', 'I need an EV charger installed in my garage.'),
+    change('zip', '48315', 'Job ZIP 48315.'),
+    change('callbackWindow', 'Monday after 4 pm', 'Call me Monday after 4 pm.'),
+    change('requestedWorkDate', 'Friday', 'I need the work done Friday.')
+  ];
+  const a = fake(() => proposal(parts));
+  const result = await a.previewMessage(parts.map(part => part.evidence).join(' '), blankState(), {}, opts());
+  assert.equal(result.assistance.mode, 'fake-provider');
+  assert.deepEqual(fields(result.state), { ...fields(seed()), job: 'EV charger installed in my garage' });
+  assert.match(result.replies.join(' '), /No appointment is booked and no message is sent/);
+  a.close();
+});
+
 test('multi-turn panel inquiry retains job and ZIP while accepting a requested Saturday', async () => {
   const snapshots = [];
   const replies = [

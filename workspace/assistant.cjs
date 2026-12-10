@@ -61,8 +61,16 @@ function contextualAnswer(change, message, state) {
 function clauseFor(message, evidence) {
   // Require evidence to stay inside one original clause. Otherwise a relevant
   // label elsewhere in the message could justify unrelated or negated text.
-  const clauses = message.split(/[.!?](?=\s|$)|[\n;]+/).map(text => text.trim()).filter(Boolean);
-  return clauses.find(text => text.includes(evidence)) || null;
+  // A copied sentence may include its ending punctuation. Match that original
+  // span, then retain the existing punctuation-free clause for semantic checks.
+  let start = 0;
+  for (const boundary of message.matchAll(/[.!?](?=\s|$)|[\n;]+/g)) {
+    const end = boundary.index + boundary[0].length;
+    if (message.slice(start, end).trim().includes(evidence)) return message.slice(start, boundary.index).trim() || null;
+    start = end;
+  }
+  const tail = message.slice(start).trim();
+  return tail.includes(evidence) ? tail : null;
 }
 function jobContent(value) {
   // Compare the independently recognized work clauses, not a model's summary.
