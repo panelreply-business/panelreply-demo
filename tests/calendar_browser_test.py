@@ -26,7 +26,9 @@ class CalendarBrowserTests(SelectedProductHarness, PrivateWorkspaceBrowserTests)
         self.page.locator("#rule-minNoticeMinutes").fill("0")
         for box in self.page.locator("#calendar-days input").all():
             box.check()
-        self.page.get_by_role("button", name="Save calendar settings", exact=True).click()
+        with self.page.expect_response(lambda r: r.url == self.origin + "/api/calendar/settings") as saved:
+            self.page.get_by_role("button", name="Save calendar settings", exact=True).click()
+        self.assertEqual(saved.value.status, 200, saved.value.text())
         expect(self.page.locator("#calendar-status")).to_contain_text("Calendar file export selected")
         self.page.locator("#booking-title").fill("Synthetic electrical service visit")
         day = (datetime.datetime.now(datetime.timezone.utc).date() + datetime.timedelta(days=1)).isoformat()
@@ -52,6 +54,13 @@ class CalendarBrowserTests(SelectedProductHarness, PrivateWorkspaceBrowserTests)
         self.page.evaluate("window.scrollTo(0, 0)")
         self.page.screenshot(path=str(ROOT / "calendar-booking-preview.png"), full_page=True)
         self.assertEqual(self.page_errors, [])
+
+    def tearDown(self):
+        try:
+            self.page.evaluate("window.scrollTo(0, 0)")
+            self.page.screenshot(path=str(ROOT / "calendar-booking-preview.png"), full_page=True)
+        finally:
+            super().tearDown()
 
 if __name__ == "__main__":
     suite = unittest.TestSuite([CalendarBrowserTests("test_choose_calendar_and_export_without_claiming_confirmation")])

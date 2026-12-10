@@ -41,6 +41,8 @@ Removing a file-export draft only removes local tracking. An imported copy must 
 removed in its calendar app. Disconnecting a provider removes stored access and
 marks external appointments for review; it does not cancel external events or
 revoke the grant in the provider's account portal.
+If attendees were added to an event in another app, cancellation must happen in
+that calendar app so the owner can review the resulting notifications.
 
 ## Operator setup (not performed by this change)
 

@@ -49,7 +49,8 @@ function createProviders({ origin, configurations={}, fetchImpl=globalThis.fetch
     const starts=id==='google'?d?.start?.dateTime:utc(d?.start);
     const ends=id==='google'?d?.end?.dateTime:utc(d?.end);
     if(!d || typeof d.id!=='string'||!d.id||d.id.length>2048 || providerInstant(starts)!==time(a.startAt) || providerInstant(ends)!==time(a.endAt) || (id==='google'?(d.status!=='confirmed'||d.extendedProperties?.private?.panelreplyBooking!==booking.id):d.isCancelled!==false||d.transactionId!==booking.id))fail('The returned appointment did not match the requested booking. Review the calendar.',502,'calendar_unavailable');
-    return {eventId:d.id};
+    if(d.attendees!==undefined&&!Array.isArray(d.attendees))fail('The event attendees could not be confirmed.',502,'calendar_unavailable');
+    return {eventId:d.id,hasAttendees:!!d.attendees?.length};
   }
   function utc(value) { if(!value||value.timeZone!=='UTC'||typeof value.dateTime!=='string')fail('The calendar time zone could not be confirmed.',502,'calendar_unavailable');return value.dateTime.replace(/Z$/,'')+'Z'; }
   return {
@@ -87,7 +88,8 @@ function createProviders({ origin, configurations={}, fetchImpl=globalThis.fetch
       const d=await api(id,tokens,path+encodeURIComponent(eventId));return validateEvent(id,d,booking);
     },
     async cancel(id,tokens,calendarId,booking){
-      await this.inspect(id,tokens,calendarId,booking);
+      const existing=await this.inspect(id,tokens,calendarId,booking);
+      if(existing.hasAttendees)fail('This event now has attendees. Cancel it in your calendar app so you can review its notifications.',409,'calendar_review_required');
       const path=id==='google'?'/calendars/'+encodeURIComponent(calendarId)+'/events/'+encodeURIComponent(booking.eventId)+'?sendUpdates=none':'/me/calendars/'+encodeURIComponent(calendarId)+'/events/'+encodeURIComponent(booking.eventId);
       await api(id,tokens,path,'DELETE');return {cancelled:true};
     }
