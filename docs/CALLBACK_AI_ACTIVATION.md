@@ -79,6 +79,14 @@ node --env-file=.env.local callback-ai-server.cjs --local
 node callback-ai-server.cjs --hosted
 ```
 
+For the existing owner-test Docker image, explicitly select
+`/usr/local/bin/panelreply-owner-start callback-ai` as the service's Docker command.
+This retains the fixed Callback disk preparation, privilege drop and required OCR
+isolation, then passes `--hosted` to the assisted entrypoint. The original
+`callback` and `spreadsheet` commands remain deterministic. The paused provisioning
+Blueprint keeps those original defaults; this owner-test AI command and its
+approved allowance are managed explicitly on the existing Callback service.
+
 Local mode retains loopback-only binding and the normal `CALLBACK_*` origin/data
 settings. Hosted mode reuses exact HTTPS origin validation, fixed Callback identity,
 private persistent storage and the existing one-owner binding. It reports
